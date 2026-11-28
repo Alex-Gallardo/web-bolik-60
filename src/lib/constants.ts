@@ -22,6 +22,8 @@ export const QUOTE_STATUS = [
   "spam",
 ] as const;
 export const ERP_STATUS = ["pendiente", "enviada", "error", "omitida"] as const;
+/** «¿Tienes tu logo listo?» de una cotización tipo Empresa (BD-107, QuoteRequest.logoReady). */
+export const LOGO_READY = ["vector", "imagen", "no"] as const;
 export const QUOTE_ITEM_TYPES = ["variante", "kit", "categoria", "personalizado"] as const;
 /**
  * Presentaciones (Packaging.code). Las primeras cinco vienen del MVP (el Ultra y la cotización las
@@ -123,6 +125,7 @@ export type Month = (typeof MONTHS)[number];
 export type DistributorBusinessType = (typeof DISTRIBUTOR_BUSINESS_TYPES)[number];
 export type ContactSubject = (typeof CONTACT_SUBJECTS)[number];
 export type CustomerType = (typeof CUSTOMER_TYPES)[number];
+export type LogoReady = (typeof LOGO_READY)[number];
 export type QuoteStatus = (typeof QUOTE_STATUS)[number];
 export type ErpStatus = (typeof ERP_STATUS)[number];
 export type QuoteItemType = (typeof QUOTE_ITEM_TYPES)[number];

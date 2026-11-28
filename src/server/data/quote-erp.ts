@@ -1,6 +1,7 @@
 import "server-only";
 import { env } from "@/env";
-import { CUSTOMER_TYPES, PACKAGING_CODES } from "@/lib/constants";
+import { quoteMail } from "@/content/mail";
+import { CUSTOMER_TYPES, LOGO_READY, PACKAGING_CODES, type LogoReady } from "@/lib/constants";
 import type { ErpLead } from "@/server/erp/types";
 import { log } from "@/server/log";
 
@@ -16,6 +17,22 @@ const isCustomerType = (v: string): v is ErpLead["customerType"] =>
   (CUSTOMER_TYPES as readonly string[]).includes(v);
 const isPackaging = (v: string | null): v is (typeof PACKAGING_CODES)[number] =>
   v !== null && (PACKAGING_CODES as readonly string[]).includes(v);
+
+const ERP_NOTES_MAX = 2000;
+const isLogoReady = (v: string | null): v is LogoReady =>
+  v !== null && (LOGO_READY as readonly string[]).includes(v);
+
+/**
+ * Notas del prospecto: la respuesta «¿Tienes tu logo listo?» (BD-107) va primero, en una línea,
+ * sin cambiar el contrato de SMART-K66; luego las notas del cliente. Sin pasar de los 2,000
+ * caracteres de QuoteRequest.notes (el largo que ya recibía SMART-K66).
+ */
+export function erpNotes(notes: string | null, logoReady: string | null): string | null {
+  const logo = isLogoReady(logoReady)
+    ? `${quoteMail.sales.fields.logoReady}: ${quoteMail.logoReady[logoReady]}`
+    : null;
+  return [logo, notes].filter(Boolean).join("\n").slice(0, ERP_NOTES_MAX) || null;
+}
 
 async function getDb() {
   if (env.DATA_SOURCE !== "db") return null;
@@ -53,7 +70,7 @@ export async function loadQuoteForErp(quoteId: number): Promise<QuoteForErp | nu
       phone: quote.phone,
       email: quote.email,
       department: quote.department?.name ?? null,
-      notes: quote.notes,
+      notes: erpNotes(quote.notes, quote.logoReady),
       lines: quote.items.map((item) => {
         if (item.packagingCode && !isPackaging(item.packagingCode)) {
           log.warn({ quoteId, packagingCode: item.packagingCode }, "ERP: presentación desconocida");

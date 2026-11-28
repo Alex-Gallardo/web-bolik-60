@@ -2,7 +2,7 @@
 
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import {
   closeDialog,
   openDialog,
@@ -26,6 +26,7 @@ import {
   QUOTE_CONTACT_FIELDS,
   QUOTE_FIELD_MAX,
   QUOTE_FORM_CUSTOMER_TYPES,
+  asksLogo,
   organizationRequired,
   type QuoteContactField,
 } from "@/features/quote/form-fields";
@@ -33,9 +34,10 @@ import { useQuote } from "@/features/quote/store";
 
 const t = quotePage.form;
 
-/** id de cada control (el de «tipo» es el prefijo de sus radios). */
+/** id de cada control (el de los radios es el prefijo de sus opciones). */
 const IDS: Record<QuoteContactField, string> = {
   customerType: "cotizacion-tipo",
+  logoReady: "cotizacion-logo",
   organization: "cotizacion-institucion",
   name: "cotizacion-nombre",
   phone: "cotizacion-telefono",
@@ -46,6 +48,9 @@ const IDS: Record<QuoteContactField, string> = {
 };
 
 type Errors = Partial<Record<QuoteContactField, string>>;
+
+/** Campos que son grupos de radios: se llenan y se enfocan por su name, no por su id. */
+const RADIO_FIELDS: readonly QuoteContactField[] = ["customerType", "logoReady"];
 
 /** Milisegundos desde `start` (reloj monotónico del navegador; con 0, desde que abrió la página). */
 const msSince = (start: number) => performance.now() - start;
@@ -111,8 +116,9 @@ export function QuoteForm({ departments, lines, whatsappUrl }: QuoteFormProps) {
   /** Cuándo se abrió el formulario (reloj del navegador): tiempo mínimo de llenado (BD-073). */
   const openedAt = useRef(0);
 
-  // Borrador y ?tipo= al montar (los campos no son controlados: se llenan aquí).
-  useEffect(() => {
+  // Borrador y ?tipo= al montar (los campos no son controlados: se llenan aquí). Antes de pintar: con
+  // «Empresa», la pregunta del logo aparece sin empujar los campos de abajo (BD-107).
+  useLayoutEffect(() => {
     const el = form.current;
     if (!el) return;
     openedAt.current = msSince(0);
@@ -126,9 +132,10 @@ export function QuoteForm({ departments, lines, whatsappUrl }: QuoteFormProps) {
     for (const field of QUOTE_CONTACT_FIELDS) {
       const value = draft[field];
       if (!value) continue;
-      if (field === "customerType") {
-        // Sin armar un selector con el valor guardado (un borrador alterado lo rompería).
-        const radios = el.elements.namedItem("customerType");
+      if (RADIO_FIELDS.includes(field)) {
+        // Sin armar un selector con el valor guardado (un borrador alterado lo rompería). Los del
+        // logo existen aunque estén ocultos: se marcan igual y se ven al elegir «Empresa».
+        const radios = el.elements.namedItem(field);
         if (radios instanceof RadioNodeList) radios.value = value;
       } else {
         const control = el.elements.namedItem(field);
@@ -182,11 +189,10 @@ export function QuoteForm({ departments, lines, whatsappUrl }: QuoteFormProps) {
   const focusField = (field: QuoteContactField) => {
     const el = form.current;
     if (!el) return;
-    const target =
-      field === "customerType"
-        ? (el.querySelector<HTMLInputElement>('input[name="customerType"]:checked') ??
-          el.querySelector<HTMLInputElement>('input[name="customerType"]'))
-        : document.getElementById(IDS[field]);
+    const target = RADIO_FIELDS.includes(field)
+      ? (el.querySelector<HTMLInputElement>(`input[name="${field}"]:checked`) ??
+        el.querySelector<HTMLInputElement>(`input[name="${field}"]`))
+      : document.getElementById(IDS[field]);
     target?.focus();
   };
 
@@ -304,6 +310,7 @@ export function QuoteForm({ departments, lines, whatsappUrl }: QuoteFormProps) {
   };
 
   const orgRequired = organizationRequired(customerType);
+  const showLogo = asksLogo(customerType);
 
   return (
     <form
@@ -337,6 +344,20 @@ export function QuoteForm({ departments, lines, whatsappUrl }: QuoteFormProps) {
           error={errors.customerType}
           shakeKey={submitCount}
         />
+        {/* «¿Tienes tu logo listo?» solo con «Empresa» (BD-107). Oculto y deshabilitado con otro
+            tipo: no se ve, no recibe foco y no viaja en el envío (FormData omite los disabled). */}
+        <div hidden={!showLogo}>
+          <RadioCards
+            id={IDS.logoReady}
+            name="logoReady"
+            legend={`${t.logoReady} ${t.optional}`}
+            options={[...t.logoOptions]}
+            columns={3}
+            disabled={!showLogo}
+            error={errors.logoReady}
+            shakeKey={submitCount}
+          />
+        </div>
         <Field
           id={IDS.organization}
           label={orgRequired ? t.organization : `${t.organization} ${t.optional}`}

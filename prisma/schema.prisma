@@ -372,6 +372,7 @@ model QuoteRequest {
   department    Department? @relation(fields: [departmentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   municipality  String?     @db.NVarChar(80)
   notes         String?     @db.NVarChar(2000)
+  logoReady     String?     @db.VarChar(10) // BD-107, solo «Empresa»: vector | imagen | no (LOGO_READY)
   source        String      @default("web") @db.VarChar(20) // web | whatsapp | admin
   utmSource     String?     @db.VarChar(80)
   utmMedium     String?     @db.VarChar(80)

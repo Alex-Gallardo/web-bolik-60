@@ -33,6 +33,7 @@ describe("sitemap.xml (BD-092, docs/10 §5)", () => {
       "https://www.bolik66.com/donde-comprar",
       "https://www.bolik66.com/escuelas",
       "https://www.bolik66.com/mayoreo",
+      "https://www.bolik66.com/empresas",
       "https://www.bolik66.com/donde-comprar/guatemala",
       "https://www.bolik66.com/productos/boligrafos",
       "https://www.bolik66.com/productos/marcadores",
@@ -54,6 +55,7 @@ describe("sitemap.xml (BD-092, docs/10 §5)", () => {
       "/donde-comprar",
       "/escuelas",
       "/mayoreo",
+      "/empresas",
     ]);
   });
 

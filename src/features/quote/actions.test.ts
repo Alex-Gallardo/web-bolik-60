@@ -152,6 +152,28 @@ describe("submitQuote (BD-073)", () => {
     );
   });
 
+  it("el logo (BD-107) se guarda y va al correo solo con «Empresa»", async () => {
+    const company = { ...contact, customerType: "empresa", logoReady: "imagen" };
+    expect((await submitQuote(company, lines, meta)).ok).toBe(true);
+    expect(mocks.save.mock.calls[0]![0].contact).toMatchObject({ logoReady: "imagen" });
+    await runAfter();
+    expect(mocks.sendEmails.mock.calls[0]![0]).toMatchObject({ logoReady: "imagen" });
+
+    vi.clearAllMocks();
+    formRateLimiter("quote").reset();
+    expect((await submitQuote({ ...contact, logoReady: "imagen" }, lines, meta)).ok).toBe(true);
+    expect(mocks.save.mock.calls[0]![0].contact.logoReady).toBeUndefined();
+    await runAfter();
+    expect(mocks.sendEmails.mock.calls[0]![0].logoReady).toBeUndefined();
+
+    // Un valor que no es de LOGO_READY no bloquea el envío: se descarta (es opcional).
+    vi.clearAllMocks();
+    formRateLimiter("quote").reset();
+    const odd = { ...company, logoReady: "png" };
+    expect((await submitQuote(odd, lines, meta)).ok).toBe(true);
+    expect(mocks.save.mock.calls[0]![0].contact.logoReady).toBeUndefined();
+  });
+
   it("si la tarea de después falla, se registra y no rompe nada", async () => {
     mocks.settings.mockRejectedValue(new Error("sin base"));
     await submitQuote(contact, lines, meta);

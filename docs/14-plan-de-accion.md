@@ -2338,7 +2338,24 @@ Bolígrafos personalizados con logo.
 
 **Criterios de aceptación**
 
-- [ ] El pedido mínimo se edita desde el admin.
+- [ ] El pedido mínimo se edita desde el admin. **Pasa a BD-121** (decisión del usuario, 28 nov 2026): el admin todavía no tiene la pantalla de ajustes. Ya sale del ajuste `min_custom_order` de `SiteSetting`, validado con Zod (`settingsSchema`), y la página lo lee con el tag `settings`: guardarlo desde el admin con `updateTag(TAGS.settings)` lo actualiza.
+
+**Implementado (BD-107)**
+
+Decisiones del usuario (28 nov 2026, plan confirmado): **sin formulario en la página**: el de cotización necesita productos, así que «Cotizar personalizados» lleva a `/cotizacion?tipo=empresa`, como `/mayoreo` (docs/06 §3.11, punto 6); pedido mínimo **de ejemplo** de 500 unidades (`sample_min_custom_order`, nunca en producción) mientras Ventas define el real; el criterio del admin pasa a BD-121; «¿Tienes tu logo listo?» en una **columna nueva**; los usos, **solo con sus títulos**.
+
+- **Página** (`app/(site)/empresas/page.tsx`, estática): ver docs/06 §3.11. Textos en `content/companies.ts` (doc 17 §4); los títulos de sección, con los nombres de docs/06 §3.11.
+- **Ajuste:** `min_custom_order` ya existía en `settingsSchema` (`minCustomOrder` en la vista); ahora son unidades de 1 a 9999, lo que cabe en una línea de cotización, con su `sample_min_custom_order` para dev, e2e y fixtures (`settingsForProfile`).
+- **FAQ con marcador:** «¿Hacen lapiceros personalizados con logo?» (doc 17 §7) se publica; `fillFaqPlaceholders` (`features/content/faq-placeholders.ts`) llena `{pedidoMinimo}` y quita la pregunta si no hay valor. Lo aplican la capa de datos (`listFaqs`, así ninguna página lo olvida) y `/llms.txt` (`server/data/llms.ts`); los dos, ahora también con el tag `settings`.
+- **«¿Tienes tu logo listo?»** (migración `cotizacion_logo`, `QuoteRequest.logoReady`, `LOGO_READY`): en `/cotizacion`, opcional y visible solo con «Empresa» (oculta y deshabilitada con otro tipo, así no viaja); el borrador la recuerda. La acción la descarta si el tipo no es «Empresa» (`companyLogo`). Llega al correo de Ventas (fila «Logo») y a SAP en la primera línea de `notas` (`erpNotes`), sin cambiar el contrato de SMART-K66.
+- **Botón de las tarjetas:** `QuickAddButton` acepta `quantity` y `source`; `quickAddItem` (`components/wholesale/quick-add-item.ts`) lo comparten `/mayoreo` (cajilla de 12) y `/empresas` (unidades). En `/empresas` agrega el pedido mínimo.
+- **Enlazado** (docs/10 §7): `/empresas` ↔ `/mayoreo` con `RelatedPageLink` al final de cada una.
+- **SEO:** `/empresas` en `STATIC_PAGES` (fecha del contenido y del catálogo), migas con el `h1`, `BreadcrumbList` y `FAQPage`. Notas de BD-092 y BD-093, cumplidas. Lighthouse: `/empresas` en la lista, con los topes del resto.
+- **En producción, sin pedido mínimo real**, no salen ni «Pedido mínimo» ni la pregunta; sin productos reales de «Artículos publicitarios» (hoy los 3 son de ejemplo), tampoco la sección de productos.
+- **Medido (Lighthouse local, las 3 corridas):** `/empresas` 157.1 KB de JS, 21 peticiones, rendimiento 0.94 a 0.95, LCP 2.93 a 3.00 s, accesibilidad, SEO y buenas prácticas en 1, CLS 0. `/cotizacion` sube de 174.8 a 175.0 KB por la pregunta del logo (tope 178) y `/mayoreo` de 160.0 a 160.2 KB (el nombre del botón con la cantidad, `formatNumber`).
+- **Revisor:** sin bloqueantes de código (pedía estas mediciones). Corregí: el pedido mínimo hasta 9,999 (lo que cabe en una línea; con más, el botón agregaba menos de lo anunciado); `listFaqs` llena los marcadores en la capa de datos (ninguna página los olvida); un logo de otro tipo o con un valor raro se descarta antes de validar (no bloquea el envío); `useLayoutEffect` para que la pregunta del logo no empuje los campos al llegar con `?tipo=empresa`; el toast con la cantidad en formato es-GT; como mucho 6 productos; el nombre del botón dice cuántas agrega; `quickAddItem` en `features/quote`; los textos de los botones reutilizados; las notas para SAP sin pasar de 2,000; docs/05; y más E2E (la fila «Logo» del correo y el borrador que recuerda el logo).
+- **Pendiente de confirmar con el usuario:** la pregunta del logo solo sale con «Empresa»; una universidad que elige «Colegio o universidad» no la ve.
+- **Pruebas:** E2E `empresas.spec.ts` (ver docs/13); unitarias de `fillFaqPlaceholders`, `quickAddItem`, el botón con cantidad, el esquema de la cotización (logo), la acción, el correo, `erpNotes`, los ajustes y el contrato de datos; integración: `logoReady` en SQL Server y en las notas para SAP.
 
 *Nota de BD-092:* al crear la página, agregar su ruta a `STATIC_PAGES` (`src/features/seo/sitemap.ts`, con de qué datos sale su fecha) para que entre al sitemap. La E2E de `seo.spec.ts` comprueba que cada URL del sitemap responda 200, con `index` y canónica propia.
 
@@ -2405,6 +2422,8 @@ Todas las FAQs agrupadas.
 *Nota de BD-092:* al crear la página, agregar su ruta a `STATIC_PAGES` (`src/features/seo/sitemap.ts`, con de qué datos sale su fecha) para que entre al sitemap. La E2E de `seo.spec.ts` comprueba que cada URL del sitemap responda 200, con `index` y canónica propia.
 
 *Nota de BD-093:* lleva `<Breadcrumbs>` (`components/layout/breadcrumbs.tsx`) con `breadcrumbsText.home` (`content/breadcrumbs.ts`) y el título de la página. La E2E de `seo.spec.ts` exige migas en cada página del sitemap y que quede a 3 clics o menos de la home.
+
+*Nota de BD-107:* las respuestas pueden traer marcadores (`{pedidoMinimo}`). `listFaqs` (`server/data/content.ts`) ya los llena y quita la pregunta si falta el valor; si esta página lee las FAQs por otro camino, pasarlas por `fillFaqPlaceholders(faqs, faqValues(settings))` (`features/content`). Nunca publicar el marcador tal cual.
 
 #### BD-111 · Contacto
 
@@ -2598,9 +2617,12 @@ Hero, cifras, historia, actividades, fondos por sección y ajustes.
 
 *Nota de BD-054 y BD-056:* las claves de la home son `home.hero` (hero principal; solo fondos oscuros, `brand` o `navy`: el chip y el subrayado son amarillos y sobre un fondo claro o `sun` no se ven), `home.stats`, `home.solutions`, `home.catalog`, `home.spotlight`, `home.schools`, `home.wholesale`, `home.where`, `home.kits`, `home.history`, `home.faq` y `home.final-cta` (la sección de video por capítulos no tiene fondo editable: su fondo es el póster o navy). Guardar la apariencia llama a `updateTag(TAGS.appearance)`; así se cumple el criterio pendiente de BD-054 («cambiar el fondo en el admin se refleja en la home tras guardar»). El tono se deduce del fondo: el formulario no necesita pedirlo.
 
+*Nota de BD-106 y BD-107:* los ajustes de `/mayoreo` y `/empresas` se editan aquí: `wholesale_products`, `sales_executives` (validar con `salesExecutivesSchema` al guardar) y `min_custom_order` (pedido mínimo de los personalizados, unidades de 1 a 9999, lo que cabe en una línea de cotización). Guardar llama a `updateTag(TAGS.settings)`. Así se cumple el criterio pendiente de BD-107 («el pedido mínimo se edita desde el admin»).
+
 **Criterios de aceptación**
 
 - [ ] Apagar el splash desde ajustes lo desactiva en la siguiente visita.
+- [ ] El pedido mínimo de `/empresas` se edita desde ajustes y la página lo muestra tras guardar (criterio de BD-107).
 
 #### BD-122 · Biblioteca de medios
 

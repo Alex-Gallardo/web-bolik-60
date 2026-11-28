@@ -84,7 +84,7 @@ bolik-digital/
 │  │     └─ admin/media/route.ts          # subida de imágenes
 │  ├─ components/
 │  │  ├─ ui/                    # primitivas: button, dialog, sheet, popover (Radix), tabs (propio), accordion (<details>)…
-│  │  ├─ layout/                # header, mobile-nav, footer, splash, section, container, breadcrumbs
+│  │  ├─ layout/                # header, mobile-nav, footer, splash, section, container, breadcrumbs · related-page-link (enlace a una página hermana, BD-107)
 │  │  ├─ feedback/              # feedback-host (en el layout), use-feedback, friendly-dialog y toaster (al primer uso), empty-state, inline-alert
 │  │  ├─ motion/                # reveal, count-up, page-enter, on-route-change, motion-provider, m
 │  │  ├─ hero/                  # video-hero, chapter-tabs
@@ -94,7 +94,7 @@ bolik-digital/
 │  │  ├─ stores/                # store-card, store-filters (BD-080); store-map (Leaflet, diferido), store-map-slot y store-map-sheet (BD-081); store-map-layout (columna del mapa y «Ver mapa»), department-stores (BD-082)
 │  │  ├─ schools/               # activity-cards (A-40) y kids-decor (garabato y figuras, A-41), compartidos por la home y /escuelas; school-visit-form (BD-076) y school-form-loader (diferido, BD-105, sobre deferred-form)
 │  │  ├─ forms/                 # use-request-form, honeypot-field, distributor-form, contact-form (BD-076) · form-noscript (aviso sin JS, BD-105) · deferred-form (formulario que se descarga al acercarse) y distributor-form-loader (BD-106)
-│  │  ├─ wholesale/             # quick-add-button: «Agregar a mi cotización» de las tarjetas de /mayoreo (BD-106)
+│  │  ├─ wholesale/             # quick-add-button y quick-add-item: «Agregar a mi cotización» de las tarjetas de /mayoreo (BD-106) y /empresas (BD-107)
 │  │  ├─ whatsapp/              # whatsapp-fab, whatsapp-sheet
 │  │  ├─ icons/                 # logo, íconos de beneficios
 │  │  └─ admin/                 # data-table, form-field, image-uploader, status-badge
@@ -103,7 +103,7 @@ bolik-digital/
 │  │  ├─ quote/    (store.ts, lines.ts, storage-keys.ts, schemas.ts, actions.ts)
 │  │  ├─ stores/   (directory.ts, prepaint-script.ts; BD-080 · nearby.ts, cercanía; BD-081 · departamentos cercanos y helpers de tienda; BD-082)
 │  │  ├─ schools/ · distributors/ · contact/   (form-fields.ts, schema.ts, actions.ts; BD-076)
-│  │  ├─ content/  (queries.ts para hero, cifras, hitos, faqs, apariencia)
+│  │  ├─ content/  (queries.ts para hero, cifras, hitos, faqs, apariencia) · faq-placeholders y faq-values: {pedidoMinimo} en las FAQs (BD-107)
 │  │  ├─ admin/    (actions por entidad)
 │  │  ├─ analytics/(events.ts, track.ts; outbound.ts y outbound-script.ts: clics salientes, BD-083)
 │  │  └─ seo/      (metadata.ts, jsonld.ts, indexnow.ts, llms.ts)

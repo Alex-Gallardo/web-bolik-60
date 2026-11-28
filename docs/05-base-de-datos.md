@@ -71,6 +71,7 @@ erDiagram
     string folio UK "COT-2027-000123"
     string status
     string customerType
+    string logoReady
     string erpStatus }
   QuoteItem { int id PK
     int quoteId FK
@@ -139,7 +140,7 @@ Tablas independientes (sin relaciones): `SiteStat`, `SiteSetting`, `SectionAppea
 | `Department` | Departamentos de GT (+ El Salvador) | `slug` UK, `lat`, `lng`, `intro` | 22 + SV |
 | `Store` | Punto de venta | `type`, `departmentId`, `lat/lng`, `onlineShopUrl`, `isVerified` | Lista validada por Ventas |
 | `Kit` / `KitItem` / `KitStore` | Kits escolares | `season`, `suggestedPrice`, `priceVisible`, `isSample` | Precio solo si se aprueba |
-| `QuoteRequest` | Cotización | `folio` UK, `status`, `customerType`, UTM, `erpStatus`, `erpAttempts` | Corazón comercial |
+| `QuoteRequest` | Cotización | `folio` UK, `status`, `customerType`, UTM, `erpStatus`, `erpAttempts` | Corazón comercial. BD-107: `logoReady` (`vector`, `imagen` o `no`, `LOGO_READY`), la respuesta a «¿Tienes tu logo listo?», solo con «Empresa»; a SAP va en la primera línea de `notas` («Logo: Sí, en vector») |
 | `QuoteItem` | Línea de cotización | `itemType`, `description` (copia), `quantity`, `unitLabel` | La copia de texto conserva lo pedido aunque cambie el catálogo |
 | `QuoteNote` | Notas internas de Ventas | `authorId`, `text` | — |
 | `SchoolVisitRequest` | Solicitud de visita escolar | `folio` UK, `schoolName`, `level`, `municipality` | — |
@@ -151,7 +152,7 @@ Tablas independientes (sin relaciones): `SiteStat`, `SiteSetting`, `SectionAppea
 | `HistoryMilestone` | Línea de tiempo | `key` UK, `year`, `title`, `isVerified` | Solo se publican verificados en producción |
 | `SchoolActivity` | Actividades de escuelas | `key` UK, `colorKey`, `iconKey`, `isSample` | — |
 | `SectionAppearance` | Fondo por sección | `sectionKey` PK, `backgroundPreset`, `tone` | Fondos configurables |
-| `SiteSetting` | Ajustes clave/valor | `key` PK, `value` | WhatsApp, teléfono, redes, correo de ventas, splash; desde BD-106, los productos de `/mayoreo` (`wholesale_products`, slugs separados por comas) y un ejecutivo por zona (`sales_executives`, JSON validado con `salesExecutivesSchema`) |
+| `SiteSetting` | Ajustes clave/valor | `key` PK, `value` | WhatsApp, teléfono, redes, correo de ventas, splash; desde BD-106, los productos de `/mayoreo` (`wholesale_products`, slugs separados por comas) y un ejecutivo por zona (`sales_executives`, JSON validado con `salesExecutivesSchema`); desde BD-107, el pedido mínimo de los personalizados de `/empresas` (`min_custom_order`, unidades de 1 a 9999: lo que cabe en una línea de cotización) |
 | `Redirect` | Redirecciones 301 | `fromPath` UK, `toPath`, `hits` | Incluye mapa de Joomla |
 | `NotFoundLog` | Rutas que dieron 404 | `path` UK, `hits` | Para crear redirecciones |
 | `OutboundClick` | Clics a WhatsApp, tiendas, mapas, PDF | `kind`, `target`, `variantId?`, `storeId?`, `departmentId?` (BD-083), `path` (sin query), `deviceType`; índices en `[kind, createdAt]`, `variantId`, `storeId` y `departmentId` | KPI independiente de GA4. Sin datos personales: ni IP ni query |
@@ -252,7 +253,7 @@ const quote = await db.$transaction(async (tx) => {
 | `content.json` | Capítulos del hero, cifras (con `sourceNote`; BD-105: las 3 de escuelas de `SCHOOL_STAT_KEYS` son de ejemplo, `sample`), hitos (1966 y 2026 verificados; intermedios `isVerified = false`), actividades escolares, apariencia por sección | `docs/17-copys.md`; de la demo (`docs/referencia/demo`, por validar): `hint` y `eyebrow` del hero, la descripción de los hitos, los hitos intermedios y las actividades (`sample`) |
 | `media.json` | Claves y medidas de las imágenes ya procesadas que usa el contenido de ejemplo: los 4 pósters del hero y las 17 fotos de producto provisionales del Bolik Ultra y el Ultra Fino (BD-062), todas `sample`. `originalName` es la ruta del archivo dentro de su carpeta de origen. Los archivos no van al repo: los pone `pnpm media:samples` en `MEDIA_DIR`. El seed registra la fila de `MediaAsset` y las `ProductImage` de cada producto (`products.json` → `images`: clave, toma y color); el perfil `prod` los omite (también las fotos del producto real), y quita póster y videos de los capítulos con `sampleMedia` (BD-050) | Demo |
 | `kits.json` | 3 kits 2027 (`sample` hasta que Mercadeo defina su contenido; sin precios). Desde BD-105 (pedido del usuario) van publicados y `settings.json` trae `sample_kits_enabled`: en dev, e2e y fixtures los kits se ven activos; `prod` no los carga ni activa | Demo (`docs/referencia/demo`); doc 17 no los define |
-| `faqs.json` · `settings.json` | FAQs con respuesta de doc 17 §7 (las **(validar)** no se cargan; BD-105: «¿La visita tiene costo?», validada por el usuario, y tres de escuelas de ejemplo, `sample`, mientras llegan las propias; BD-106: «¿Cuál es la compra mínima por mayor?» de ejemplo, `sample`) y ajustes de `SiteSetting` (teléfono, dirección, horario, interruptores; sin WhatsApp real hasta tener el número: `sample_whatsapp_number` es el de prueba de dev, e2e y fixtures, y `prod` no lo lleva, BD-062; BD-106, pedido del usuario: `sample_wholesale_products` y `sample_sales_executives`, 6 productos y 5 ejecutivos con nombres inventados que cubren los 22 departamentos, mientras Ventas define los reales: dev los usa si no hay valor real y `prod` no los carga) | `docs/17-copys.md`, doc 16 |
+| `faqs.json` · `settings.json` | FAQs con respuesta de doc 17 §7 (las **(validar)** no se cargan; BD-105: «¿La visita tiene costo?», validada por el usuario, y tres de escuelas de ejemplo, `sample`, mientras llegan las propias; BD-106: «¿Cuál es la compra mínima por mayor?» de ejemplo, `sample`; BD-107: «¿Hacen lapiceros personalizados con logo?» publicada, con `{pedidoMinimo}`, que la página llena con el ajuste y omite si no hay) y ajustes de `SiteSetting` (teléfono, dirección, horario, interruptores; sin WhatsApp real hasta tener el número: `sample_whatsapp_number` es el de prueba de dev, e2e y fixtures, y `prod` no lo lleva, BD-062; BD-106, pedido del usuario: `sample_wholesale_products` y `sample_sales_executives`, 6 productos y 5 ejecutivos con nombres inventados que cubren los 22 departamentos, mientras Ventas define los reales: dev los usa si no hay valor real y `prod` no los carga; BD-107, decisión del usuario: `sample_min_custom_order` = 500, igual) | `docs/17-copys.md`, doc 16 |
 | — | Usuario admin inicial: `SEED_ADMIN_EMAIL` y `SEED_ADMIN_PASSWORD` (≥ 12 caracteres, bcrypt coste 12). Se crea una sola vez; volver a sembrar no cambia su contraseña. Sin la variable, el seed lo omite | Variables de entorno (nunca en el repo) |
 
 ### Perfiles
@@ -344,6 +345,9 @@ Idempotency-Key: COT-2027-000123
 | `barcode` | `ProductVariant.barcode` |
 | `active` | `ProductVariant.erpActive` (si es `false`, la variante se oculta) |
 | `referencia` (respuesta) | `QuoteRequest.erpRef` |
+
+Con «Empresa» (BD-107), la respuesta a «¿Tienes tu logo listo?» va en la primera línea de `notas`: `"Logo: Sí, en vector
+Preventa escolar"` (`erpNotes`, sin pasar de 2,000 caracteres).
 
 Reglas del cliente (BD-035, `server/erp/smartk66.ts`): cada intento espera como mucho 8 s; un fallo pasajero (red, timeout, 5xx, 429) se reintenta 3 veces con espera exponencial; un 4xx no se reintenta. Por los reintentos, **SMART-K66 debe tratar `Idempotency-Key` (el folio) como único**: si ya creó el prospecto con ese folio, responde la misma `referencia` en lugar de crear otro (pedirlo a TI en BD-128).
 

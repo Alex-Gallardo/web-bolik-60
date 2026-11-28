@@ -56,6 +56,16 @@ describe("correo interno a Ventas (BD-074, doc 17 §8)", () => {
     expect(sales().html).toContain(`href="${ADMIN}"`);
   });
 
+  it("con «Empresa», la respuesta del logo (BD-107); sin ella, no hay fila", () => {
+    const company = salesQuoteEmail(
+      { ...data, customerType: "empresa", logoReady: "vector" },
+      { to: "ventas@bolik66.com", adminUrl: ADMIN },
+    );
+    expect(company.text).toContain("Logo: Sí, en vector");
+    expect(company.html).toContain("Sí, en vector");
+    expect(sales().text).not.toContain("Logo:");
+  });
+
   it("responder le escribe al cliente (si dejó correo)", () => {
     expect(sales().replyTo).toBe("ana@ejemplo.com");
     expect(

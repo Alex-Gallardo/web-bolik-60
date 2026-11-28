@@ -1,6 +1,6 @@
 import "server-only";
 import { customerTypeLabels, quoteMail } from "@/content/mail";
-import type { CustomerType } from "@/lib/constants";
+import type { CustomerType, LogoReady } from "@/lib/constants";
 import { formatPhone } from "@/lib/format";
 import type { QuoteItemDraft } from "@/server/data/quote-requests";
 import { C, FONT, dateGt, escapeHtml, frame, h2, html, looksLikeLink, p } from "./layout";
@@ -27,6 +27,8 @@ export type QuoteMailData = {
   departmentName: string;
   municipality?: string;
   notes?: string;
+  /** Solo con «Empresa» (BD-107). */
+  logoReady?: LogoReady;
   items: Pick<
     QuoteItemDraft,
     "productName" | "colorName" | "sku" | "packagingName" | "quantity" | "unitLabel"
@@ -69,6 +71,8 @@ export function salesQuoteEmail(
     [f.name, data.name],
     [f.organization, data.organization],
     [f.customerType, type],
+    // «¿Tienes tu logo listo?» solo se pregunta a empresas (BD-107): con otro tipo, sin la fila.
+    ...(data.logoReady ? [[f.logoReady, t.logoReady[data.logoReady]] as [string, string]] : []),
     [f.phone, phone],
     [f.email, data.email],
     [f.department, data.departmentName],

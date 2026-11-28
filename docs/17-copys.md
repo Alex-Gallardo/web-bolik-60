@@ -192,7 +192,11 @@ Intros de categoría (2–3 frases, para SEO; el resto de cada intro lo completa
 - Intro: Para eventos, ferias, kits de bienvenida, universidades y campañas. Fabricados en Guatemala.
 - Pasos: 1. Cotizas · 2. Nos envías tu logo · 3. Apruebas la muestra digital · 4. Producimos y entregamos
 - Pedido mínimo: Pedido mínimo: {pedidoMinimo} unidades (`SiteSetting`)
-- Pregunta del formulario: ¿Tienes tu logo listo? (Sí, en vector · Sí, en imagen · Todavía no)
+- Pregunta del formulario: ¿Tienes tu logo listo? (Sí, en vector · Sí, en imagen · Todavía no) *(BD-107: en `/cotizacion`, opcional, solo con «Empresa»; en el correo a Ventas, la fila «Logo»)*
+- Botón del hero y bajo el pedido mínimo (BD-107): **Cotizar personalizados** (el de la tarjeta de empresas de la home, §2)
+- Títulos de sección (BD-107, los nombres de docs/06 §3.11): Usos · Productos personalizables · Cómo funciona · Preguntas frecuentes · Botón de cada producto: Agregar a mi cotización (agrega el pedido mínimo)
+- Usos (BD-107, decisión del usuario): solo los títulos, Eventos · Ferias · Kits de bienvenida · Universidades, sin descripciones hasta que Mercadeo las escriba
+- Pedido mínimo de ejemplo (BD-107, `sample_min_custom_order` = 500; no va a producción): Ventas define el real en el ajuste `min_custom_order` (se edita desde el admin con BD-121)
 
 ### `/kits-escolares`
 - `h1`: **Kits escolares 2027**
@@ -330,7 +334,7 @@ Primera oración = respuesta directa (doc 11 §5). Las marcadas **(validar)** no
 | Mayoreo | ¿Puedo comprar directo de fábrica? | Sí, para compras por mayor. Arma tu cotización en el sitio y un ejecutivo te enviará precio y disponibilidad en un día hábil. |
 | Mayoreo | ¿Cuál es la compra mínima por mayor? | **(validar)** · De ejemplo (BD-106, `sample`, no va a producción): «Desde 10 cajillas, que puedes combinar entre productos y colores. Para precio por fardo, cotiza fardos completos.» |
 | Mayoreo | ¿Cómo me hago distribuidor de Bolik? | Llena la solicitud en la página Mayoreo. Te responderemos en un máximo de 5 días hábiles. |
-| Empresas | ¿Hacen lapiceros personalizados con logo? | Sí. Personalizamos bolígrafos para empresas, universidades y eventos; el pedido mínimo es de {pedidoMinimo} unidades. |
+| Empresas | ¿Hacen lapiceros personalizados con logo? | Sí. Personalizamos bolígrafos para empresas, universidades y eventos; el pedido mínimo es de {pedidoMinimo} unidades. *(BD-107: publicada; {pedidoMinimo} sale del ajuste `min_custom_order` y, sin él, la pregunta no se muestra)* |
 | Empresas | ¿Cuánto tarda un pedido personalizado? | **(validar)** |
 | Escuelas | ¿Bolik visita escuelas? | Sí. Bolik en tu escuela lleva talleres de escritura y creatividad a colegios; solicita la visita desde la página Escuelas. |
 | Escuelas | ¿La visita tiene costo? | No. La visita no tiene costo para la institución. *(validado por el usuario el 28 nov 2026, BD-105)* |

@@ -1,5 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
+import { fillFaqPlaceholders } from "@/features/content/faq-placeholders";
+import { faqValues } from "@/features/content/faq-values";
 import { TAGS } from "@/lib/cache-tags";
 import { dataSource } from "./source";
 import type { FaqFilter } from "./types";
@@ -35,11 +37,17 @@ export async function listSchoolActivities() {
   return (await dataSource()).listSchoolActivities();
 }
 
+/**
+ * FAQs de una página, con sus marcadores ({pedidoMinimo}) ya llenos con los ajustes: una pregunta
+ * sin su valor no sale (BD-107). Ninguna página publica el marcador tal cual.
+ */
 export async function listFaqs(filter: FaqFilter) {
   "use cache";
   cacheLife("max");
-  cacheTag(TAGS.faqs);
-  return (await dataSource()).listFaqs(filter);
+  cacheTag(TAGS.faqs, TAGS.settings);
+  const source = await dataSource();
+  const [faqs, settings] = await Promise.all([source.listFaqs(filter), source.getSiteSettings()]);
+  return fillFaqPlaceholders(faqs, faqValues(settings));
 }
 
 export async function listKits() {

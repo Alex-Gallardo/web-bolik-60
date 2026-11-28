@@ -1,4 +1,4 @@
-import type { CustomerType } from "@/lib/constants";
+import type { CustomerType, LogoReady } from "@/lib/constants";
 import { quotePage } from "./quote";
 
 /**
@@ -19,7 +19,13 @@ export const customerTypeLabels: Record<CustomerType, string> = {
   universidad: "Universidad",
 };
 
+/** Respuesta a «¿Tienes tu logo listo?» (BD-107): las mismas opciones del formulario. */
+const logoReadyLabels = Object.fromEntries(
+  quotePage.form.logoOptions.map((o) => [o.value, o.label]),
+) as Record<LogoReady, string>;
+
 export const quoteMail = {
+  logoReady: logoReadyLabels,
   /** Interno, a Ventas. */
   sales: {
     subject: (folio: string, customerType: string, department: string) =>
@@ -31,6 +37,7 @@ export const quoteMail = {
       name: "Nombre",
       organization: "Institución",
       customerType: "Tipo de cliente",
+      logoReady: "Logo",
       phone: "Teléfono",
       email: "Correo",
       department: "Departamento",

@@ -19,7 +19,7 @@ import { formRateLimiter } from "@/server/rate-limit";
 import { rememberQuoteReceipt } from "@/server/quote-receipts";
 import { requestIpHash } from "@/server/request-ip";
 import { FORM_GUARD, checkFormMeta, type FormMeta } from "@/lib/form-guard";
-import type { QuoteContactField } from "./form-fields";
+import { companyLogo, withoutStrayLogo, type QuoteContactField } from "./form-fields";
 import {
   contactErrors,
   quoteContactSchema,
@@ -68,9 +68,11 @@ export async function submitQuote(
   }
   if (guard === "tooFast") return { ok: false, error: "tooFast" };
 
-  const parsedContact = z.safeParse(quoteContactSchema, contact);
+  // El logo solo con «Empresa» (BD-107): uno de otro tipo o con un valor raro se descarta aquí.
+  const cleanContact = withoutStrayLogo(contact);
+  const parsedContact = z.safeParse(quoteContactSchema, cleanContact);
   if (!parsedContact.success)
-    return { ok: false, error: "invalid", fields: contactErrors(contact) };
+    return { ok: false, error: "invalid", fields: contactErrors(cleanContact) };
   const parsedLines = z.safeParse(quoteLinesSchema, lines);
   if (!parsedLines.success) return { ok: false, error: "invalid" };
 
@@ -85,7 +87,9 @@ export async function submitQuote(
   // los envíos que se guardan: si este termina de otra forma, devuelve el cupo.
   const slot = formRateLimiter("quote").take(ipHash);
   if (!slot.ok) return { ok: false, error: "rateLimited" };
-  const result = await saveQuote(parsedContact.data, parsedLines.data, ipHash);
+  // Segunda guardia, sobre lo ya validado (el tipo que vale es el del esquema).
+  const parsed = { ...parsedContact.data, logoReady: companyLogo(parsedContact.data) };
+  const result = await saveQuote(parsed, parsedLines.data, ipHash);
   if (!result.ok) slot.release();
   return result;
 }
@@ -138,6 +142,7 @@ async function saveQuote(
           departmentName: department,
           municipality: contact.municipality,
           notes: contact.notes,
+          logoReady: contact.logoReady,
           items: resolved.items,
           createdAt: new Date(),
         },

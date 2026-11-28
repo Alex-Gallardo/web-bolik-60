@@ -4,24 +4,25 @@ import { ProductCard } from "@/components/catalog/product-card";
 import { DistributorFormLoader } from "@/components/forms/distributor-form-loader";
 import { FormNoScript } from "@/components/forms/form-noscript";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
+import { RelatedPageLink } from "@/components/layout/related-page-link";
 import { Section } from "@/components/layout/section";
 import { Accordion } from "@/components/ui/accordion";
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { BackgroundPreset } from "@/lib/constants";
-import { QuickAddButton, type QuickAddItem } from "@/components/wholesale/quick-add-button";
+import { QuickAddButton } from "@/components/wholesale/quick-add-button";
+import { quickAddItem } from "@/features/quote/quick-add-item";
 import { breadcrumbsText } from "@/content/breadcrumbs";
 import { distributorForm } from "@/content/forms";
+import { companiesPage } from "@/content/companies";
 import { purchaseText } from "@/content/product-purchase";
 import { wholesalePage as t } from "@/content/wholesale";
 import { JsonLd, faqPageJsonLd } from "@/features/seo/jsonld";
 import { buildMetadata } from "@/features/seo/metadata";
-import { PACKAGING_LABELS } from "@/lib/constants";
 import { whatsappEventData } from "@/lib/whatsapp-event";
 import { whatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 import { getProduct, listProducts } from "@/server/data/catalog";
 import { getSiteSettings, listFaqs } from "@/server/data/content";
 import { listDepartments } from "@/server/data/stores";
-import type { ProductView } from "@/server/data/types";
 
 const PATH = "/mayoreo";
 /** Ancla del formulario (docs/06 §3.10): el hero, el pie y /donde-comprar llevan aquí. */
@@ -39,27 +40,6 @@ const h2 = "font-display text-[length:var(--fs-h2)] font-extrabold";
 /** 2 columnas en móvil y 3 desde sm (6 tarjetas: 3 × 2), con el contenedor de 1280 px. */
 const CARD_SIZES = "(min-width: 1280px) 400px, (min-width: 640px) 33vw, 50vw";
 
-/** Lo que agrega el botón de la tarjeta: el color por defecto, en cajilla de 12 si la tiene. */
-function quickAddItem(product: ProductView): QuickAddItem | null {
-  const variant = product.variants.find((v) => v.isDefault) ?? product.variants[0];
-  if (!variant) return null;
-  const pack = product.packagings.find((p) => p.code === "cajilla12");
-  const labels = pack ? PACKAGING_LABELS[pack.code] : null;
-  const image = product.images.find((i) => i.kind === "main" && i.colorKey === variant.color.key);
-  return {
-    sku: variant.sku,
-    name: product.name,
-    displayName:
-      product.variants.length > 1 ? `${product.name} ${variant.color.name}` : product.name,
-    detail: `${variant.color.name} · ${variant.sku}`,
-    packaging: pack?.code,
-    singular: labels?.singular ?? purchaseText.unit(1),
-    plural: labels?.plural ?? purchaseText.unit(2),
-    image: image?.src,
-    url: product.href,
-  };
-}
-
 /**
  * Librerías y distribuidores (docs/06 §3.10, BD-106), en el orden del doc. Estática.
  *
@@ -68,6 +48,7 @@ function quickAddItem(product: ProductView): QuickAddItem | null {
  *    (ajuste sales_executives). 4. Cómo cotizar. 5. Presentaciones. 6. Los más pedidos por
  *    librerías (ajuste wholesale_products) con «Agregar a mi cotización». 7. «Quiero ser
  *    distribuidor» (BD-076, diferido) con su aviso sin JavaScript. 8. Preguntas de mayoreo.
+ *    9. Enlace a /empresas (BD-107, docs/10 §7).
  * JSON-LD: BreadcrumbList y, con preguntas, FAQPage.
  */
 export default async function WholesalePage() {
@@ -88,7 +69,8 @@ export default async function WholesalePage() {
   const details = await Promise.all(picked.map((p) => getProduct(p.category.slug, p.slug)));
   const cards = picked.flatMap((card, i) => {
     const detail = details[i];
-    const item = detail ? quickAddItem(detail) : null;
+    // El color por defecto, en cajilla de 12 si la tiene.
+    const item = detail ? quickAddItem(detail, { packaging: "cajilla12" }) : null;
     return item ? [{ card, item }] : [];
   });
 
@@ -107,6 +89,7 @@ export default async function WholesalePage() {
     ...(cards.length > 0 ? ["productos"] : []),
     "formulario",
     ...(faqs.length > 0 ? ["faq"] : []),
+    "empresas",
   ];
   // El hero es soft: la primera sección después de él va en blanco.
   const bg = (key: string): BackgroundPreset => (shown.indexOf(key) % 2 === 0 ? "paper" : "soft");
@@ -241,7 +224,7 @@ export default async function WholesalePage() {
                 <div className="flex-1">
                   <ProductCard product={card} sizes={CARD_SIZES} prefetch={false} />
                 </div>
-                <QuickAddButton item={item} label={t.addToQuote} />
+                <QuickAddButton item={item} label={t.addToQuote} source="mayoreo" />
               </li>
             ))}
           </ul>
@@ -282,6 +265,11 @@ export default async function WholesalePage() {
           <JsonLd data={faqPageJsonLd(faqs)} />
         </Section>
       ) : null}
+
+      {/* Mayoreo ↔ empresas (docs/10 §7): el h1 y la intro de la otra página. */}
+      <Section background={bg("empresas")} spacing="sm">
+        <RelatedPageLink href="/empresas" title={companiesPage.title} text={companiesPage.intro} />
+      </Section>
     </>
   );
 }

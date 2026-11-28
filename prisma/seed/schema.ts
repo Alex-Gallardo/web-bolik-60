@@ -326,6 +326,12 @@ const salesExecutivesJson = z.string().refine((value) => {
   }
 }, "JSON de ejecutivos por zona inválido");
 
+/**
+ * Unidades enteras sin ceros a la izquierda (min_custom_order, BD-107), de 1 a 9999: el botón de
+ * /empresas agrega el pedido mínimo como una línea, y una línea no pasa de QUOTE_LIMITS.maxQty.
+ */
+const customOrderUnits = z.string().regex(/^[1-9]\d{0,3}$/, "unidades de 1 a 9999");
+
 /** Claves de SiteSetting que conoce la web; el valor siempre es texto (como en la tabla). */
 export const settingsSchema = z
   .object({
@@ -356,7 +362,10 @@ export const settingsSchema = z
     sample_sales_executives: salesExecutivesJson.optional(),
     show_kit_prices: z.enum(["true", "false"]).optional(),
     erp_enabled: z.enum(["true", "false"]).optional(),
-    min_custom_order: z.string().regex(/^\d+$/).optional(),
+    /** Pedido mínimo de los personalizados de /empresas (BD-107), en unidades: 1 a 9999. */
+    min_custom_order: customOrderUnits.optional(),
+    /** El de ejemplo (BD-107): solo dev, e2e y fixtures; nunca prod (settingsForProfile). */
+    sample_min_custom_order: customOrderUnits.optional(),
     quote_email_to: z.email().optional(),
     social_facebook: httpsUrl.optional(),
   })
