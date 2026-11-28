@@ -59,6 +59,8 @@ describe("perfiles del seed (BD-031)", () => {
     expect(prod.settings.wholesale_products).toBeUndefined();
     expect(prod.settings.sales_executives).toBeUndefined();
     expect(prod.faqs.map((f) => f.key)).not.toContain("mayoreo-compra-minima");
+    // Ni el pedido mínimo de ejemplo de /empresas (BD-107).
+    expect(prod.settings.min_custom_order).toBeUndefined();
     expect(Object.keys(prod.settings).some((key) => key.startsWith("sample_"))).toBe(false);
     expect(prod.settings).not.toHaveProperty("sample_whatsapp_number");
     expect(prod.settings.whatsapp_number).toBeUndefined();
@@ -74,6 +76,14 @@ describe("perfiles del seed (BD-031)", () => {
     const real = { ...data.settings, wholesale_products: "bolik-ultra" };
     expect(settingsForProfile(real, "dev").wholesale_products).toBe("bolik-ultra");
     expect(settingsForProfile(real, "prod").wholesale_products).toBe("bolik-ultra");
+  });
+
+  it("dev usa el pedido mínimo de ejemplo de /empresas, sin pisar el real (BD-107)", () => {
+    expect(settingsForProfile(data.settings, "dev").min_custom_order).toBe("500");
+    expect(settingsForProfile(data.settings, "e2e")).not.toHaveProperty("sample_min_custom_order");
+    const real = { ...data.settings, min_custom_order: "1000" };
+    expect(settingsForProfile(real, "dev").min_custom_order).toBe("1000");
+    expect(settingsForProfile(real, "prod").min_custom_order).toBe("1000");
   });
 
   it("settingsForProfile no pisa un número de WhatsApp real", () => {

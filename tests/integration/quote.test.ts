@@ -149,6 +149,26 @@ describe("submitQuote contra SQL Server (BD-073)", () => {
     ]);
   });
 
+  it("guarda «¿Tienes tu logo listo?» solo con «Empresa» y lo manda a SAP en las notas (BD-107)", async () => {
+    const { loadQuoteForErp } = await import("@/server/data/quote-erp");
+    const company = await submitQuote(
+      { ...contact, customerType: "empresa", logoReady: "vector" },
+      lines,
+      meta,
+    );
+    const store = await submitQuote({ ...contact, logoReady: "vector" }, lines, meta);
+    if (!company.ok || !store.ok) throw new Error("no se guardó");
+    const saved = await db.quoteRequest.findMany({
+      where: { folio: { in: [company.data.folio, store.data.folio] } },
+      select: { id: true, folio: true, logoReady: true },
+    });
+    const byFolio = new Map(saved.map((q) => [q.folio, q]));
+    expect(byFolio.get(company.data.folio)?.logoReady).toBe("vector");
+    expect(byFolio.get(store.data.folio)?.logoReady).toBeNull();
+    const lead = await loadQuoteForErp(byFolio.get(company.data.folio)!.id);
+    expect(lead?.lead.notes).toBe("Logo: Sí, en vector\nPara enero");
+  });
+
   it("envía el correo interno y el acuse después de responder (BD-074; modo prueba: emailSentAt vacío)", async () => {
     await rm(MAIL_TMP, { recursive: true, force: true });
     const result = await submitQuote({ ...contact, email: "ana@ejemplo.com" }, lines, meta);

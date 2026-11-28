@@ -188,6 +188,7 @@ export async function saveQuoteRequest(
           departmentId: department?.id ?? null,
           municipality: contact.municipality ?? null,
           notes: contact.notes ?? null,
+          logoReady: contact.logoReady ?? null,
           source: "web",
           ipHash: input.ipHash,
           items: {

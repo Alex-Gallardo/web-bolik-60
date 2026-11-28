@@ -45,6 +45,13 @@ export const quotePage = {
       { value: "colegio", label: "Colegio o universidad" },
       { value: "otro", label: "Otro" },
     ],
+    /** Solo con «Empresa» (BD-107, doc 17 §`/empresas`); opcional. */
+    logoReady: "¿Tienes tu logo listo?",
+    logoOptions: [
+      { value: "vector", label: "Sí, en vector" },
+      { value: "imagen", label: "Sí, en imagen" },
+      { value: "no", label: "Todavía no" },
+    ],
     organization: "Nombre de la institución",
     /** Con «Otro», la institución no es obligatoria. */
     optional: "(opcional)",

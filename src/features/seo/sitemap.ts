@@ -26,6 +26,8 @@ export const STATIC_PAGES: readonly StaticPage[] = [
   { path: "/escuelas", changesWith: ["content"] },
   // Mayoreo (BD-106): sus productos, ejecutivos y FAQs salen del contenido y del catálogo.
   { path: "/mayoreo", changesWith: ["content", "catalog"] },
+  // Empresas (BD-107): pedido mínimo y FAQs (contenido) y los productos personalizables.
+  { path: "/empresas", changesWith: ["content", "catalog"] },
 ];
 
 /** La fecha más reciente; null si ninguna tiene fecha (la fuente de ejemplo no las tiene). */

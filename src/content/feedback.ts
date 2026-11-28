@@ -13,7 +13,7 @@ export const feedback = {
     added: (name: string, qty: number, unit: string) => ({
       tone: "success" as ToastTone,
       title: "Agregado a tu cotización",
-      description: `${qty} ${unit} de ${name}`,
+      description: `${qty.toLocaleString("es-GT")} ${unit} de ${name}`,
       action: "Ver cotización",
     }),
     updated: { tone: "info" as ToastTone, title: "Cantidad actualizada" },

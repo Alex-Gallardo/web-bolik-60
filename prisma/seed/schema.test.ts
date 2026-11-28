@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
+import { QUOTE_LIMITS } from "@/lib/constants";
 import { rawSeedData } from "./data";
 import { seedDataSchema } from "./schema";
 
@@ -53,5 +54,17 @@ describe("ajustes de /mayoreo (BD-106)", () => {
     expect(problems(data)).toContain("JSON de ejecutivos por zona inválido");
     (data.settings as Settings).sales_executives = JSON.stringify([{ zone: "Norte", name: "X" }]);
     expect(problems(data)).toContain("JSON de ejecutivos por zona inválido");
+  });
+
+  it("el pedido mínimo de /empresas son unidades enteras de 1 a 9999, lo que cabe en una línea (BD-107)", () => {
+    expect(QUOTE_LIMITS.maxQty).toBe(9999);
+    for (const bad of ["0", "050", "1.5", "1,000", "10000", "-5"]) {
+      const data = copy();
+      (data.settings as Settings).min_custom_order = bad;
+      expect(problems(data)).toContain("unidades de 1 a 9999");
+    }
+    const data = copy();
+    (data.settings as Settings).min_custom_order = "9999";
+    expect(problems(data)).not.toContain("unidades de 1 a 9999");
   });
 });

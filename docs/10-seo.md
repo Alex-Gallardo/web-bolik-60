@@ -167,7 +167,7 @@ Mapa inicial (completar con el rastreo):
 - Ficha → su categoría, productos relacionados, dónde comprar, mayoreo.
 - Categoría → todas sus fichas + categorías hermanas.
 - Dónde comprar → cada departamento; cada departamento → departamentos vecinos (BD-082: los 3 con tiendas más cercanos, de centro a centro).
-- Escuelas ↔ kits escolares; mayoreo ↔ empresas.
+- Escuelas ↔ kits escolares; mayoreo ↔ empresas (BD-107: al final de cada una, una tarjeta con el `h1` y la intro de la otra, `components/layout/related-page-link.tsx`).
 - Textos de enlace descriptivos ("Ver marcadores de pizarra"), nunca "clic aquí".
 - Ninguna página pública a más de 3 clics de la home. Lo vigila `tests/e2e/seo.spec.ts` (BD-093): recorre el sitio desde la home y exige que cada URL del sitemap quede a 3 clics o menos, migas en todas las páginas salvo la home y ningún enlace genérico («clic aquí», «ver más»). Las páginas noindex (`/buscar`, `/cotizacion`) llevan migas visibles sin `BreadcrumbList`.
 

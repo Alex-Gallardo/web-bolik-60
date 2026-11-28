@@ -1,7 +1,14 @@
 import * as z from "zod/mini";
 import { describe, expect, it } from "vitest";
 import { feedback } from "@/content/feedback";
-import { contactErrors, quoteContactSchema, quoteLinesSchema } from "./schema";
+import { withoutStrayLogo } from "./form-fields";
+import {
+  companyLogo,
+  contactErrors,
+  quoteContactSchema,
+  quoteLinesSchema,
+  type QuoteContact,
+} from "./schema";
 
 const errors = feedback.forms.errors;
 
@@ -50,6 +57,39 @@ describe("esquema de la cotización (BD-072)", () => {
       email: errors.phoneOrEmail,
       department: errors.required,
     });
+  });
+
+  it("«¿Tienes tu logo listo?» (BD-107): opcional, con las tres respuestas de doc 17", () => {
+    for (const logoReady of ["vector", "imagen", "no"]) {
+      const result = z.safeParse(quoteContactSchema, {
+        ...valid,
+        customerType: "empresa",
+        logoReady,
+      });
+      expect(result.data?.logoReady).toBe(logoReady);
+    }
+    expect(z.safeParse(quoteContactSchema, { ...valid, customerType: "empresa" }).success).toBe(
+      true,
+    );
+    expect(contactErrors({ ...valid, logoReady: "png" })).toEqual({ logoReady: errors.required });
+  });
+
+  it("withoutStrayLogo: descarta un logo de otro tipo o con un valor raro antes de validar", () => {
+    const company = { ...valid, customerType: "empresa", logoReady: "vector" };
+    expect(withoutStrayLogo(company)).toBe(company);
+    expect(withoutStrayLogo({ ...company, logoReady: "png" })).not.toHaveProperty("logoReady");
+    expect(withoutStrayLogo({ ...company, customerType: "libreria" })).not.toHaveProperty(
+      "logoReady",
+    );
+    expect(withoutStrayLogo(valid)).toBe(valid);
+    expect(withoutStrayLogo(null)).toBeNull();
+  });
+
+  it("el logo solo cuenta con «Empresa»: con otro tipo se descarta", () => {
+    const base = { ...valid, name: "Ana", department: "guatemala" } as unknown as QuoteContact;
+    expect(companyLogo({ ...base, customerType: "empresa", logoReady: "vector" })).toBe("vector");
+    expect(companyLogo({ ...base, customerType: "libreria", logoReady: "vector" })).toBeUndefined();
+    expect(companyLogo({ ...base, customerType: "empresa" })).toBeUndefined();
   });
 
   it("«Otro» no pide institución; los demás tipos sí", () => {

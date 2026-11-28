@@ -127,8 +127,10 @@ export function describeDataSourceContract(name: string, getSource: () => DataSo
       expect(home[0]!.question).toBe("¿Dónde se fabrican los productos Bolik?");
       const ultra = await source().listFaqs({ scope: "product", productSlug: "bolik-ultra" });
       expect(ultra.length).toBeGreaterThan(0);
-      // La de personalizados espera el pedido mínimo: no se publica todavía.
-      expect(await source().listFaqs({ scope: "empresas" })).toEqual([]);
+      // La de personalizados lleva el marcador del pedido mínimo: la página lo llena (BD-107).
+      const companies = await source().listFaqs({ scope: "empresas" });
+      expect(companies.map((f) => f.key)).toEqual(["lapiceros-personalizados"]);
+      expect(companies[0]!.answer).toContain("{pedidoMinimo}");
     });
 
     it("el hero tiene 4 capítulos con su llamado a la acción", async () => {
@@ -183,6 +185,8 @@ export function describeDataSourceContract(name: string, getSource: () => DataSo
 
     it("los productos y ejecutivos de ejemplo de /mayoreo (BD-106)", async () => {
       const settings = await source().getSiteSettings();
+      // Pedido mínimo de ejemplo de /empresas (BD-107).
+      expect(settings.minCustomOrder).toBe(500);
       expect(settings.wholesaleProducts).toHaveLength(6);
       expect(settings.wholesaleProducts[0]).toBe("bolik-ultra");
       expect(settings.salesExecutives.map((e) => e.zone)).toEqual([

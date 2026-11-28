@@ -18,7 +18,7 @@ import {
   type output,
 } from "zod/mini";
 import { feedback } from "@/content/feedback";
-import { PACKAGING_CODES, QUOTE_ITEM_TYPES, QUOTE_LIMITS } from "@/lib/constants";
+import { LOGO_READY, PACKAGING_CODES, QUOTE_ITEM_TYPES, QUOTE_LIMITS } from "@/lib/constants";
 import {
   optionalEmail,
   optionalGtPhone,
@@ -34,6 +34,8 @@ import {
 } from "./form-fields";
 
 export {
+  asksLogo,
+  companyLogo,
   QUOTE_CONTACT_FIELDS,
   QUOTE_FIELD_MAX,
   QUOTE_FORM_CUSTOMER_TYPES,
@@ -61,6 +63,8 @@ const departmentSlug = requiredText(QUOTE_FIELD_MAX.department).check(
  */
 export const quoteContactSchema = object({
   customerType: zEnum(QUOTE_FORM_CUSTOMER_TYPES, { error: errors.required }),
+  /** Opcional; solo cuenta con «Empresa» (companyLogo). */
+  logoReady: optional(zEnum(LOGO_READY, { error: errors.required })),
   organization: optionalText(QUOTE_FIELD_MAX.organization),
   name: requiredText(QUOTE_FIELD_MAX.name),
   phone: optionalGtPhone,
