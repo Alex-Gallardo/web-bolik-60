@@ -24,6 +24,8 @@ export const STATIC_PAGES: readonly StaticPage[] = [
   // Bolik en tu escuela (BD-105): su fecha es la del contenido (ajustes, apariencia y FAQs; las
   // actividades y las cifras no tienen fecha propia).
   { path: "/escuelas", changesWith: ["content"] },
+  // Mayoreo (BD-106): sus productos, ejecutivos y FAQs salen del contenido y del catálogo.
+  { path: "/mayoreo", changesWith: ["content", "catalog"] },
 ];
 
 /** La fecha más reciente; null si ninguna tiene fecha (la fuente de ejemplo no las tiene). */

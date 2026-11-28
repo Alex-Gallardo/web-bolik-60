@@ -229,6 +229,8 @@ Toda la página usa la sub-paleta kids y Baloo 2 en títulos.
 
 ### 3.10 `/mayoreo` Librerías y distribuidores
 **Busca posicionar:** "lapiceros por mayor Guatemala", "distribuidor de útiles escolares Guatemala".
+
+**Implementado (BD-106):** `app/(site)/mayoreo/page.tsx`, estática, textos en `content/wholesale.ts`. Hero con «Cotizar por mayor» (`/cotizacion?tipo=libreria`: «Librería o tienda» ya elegido) y «Ser distribuidor» (`#distribuidor`). Después de los beneficios, **un ejecutivo por zona** (ajuste `sales_executives`; por ahora, 5 de ejemplo). Los productos salen del ajuste `wholesale_products` (por ahora, 6 de ejemplo); «Agregar a mi cotización» agrega **una cajilla de 12 del color por defecto** (o una unidad si el producto no tiene cajilla), y la tarjeta lleva a la ficha para otro color o presentación. Sin valores, esas dos secciones no salen. Formulario diferido (`DistributorFormLoader`, sobre `DeferredForm`, compartido con `/escuelas`) con el aviso sin JavaScript. FAQ: la real «¿Cómo me hago distribuidor de Bolik?» y la compra mínima de ejemplo; «¿Puedo comprar directo de fábrica?» se queda en la home (un solo `FAQPage` por pregunta).
 1. `h1` "Compra Bolik por mayor, directo de fábrica".
 2. Beneficios (precio por cajilla y fardo, ejecutivo por zona, preventa escolar, cotización por WhatsApp).
 3. Cómo cotizar en 3 pasos (agrega productos → envía datos → recibe precio).

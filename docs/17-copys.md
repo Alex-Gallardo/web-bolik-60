@@ -175,9 +175,12 @@ Intros de categoría (2–3 frases, para SEO; el resto de cada intro lo completa
 
 ### `/mayoreo`
 - `h1`: **Compra Bolik por mayor, directo de fábrica**
-- Beneficios: Precio por cajilla y por fardo · Un ejecutivo para tu zona **(validar)** · Preventa para la temporada escolar · Cotización por WhatsApp
+- Beneficios: Precio por cajilla y por fardo · Un ejecutivo para tu zona *(publicado por decisión del usuario, 28 nov 2026, BD-106)* · Preventa para la temporada escolar · Cotización por WhatsApp
+- Intro del hero (BD-106): el texto de la tarjeta de librerías de la home (§2), «Precio por cajilla y fardo, ejecutivo por zona y preventa escolar.» · Botones: Cotizar por mayor · Ser distribuidor
+- Títulos de sección (BD-106): Beneficios de comprar por mayor (solo para el lector de pantalla) · Un ejecutivo para tu zona · Cómo cotizar · Presentaciones · Los más pedidos por librerías · Preguntas frecuentes · Botón de cada producto: Agregar a mi cotización
+- Ejecutivos por zona (BD-106, de ejemplo, `sample_sales_executives`; no van a producción): Metropolitana, Central, Occidente, Oriente y Norte, con nombres inventados. Ventas define los reales.
 - Pasos: 1. Agrega productos · 2. Envía tus datos · 3. Recibe tu precio en un día hábil
-- Presentaciones: **Blister** (1, 3 o 5 unidades, listo para colgar) · **Cajilla** (12 unidades) · **Fardo** (100 cajillas)
+- Presentaciones: **Blíster** (1, 3 o 5 unidades, listo para colgar) · **Cajilla** (12 unidades) · **Fardo** (100 cajillas)
 - Distribuidor, título: **Quiero ser distribuidor**
 - Distribuidor, texto: ¿Tienes una librería, tienda o ruta de distribución? Cuéntanos de tu negocio.
 - Campos: Nombre del negocio · Tipo (Librería, Tienda, Distribuidor, Otro) · NIT (opcional) · Departamento · Municipio · Tu nombre · Teléfono · Correo
@@ -325,7 +328,7 @@ Primera oración = respuesta directa (doc 11 §5). Las marcadas **(validar)** no
 | Dónde comprar | ¿Dónde compro productos Bolik? | En librerías, supermercados y cadenas de Guatemala; en línea, en Walmart Guatemala y La Torre. Busca tu departamento en la página Dónde comprar. |
 | Dónde comprar | ¿Venden en El Salvador? | **(validar)** |
 | Mayoreo | ¿Puedo comprar directo de fábrica? | Sí, para compras por mayor. Arma tu cotización en el sitio y un ejecutivo te enviará precio y disponibilidad en un día hábil. |
-| Mayoreo | ¿Cuál es la compra mínima por mayor? | **(validar)** |
+| Mayoreo | ¿Cuál es la compra mínima por mayor? | **(validar)** · De ejemplo (BD-106, `sample`, no va a producción): «Desde 10 cajillas, que puedes combinar entre productos y colores. Para precio por fardo, cotiza fardos completos.» |
 | Mayoreo | ¿Cómo me hago distribuidor de Bolik? | Llena la solicitud en la página Mayoreo. Te responderemos en un máximo de 5 días hábiles. |
 | Empresas | ¿Hacen lapiceros personalizados con logo? | Sí. Personalizamos bolígrafos para empresas, universidades y eventos; el pedido mínimo es de {pedidoMinimo} unidades. |
 | Empresas | ¿Cuánto tarda un pedido personalizado? | **(validar)** |

@@ -232,7 +232,13 @@ export type SiteSettings = {
   erpEnabled: boolean;
   /** A quién llegan las cotizaciones (ajuste quote_email_to); null = MAIL_SALES_TO. */
   quoteEmailTo: string | null;
+  /** «Los más pedidos por librerías» de /mayoreo (BD-106): slugs en orden; [] = sin sección. */
+  wholesaleProducts: string[];
+  /** Un ejecutivo por zona en /mayoreo (BD-106); [] = sin sección. */
+  salesExecutives: SalesExecutiveView[];
 };
+
+export type SalesExecutiveView = { zone: string; name: string; departments: string[] };
 
 /** Fecha ISO de la última edición en la base; null con la fuente de ejemplo (no inventa "ahora"). */
 export type UpdatedAt = string | null;

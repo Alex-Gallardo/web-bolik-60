@@ -7,5 +7,7 @@
   "splash_enabled": "true",
   "kits_enabled": "false",
   "sample_whatsapp_number": "55551234",
-  "sample_kits_enabled": "true"
+  "sample_kits_enabled": "true",
+  "sample_wholesale_products": "bolik-ultra,lapiz-de-grafito-triangular,lapices-de-colores-x12,crayones-x12,goma-escolar,sacapuntas-con-deposito",
+  "sample_sales_executives": "[{\"zone\":\"Metropolitana\",\"name\":\"Andrea Morales\",\"departments\":[\"guatemala\"]},{\"zone\":\"Central\",\"name\":\"Luis Pérez\",\"departments\":[\"sacatepequez\",\"chimaltenango\",\"escuintla\"]},{\"zone\":\"Occidente\",\"name\":\"Carmen Xicará\",\"departments\":[\"quetzaltenango\",\"san-marcos\",\"totonicapan\",\"solola\",\"huehuetenango\",\"quiche\",\"retalhuleu\",\"suchitepequez\"]},{\"zone\":\"Oriente\",\"name\":\"José Cordón\",\"departments\":[\"el-progreso\",\"zacapa\",\"chiquimula\",\"izabal\",\"jalapa\",\"jutiapa\",\"santa-rosa\"]},{\"zone\":\"Norte\",\"name\":\"María Caal\",\"departments\":[\"alta-verapaz\",\"baja-verapaz\",\"peten\"]}]"
 }

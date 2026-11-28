@@ -59,6 +59,8 @@ module.exports = {
         `${base}/donde-comprar/quetzaltenango`,
         // Bolik en tu escuela (BD-105): estilo infantil, Baloo 2 y el formulario de visita.
         `${base}/escuelas`,
+        // Mayoreo (BD-106): tarjetas con «Agregar a mi cotización» y el formulario diferido.
+        `${base}/mayoreo`,
         // Mi cotización (BD-072): el formulario más pesado del sitio (noindex).
         `${base}/cotizacion`,
         // Buscador (BD-066): la página de una búsqueda, con resultados (proxy.ts → /buscar/[q]).

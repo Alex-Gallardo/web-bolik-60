@@ -33,3 +33,25 @@ describe("fotos del seed (BD-097, docs/10 §8)", () => {
     );
   });
 });
+
+describe("ajustes de /mayoreo (BD-106)", () => {
+  type Settings = Record<string, string>;
+  const zone = (departments: string[]) =>
+    JSON.stringify([{ zone: "Norte", name: "María Caal", departments }]);
+
+  it("un producto que no existe en wholesale_products no pasa", () => {
+    const data = copy();
+    (data.settings as Settings).wholesale_products = "bolik-ultra,no-existe";
+    expect(problems(data)).toContain("producto no-existe no existe");
+  });
+
+  it("los ejecutivos: JSON válido y departamentos que existen", () => {
+    const data = copy();
+    (data.settings as Settings).sales_executives = zone(["peten", "atlantida"]);
+    expect(problems(data)).toContain("departamento atlantida no existe");
+    (data.settings as Settings).sales_executives = "[{ zone: 'Norte' }]";
+    expect(problems(data)).toContain("JSON de ejecutivos por zona inválido");
+    (data.settings as Settings).sales_executives = JSON.stringify([{ zone: "Norte", name: "X" }]);
+    expect(problems(data)).toContain("JSON de ejecutivos por zona inválido");
+  });
+});

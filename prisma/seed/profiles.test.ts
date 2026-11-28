@@ -55,9 +55,25 @@ describe("perfiles del seed (BD-031)", () => {
     expect(prod.content.stats.length).toBeGreaterThan(0);
     expect(prod.faqs.some((f) => f.sample)).toBe(false);
     expect(prod.faqs.map((f) => f.key)).toContain("escuelas-costo");
+    // Ni los productos ni los ejecutivos de ejemplo de /mayoreo (BD-106).
+    expect(prod.settings.wholesale_products).toBeUndefined();
+    expect(prod.settings.sales_executives).toBeUndefined();
+    expect(prod.faqs.map((f) => f.key)).not.toContain("mayoreo-compra-minima");
+    expect(Object.keys(prod.settings).some((key) => key.startsWith("sample_"))).toBe(false);
     expect(prod.settings).not.toHaveProperty("sample_whatsapp_number");
     expect(prod.settings.whatsapp_number).toBeUndefined();
     expect(prod.products.flatMap((p) => p.images)).toEqual([]);
+  });
+
+  it("dev usa los productos y ejecutivos de ejemplo de /mayoreo, sin pisar los reales (BD-106)", () => {
+    const dev = settingsForProfile(data.settings, "dev");
+    expect(dev.wholesale_products).toBe(data.settings.sample_wholesale_products);
+    expect(dev.sales_executives).toBe(data.settings.sample_sales_executives);
+    expect(dev).not.toHaveProperty("sample_wholesale_products");
+    expect(dev).not.toHaveProperty("sample_sales_executives");
+    const real = { ...data.settings, wholesale_products: "bolik-ultra" };
+    expect(settingsForProfile(real, "dev").wholesale_products).toBe("bolik-ultra");
+    expect(settingsForProfile(real, "prod").wholesale_products).toBe("bolik-ultra");
   });
 
   it("settingsForProfile no pisa un número de WhatsApp real", () => {

@@ -19,6 +19,8 @@ const settings: SiteSettings = {
   minCustomOrder: null,
   erpEnabled: true,
   quoteEmailTo: null,
+  wholesaleProducts: [],
+  salesExecutives: [],
 };
 vi.mock("next/cache", () => ({ cacheLife: () => {} }));
 vi.mock("@/server/data/catalog", () => ({ listCategories: async () => [] }));

@@ -181,6 +181,23 @@ export function describeDataSourceContract(name: string, getSource: () => DataSo
       expect((await source().getSiteSettings()).kitsEnabled).toBe(true);
     });
 
+    it("los productos y ejecutivos de ejemplo de /mayoreo (BD-106)", async () => {
+      const settings = await source().getSiteSettings();
+      expect(settings.wholesaleProducts).toHaveLength(6);
+      expect(settings.wholesaleProducts[0]).toBe("bolik-ultra");
+      expect(settings.salesExecutives.map((e) => e.zone)).toEqual([
+        "Metropolitana",
+        "Central",
+        "Occidente",
+        "Oriente",
+        "Norte",
+      ]);
+      // Los 22 departamentos de Guatemala, cada uno en una sola zona.
+      const departments = settings.salesExecutives.flatMap((e) => e.departments);
+      expect(new Set(departments).size).toBe(22);
+      expect(departments).toHaveLength(22);
+    });
+
     it("una sección sin apariencia guardada usa la del código", async () => {
       expect(await source().getSectionAppearance("prueba.sin-registro")).toBeNull();
     });

@@ -2304,7 +2304,22 @@ Información para librerías y solicitud de distribuidor.
 
 **Criterios de aceptación**
 
-- [ ] CTA a cotización con tipo "librería" preseleccionado.
+- [x] CTA a cotización con tipo "librería" preseleccionado: «Cotizar por mayor» lleva a `/cotizacion?tipo=libreria` (E2E `mayoreo.spec.ts`).
+
+**Implementado (BD-106)**
+
+Decisiones del usuario (28 nov 2026): publicar «Un ejecutivo para tu zona»; **datos de ejemplo** (nunca en producción) mientras Ventas define los reales: 5 ejecutivos por zona (`sample_sales_executives`), 6 productos «más pedidos» (`sample_wholesale_products`) y la compra mínima (FAQ `sample`); «Agregar a mi cotización» agrega una cajilla de 12 del color por defecto (o una unidad sin cajilla).
+
+- **Página** (`app/(site)/mayoreo/page.tsx`, estática): ver docs/06 §3.10. Textos en `content/wholesale.ts` (doc 17 §4).
+- **Ajustes nuevos** (`settingsSchema`): `wholesale_products` y `sales_executives` (JSON; el seed comprueba que los productos y departamentos existan), con sus `sample_` para dev, e2e y fixtures (`settingsForProfile`).
+- **Botón de las tarjetas** (`components/wholesale/quick-add-button.tsx`): fuera del enlace de la tarjeta; descarga zustand y `addToQuote` al primer toque, como la ficha.
+- **Formulario diferido compartido:** `DeferredForm` y `loadOnce` (`components/forms/deferred-form.tsx`) con la lógica que tenía `SchoolFormLoader`; `DistributorFormLoader` reserva su alto medido (73.5 rem hasta `md`, 51 rem desde `md`).
+- **SEO:** `/mayoreo` en `STATIC_PAGES` (fecha del contenido y del catálogo), migas con el `h1` (BD-093) y `BreadcrumbList`, `FAQPage`. Notas de BD-092 y BD-093, cumplidas. Lighthouse: `/mayoreo` en la lista, con los topes del resto.
+- **Paso 1 del ticket:** «pasos para ser distribuidor» lo cubren «Cómo cotizar» (los 3 pasos de doc 17) y el formulario con su texto; doc 17 no define pasos propios para distribuidores.
+- **Pendiente para el admin de ajustes:** validar `sales_executives` con `salesExecutivesSchema` al guardar. Hoy un JSON inválido en la tabla hace fallar `toSiteSettings`, como cualquier ajuste inválido.
+- **Medido (Lighthouse local):** 160.0 KB de JS (con `cn` en el botón, que mandaba tailwind-merge al navegador, 169.0), 21 peticiones, accesibilidad, SEO y buenas prácticas en 1, CLS 0. El rendimiento y el LCP los decide la CI (en esta máquina fallan en todas las páginas).
+- **Revisor:** sin bloqueantes. Corregí: el enlace de WhatsApp de los beneficios (toda la tarjeta, subrayado, aviso de pestaña nueva), `quote_add` en el botón, slugs, zonas y departamentos repetidos, todas las claves `sample_` fuera de prod, «Blíster» con tilde, fondos alternados según las secciones que salen, el paso «Agrega productos» enlaza al catálogo, `retryableImport` en lugar de un helper nuevo, docs/04 y más pruebas (doble toque, `FAQPage` igual a las preguntas visibles).
+- **Pruebas:** E2E `mayoreo.spec.ts` (ver docs/13); unitarias de `DeferredForm`, del botón, de los ajustes (`schema.test.ts`, `profiles.test.ts`, contrato de datos) y `sitemap.test.ts`.
 
 *Nota de BD-092:* al crear la página, agregar su ruta a `STATIC_PAGES` (`src/features/seo/sitemap.ts`, con de qué datos sale su fecha) para que entre al sitemap. La E2E de `seo.spec.ts` comprueba que cada URL del sitemap responda 200, con `index` y canónica propia.
 
