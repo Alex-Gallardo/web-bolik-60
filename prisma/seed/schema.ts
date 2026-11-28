@@ -291,6 +291,41 @@ export const kitSchema = z.object({
     .min(1),
 });
 
+/** Slugs separados por comas, sin espacios (wholesale_products, BD-106). */
+const slugList = z
+  .string()
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*(?:,[a-z0-9]+(?:-[a-z0-9]+)*)*$/, "slugs separados por comas")
+  .refine((value) => new Set(value.split(",")).size === value.split(",").length, "slugs repetidos");
+
+/** Un ejecutivo de ventas y su zona (BD-106): lo que muestra /mayoreo. */
+export const salesExecutiveSchema = z
+  .object({
+    zone: text(60),
+    name: text(80),
+    /** Slugs de Department, en el orden en que se muestran. */
+    departments: z.array(slug).min(1),
+  })
+  .strict();
+/** Sin zonas repetidas y cada departamento en una sola zona. */
+export const salesExecutivesSchema = z
+  .array(salesExecutiveSchema)
+  .min(1)
+  .max(12)
+  .refine((zones) => new Set(zones.map((z) => z.zone)).size === zones.length, "zonas repetidas")
+  .refine((zones) => {
+    const departments = zones.flatMap((z) => z.departments);
+    return new Set(departments).size === departments.length;
+  }, "un departamento en dos zonas");
+
+/** SiteSetting es clave → texto: los ejecutivos van como JSON y se validan al leerlos. */
+const salesExecutivesJson = z.string().refine((value) => {
+  try {
+    return salesExecutivesSchema.safeParse(JSON.parse(value)).success;
+  } catch {
+    return false;
+  }
+}, "JSON de ejecutivos por zona inválido");
+
 /** Claves de SiteSetting que conoce la web; el valor siempre es texto (como en la tabla). */
 export const settingsSchema = z
   .object({
@@ -311,6 +346,14 @@ export const settingsSchema = z
     kits_enabled: z.enum(["true", "false"]),
     /** Kits de ejemplo activos (BD-105): solo dev, e2e y fixtures; nunca prod (settingsForProfile). */
     sample_kits_enabled: z.enum(["true", "false"]).optional(),
+    /** «Los más pedidos por librerías» de /mayoreo (BD-106): slugs de producto, en orden. */
+    wholesale_products: slugList.optional(),
+    /** Los de ejemplo (BD-106): solo dev, e2e y fixtures; nunca prod (settingsForProfile). */
+    sample_wholesale_products: slugList.optional(),
+    /** Un ejecutivo por zona en /mayoreo (BD-106): JSON de salesExecutivesSchema. */
+    sales_executives: salesExecutivesJson.optional(),
+    /** Los de ejemplo (BD-106): solo dev, e2e y fixtures; nunca prod (settingsForProfile). */
+    sample_sales_executives: salesExecutivesJson.optional(),
     show_kit_prices: z.enum(["true", "false"]).optional(),
     erp_enabled: z.enum(["true", "false"]).optional(),
     min_custom_order: z.string().regex(/^\d+$/).optional(),
@@ -397,6 +440,25 @@ export const seedDataSchema = z
     const products = new Set(data.products.map((p) => p.slug));
     const departments = new Set(data.departments.map((d) => d.slug));
     const skus = new Set(data.products.flatMap((p) => p.variants.map((v) => v.sku)));
+
+    // Ajustes de /mayoreo (BD-106): productos y departamentos que existen.
+    for (const name of ["wholesale_products", "sample_wholesale_products"] as const) {
+      for (const ref of data.settings[name]?.split(",") ?? [])
+        if (!products.has(ref)) fail(["settings", name], `producto ${ref} no existe`);
+    }
+    for (const name of ["sales_executives", "sample_sales_executives"] as const) {
+      const value = data.settings[name];
+      if (!value) continue;
+      let zones;
+      try {
+        zones = salesExecutivesSchema.safeParse(JSON.parse(value));
+      } catch {
+        continue; // el JSON mal formado ya lo reporta settingsSchema
+      }
+      for (const zone of zones.success ? zones.data : [])
+        for (const dep of zone.departments)
+          if (!departments.has(dep)) fail(["settings", name], `departamento ${dep} no existe`);
+    }
 
     data.products.forEach((p, i) => {
       if (!categories.has(p.categorySlug))

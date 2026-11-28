@@ -1,5 +1,5 @@
 import "server-only";
-import { settingsSchema } from "../../../prisma/seed/schema";
+import { salesExecutivesSchema, settingsSchema } from "../../../prisma/seed/schema";
 import type { SiteSettings } from "./types";
 
 /**
@@ -36,5 +36,10 @@ export function toSiteSettings(raw: Record<string, string | undefined>): SiteSet
     erpEnabled: s.erp_enabled !== "false",
     // Destinatario de las cotizaciones (BD-074); sin el ajuste, MAIL_SALES_TO del entorno.
     quoteEmailTo: s.quote_email_to ?? null,
+    wholesaleProducts: s.wholesale_products?.split(",") ?? [],
+    // Ya validado por settingsSchema: aquí solo se lee.
+    salesExecutives: s.sales_executives
+      ? salesExecutivesSchema.parse(JSON.parse(s.sales_executives))
+      : [],
   };
 }

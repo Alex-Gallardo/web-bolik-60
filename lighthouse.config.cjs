@@ -59,6 +59,8 @@ module.exports = {
         `${base}/donde-comprar/quetzaltenango`,
         // Bolik en tu escuela (BD-105): estilo infantil, Baloo 2 y el formulario de visita.
         `${base}/escuelas`,
+        // Mayoreo (BD-106): tarjetas con «Agregar a mi cotización» y el formulario diferido.
+        `${base}/mayoreo`,
         // Mi cotización (BD-072): el formulario más pesado del sitio (noindex).
         `${base}/cotizacion`,
         // Buscador (BD-066): la página de una búsqueda, con resultados (proxy.ts → /buscar/[q]).
@@ -143,14 +145,16 @@ module.exports = {
           // /cotizacion (BD-072): noindex a propósito (página de utilidad, docs/10 §3): la auditoría
           // «se puede indexar» y el puntaje de SEO no aplican. JS ≤ 178 KB (BD-072 lo subió a 186; BD-047
           // midió 173.6): la lista con su formulario suma ~15 KB a la parte común aun con `zod/mini`
-          // descargado al interactuar.
+          // descargado al interactuar. LCP: guardia de 3.5 s, como las fichas (BD-106, decisión del
+          // usuario del 28 nov 2026): con 174.8 KB de JS sin cambios desde BD-083, su mediana en la CI
+          // va de 3.06 a 3.34 s y la mejor de 3 pasaba de 3.2 s al azar. La meta de 2.0 s es de campo.
           matchingUrlPattern: "^https?://[^/]+/cotizacion$",
           assertions: {
             ...common,
             "categories:seo": "off",
             "is-crawlable": "off",
             "categories:performance": ["error", { minScore: 0.9 }],
-            "largest-contentful-paint": ["error", { maxNumericValue: 3200 }],
+            "largest-contentful-paint": ["error", { maxNumericValue: 3500 }],
             "total-blocking-time": ["error", { maxNumericValue: 150 }],
             "resource-summary:script:size": ["error", { maxNumericValue: 178 * KB }],
           },

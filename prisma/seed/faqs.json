@@ -63,6 +63,13 @@
     "answer": "Llena la solicitud en la página Mayoreo. Te responderemos en un máximo de 5 días hábiles."
   },
   {
+    "key": "mayoreo-compra-minima",
+    "scope": "mayoreo",
+    "question": "¿Cuál es la compra mínima por mayor?",
+    "answer": "Desde 10 cajillas, que puedes combinar entre productos y colores. Para precio por fardo, cotiza fardos completos.",
+    "sample": true
+  },
+  {
     "key": "lapiceros-personalizados",
     "scope": "empresas",
     "question": "¿Hacen lapiceros personalizados con logo?",

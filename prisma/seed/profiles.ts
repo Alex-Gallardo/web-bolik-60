@@ -127,11 +127,22 @@ export function settingsForProfile(
   const {
     sample_whatsapp_number: sampleNumber,
     sample_kits_enabled: sampleKits,
-    ...real
+    sample_wholesale_products: sampleWholesale,
+    sample_sales_executives: sampleExecutives,
   } = settings;
+  // Ninguna clave sample_ sigue adelante, aunque se agregue una y no se nombre arriba.
+  const real = Object.fromEntries(
+    Object.entries(settings).filter(([key]) => !key.startsWith("sample_")),
+  ) as SeedData["settings"];
   if (profile === "prod") return real;
-  const withNumber =
-    sampleNumber && !real.whatsapp_number ? { ...real, whatsapp_number: sampleNumber } : real;
-  // Kits de ejemplo activos (BD-105) mientras Mercadeo arma los reales.
-  return sampleKits === "true" ? { ...withNumber, kits_enabled: "true" as const } : withNumber;
+  // Los de ejemplo nunca pisan un valor real.
+  return {
+    ...real,
+    ...(sampleNumber && !real.whatsapp_number ? { whatsapp_number: sampleNumber } : {}),
+    // Kits de ejemplo activos (BD-105) mientras Mercadeo arma los reales.
+    ...(sampleKits === "true" ? { kits_enabled: "true" as const } : {}),
+    // /mayoreo (BD-106): productos y ejecutivos de ejemplo mientras Ventas define los reales.
+    ...(sampleWholesale && !real.wholesale_products ? { wholesale_products: sampleWholesale } : {}),
+    ...(sampleExecutives && !real.sales_executives ? { sales_executives: sampleExecutives } : {}),
+  };
 }
