@@ -57,7 +57,8 @@ describe("datos de llms.txt", () => {
 describe("entradas del sitemap", () => {
   it("sin base no hay fechas: el sitemap no inventa «ahora»", async () => {
     tags.length = 0;
-    const { categories, products, departments, contentUpdatedAt } = await listSitemapEntries();
+    const { categories, products, departments, contentUpdatedAt, kitsIndexable } =
+      await listSitemapEntries();
     expect(categories).toHaveLength(8);
     const ultra = products.find((p) => p.slug === "bolik-ultra")!;
     expect(ultra).toEqual({
@@ -73,6 +74,8 @@ describe("entradas del sitemap", () => {
     expect(departments.map((d) => d.slug)).toContain("quetzaltenango");
     expect(departments.map((d) => d.slug)).not.toContain("peten"); // sin tiendas
     expect(contentUpdatedAt).toBeNull();
+    // Con los kits de ejemplo activos y publicados, /kits-escolares entra (BD-108).
+    expect(kitsIndexable).toBe(true);
     // Exactos: todo lo que cambia el resultado (incluidos ajustes y apariencia) y nada más.
     expect(tags).toEqual(SITEMAP_TAGS);
     expect(tags).toEqual(expect.arrayContaining([TAGS.settings, TAGS.appearance]));

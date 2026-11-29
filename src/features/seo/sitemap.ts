@@ -30,6 +30,9 @@ export const STATIC_PAGES: readonly StaticPage[] = [
   { path: "/empresas", changesWith: ["content", "catalog"] },
 ];
 
+/** /kits-escolares: va al sitemap solo con kits (kitsIndexable). */
+export const KITS_PATH = "/kits-escolares";
+
 /** La fecha más reciente; null si ninguna tiene fecha (la fuente de ejemplo no las tiene). */
 function latest(dates: UpdatedAt[]): UpdatedAt {
   let max: number | null = null;
@@ -65,6 +68,9 @@ export function buildSitemap(entries: SitemapEntriesView, siteUrl: string): Meta
     ...STATIC_PAGES.map((page) =>
       entry(page.path, latest(page.changesWith.map((source) => sourceDate[source]))),
     ),
+    // Kits escolares (BD-108): solo con kits activos y publicados; si no, «Próximamente» y noindex.
+    // Los kits no tienen fecha propia: la del contenido.
+    ...(entries.kitsIndexable ? [entry(KITS_PATH, sourceDate.content)] : []),
     // Los departamentos con tiendas publicadas y su texto local (BD-082, docs/10 §9): su fecha, la
     // de su tienda más reciente. Sin texto, su página lleva noindex.
     ...entries.departments

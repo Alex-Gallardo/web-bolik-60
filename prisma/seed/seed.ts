@@ -260,6 +260,9 @@ export async function seedDatabase(
       v.id,
     ]),
   );
+  const storeIds = new Map(
+    (await db.store.findMany({ select: { id: true, slug: true } })).map((st) => [st.slug, st.id]),
+  );
   for (const [sortOrder, k] of data.kits.entries()) {
     const existing = await db.kit.findUnique({ where: { slug: k.slug }, select: { id: true } });
     if (existing && mode === "create-only") continue;
@@ -295,6 +298,15 @@ export async function seedDatabase(
           update: itemRow,
         });
       }
+      // Librerías del kit (BD-108): las del JSON, ni una más.
+      const kitStoreIds = k.stores.flatMap((ref) => storeIds.get(ref) ?? []);
+      await tx.kitStore.deleteMany({ where: { kitId, storeId: { notIn: kitStoreIds } } });
+      for (const storeId of kitStoreIds)
+        await tx.kitStore.upsert({
+          where: { kitId_storeId: { kitId, storeId } },
+          create: { kitId, storeId },
+          update: {},
+        });
     }, TX_OPTIONS);
   }
 

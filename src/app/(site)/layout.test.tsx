@@ -24,7 +24,10 @@ const settings: SiteSettings = {
 };
 vi.mock("next/cache", () => ({ cacheLife: () => {} }));
 vi.mock("@/server/data/catalog", () => ({ listCategories: async () => [] }));
-vi.mock("@/server/data/content", () => ({ getSiteSettings: async () => settings }));
+vi.mock("@/server/data/content", () => ({
+  getSiteSettings: async () => settings,
+  listVisibleKits: async () => [],
+}));
 
 const { default: SiteLayout } = await import("./layout");
 

@@ -44,7 +44,7 @@ function linesTable(items: QuoteMailData["items"]): string {
   const rows = items
     .map(
       (i) =>
-        `<tr><td ${td}>${html(i.productName)}</td><td ${td}>${html(i.colorName)}</td><td ${td}>${html(i.sku)}</td><td ${td}>${html(i.packagingName ?? t.empty)}</td><td ${td}><strong>${i.quantity.toLocaleString("es-GT")}</strong> ${html(i.unitLabel)}</td></tr>`,
+        `<tr><td ${td}>${html(i.productName)}</td><td ${td}>${i.colorName ? html(i.colorName) : t.empty}</td><td ${td}>${i.sku ? html(i.sku) : t.empty}</td><td ${td}>${html(i.packagingName ?? t.empty)}</td><td ${td}><strong>${i.quantity.toLocaleString("es-GT")}</strong> ${html(i.unitLabel)}</td></tr>`,
     )
     .join("");
   return `<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><th scope="col" ${th}>${t.table.product}</th><th scope="col" ${th}>${t.table.color}</th><th scope="col" ${th}>${t.table.code}</th><th scope="col" ${th}>${t.table.packaging}</th><th scope="col" ${th}>${t.table.quantity}</th></tr>${rows}</table>`;
@@ -54,7 +54,7 @@ function linesText(items: QuoteMailData["items"]): string {
   return items
     .map(
       (i) =>
-        `- ${i.productName} ${i.colorName} (${i.sku})${i.packagingName ? `, ${i.packagingName}` : ""}: ${i.quantity.toLocaleString("es-GT")} ${i.unitLabel}`,
+        `- ${i.productName}${i.colorName ? ` ${i.colorName}` : ""}${i.sku ? ` (${i.sku})` : ""}${i.packagingName ? `, ${i.packagingName}` : ""}: ${i.quantity.toLocaleString("es-GT")} ${i.unitLabel}`,
     )
     .join("\n");
 }

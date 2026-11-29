@@ -175,6 +175,39 @@ describe("submitQuote contra SQL Server (BD-073)", () => {
     expect(lead?.lead.notes).toBe("Logo: Sí, en vector\nPara enero");
   });
 
+  it("una línea de kit (BD-108): itemType kit con su kitId, y a SAP sin itemCode", async () => {
+    const { loadQuoteForErp } = await import("@/server/data/quote-erp");
+    const result = await submitQuote(
+      { ...contact, customerType: "colegio" },
+      [{ type: "kit", ref: "kit-primaria-completa", quantity: 30 }, ...lines],
+      meta,
+    );
+    if (!result.ok) throw new Error("no se guardó");
+    const quote = await db.quoteRequest.findUniqueOrThrow({
+      where: { folio: result.data.folio },
+      include: { items: { orderBy: { sortOrder: "asc" }, include: { kit: true } } },
+    });
+    expect(quote.items[0]).toMatchObject({
+      itemType: "kit",
+      variantId: null,
+      packagingCode: null,
+      description:
+        "Kit Primaria Completa · Kit escolar 2027: 4 × Bolik Ultra, 3 × Lápices de grafito, 1 × Lápices de colores x12, 1 × Sacapuntas, borrador y regla de 30 cm",
+      quantity: 30,
+      unitLabel: "kits",
+    });
+    expect(quote.items[0]!.kit?.slug).toBe("kit-primaria-completa");
+    expect(quote.items[1]).toMatchObject({ itemType: "variante", kitId: null });
+    const erp = await loadQuoteForErp(quote.id);
+    expect(erp?.lead.lines[0]).toEqual({
+      itemCode: null,
+      packaging: null,
+      quantity: 30,
+      description:
+        "Kit Primaria Completa · Kit escolar 2027: 4 × Bolik Ultra, 3 × Lápices de grafito, 1 × Lápices de colores x12, 1 × Sacapuntas, borrador y regla de 30 cm",
+    });
+  });
+
   it("envía el correo interno y el acuse después de responder (BD-074; modo prueba: emailSentAt vacío)", async () => {
     await rm(MAIL_TMP, { recursive: true, force: true });
     const result = await submitQuote({ ...contact, email: "ana@ejemplo.com" }, lines, meta);

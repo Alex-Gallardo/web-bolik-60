@@ -254,6 +254,8 @@ Toda la página usa la sub-paleta kids y Baloo 2 en títulos.
 ### 3.12 `/kits-escolares`
 Kits por nivel (Preprimaria, Primaria, Básicos y diversificado) con contenido, precio sugerido si `priceVisible`, librerías donde está disponible y botón "Cotizar para mi colegio". Si no hay kits publicados, la página muestra "Próximamente" y queda `noindex`.
 
+**Implementado (BD-108):** `app/(site)/kits-escolares/page.tsx`, estática, textos en `content/kits.ts` (niveles y contenido, los de la home). Un `h2` por nivel con kits y un `h3` por kit: descripción, contenido, «Precio sugerido: Q125.00» solo con `priceVisible`, «Disponible en:» con sus librerías (`KitStore`, enlazadas a su tarjeta en `/donde-comprar/{departamento}#tienda-{slug}`) y **«Cotizar para mi colegio»**, que agrega 1 kit (línea tipo kit) y abre `/cotizacion?tipo=colegio` (decisión del usuario). Sin kits publicados o con `kits_enabled` apagado: «**Próximamente.** Estamos preparando los kits del ciclo 2027.», `noindex` y fuera del sitemap (así está hoy en producción). Al final, enlace a `/escuelas` (docs/10 §7).
+
 ### 3.13 `/nuestra-historia`
 `h1` "60 años escribiendo con Guatemala" · línea de tiempo completa (solo hitos verificados, A-50) · "Hecho en Guatemala": la planta y el proceso (4 pasos del hero en versión ampliada) · cifras de la planta · CTA. **JSON-LD:** `AboutPage` + `Organization` con `foundingDate: "1966-06"`.
 

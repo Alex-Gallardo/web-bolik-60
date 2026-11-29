@@ -67,6 +67,7 @@ export function dataForProfile(data: SeedData, profile: SeedProfile): SeedData {
   if (profile !== "prod") return { ...data, settings: settingsForProfile(data.settings, profile) };
 
   const products = data.products.filter((p) => !p.sample);
+  const realStores = new Set(data.stores.filter((store) => !store.sample).map((st) => st.slug));
   const productSlugs = new Set(products.map((p) => p.slug));
   const skus = new Set(products.flatMap((p) => p.variants.map((v) => v.sku)));
 
@@ -109,6 +110,7 @@ export function dataForProfile(data: SeedData, profile: SeedProfile): SeedData {
       .map((k) => ({
         ...k,
         items: k.items.filter((i) => !i.variantSku || skus.has(i.variantSku)),
+        stores: k.stores.filter((ref) => realStores.has(ref)),
       }))
       .filter((k) => k.items.length > 0),
   };

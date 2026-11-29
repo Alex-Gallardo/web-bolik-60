@@ -183,6 +183,21 @@ export function describeDataSourceContract(name: string, getSource: () => DataSo
       expect((await source().getSiteSettings()).kitsEnabled).toBe(true);
     });
 
+    it("cada kit con sus librerías de ejemplo, por nombre y con su departamento (BD-108)", async () => {
+      const kits = await source().listKits();
+      const primaria = kits.find((k) => k.slug === "kit-primaria-completa")!;
+      expect(primaria.stores.map((st) => st.slug)).toHaveLength(3);
+      const names = primaria.stores.map((st) => st.name);
+      expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "es")));
+      expect(primaria.stores.map((st) => st.department.slug).sort()).toEqual([
+        "guatemala",
+        "huehuetenango",
+        "quetzaltenango",
+      ]);
+      expect(primaria.stores.every((st) => st.department.name.length > 0)).toBe(true);
+      expect(kits.every((k) => k.stores.length > 0)).toBe(true);
+    });
+
     it("los productos y ejecutivos de ejemplo de /mayoreo (BD-106)", async () => {
       const settings = await source().getSiteSettings();
       // Pedido mínimo de ejemplo de /empresas (BD-107).

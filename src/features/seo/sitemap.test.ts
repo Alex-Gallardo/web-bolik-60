@@ -20,6 +20,7 @@ const entries = (overrides: Partial<SitemapEntriesView> = {}): SitemapEntriesVie
   ],
   departments: [{ slug: "guatemala", updatedAt: "2026-11-18T00:00:00.000Z", indexable: true }],
   contentUpdatedAt: "2026-11-12T00:00:00.000Z",
+  kitsIndexable: false,
   ...overrides,
 });
 
@@ -40,6 +41,18 @@ describe("sitemap.xml (BD-092, docs/10 §5)", () => {
       "https://www.bolik66.com/productos/boligrafos/bolik-ultra",
       "https://www.bolik66.com/productos/marcadores/marcador-pizarra",
     ]);
+  });
+
+  it("/kits-escolares solo con kits activos y publicados, con la fecha del contenido (BD-108)", () => {
+    const kits = (indexable: boolean) =>
+      buildSitemap(entries({ kitsIndexable: indexable }), SITE_URL).find((e) =>
+        e.url.endsWith("/kits-escolares"),
+      );
+    expect(kits(false)).toBeUndefined();
+    expect(kits(true)).toEqual({
+      url: "https://www.bolik66.com/kits-escolares",
+      lastModified: "2026-11-12T00:00:00.000Z",
+    });
   });
 
   it("sin utilidades, sin admin y sin barra final", () => {

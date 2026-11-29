@@ -14,7 +14,7 @@ import { LINE_GROUPS } from "@/lib/constants";
 import { formatPhone, toInternationalPhone } from "@/lib/format";
 import { whatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 import { listCategories } from "@/server/data/catalog";
-import { getSiteSettings } from "@/server/data/content";
+import { getSiteSettings, listVisibleKits } from "@/server/data/content";
 
 /**
  * Layout del sitio público (grupo de rutas: no cambia la URL; docs/06 §2). Estructura:
@@ -28,7 +28,11 @@ import { getSiteSettings } from "@/server/data/content";
  * llegar» y WhatsApp a /api/beacon), sin JS de React.
  */
 export default async function SiteLayout({ children }: LayoutProps<"/">) {
-  const [categories, settings] = await Promise.all([listCategories(), getSiteSettings()]);
+  const [categories, settings, kits] = await Promise.all([
+    listCategories(),
+    getSiteSettings(),
+    listVisibleKits(),
+  ]);
   const groups: NavGroup[] = LINE_GROUPS.map((line) => ({
     line,
     categories: categories
@@ -68,7 +72,8 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         phone={settings.phone}
         businessHours={settings.businessHours}
         facebookUrl={settings.socialFacebook}
-        kitsEnabled={settings.kitsEnabled}
+        // «Familias» lleva a /kits-escolares solo si hay kits que ver (BD-108; si no, «Próximamente»).
+        kitsEnabled={kits.length > 0}
       />
       <FloatingActions whatsappUrl={whatsapp} />
       <RevealObserver />

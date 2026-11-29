@@ -50,11 +50,25 @@ export async function listFaqs(filter: FaqFilter) {
   return fillFaqPlaceholders(faqs, faqValues(settings));
 }
 
+/** Kits publicados, con sus librerías (BD-108): cambian también con las tiendas. */
 export async function listKits() {
   "use cache";
   cacheLife("max");
-  cacheTag(TAGS.kits);
+  cacheTag(TAGS.kits, TAGS.stores);
   return (await dataSource()).listKits();
+}
+
+/**
+ * Los kits que el sitio muestra y deja cotizar (BD-108): los publicados, solo con los kits activos
+ * en los ajustes (kits_enabled). Una sola regla para /kits-escolares, el pie y la cotización.
+ */
+export async function listVisibleKits() {
+  "use cache";
+  cacheLife("max");
+  cacheTag(TAGS.kits, TAGS.stores, TAGS.settings);
+  const source = await dataSource();
+  const [settings, kits] = await Promise.all([source.getSiteSettings(), source.listKits()]);
+  return settings.kitsEnabled ? kits : [];
 }
 
 /** null = sin registro: la sección usa su fondo por defecto (docs/08 §3). */

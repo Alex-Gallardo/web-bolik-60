@@ -2,9 +2,11 @@ import "server-only";
 import { env } from "@/env";
 import type { QuoteContact, QuoteLineInput } from "@/features/quote/schema";
 import { PACKAGING_LABELS, type PackagingCode } from "@/lib/constants";
+import type { KitView } from "./types";
 import { folioYear, formatFolio } from "@/lib/folio";
 import { log } from "@/server/log";
 import { findVariantByCode, getProduct } from "./catalog";
+import { listVisibleKits } from "./content";
 import { getDepartment } from "./stores";
 
 /**
@@ -16,10 +18,16 @@ import { getDepartment } from "./stores";
 
 /** Una línea lista para guardar: lo legible lo arma el servidor desde el catálogo. */
 export type QuoteItemDraft = {
-  sku: string;
-  /** Las partes de la descripción, para la tabla de los correos (BD-074). */
+  /** «variante» (un producto) o «kit» (BD-108: un kit escolar completo). */
+  itemType: "variante" | "kit";
+  /** El de la variante; null en un kit. */
+  sku: string | null;
+  /** El slug del kit; null en una variante. */
+  kitSlug: string | null;
+  /** Las partes de la descripción, para la tabla de los correos (BD-074). El kit: su nombre. */
   productName: string;
-  colorName: string;
+  /** null en un kit. */
+  colorName: string | null;
   /** «Cajilla de 12»; null sin presentación. */
   packagingName: string | null;
   packagingCode: PackagingCode | null;
@@ -56,14 +64,39 @@ export type ResolvedItems = { ok: true; items: QuoteItemDraft[] } | { ok: false;
 /**
  * Las líneas tal como llegan del navegador, comprobadas contra el catálogo publicado: el SKU
  * existe y se ve, y la presentación es de ese producto. Nombre, color y presentación salen del
- * catálogo, nunca del navegador. null si alguna no es válida (solo «variante» por ahora: kits y
- * categorías llegan con sus tickets). Las que no pasan se devuelven en `stale`: la página le dice al
- * visitante cuáles quitar, en vez de un error que reintentar no arregla.
+ * catálogo, nunca del navegador. Un kit (BD-108) debe estar publicado, con los kits activos en los
+ * ajustes, y va sin presentación. Las categorías llegan con su ticket. Las que no pasan se devuelven
+ * en `stale`: la página le dice al visitante cuáles quitar, en vez de un error que reintentar no
+ * arregla.
  */
 export async function resolveQuoteItems(lines: QuoteLineInput[]): Promise<ResolvedItems> {
   const items: QuoteItemDraft[] = [];
   const stale: string[] = [];
+  // Los kits publicados, solo si la cotización trae alguno (y con los kits activos).
+  const kits = new Map<string, KitView>(
+    lines.some((l) => l.type === "kit") ? (await listVisibleKits()).map((k) => [k.slug, k]) : [],
+  );
   for (const line of lines) {
+    if (line.type === "kit") {
+      const kit = kits.get(line.ref);
+      if (!kit || line.packaging) {
+        stale.push(line.ref);
+        continue;
+      }
+      items.push({
+        itemType: "kit",
+        sku: null,
+        kitSlug: kit.slug,
+        productName: kit.name,
+        colorName: null,
+        packagingName: null,
+        packagingCode: null,
+        description: kitDescription(kit),
+        quantity: line.quantity,
+        unitLabel: "kits",
+      });
+      continue;
+    }
     const match = line.type === "variante" ? await findVariantByCode(line.ref) : null;
     if (!match || match.variant.sku !== line.ref) {
       stale.push(line.ref);
@@ -81,7 +114,9 @@ export async function resolveQuoteItems(lines: QuoteLineInput[]): Promise<Resolv
     }
     const base = `${match.product.name} ${match.variant.color.name} ${match.variant.sku}`;
     items.push({
+      itemType: "variante",
       sku: match.variant.sku,
+      kitSlug: null,
       productName: match.product.name,
       colorName: match.variant.color.name,
       packagingName: packName,
@@ -95,9 +130,21 @@ export async function resolveQuoteItems(lines: QuoteLineInput[]): Promise<Resolv
     });
   }
   if (stale.length > 0) return { ok: false, stale };
-  // La misma variante y presentación dos veces (navegador alterado; el store no lo permite).
-  const keys = new Set(items.map((i) => `${i.sku}:${i.packagingCode}`));
+  // La misma variante y presentación (o el mismo kit) dos veces: navegador alterado; el store no lo
+  // permite.
+  const keys = new Set(items.map((i) => `${i.itemType}:${i.sku ?? i.kitSlug}:${i.packagingCode}`));
   return keys.size === items.length ? { ok: true, items } : { ok: false, stale: [] };
+}
+
+/**
+ * La copia de una línea de kit (BD-108): nombre, temporada y lo que contenía al cotizarlo, para
+ * que Ventas y SAP sepan qué vio el colegio aunque Mercadeo cambie el kit después (QuoteItem.
+ * description, 250).
+ */
+export function kitDescription(kit: Pick<KitView, "name" | "season" | "items">): string {
+  const items = kit.items.map((i) => `${i.quantity} × ${i.description}`).join(", ");
+  const text = `${kit.name} · Kit escolar ${kit.season}: ${items}`;
+  return text.length <= 250 ? text : `${text.slice(0, 249)}…`;
 }
 
 /** Nombre del departamento (el formulario manda su slug); null si no existe. */
@@ -156,14 +203,17 @@ export async function saveQuoteRequest(
   }
 
   const { contact, items } = input;
-  const [department, variants] = await Promise.all([
+  const skus = items.flatMap((i) => i.sku ?? []);
+  const kitSlugs = items.flatMap((i) => i.kitSlug ?? []);
+  const [department, variants, kits] = await Promise.all([
     db.department.findUnique({ where: { slug: contact.department }, select: { id: true } }),
-    db.productVariant.findMany({
-      where: { sku: { in: items.map((i) => i.sku) } },
-      select: { id: true, sku: true },
-    }),
+    db.productVariant.findMany({ where: { sku: { in: skus } }, select: { id: true, sku: true } }),
+    kitSlugs.length > 0
+      ? db.kit.findMany({ where: { slug: { in: kitSlugs } }, select: { id: true, slug: true } })
+      : [],
   ]);
   const variantId = new Map(variants.map((v) => [v.sku, v.id]));
+  const kitId = new Map(kits.map((k) => [k.slug, k.id]));
   const { nextFolio } = await import("@/server/folio");
 
   return db.$transaction(
@@ -193,8 +243,9 @@ export async function saveQuoteRequest(
           ipHash: input.ipHash,
           items: {
             create: items.map((item, index) => ({
-              itemType: "variante",
-              variantId: variantId.get(item.sku) ?? null,
+              itemType: item.itemType,
+              variantId: item.sku ? (variantId.get(item.sku) ?? null) : null,
+              kitId: item.kitSlug ? (kitId.get(item.kitSlug) ?? null) : null,
               packagingCode: item.packagingCode,
               description: item.description,
               quantity: item.quantity,

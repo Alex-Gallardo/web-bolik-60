@@ -41,6 +41,7 @@ El JS propio de la home pesa poco (reproductor de video y contador: 3.8 KB; layo
 | Un departamento (`/donde-comprar/{slug}`, BD-082) | ≤ 165 KB (+ mapa diferido); BD-082: 161.0 KB (sin precarga de `/donde-comprar` en las migas: con ella, 169.7) | ≤ 25 KB | — | 2 familias | ≤ 25 (BD-082: 21) |
 | Escuelas | ≤ 165 KB; BD-105: 160.0 KB (el formulario diferido; con él en la carga, 167.2); rendimiento 0.93 en la CI, tope 0.90 (desvío aceptado del ≥ 0.95 del ticket) | ≤ 25 KB | ≤ 150 KB | 3 familias (incluye Baloo 2, sin precarga) | ≤ 28 (BD-105: 22; Lighthouse CI aplica el tope común de 25) |
 | Mayoreo (BD-106) | ≤ 165 KB; BD-106: 160.0 KB (formulario diferido; el botón de las tarjetas sin tailwind-merge en el navegador: con `cn`, 169.0); BD-107: 160.2 KB (el nombre del botón con la cantidad) | ≤ 25 KB | ≤ 6 tarjetas × 25 KB | 2 familias | ≤ 25 (BD-106: 21) |
+| Kits escolares (BD-108) | ≤ 165 KB; BD-108: 156.8 KB (el botón descarga zustand al primer toque) | ≤ 25 KB | sin imágenes | 2 familias | ≤ 25 (BD-108: 21) |
 | Empresas (BD-107) | ≤ 165 KB; BD-107: 157.1 KB (sin formulario: el de `/cotizacion`) | ≤ 25 KB | ≤ 6 tarjetas × 25 KB | 2 familias | ≤ 25 (BD-107: 21) |
 
 **JS común más liviano (BD-047, 23 nov 2026).** Medido el JS de `/productos`: Next y React son ~134 KB comprimidos en 6 archivos; el layout entero (header, contador, buscador, menús, avisos, revelado, entrada de página) es un solo archivo de 9.5 KB, y 3.5 de ellos son `next/link`, que cualquier página con enlaces necesita. Lo que más pesaba eran las **cabeceras**: Next mandaba la CSP y las demás cabeceras de documento también en cada `.js` (~1.7 KB por archivo, ~0.8 KB de ellas inútiles en un script). Ahora la CSP, `Permissions-Policy`, `X-Frame-Options` y COOP van solo en documentos; `nosniff` y `Referrer-Policy`, en todo (`next.config.ts`, docs/15 §6). En producción IIS sirve `/_next/static` y `/media` sin pasar por Next (docs/15 §4): esas respuestas nunca las llevaron, así que la CI ahora mide lo mismo que recibe el visitante. Además, las islas del header importan sus textos de `content/header.ts` y no todo `content/ui`, y el contador no usa `cx` (clsx): −1 KB en el archivo del layout.
@@ -124,7 +125,7 @@ Nombres en `snake_case`. Implementación en `src/features/analytics/track.ts` co
 | `product_view` | Carga de ficha | `product`, `sku` |
 | `color_select` | Cambio de color | `product`, `sku` |
 | `pack_select` | Cambio de presentación | `product`, `packaging` |
-| `quote_add` | Agregar a cotización | `item_type`, `sku`, `packaging`, `quantity`, `source` |
+| `quote_add` | Agregar a cotización | `item_type`, `sku`, `packaging`, `quantity`, `source` (BD-108: un kit lleva `data-item-type="kit"` y su slug en `data-kit`, sin `sku`; `source` «kits») |
 | `quote_remove` | Quitar línea | `sku` |
 | `quote_open` | Abrir drawer o página | `lines` |
 | `quote_form_start` | Primer campo tocado | `customer_type` |

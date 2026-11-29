@@ -333,8 +333,11 @@ export const fixturesSource: DataSource = {
   },
 
   async listKits() {
-    return seedData()
-      .kits.filter((k) => k.published)
+    const data = seedData();
+    const stores = new Map(data.stores.filter((st) => st.published).map((st) => [st.slug, st]));
+    const departments = new Map(data.departments.map((d) => [d.slug, d.name]));
+    return data.kits
+      .filter((k) => k.published)
       .map((k) => ({
         slug: k.slug,
         name: k.name,
@@ -343,6 +346,15 @@ export const fixturesSource: DataSource = {
         description: k.description,
         suggestedPrice: k.priceVisible ? (k.suggestedPrice ?? null) : null,
         items: k.items.map((i) => ({ description: i.description, quantity: i.quantity })),
+        // BD-108: las publicadas, por nombre (como la base).
+        stores: k.stores
+          .flatMap((ref) => stores.get(ref) ?? [])
+          .map((st) => ({
+            slug: st.slug,
+            name: st.name,
+            department: { slug: st.departmentSlug, name: departments.get(st.departmentSlug) ?? "" },
+          }))
+          .sort((a, b) => a.name.localeCompare(b.name, "es")),
         sample: k.sample,
       }));
   },
@@ -373,6 +385,10 @@ export const fixturesSource: DataSource = {
         .filter((d) => withStores.has(d.slug))
         .map((d) => ({ slug: d.slug, updatedAt: null, indexable: Boolean(d.intro) })),
       contentUpdatedAt: null,
+      // Como getSiteSettings: los ajustes del perfil dev (BD-108).
+      kitsIndexable:
+        settingsForProfile(data.settings, "dev").kits_enabled === "true" &&
+        data.kits.some((k) => k.published),
     };
   },
 };
