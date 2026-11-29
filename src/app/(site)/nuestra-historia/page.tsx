@@ -1,5 +1,5 @@
 import type { Route } from "next";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { Timeline } from "@/components/history/timeline";
 import { StatsBand } from "@/components/home/stats-band";
@@ -86,15 +86,19 @@ export default async function HistoryPage() {
               {planta ? <p className="text-[length:var(--fs-lead)]">{planta.line}</p> : null}
             </div>
             {planta?.poster ? (
-              // No es el LCP (está bajo el hero): carga diferida, sin priority.
-              <Image
-                src={planta.poster.src}
-                alt={planta.poster.alt}
-                width={planta.poster.width}
-                height={planta.poster.height}
-                sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
-                placeholder={planta.poster.blurDataUrl ? "blur" : "empty"}
-                blurDataURL={planta.poster.blurDataUrl ?? undefined}
+              // Atributos de next/image (getImageProps, como product-card, BD-060): mismo loader,
+              // srcset y sizes, sin el JS del componente Image (con él, Turbopack partía un chunk
+              // común y todas las páginas pedían un archivo más). No es el LCP: diferida, sin
+              // priority; el fondo de la sección hace de placeholder.
+              // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+              <img
+                {...getImageProps({
+                  src: planta.poster.src,
+                  alt: planta.poster.alt,
+                  width: planta.poster.width,
+                  height: planta.poster.height,
+                  sizes: "(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw",
+                }).props}
                 className="h-auto w-full rounded-xl"
               />
             ) : null}
