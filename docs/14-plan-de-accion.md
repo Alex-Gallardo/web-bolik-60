@@ -2377,7 +2377,27 @@ Kits por grado que se agregan completos a la cotización.
 
 **Criterios de aceptación**
 
-- [ ] Kits con `published = false` no aparecen ni en sitemap.
+- [x] Kits con `published = false` no aparecen ni en sitemap: la página solo muestra los publicados, y sin ninguno (o con `kits_enabled` apagado) dice «Próximamente», lleva `noindex` y sale del sitemap (`kitsIndexable`). Pruebas: `page.test.tsx`, `sitemap.test.ts` y la integración `data-source.test.ts` (despublicar todos los kits la saca).
+
+**Implementado (BD-108)**
+
+Decisiones del usuario (28 nov 2026): «Cotizar para mi colegio» agrega 1 kit y abre `/cotizacion?tipo=colegio`; las librerías de cada kit, con **datos de ejemplo** (solo las 4 tiendas `ejemplo-…`, `sample`: nunca se dice que una librería real vende un kit inventado).
+
+- **Página** (`app/(site)/kits-escolares/page.tsx`, estática): ver docs/06 §3.12. Textos en `content/kits.ts` (doc 17 §4); niveles y contenido, los de la home.
+- **Botón** (`components/kits/kit-quote-button.tsx`): descarga zustand y `addToQuote` al primer toque, como `/mayoreo`; `data-event="quote_add"` y `data-source="kits"`.
+- **Librerías de cada kit:** `stores` en `kits.json` (el seed valida que existan, sin repetir y sin tiendas de ejemplo en un kit real), `KitStore` en la base y `KitView.stores` (publicadas, por nombre) en las dos fuentes.
+- **La cotización acepta kits:** `resolveQuoteItems` resuelve las líneas `kit` contra los kits publicados, con `kits_enabled` encendido (si no, se piden quitar, `staleItems`); `QuoteItem` con `itemType` «kit» y `kitId`; en el correo, sin color ni código («—»); a SAP con `itemCode: null`.
+- **SEO:** `/kits-escolares` en el sitemap solo con `kitsIndexable` (fecha del contenido; el tag `kits` lo regenera); migas con el `h1` y `BreadcrumbList`; sin precios en JSON-LD. Notas de BD-092 y BD-093, cumplidas. Lighthouse: `/kits-escolares` en la lista. Con esta página, la nota de BD-105 (los enlaces daban 404) queda resuelta.
+- **En producción** hoy dice «Próximamente» (`kits_enabled` en `false` y sin kits reales).
+- **Medido (Lighthouse local, las 3 corridas):** `/kits-escolares` 156.8 KB de JS, 21 peticiones, rendimiento 0.91 a 0.92, LCP 3.14 a 3.26 s, TBT 119 a 138 ms, accesibilidad, SEO y buenas prácticas en 1, CLS 0: pasa sus topes. El JS del resto no cambia (`/cotizacion` 175.0 KB); en esta máquina las otras páginas fallan el TBT por la carga, como en BD-106. Decide la CI.
+- **Revisor:** sin bloqueantes. Corregí:
+  - una sola regla de «kits visibles» (`listVisibleKits`, con los tags `kits`, `stores` y `settings`) para la página, la cotización y el pie («Familias» solo enlaza aquí si hay kits); `listKits` también con `stores`, porque trae sus librerías;
+  - el botón ya no queda trabado al volver con «Atrás» (con `cacheComponents` la página se oculta, no se desmonta), no ofrece «Ver cotización» en el toast y solo navega si el kit entró;
+  - la copia de la línea guarda lo que contenía el kit;
+  - las librerías enlazan a su tarjeta (`#tienda-{slug}` en `StoreCard`) y su lista lleva nombre;
+  - `data-item-type="kit"` para la analítica (docs/12 §4), comentarios, el tipo del mapa de kits y más pruebas (perfil prod, cotización llena, volver con «Atrás»).
+  - Quedan anotados: la fecha del sitemap es la del contenido (`Kit` no tiene `updatedAt`) y el toast dice «1 kit de Kit …».
+- **Pruebas:** E2E `kits.spec.ts` (ver docs/13); unitarias de la página (`page.test.tsx`), el botón, `resolveQuoteItems` con kits (`quote-items.test.ts`), el correo, el seed, el contrato de datos y el sitemap; integración: la línea de kit en SQL Server y hacia SAP, y las dos fuentes con las mismas librerías.
 
 *Nota de BD-092:* al crear la página, agregar su ruta a `STATIC_PAGES` (`src/features/seo/sitemap.ts`, con de qué datos sale su fecha) para que entre al sitemap. La E2E de `seo.spec.ts` comprueba que cada URL del sitemap responda 200, con `index` y canónica propia.
 

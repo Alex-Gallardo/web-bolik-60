@@ -49,9 +49,11 @@ export function StoreCard({ store, headingLevel = 3 }: StoreCardProps) {
 
   return (
     // Tarjeta blanca: tono claro aunque la sección sea oscura (BD-054).
+    // id: ancla de la tienda (BD-108: las librerías de cada kit enlazan aquí).
     <article
+      id={`tienda-${store.slug}`}
       data-tone="light"
-      className="flex h-full flex-col gap-3 rounded-lg border-2 border-line bg-paper p-5"
+      className="flex h-full scroll-mt-24 flex-col gap-3 rounded-lg border-2 border-line bg-paper p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <Heading className="text-lg leading-tight">{store.name}</Heading>

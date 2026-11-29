@@ -56,6 +56,25 @@ describe("ajustes de /mayoreo (BD-106)", () => {
     expect(problems(data)).toContain("JSON de ejecutivos por zona inválido");
   });
 
+  it("las librerías de un kit existen, no se repiten y un kit real no usa una de ejemplo (BD-108)", () => {
+    type Kit = { stores: string[]; sample?: boolean };
+    const withStores = (stores: string[], sample = true) => {
+      const data = copy();
+      const kit = data.kits[0] as unknown as Kit;
+      kit.stores = stores;
+      kit.sample = sample;
+      return problems(data);
+    };
+    expect(withStores(["no-existe"])).toContain("tienda no-existe no existe");
+    expect(withStores(["ejemplo-libreria-mixco", "ejemplo-libreria-mixco"])).toContain(
+      "tienda repetida",
+    );
+    expect(withStores(["ejemplo-libreria-mixco"], false)).toContain(
+      "tienda de ejemplo ejemplo-libreria-mixco en un kit real",
+    );
+    expect(withStores(["fatima"], false)).toEqual([]);
+  });
+
   it("el pedido mínimo de /empresas son unidades enteras de 1 a 9999, lo que cabe en una línea (BD-107)", () => {
     expect(QUOTE_LIMITS.maxQty).toBe(9999);
     for (const bad of ["0", "050", "1.5", "1,000", "10000", "-5"]) {

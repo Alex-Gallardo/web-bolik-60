@@ -532,7 +532,15 @@ export const dbSource: DataSource = {
   async listKits() {
     const rows = await db.kit.findMany({
       where: { published: true },
-      include: { items: { orderBy: bySortOrder } },
+      include: {
+        items: { orderBy: bySortOrder },
+        // BD-108: solo las librerías publicadas, por nombre (como la fuente de ejemplo).
+        stores: {
+          where: { store: { published: true } },
+          include: { store: { include: { department: true } } },
+          orderBy: { store: { name: "asc" } },
+        },
+      },
       orderBy: bySortOrder,
     });
     return rows.map((k): KitView => ({
@@ -543,6 +551,11 @@ export const dbSource: DataSource = {
       description: k.description,
       suggestedPrice: k.priceVisible ? num(k.suggestedPrice) : null,
       items: k.items.map((i) => ({ description: i.description, quantity: i.quantity })),
+      stores: k.stores.map(({ store }) => ({
+        slug: store.slug,
+        name: store.name,
+        department: { slug: store.department.slug, name: store.department.name },
+      })),
       sample: k.isSample,
     }));
   },
@@ -553,47 +566,52 @@ export const dbSource: DataSource = {
   },
 
   async listSitemapEntries() {
-    const [categories, products, departments, settings, appearance, faqs] = await Promise.all([
-      db.category.findMany({
-        where: { published: true },
-        select: { slug: true, updatedAt: true },
-        orderBy: bySortOrder,
-      }),
-      // Como las rutas del catálogo (catalog-routes.ts): sin un color publicado la ficha responde
-      // 404 y no va al sitemap. La fecha también cambia con sus variantes (sincronización con
-      // SAP), publicadas o no: despublicar un color cambia la página.
-      db.product.findMany({
-        where: { ...visibleProduct, variants: { some: { published: true } } },
-        select: {
-          slug: true,
-          name: true,
-          updatedAt: true,
-          category: { select: { slug: true } },
-          // Todas: la fecha toma la más reciente; las fotos, solo las de un color publicado.
-          variants: { select: { updatedAt: true, published: true, colorKey: true } },
-          images: productImagesSelect,
-        },
-        orderBy: bySortOrder,
-      }),
-      db.department.findMany({
-        where: { stores: { some: { published: true } } },
-        select: {
-          slug: true,
-          country: true,
-          intro: true,
-          stores: {
-            where: { published: true },
-            select: { updatedAt: true },
-            orderBy: { updatedAt: "desc" },
-            take: 1,
+    const [categories, products, departments, settings, appearance, faqs, kitsEnabled, kits] =
+      await Promise.all([
+        db.category.findMany({
+          where: { published: true },
+          select: { slug: true, updatedAt: true },
+          orderBy: bySortOrder,
+        }),
+        // Como las rutas del catálogo (catalog-routes.ts): sin un color publicado la ficha responde
+        // 404 y no va al sitemap. La fecha también cambia con sus variantes (sincronización con
+        // SAP), publicadas o no: despublicar un color cambia la página.
+        db.product.findMany({
+          where: { ...visibleProduct, variants: { some: { published: true } } },
+          select: {
+            slug: true,
+            name: true,
+            updatedAt: true,
+            category: { select: { slug: true } },
+            // Todas: la fecha toma la más reciente; las fotos, solo las de un color publicado.
+            variants: { select: { updatedAt: true, published: true, colorKey: true } },
+            images: productImagesSelect,
           },
-        },
-      }),
-      db.siteSetting.aggregate({ _max: { updatedAt: true } }),
-      db.sectionAppearance.aggregate({ _max: { updatedAt: true } }),
-      // Sin filtrar publicadas: despublicar una FAQ también cambia la página.
-      db.faq.aggregate({ _max: { updatedAt: true } }),
-    ]);
+          orderBy: bySortOrder,
+        }),
+        db.department.findMany({
+          where: { stores: { some: { published: true } } },
+          select: {
+            slug: true,
+            country: true,
+            intro: true,
+            stores: {
+              where: { published: true },
+              select: { updatedAt: true },
+              orderBy: { updatedAt: "desc" },
+              take: 1,
+            },
+          },
+        }),
+        db.siteSetting.aggregate({ _max: { updatedAt: true } }),
+        db.sectionAppearance.aggregate({ _max: { updatedAt: true } }),
+        // Sin filtrar publicadas: despublicar una FAQ también cambia la página.
+        db.faq.aggregate({ _max: { updatedAt: true } }),
+        // /kits-escolares (BD-108): kits activos y al menos uno publicado, la misma regla que
+        // listVisibleKits (kits_enabled en "true", como lo lee settings-view.ts).
+        db.siteSetting.findUnique({ where: { key: "kits_enabled" }, select: { value: true } }),
+        db.kit.count({ where: { published: true } }),
+      ]);
     const productEntries = products.map((p) => ({
       slug: p.slug,
       categorySlug: p.category.slug,
@@ -622,6 +640,7 @@ export const dbSource: DataSource = {
         updatedAt: maxDate(d.stores.map((s) => s.updatedAt)),
         indexable: Boolean(d.intro?.trim()),
       })),
+      kitsIndexable: kitsEnabled?.value === "true" && kits > 0,
       contentUpdatedAt: maxDate([
         settings._max.updatedAt,
         appearance._max.updatedAt,

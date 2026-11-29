@@ -11,6 +11,8 @@ export const SITEMAP_TAGS = [
   TAGS.faqs,
   TAGS.settings,
   TAGS.appearance,
+  // /kits-escolares entra o sale con sus kits (BD-108).
+  TAGS.kits,
 ];
 
 /**

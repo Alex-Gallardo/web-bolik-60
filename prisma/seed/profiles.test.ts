@@ -78,6 +78,19 @@ describe("perfiles del seed (BD-031)", () => {
     expect(settingsForProfile(real, "prod").wholesale_products).toBe("bolik-ultra");
   });
 
+  it("prod: un kit real no lleva tiendas de ejemplo (BD-108)", () => {
+    const real = {
+      ...data.kits[0]!,
+      slug: "kit-real",
+      sample: false,
+      stores: ["fatima", "ejemplo-libreria-mixco"],
+    };
+    const prod = dataForProfile({ ...data, kits: [real] }, "prod");
+    expect(prod.kits.map((k) => [k.slug, k.stores])).toEqual([["kit-real", ["fatima"]]]);
+    // Los de ejemplo no llegan.
+    expect(dataForProfile(data, "prod").kits).toEqual([]);
+  });
+
   it("dev usa el pedido mínimo de ejemplo de /empresas, sin pisar el real (BD-107)", () => {
     expect(settingsForProfile(data.settings, "dev").min_custom_order).toBe("500");
     expect(settingsForProfile(data.settings, "e2e")).not.toHaveProperty("sample_min_custom_order");

@@ -66,6 +66,28 @@ describe("correo interno a Ventas (BD-074, doc 17 §8)", () => {
     expect(sales().text).not.toContain("Logo:");
   });
 
+  it("una línea de kit (BD-108): su nombre, sin color ni código («—»)", () => {
+    const withKit = salesQuoteEmail(
+      {
+        ...data,
+        items: [
+          {
+            productName: "Kit Primaria Completa",
+            colorName: null,
+            sku: null,
+            packagingName: null,
+            quantity: 30,
+            unitLabel: "kits",
+          },
+        ],
+      },
+      { to: "ventas@bolik66.com", adminUrl: ADMIN },
+    );
+    expect(withKit.text).toContain("- Kit Primaria Completa: 30 kits");
+    expect(withKit.html).toContain("Kit Primaria Completa");
+    expect(withKit.html).not.toContain("null");
+  });
+
   it("responder le escribe al cliente (si dejó correo)", () => {
     expect(sales().replyTo).toBe("ana@ejemplo.com");
     expect(

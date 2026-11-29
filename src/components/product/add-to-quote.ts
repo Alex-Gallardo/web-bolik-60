@@ -8,8 +8,8 @@ export type AddToQuoteInput = AddInput & {
   displayName: string;
   /** Unidad para el toast según la cantidad: «cajillas de 12», «unidad». */
   unit: (quantity: number) => string;
-  /** «Ver cotización» del toast. */
-  onView: () => void;
+  /** «Ver cotización» del toast; sin él, el toast no lo ofrece (BD-108: ya se va a la cotización). */
+  onView?: () => void;
 };
 
 /**
@@ -26,6 +26,8 @@ export function addToQuote({ displayName, unit, onView, ...input }: AddToQuoteIn
   }
   if (result.merged) window.dispatchEvent(new Event(QUOTE_POP_EVENT));
   const quantity = input.quantity ?? 1;
-  showToast(feedback.quote.added(displayName, quantity, unit(quantity)), { onAction: onView });
+  const added = feedback.quote.added(displayName, quantity, unit(quantity));
+  if (onView) showToast(added, { onAction: onView });
+  else showToast({ ...added, action: undefined });
   return result;
 }

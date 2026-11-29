@@ -24,7 +24,8 @@
         "quantity": 1
       }
     ],
-    "published": true
+    "published": true,
+    "stores": ["ejemplo-libreria-zona-1", "ejemplo-libreria-mixco"]
   },
   {
     "slug": "kit-primaria-completa",
@@ -51,7 +52,12 @@
         "quantity": 1
       }
     ],
-    "published": true
+    "published": true,
+    "stores": [
+      "ejemplo-libreria-zona-1",
+      "ejemplo-libreria-xela-centro",
+      "ejemplo-libreria-huehue-centro"
+    ]
   },
   {
     "slug": "kit-tres-tintas",
@@ -78,6 +84,7 @@
         "quantity": 1
       }
     ],
-    "published": true
+    "published": true,
+    "stores": ["ejemplo-libreria-mixco", "ejemplo-libreria-xela-centro"]
   }
 ]

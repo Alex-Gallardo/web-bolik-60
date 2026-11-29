@@ -97,6 +97,25 @@ describe("fuente db: lo mismo que la fuente de ejemplo", () => {
     expect(slugs(fromDb.categories)).toEqual(slugs(fromFixtures.categories));
     expect(slugs(fromDb.products)).toEqual(slugs(fromFixtures.products));
     expect(slugs(fromDb.departments)).toEqual(slugs(fromFixtures.departments));
+    expect(fromDb.kitsIndexable).toBe(fromFixtures.kitsIndexable);
+    // Los kits con sus librerías (BD-108): las mismas, en el mismo orden.
+    const kitStores = (kits: { slug: string; stores: { slug: string }[] }[]) =>
+      kits.map((k) => [k.slug, slugs(k.stores)]);
+    expect(kitStores(await dbSource.listKits())).toEqual(
+      kitStores(await fixturesSource.listKits()),
+    );
+  });
+
+  it("sin kits publicados, /kits-escolares sale del sitemap (BD-108)", async () => {
+    expect((await dbSource.listSitemapEntries()).kitsIndexable).toBe(true);
+    await withChange(
+      () => db.kit.updateMany({ data: { published: false } }),
+      () => db.kit.updateMany({ data: { published: true } }),
+      async () => {
+        expect((await dbSource.listSitemapEntries()).kitsIndexable).toBe(false);
+        expect(await dbSource.listKits()).toEqual([]);
+      },
+    );
   });
 });
 

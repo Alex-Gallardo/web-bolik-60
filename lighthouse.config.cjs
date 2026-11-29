@@ -63,6 +63,8 @@ module.exports = {
         `${base}/mayoreo`,
         // Empresas (BD-107): tarjetas que agregan el pedido mínimo y sus preguntas.
         `${base}/empresas`,
+        // Kits escolares (BD-108): kits por nivel con «Cotizar para mi colegio».
+        `${base}/kits-escolares`,
         // Mi cotización (BD-072): el formulario más pesado del sitio (noindex).
         `${base}/cotizacion`,
         // Buscador (BD-066): la página de una búsqueda, con resultados (proxy.ts → /buscar/[q]).

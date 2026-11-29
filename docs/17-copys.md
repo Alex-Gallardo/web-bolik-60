@@ -203,6 +203,8 @@ Intros de categoría (2–3 frases, para SEO; el resto de cada intro lo completa
 - Intro: La lista completa del grado en un solo paquete.
 - Botón por kit: Cotizar para mi colegio
 - Sin kits publicados: **Próximamente.** Estamos preparando los kits del ciclo 2027.
+- En cada kit (BD-108; las palabras de docs/06 §3.12): Precio sugerido: Q125.00 *(solo con `priceVisible`)* · Disponible en: *(sus librerías, «Librería Xela Centro (ejemplo), Quetzaltenango»)* · Niveles y contenido, los de la sección de la home (§2) · Toast al agregar: «1 kit de Kit Primaria Completa» (la plantilla de siempre; sin «Ver cotización», porque el botón ya abre la cotización)
+- Meta: título «Kits escolares 2027 por grado» (docs/10 §1)
 
 ### `/nuestra-historia`
 - `h1`: **60 años escribiendo con Guatemala**

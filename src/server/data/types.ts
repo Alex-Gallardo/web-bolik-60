@@ -212,8 +212,16 @@ export type KitView = {
   /** Solo si Mercadeo aprobó mostrar el precio (priceVisible). */
   suggestedPrice: number | null;
   items: { description: string; quantity: number }[];
+  /** Librerías publicadas donde está disponible (BD-108), con su departamento para enlazarlas. */
+  stores: KitStoreView[];
   /** Kit de ejemplo de la demo: nunca llega a producción. */
   sample: boolean;
+};
+
+export type KitStoreView = {
+  slug: string;
+  name: string;
+  department: { slug: string; name: string };
 };
 
 export type SiteSettings = {
@@ -255,6 +263,11 @@ export type SitemapEntriesView = {
   departments: { slug: string; updatedAt: UpdatedAt; indexable: boolean }[];
   /** Última edición de ajustes, apariencia o FAQs: fecha de las páginas de contenido. */
   contentUpdatedAt: UpdatedAt;
+  /**
+   * /kits-escolares es indexable (BD-108): kits activos en los ajustes y al menos uno publicado. Si
+   * no, la página dice «Próximamente», lleva noindex y no va al sitemap.
+   */
+  kitsIndexable: boolean;
 };
 
 /** Una entrada del índice del buscador (BD-066): se busca por nombre, código o código de barras. */

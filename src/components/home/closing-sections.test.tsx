@@ -29,6 +29,7 @@ const kit = (slug: string): KitView => ({
   season: 2027,
   description: "Para primaria.",
   suggestedPrice: 99,
+  stores: [],
   items: [
     { description: "Bolik Ultra", quantity: 4 },
     { description: "Borrador", quantity: 1 },

@@ -289,6 +289,8 @@ export const kitSchema = z.object({
       }),
     )
     .min(1),
+  /** Librerías donde está disponible (BD-108, KitStore); la página las ordena por nombre. */
+  stores: z.array(slug).default([]),
 });
 
 /** Slugs separados por comas, sin espacios (wholesale_products, BD-106). */
@@ -516,9 +518,19 @@ export const seedDataSchema = z
       if (f.productSlug && !products.has(f.productSlug))
         fail(["faqs", i], `producto ${f.productSlug} no existe`);
     });
+    const storesBySlug = new Map(data.stores.map((st) => [st.slug, st]));
     data.kits.forEach((k, i) => {
       const items = k.items.map((item) => item.description.toLowerCase());
       if (new Set(items).size !== items.length) fail(["kits", i], "línea de kit repetida");
+      // Librerías del kit (BD-108): que existan, sin repetir, y un kit real nunca en una de ejemplo
+      // (en prod la tienda de ejemplo no existe).
+      if (new Set(k.stores).size !== k.stores.length) fail(["kits", i], "tienda repetida");
+      for (const ref of k.stores) {
+        const store = storesBySlug.get(ref);
+        if (!store) fail(["kits", i], `tienda ${ref} no existe`);
+        else if (store.sample && !k.sample)
+          fail(["kits", i], `tienda de ejemplo ${ref} en un kit real`);
+      }
       for (const item of k.items)
         if (item.variantSku && !skus.has(item.variantSku))
           fail(["kits", i], `${item.variantSku} no existe`);
