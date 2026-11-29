@@ -2415,7 +2415,21 @@ Línea de tiempo desde 1966.
 
 **Criterios de aceptación**
 
-- [ ] Revelado por hito sin CLS.
+- [x] Revelado por hito sin CLS: cada hito es su propio `data-reveal`, escalonado, y solo cambian `opacity` y `transform` (`components/history/timeline.tsx`). E2E `historia.spec.ts`: al bajar, el `layout-shift` medido es 0; Lighthouse: CLS 0.
+
+**Implementado (BD-109)**
+
+Decisiones del usuario (28 nov 2026): «Hecho en Guatemala» con **4 pasos de fabricación de ejemplo** (`sample_process_steps`, nunca en producción) mientras Mercadeo escribe los reales; **solo los hitos verificados** (1966 y 2026); CTA final **«Ver productos»**.
+
+- **Página** (`app/(site)/nuestra-historia/page.tsx`, estática): ver docs/06 §3.13. Textos en `content/history.ts` (doc 17 §4).
+- **Línea de tiempo compartida** (`components/history/timeline.tsx`): la usan la home y esta página. La línea va en su propio envoltorio `data-reveal` y cada hito en el suyo, sin anidarlos. `suppressHydrationWarning` en ellos: si ya están a la vista al cargar, `RevealObserver` les pone `data-revealed="instant"` antes de hidratar (aviso solo de desarrollo).
+- **Ajuste nuevo** `process_steps` (JSON de 2 a 6 pasos, `processStepsSchema`), con su `sample_` para dev, e2e y fixtures.
+- **SEO:** `/nuestra-historia` en `STATIC_PAGES` (fecha del contenido), migas con el `h1`, `BreadcrumbList` y `AboutPage` (`aboutPageJsonLd`) con `about` hacia `ORGANIZATION_ID` (nota de BD-091: la ruta está en `expectedTypes` y en las páginas que revisa `seo.spec.ts`). Notas de BD-092 y BD-093, cumplidas. Lighthouse: `/nuestra-historia` en la lista.
+- **En producción**, sin pasos reales, «Hecho en Guatemala» muestra solo el texto de la planta (y su póster de ejemplo no llega).
+- **Medido (Lighthouse local, las 3 corridas con la máquina tranquila):** `/nuestra-historia` 162.1 KB de JS (la franja de cifras trae `CountUp`), 23 peticiones, rendimiento 0.94, LCP 3.03 a 3.08 s, TBT 31 a 48 ms, **CLS 0**, accesibilidad, SEO y buenas prácticas en 1. La ficha da 28 peticiones (tope 27) también en develop sin este cambio: no viene de aquí; decide la CI.
+- **La home también cambia un poco:** sus hitos ahora entran uno por uno (antes, el bloque entero), como pide A-50 en docs/09 («hitos con A-21»).
+- **Revisor:** sin bloqueantes. Corregí: las E2E de CLS y de movimiento reducido ahora parten con la línea de tiempo fuera de la vista y sin revelar (antes podían pasar sin probar nada) y el CLS se mide solo al bajar; «Hecho en Guatemala» va en una columna sin póster (en producción no queda media columna vacía) y no sale sin texto ni pasos; la franja de cifras ya no toma el fondo de la home (`appearanceKey` como prop de `StatsBand`); el caso de `suppressHydrationWarning` queda explicado en `reveal-observer.tsx`; sin `headingLevel`; «inyectamos los cuerpos y capuchones» (sin «puntas») y los 4 textos de ejemplo completos en doc 17; comentario del sitemap; más pruebas (página con datos de producción, máximo de pasos y claves de más).
+- **Pruebas:** E2E `historia.spec.ts` (ver docs/13); unitarias de la página (`page.test.tsx`), de `Timeline`, `aboutPageJsonLd`, el ajuste (`schema.test.ts`, `profiles.test.ts`, contrato de datos) y el sitemap.
 
 *Nota de BD-091:* JSON-LD `AboutPage` cuyo `about` apunta al `@id` de la organización (`ORGANIZATION_ID` de `features/seo/jsonld.tsx`; el `Organization` con `foundingDate` 1966-06 ya va en el layout). Agregar la ruta a `expectedTypes` de `tests/e2e/seo.spec.ts`.
 
@@ -2636,6 +2650,8 @@ Hero, cifras, historia, actividades, fondos por sección y ajustes.
 *Nota de BD-031:* `HistoryMilestone.key` y `SchoolActivity.key` son obligatorias y únicas: el formulario las genera con `slugify` del título.
 
 *Nota de BD-054 y BD-056:* las claves de la home son `home.hero` (hero principal; solo fondos oscuros, `brand` o `navy`: el chip y el subrayado son amarillos y sobre un fondo claro o `sun` no se ven), `home.stats`, `home.solutions`, `home.catalog`, `home.spotlight`, `home.schools`, `home.wholesale`, `home.where`, `home.kits`, `home.history`, `home.faq` y `home.final-cta` (la sección de video por capítulos no tiene fondo editable: su fondo es el póster o navy). Guardar la apariencia llama a `updateTag(TAGS.appearance)`; así se cumple el criterio pendiente de BD-054 («cambiar el fondo en el admin se refleja en la home tras guardar»). El tono se deduce del fondo: el formulario no necesita pedirlo.
+
+*Nota de BD-109:* los pasos de «Hecho en Guatemala» de `/nuestra-historia` se editan aquí (`process_steps`, validar con `processStepsSchema` al guardar), y la verificación de los hitos (`HistoryMilestone.isVerified`): solo los verificados se publican.
 
 *Nota de BD-106 y BD-107:* los ajustes de `/mayoreo` y `/empresas` se editan aquí: `wholesale_products`, `sales_executives` (validar con `salesExecutivesSchema` al guardar) y `min_custom_order` (pedido mínimo de los personalizados, unidades de 1 a 9999, lo que cabe en una línea de cotización). Guardar llama a `updateTag(TAGS.settings)`. Así se cumple el criterio pendiente de BD-107 («el pedido mínimo se edita desde el admin»).
 

@@ -61,6 +61,8 @@ describe("perfiles del seed (BD-031)", () => {
     expect(prod.faqs.map((f) => f.key)).not.toContain("mayoreo-compra-minima");
     // Ni el pedido mínimo de ejemplo de /empresas (BD-107).
     expect(prod.settings.min_custom_order).toBeUndefined();
+    // Ni los pasos de fabricación de ejemplo de /nuestra-historia (BD-109).
+    expect(prod.settings.process_steps).toBeUndefined();
     expect(Object.keys(prod.settings).some((key) => key.startsWith("sample_"))).toBe(false);
     expect(prod.settings).not.toHaveProperty("sample_whatsapp_number");
     expect(prod.settings.whatsapp_number).toBeUndefined();
@@ -89,6 +91,14 @@ describe("perfiles del seed (BD-031)", () => {
     expect(prod.kits.map((k) => [k.slug, k.stores])).toEqual([["kit-real", ["fatima"]]]);
     // Los de ejemplo no llegan.
     expect(dataForProfile(data, "prod").kits).toEqual([]);
+  });
+
+  it("dev usa los pasos de fabricación de ejemplo, sin pisar los reales (BD-109)", () => {
+    expect(settingsForProfile(data.settings, "dev").process_steps).toBe(
+      data.settings.sample_process_steps,
+    );
+    const real = { ...data.settings, process_steps: "[]" };
+    expect(settingsForProfile(real, "dev").process_steps).toBe("[]");
   });
 
   it("dev usa el pedido mínimo de ejemplo de /empresas, sin pisar el real (BD-107)", () => {

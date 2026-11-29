@@ -90,7 +90,8 @@ async function indexablePaths(request: APIRequestContext): Promise<string[]> {
   }
   // Las páginas de departamento (BD-082) llevan noindex mientras no tengan su texto local (docs/10
   // §9): las revisa donde-comprar-departamento.spec.ts.
-  return ["/", "/productos", "/donde-comprar", ...categories, ...products];
+  // /nuestra-historia (BD-109): su AboutPage hacia la organización (nota de BD-091).
+  return ["/", "/productos", "/donde-comprar", "/nuestra-historia", ...categories, ...products];
 }
 
 /** Ancho y alto de un PNG (cabecera IHDR). */
@@ -456,6 +457,7 @@ function jsonLdBlocks(html: string, path: string): JsonLdBlock[] {
 /** Tipos que pide docs/10 §4 en cada plantilla (además del Organization de todas). */
 function expectedTypes(path: string): string[] {
   if (path === "/") return ["WebSite", "FAQPage"];
+  if (path === "/nuestra-historia") return ["AboutPage", "BreadcrumbList"];
   if (path === "/productos") return ["CollectionPage", "BreadcrumbList"];
   if (path === "/donde-comprar" || path.startsWith("/donde-comprar/"))
     return ["ItemList", "BreadcrumbList"];

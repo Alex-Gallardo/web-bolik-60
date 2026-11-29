@@ -244,7 +244,11 @@ export type SiteSettings = {
   wholesaleProducts: string[];
   /** Un ejecutivo por zona en /mayoreo (BD-106); [] = sin sección. */
   salesExecutives: SalesExecutiveView[];
+  /** «Hecho en Guatemala» de /nuestra-historia (BD-109); vacío sin el ajuste. */
+  processSteps: ProcessStepView[];
 };
+
+export type ProcessStepView = { title: string; text: string };
 
 export type SalesExecutiveView = { zone: string; name: string; departments: string[] };
 

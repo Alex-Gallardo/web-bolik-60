@@ -56,6 +56,28 @@ describe("ajustes de /mayoreo (BD-106)", () => {
     expect(problems(data)).toContain("JSON de ejecutivos por zona inválido");
   });
 
+  it("los pasos de fabricación (BD-109): JSON de 2 a 6 pasos, sin repetir", () => {
+    const steps = (value: string) => {
+      const data = copy();
+      (data.settings as Settings).process_steps = value;
+      return problems(data);
+    };
+    const step = (title: string) => ({ title, text: "Un paso." });
+    expect(steps(JSON.stringify([step("Moldeado"), step("Empaque")]))).toEqual([]);
+    expect(steps(JSON.stringify([step("Moldeado")]))).toContain(
+      "JSON de pasos de fabricación inválido",
+    );
+    expect(steps(JSON.stringify([step("Moldeado"), step("Moldeado")]))).toContain(
+      "JSON de pasos de fabricación inválido",
+    );
+    expect(steps("[{ title: 1 }]")).toContain("JSON de pasos de fabricación inválido");
+    const seven = Array.from({ length: 7 }, (_, i) => step(`Paso ${i}`));
+    expect(steps(JSON.stringify(seven))).toContain("JSON de pasos de fabricación inválido");
+    expect(steps(JSON.stringify([{ ...step("Moldeado"), extra: "x" }, step("Empaque")]))).toContain(
+      "JSON de pasos de fabricación inválido",
+    );
+  });
+
   it("las librerías de un kit existen, no se repiten y un kit real no usa una de ejemplo (BD-108)", () => {
     type Kit = { stores: string[]; sample?: boolean };
     const withStores = (stores: string[], sample = true) => {

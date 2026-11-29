@@ -28,6 +28,9 @@ export const STATIC_PAGES: readonly StaticPage[] = [
   { path: "/mayoreo", changesWith: ["content", "catalog"] },
   // Empresas (BD-107): pedido mínimo y FAQs (contenido) y los productos personalizables.
   { path: "/empresas", changesWith: ["content", "catalog"] },
+  // Nuestra historia (BD-109): su fecha es la de los ajustes (pasos) y la apariencia; los hitos, el
+  // capítulo Planta y las cifras no tienen fecha propia.
+  { path: "/nuestra-historia", changesWith: ["content"] },
 ];
 
 /** /kits-escolares: va al sitemap solo con kits (kitsIndexable). */

@@ -41,6 +41,7 @@ El JS propio de la home pesa poco (reproductor de video y contador: 3.8 KB; layo
 | Un departamento (`/donde-comprar/{slug}`, BD-082) | ≤ 165 KB (+ mapa diferido); BD-082: 161.0 KB (sin precarga de `/donde-comprar` en las migas: con ella, 169.7) | ≤ 25 KB | — | 2 familias | ≤ 25 (BD-082: 21) |
 | Escuelas | ≤ 165 KB; BD-105: 160.0 KB (el formulario diferido; con él en la carga, 167.2); rendimiento 0.93 en la CI, tope 0.90 (desvío aceptado del ≥ 0.95 del ticket) | ≤ 25 KB | ≤ 150 KB | 3 familias (incluye Baloo 2, sin precarga) | ≤ 28 (BD-105: 22; Lighthouse CI aplica el tope común de 25) |
 | Mayoreo (BD-106) | ≤ 165 KB; BD-106: 160.0 KB (formulario diferido; el botón de las tarjetas sin tailwind-merge en el navegador: con `cn`, 169.0); BD-107: 160.2 KB (el nombre del botón con la cantidad) | ≤ 25 KB | ≤ 6 tarjetas × 25 KB | 2 familias | ≤ 25 (BD-106: 21) |
+| Nuestra historia (BD-109) | ≤ 165 KB; BD-109: 162.1 KB (`CountUp` de la franja de cifras) | ≤ 25 KB | póster de la planta (diferido, sin `priority`) | 2 familias | ≤ 25 (BD-109: 23) |
 | Kits escolares (BD-108) | ≤ 165 KB; BD-108: 156.8 KB (el botón descarga zustand al primer toque) | ≤ 25 KB | sin imágenes | 2 familias | ≤ 25 (BD-108: 21) |
 | Empresas (BD-107) | ≤ 165 KB; BD-107: 157.1 KB (sin formulario: el de `/cotizacion`) | ≤ 25 KB | ≤ 6 tarjetas × 25 KB | 2 familias | ≤ 25 (BD-107: 21) |
 

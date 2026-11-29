@@ -21,6 +21,7 @@ const settings: SiteSettings = {
   quoteEmailTo: null,
   wholesaleProducts: [],
   salesExecutives: [],
+  processSteps: [],
 };
 vi.mock("next/cache", () => ({ cacheLife: () => {} }));
 vi.mock("@/server/data/catalog", () => ({ listCategories: async () => [] }));

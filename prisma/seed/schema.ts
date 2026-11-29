@@ -328,6 +328,24 @@ const salesExecutivesJson = z.string().refine((value) => {
   }
 }, "JSON de ejecutivos por zona inválido");
 
+/** Un paso de «Hecho en Guatemala» de /nuestra-historia (BD-109): cómo se fabrica un Bolik. */
+export const processStepSchema = z.object({ title: text(60), text: text(200) }).strict();
+/** De 2 a 6 pasos, sin títulos repetidos. */
+export const processStepsSchema = z
+  .array(processStepSchema)
+  .min(2)
+  .max(6)
+  .refine((steps) => new Set(steps.map((st) => st.title)).size === steps.length, "pasos repetidos");
+
+/** SiteSetting es clave → texto: los pasos van como JSON y se validan al leerlos. */
+const processStepsJson = z.string().refine((value) => {
+  try {
+    return processStepsSchema.safeParse(JSON.parse(value)).success;
+  } catch {
+    return false;
+  }
+}, "JSON de pasos de fabricación inválido");
+
 /**
  * Unidades enteras sin ceros a la izquierda (min_custom_order, BD-107), de 1 a 9999: el botón de
  * /empresas agrega el pedido mínimo como una línea, y una línea no pasa de QUOTE_LIMITS.maxQty.
@@ -368,6 +386,10 @@ export const settingsSchema = z
     min_custom_order: customOrderUnits.optional(),
     /** El de ejemplo (BD-107): solo dev, e2e y fixtures; nunca prod (settingsForProfile). */
     sample_min_custom_order: customOrderUnits.optional(),
+    /** Los pasos de «Hecho en Guatemala» en /nuestra-historia (BD-109): JSON de processStepsSchema. */
+    process_steps: processStepsJson.optional(),
+    /** Los de ejemplo (BD-109): solo dev, e2e y fixtures; nunca prod (settingsForProfile). */
+    sample_process_steps: processStepsJson.optional(),
     quote_email_to: z.email().optional(),
     social_facebook: httpsUrl.optional(),
   })
