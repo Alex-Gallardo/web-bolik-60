@@ -9,11 +9,23 @@ import type { SiteStatView } from "@/server/data/types";
  * false). Con menos de 4 quedan centradas; sin ninguna, no hay franja. CountUp (A-20) trae el
  * número final en el HTML: lo leen el buscador y el lector de pantalla, y sin JS se ve igual.
  */
-export function StatsBand({ items }: { items: SiteStatView[] }) {
+export function StatsBand({
+  items,
+  appearanceKey = "home.stats",
+}: {
+  items: SiteStatView[];
+  /** Fondo guardado en SectionAppearance (la home); "" para usar el de marca (BD-109). */
+  appearanceKey?: string;
+}) {
   if (items.length === 0) return null;
   const titleId = "cifras-titulo";
   return (
-    <Section appearanceKey="home.stats" background="brand" spacing="sm" aria-labelledby={titleId}>
+    <Section
+      appearanceKey={appearanceKey}
+      background="brand"
+      spacing="sm"
+      aria-labelledby={titleId}
+    >
       <h2 id={titleId} className="sr-only">
         {text.title}
       </h2>

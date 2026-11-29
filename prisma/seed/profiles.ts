@@ -132,6 +132,7 @@ export function settingsForProfile(
     sample_wholesale_products: sampleWholesale,
     sample_sales_executives: sampleExecutives,
     sample_min_custom_order: sampleMinOrder,
+    sample_process_steps: sampleSteps,
   } = settings;
   // Ninguna clave sample_ sigue adelante, aunque se agregue una y no se nombre arriba.
   const real = Object.fromEntries(
@@ -149,5 +150,7 @@ export function settingsForProfile(
     ...(sampleExecutives && !real.sales_executives ? { sales_executives: sampleExecutives } : {}),
     // /empresas (BD-107): pedido mínimo de ejemplo mientras Ventas define el real.
     ...(sampleMinOrder && !real.min_custom_order ? { min_custom_order: sampleMinOrder } : {}),
+    // /nuestra-historia (BD-109): pasos de fabricación de ejemplo mientras Mercadeo escribe los reales.
+    ...(sampleSteps && !real.process_steps ? { process_steps: sampleSteps } : {}),
   };
 }

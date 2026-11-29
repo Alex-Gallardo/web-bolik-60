@@ -1,5 +1,9 @@
 import "server-only";
-import { salesExecutivesSchema, settingsSchema } from "../../../prisma/seed/schema";
+import {
+  processStepsSchema,
+  salesExecutivesSchema,
+  settingsSchema,
+} from "../../../prisma/seed/schema";
 import type { SiteSettings } from "./types";
 
 /**
@@ -41,5 +45,6 @@ export function toSiteSettings(raw: Record<string, string | undefined>): SiteSet
     salesExecutives: s.sales_executives
       ? salesExecutivesSchema.parse(JSON.parse(s.sales_executives))
       : [],
+    processSteps: s.process_steps ? processStepsSchema.parse(JSON.parse(s.process_steps)) : [],
   };
 }

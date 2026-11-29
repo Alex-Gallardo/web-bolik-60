@@ -65,6 +65,8 @@ module.exports = {
         `${base}/empresas`,
         // Kits escolares (BD-108): kits por nivel con «Cotizar para mi colegio».
         `${base}/kits-escolares`,
+        // Nuestra historia (BD-109): la línea de tiempo se revela por hito sin CLS.
+        `${base}/nuestra-historia`,
         // Mi cotización (BD-072): el formulario más pesado del sitio (noindex).
         `${base}/cotizacion`,
         // Buscador (BD-066): la página de una búsqueda, con resultados (proxy.ts → /buscar/[q]).

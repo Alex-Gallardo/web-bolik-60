@@ -210,6 +210,9 @@ Intros de categoría (2–3 frases, para SEO; el resto de cada intro lo completa
 - `h1`: **60 años escribiendo con Guatemala**
 - Intro: En junio de 1966 nació en Guatemala la Fábrica de Bolígrafos K-66. Hoy, como parte de Grupo K-66, seguimos fabricando en Villa Nueva los útiles con los que miles de guatemaltecos aprenden, trabajan y crean.
 - Hitos: solo los verificados (`HistoryMilestone.isVerified`). 1966: Nace la Fábrica de Bolígrafos K-66. 2026: 60 años de Bolik. Los intermedios **(validar)**.
+- Títulos de sección (BD-109): Nuestra historia (la línea de tiempo, solo para el lector de pantalla) · **Hecho en Guatemala** (docs/06) con el texto del capítulo Planta (§2) · Lista de pasos: Cómo se fabrica un Bolik (solo para el lector de pantalla) · CTA: **Ver productos** (decisión del usuario)
+- Pasos de fabricación **de ejemplo** (BD-109, `sample_process_steps`; no van a producción, Mercadeo escribe los reales en el ajuste `process_steps`): **(ejemplo)** Materia prima: «Recibimos resinas, tintas y pigmentos, y revisamos cada lote antes de producir.» · Moldeado: «En Villa Nueva inyectamos los cuerpos y capuchones de cada bolígrafo.» · Ensamble y tinta: «Armamos cada pieza, cargamos la tinta y probamos que escriba parejo.» · Empaque: «Empacamos en blíster, cajilla y fardo, listos para la librería o el aula.»
+- Meta: título «60 años de historia Bolik» (docs/10 §1)
 
 ### `/donde-comprar`
 - `h1`: **Dónde comprar Bolik**

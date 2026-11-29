@@ -259,6 +259,8 @@ Kits por nivel (Preprimaria, Primaria, Básicos y diversificado) con contenido, 
 ### 3.13 `/nuestra-historia`
 `h1` "60 años escribiendo con Guatemala" · línea de tiempo completa (solo hitos verificados, A-50) · "Hecho en Guatemala": la planta y el proceso (4 pasos del hero en versión ampliada) · cifras de la planta · CTA. **JSON-LD:** `AboutPage` + `Organization` con `foundingDate: "1966-06"`.
 
+**Implementado (BD-109):** `app/(site)/nuestra-historia/page.tsx`, estática, textos en `content/history.ts`. Hero con migas, `h1` e intro de doc 17. Línea de tiempo (`components/history/timeline.tsx`, compartida con la home) con solo los hitos verificados, **revelados uno por uno sin CLS** (cada hito es su propio `data-reveal`, escalonado con `--i`; solo `opacity` y `transform`). «Hecho en Guatemala»: el texto del capítulo Planta (`HeroChapter`) con su póster si lo hay, y los pasos de fabricación del ajuste `process_steps` (por ahora, 4 de ejemplo que no llegan a producción; sin ajuste, solo el texto). Cifras: la franja de la home con las publicadas que no son de escuelas. CTA «Ver productos». JSON-LD `AboutPage` con `about` hacia el `@id` de la organización.
+
 ### 3.14 `/preguntas-frecuentes`
 Todas las FAQs agrupadas por tema (Productos, Dónde comprar, Mayoreo, Escuelas, Empresas) con buscador interno y anclas por pregunta. **JSON-LD:** `FAQPage`.
 

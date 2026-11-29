@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import {
+  aboutPageJsonLd,
   breadcrumbListJsonLd,
   collectionPageJsonLd,
   faqPageJsonLd,
@@ -301,5 +302,24 @@ describe("ItemList de Store: datos que no se suponen (BD-080)", () => {
     expect(sv!.item).not.toHaveProperty("telephone");
     expect(sv!.item.address).toMatchObject({ addressCountry: "SV" });
     expect(unknown!.item.address).not.toHaveProperty("addressCountry");
+  });
+});
+
+describe("AboutPage (BD-109)", () => {
+  it("nombre, descripción y URL de la página, y about hacia el @id de la organización", () => {
+    expect(
+      aboutPageJsonLd({
+        name: "60 años escribiendo con Guatemala",
+        description: "Desde 1966…",
+        path: "/nuestra-historia",
+      }),
+    ).toEqual({
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      name: "60 años escribiendo con Guatemala",
+      description: "Desde 1966…",
+      url: new URL("/nuestra-historia", ORGANIZATION_ID).toString(),
+      about: { "@id": ORGANIZATION_ID },
+    });
   });
 });

@@ -24,6 +24,10 @@ function pendingIn(node: Node): Element[] {
  *   pintarse, con la misma regla.
  * - Lo que recibe el foco (Tab) se revela en el acto: un enlace enfocado nunca queda invisible.
  * - Sin IntersectionObserver no se oculta nada.
+ * - Este efecto puede correr antes de que React hidrate una parte de la página (llega por
+ *   streaming): si un `[data-reveal]` de esa parte ya está a la vista, recibe `data-revealed` antes
+ *   de hidratarse y React avisa (solo en desarrollo) que el atributo no estaba en el HTML. Es a
+ *   propósito: el que esté arriba al cargar lleva `suppressHydrationWarning` (BD-109, Timeline).
  */
 export function RevealObserver() {
   useEffect(() => {

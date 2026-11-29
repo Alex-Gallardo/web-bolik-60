@@ -183,6 +183,16 @@ export function describeDataSourceContract(name: string, getSource: () => DataSo
       expect((await source().getSiteSettings()).kitsEnabled).toBe(true);
     });
 
+    it("los pasos de fabricación de ejemplo de /nuestra-historia (BD-109)", async () => {
+      const { processSteps } = await source().getSiteSettings();
+      expect(processSteps.map((st) => st.title)).toEqual([
+        "Materia prima",
+        "Moldeado",
+        "Ensamble y tinta",
+        "Empaque",
+      ]);
+    });
+
     it("cada kit con sus librerías de ejemplo, por nombre y con su departamento (BD-108)", async () => {
       const kits = await source().listKits();
       const primaria = kits.find((k) => k.slug === "kit-primaria-completa")!;

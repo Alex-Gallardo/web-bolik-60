@@ -10,5 +10,6 @@
   "sample_kits_enabled": "true",
   "sample_wholesale_products": "bolik-ultra,lapiz-de-grafito-triangular,lapices-de-colores-x12,crayones-x12,goma-escolar,sacapuntas-con-deposito",
   "sample_sales_executives": "[{\"zone\":\"Metropolitana\",\"name\":\"Andrea Morales\",\"departments\":[\"guatemala\"]},{\"zone\":\"Central\",\"name\":\"Luis Pérez\",\"departments\":[\"sacatepequez\",\"chimaltenango\",\"escuintla\"]},{\"zone\":\"Occidente\",\"name\":\"Carmen Xicará\",\"departments\":[\"quetzaltenango\",\"san-marcos\",\"totonicapan\",\"solola\",\"huehuetenango\",\"quiche\",\"retalhuleu\",\"suchitepequez\"]},{\"zone\":\"Oriente\",\"name\":\"José Cordón\",\"departments\":[\"el-progreso\",\"zacapa\",\"chiquimula\",\"izabal\",\"jalapa\",\"jutiapa\",\"santa-rosa\"]},{\"zone\":\"Norte\",\"name\":\"María Caal\",\"departments\":[\"alta-verapaz\",\"baja-verapaz\",\"peten\"]}]",
-  "sample_min_custom_order": "500"
+  "sample_min_custom_order": "500",
+  "sample_process_steps": "[{\"title\":\"Materia prima\",\"text\":\"Recibimos resinas, tintas y pigmentos, y revisamos cada lote antes de producir.\"},{\"title\":\"Moldeado\",\"text\":\"En Villa Nueva inyectamos los cuerpos y capuchones de cada bolígrafo.\"},{\"title\":\"Ensamble y tinta\",\"text\":\"Armamos cada pieza, cargamos la tinta y probamos que escriba parejo.\"},{\"title\":\"Empaque\",\"text\":\"Empacamos en blíster, cajilla y fardo, listos para la librería o el aula.\"}]"
 }
