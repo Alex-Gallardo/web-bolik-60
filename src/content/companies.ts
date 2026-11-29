@@ -8,7 +8,7 @@ const HOME_COMPANIES_CTA = homeWholesale.cards[1].cta;
 /**
  * Página /empresas, «Empresas y universidades» (docs/17 §4 y §6, docs/10 §1, docs/06 §3.11,
  * BD-107). La pregunta «¿Tienes tu logo listo?» está en content/quote.ts (formulario de
- * /cotizacion, con «Empresa»).
+ * /cotizacion, con «Empresa» o «Colegio o universidad»).
  */
 export const companiesPage = {
   title: "Bolígrafos personalizados con el logo de tu empresa",

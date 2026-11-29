@@ -344,7 +344,7 @@ export function QuoteForm({ departments, lines, whatsappUrl }: QuoteFormProps) {
           error={errors.customerType}
           shakeKey={submitCount}
         />
-        {/* «¿Tienes tu logo listo?» solo con «Empresa» (BD-107). Oculto y deshabilitado con otro
+        {/* «¿Tienes tu logo listo?» solo con «Empresa» o «Colegio o universidad» (BD-107). Oculto y deshabilitado con otro
             tipo: no se ve, no recibe foco y no viaja en el envío (FormData omite los disabled). */}
         <div hidden={!showLogo}>
           <RadioCards

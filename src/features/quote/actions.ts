@@ -68,7 +68,7 @@ export async function submitQuote(
   }
   if (guard === "tooFast") return { ok: false, error: "tooFast" };
 
-  // El logo solo con «Empresa» (BD-107): uno de otro tipo o con un valor raro se descarta aquí.
+  // El logo solo con «Empresa» o «Colegio o universidad» (BD-107): uno de otro tipo o con un valor raro se descarta aquí.
   const cleanContact = withoutStrayLogo(contact);
   const parsedContact = z.safeParse(quoteContactSchema, cleanContact);
   if (!parsedContact.success)

@@ -140,7 +140,7 @@ Tablas independientes (sin relaciones): `SiteStat`, `SiteSetting`, `SectionAppea
 | `Department` | Departamentos de GT (+ El Salvador) | `slug` UK, `lat`, `lng`, `intro` | 22 + SV |
 | `Store` | Punto de venta | `type`, `departmentId`, `lat/lng`, `onlineShopUrl`, `isVerified` | Lista validada por Ventas |
 | `Kit` / `KitItem` / `KitStore` | Kits escolares | `season`, `suggestedPrice`, `priceVisible`, `isSample` | Precio solo si se aprueba |
-| `QuoteRequest` | Cotización | `folio` UK, `status`, `customerType`, UTM, `erpStatus`, `erpAttempts` | Corazón comercial. BD-107: `logoReady` (`vector`, `imagen` o `no`, `LOGO_READY`), la respuesta a «¿Tienes tu logo listo?», solo con «Empresa»; a SAP va en la primera línea de `notas` («Logo: Sí, en vector») |
+| `QuoteRequest` | Cotización | `folio` UK, `status`, `customerType`, UTM, `erpStatus`, `erpAttempts` | Corazón comercial. BD-107: `logoReady` (`vector`, `imagen` o `no`, `LOGO_READY`), la respuesta a «¿Tienes tu logo listo?», solo con «Empresa» o «Colegio o universidad»; a SAP va en la primera línea de `notas` («Logo: Sí, en vector») |
 | `QuoteItem` | Línea de cotización | `itemType`, `description` (copia), `quantity`, `unitLabel` | La copia de texto conserva lo pedido aunque cambie el catálogo |
 | `QuoteNote` | Notas internas de Ventas | `authorId`, `text` | — |
 | `SchoolVisitRequest` | Solicitud de visita escolar | `folio` UK, `schoolName`, `level`, `municipality` | — |

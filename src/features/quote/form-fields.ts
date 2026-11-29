@@ -27,10 +27,16 @@ export const QUOTE_FORM_CUSTOMER_TYPES = [
 export const organizationRequired = (customerType: unknown) => customerType !== "otro";
 
 /**
- * «¿Tienes tu logo listo?» (BD-107, docs/06 §3.11): solo se pregunta y se guarda con «Empresa».
- * Con otro tipo, lo que llegue se descarta.
+ * «¿Tienes tu logo listo?» (BD-107, docs/06 §3.11): solo se pregunta y se guarda con «Empresa» o
+ * «Colegio o universidad» (las universidades también personalizan: decisión del usuario, 28 nov
+ * 2026). Con otro tipo, lo que llegue se descarta.
  */
-export const asksLogo = (customerType: unknown) => customerType === "empresa";
+export const LOGO_CUSTOMER_TYPES = [
+  "empresa",
+  "colegio",
+] as const satisfies readonly CustomerType[];
+export const asksLogo = (customerType: unknown) =>
+  (LOGO_CUSTOMER_TYPES as readonly unknown[]).includes(customerType);
 export const companyLogo = (contact: { customerType: CustomerType; logoReady?: LogoReady }) =>
   asksLogo(contact.customerType) ? contact.logoReady : undefined;
 

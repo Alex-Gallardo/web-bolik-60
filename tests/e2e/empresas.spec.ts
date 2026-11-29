@@ -86,7 +86,7 @@ test.describe("Empresas (BD-107)", () => {
     expect(errors, "errores en la consola").toEqual([]);
   });
 
-  test("«Cotizar personalizados» llega con «Empresa» elegido y la pregunta del logo; con otro tipo se oculta @critico", async ({
+  test("«Cotizar personalizados» llega con «Empresa» elegido y la pregunta del logo; con «Colegio o universidad» también, con otro tipo se oculta @critico", async ({
     page,
   }) => {
     await page.goto(PATH);
@@ -99,6 +99,8 @@ test.describe("Empresas (BD-107)", () => {
     await expect(logoQuestion(page)).toBeVisible();
     await expect(logoQuestion(page).getByRole("radio")).toHaveCount(3);
 
+    await page.getByRole("radio", { name: "Colegio o universidad" }).check();
+    await expect(logoQuestion(page)).toBeVisible();
     await page.getByRole("radio", { name: "Librería o tienda" }).check();
     await expect(logoQuestion(page)).toBeHidden();
     await page.getByRole("radio", { name: "Empresa" }).check();

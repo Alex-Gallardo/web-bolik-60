@@ -27,7 +27,7 @@ export type QuoteMailData = {
   departmentName: string;
   municipality?: string;
   notes?: string;
-  /** Solo con «Empresa» (BD-107). */
+  /** Solo con «Empresa» o «Colegio o universidad» (BD-107). */
   logoReady?: LogoReady;
   items: Pick<
     QuoteItemDraft,
