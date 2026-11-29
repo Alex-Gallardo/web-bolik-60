@@ -63,7 +63,7 @@ const departmentSlug = requiredText(QUOTE_FIELD_MAX.department).check(
  */
 export const quoteContactSchema = object({
   customerType: zEnum(QUOTE_FORM_CUSTOMER_TYPES, { error: errors.required }),
-  /** Opcional; solo cuenta con «Empresa» (companyLogo). */
+  /** Opcional; solo cuenta con «Empresa» o «Colegio o universidad» (companyLogo). */
   logoReady: optional(zEnum(LOGO_READY, { error: errors.required })),
   organization: optionalText(QUOTE_FIELD_MAX.organization),
   name: requiredText(QUOTE_FIELD_MAX.name),

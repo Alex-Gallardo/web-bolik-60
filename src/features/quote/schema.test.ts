@@ -81,13 +81,19 @@ describe("esquema de la cotización (BD-072)", () => {
     expect(withoutStrayLogo({ ...company, customerType: "libreria" })).not.toHaveProperty(
       "logoReady",
     );
+    expect(withoutStrayLogo({ ...company, customerType: "colegio" })).toHaveProperty(
+      "logoReady",
+      "vector",
+    );
     expect(withoutStrayLogo(valid)).toBe(valid);
     expect(withoutStrayLogo(null)).toBeNull();
   });
 
-  it("el logo solo cuenta con «Empresa»: con otro tipo se descarta", () => {
+  it("el logo solo cuenta con «Empresa» o «Colegio o universidad»: con otro tipo se descarta", () => {
     const base = { ...valid, name: "Ana", department: "guatemala" } as unknown as QuoteContact;
     expect(companyLogo({ ...base, customerType: "empresa", logoReady: "vector" })).toBe("vector");
+    expect(companyLogo({ ...base, customerType: "colegio", logoReady: "imagen" })).toBe("imagen");
+    expect(companyLogo({ ...base, customerType: "otro", logoReady: "vector" })).toBeUndefined();
     expect(companyLogo({ ...base, customerType: "libreria", logoReady: "vector" })).toBeUndefined();
     expect(companyLogo({ ...base, customerType: "empresa" })).toBeUndefined();
   });

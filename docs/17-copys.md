@@ -192,7 +192,7 @@ Intros de categoría (2–3 frases, para SEO; el resto de cada intro lo completa
 - Intro: Para eventos, ferias, kits de bienvenida, universidades y campañas. Fabricados en Guatemala.
 - Pasos: 1. Cotizas · 2. Nos envías tu logo · 3. Apruebas la muestra digital · 4. Producimos y entregamos
 - Pedido mínimo: Pedido mínimo: {pedidoMinimo} unidades (`SiteSetting`)
-- Pregunta del formulario: ¿Tienes tu logo listo? (Sí, en vector · Sí, en imagen · Todavía no) *(BD-107: en `/cotizacion`, opcional, solo con «Empresa»; en el correo a Ventas, la fila «Logo»)*
+- Pregunta del formulario: ¿Tienes tu logo listo? (Sí, en vector · Sí, en imagen · Todavía no) *(BD-107: en `/cotizacion`, opcional, solo con «Empresa» o «Colegio o universidad», decisión del usuario; en el correo a Ventas, la fila «Logo»)*
 - Botón del hero y bajo el pedido mínimo (BD-107): **Cotizar personalizados** (el de la tarjeta de empresas de la home, §2)
 - Títulos de sección (BD-107, los nombres de docs/06 §3.11): Usos · Productos personalizables · Cómo funciona · Preguntas frecuentes · Botón de cada producto: Agregar a mi cotización (agrega el pedido mínimo)
 - Usos (BD-107, decisión del usuario): solo los títulos, Eventos · Ferias · Kits de bienvenida · Universidades, sin descripciones hasta que Mercadeo las escriba

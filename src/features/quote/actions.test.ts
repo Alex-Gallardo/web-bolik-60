@@ -152,7 +152,7 @@ describe("submitQuote (BD-073)", () => {
     );
   });
 
-  it("el logo (BD-107) se guarda y va al correo solo con «Empresa»", async () => {
+  it("el logo (BD-107) se guarda y va al correo solo con «Empresa» o «Colegio o universidad»", async () => {
     const company = { ...contact, customerType: "empresa", logoReady: "imagen" };
     expect((await submitQuote(company, lines, meta)).ok).toBe(true);
     expect(mocks.save.mock.calls[0]![0].contact).toMatchObject({ logoReady: "imagen" });

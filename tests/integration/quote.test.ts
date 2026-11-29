@@ -149,7 +149,7 @@ describe("submitQuote contra SQL Server (BD-073)", () => {
     ]);
   });
 
-  it("guarda «¿Tienes tu logo listo?» solo con «Empresa» y lo manda a SAP en las notas (BD-107)", async () => {
+  it("guarda «¿Tienes tu logo listo?» solo con «Empresa» o «Colegio o universidad» y lo manda a SAP en las notas (BD-107)", async () => {
     const { loadQuoteForErp } = await import("@/server/data/quote-erp");
     const company = await submitQuote(
       { ...contact, customerType: "empresa", logoReady: "vector" },
@@ -157,14 +157,20 @@ describe("submitQuote contra SQL Server (BD-073)", () => {
       meta,
     );
     const store = await submitQuote({ ...contact, logoReady: "vector" }, lines, meta);
-    if (!company.ok || !store.ok) throw new Error("no se guardó");
+    const school = await submitQuote(
+      { ...contact, customerType: "colegio", logoReady: "no" },
+      lines,
+      meta,
+    );
+    if (!company.ok || !store.ok || !school.ok) throw new Error("no se guardó");
     const saved = await db.quoteRequest.findMany({
-      where: { folio: { in: [company.data.folio, store.data.folio] } },
+      where: { folio: { in: [company.data.folio, store.data.folio, school.data.folio] } },
       select: { id: true, folio: true, logoReady: true },
     });
     const byFolio = new Map(saved.map((q) => [q.folio, q]));
     expect(byFolio.get(company.data.folio)?.logoReady).toBe("vector");
     expect(byFolio.get(store.data.folio)?.logoReady).toBeNull();
+    expect(byFolio.get(school.data.folio)?.logoReady).toBe("no");
     const lead = await loadQuoteForErp(byFolio.get(company.data.folio)!.id);
     expect(lead?.lead.notes).toBe("Logo: Sí, en vector\nPara enero");
   });
