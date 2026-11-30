@@ -37,6 +37,7 @@ describe("sitemap.xml (BD-092, docs/10 §5)", () => {
       "https://www.bolik66.com/empresas",
       "https://www.bolik66.com/nuestra-historia",
       "https://www.bolik66.com/preguntas-frecuentes",
+      "https://www.bolik66.com/contacto",
       "https://www.bolik66.com/donde-comprar/guatemala",
       "https://www.bolik66.com/productos/boligrafos",
       "https://www.bolik66.com/productos/marcadores",
@@ -73,6 +74,7 @@ describe("sitemap.xml (BD-092, docs/10 §5)", () => {
       "/empresas",
       "/nuestra-historia",
       "/preguntas-frecuentes",
+      "/contacto",
     ]);
   });
 

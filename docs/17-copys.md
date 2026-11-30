@@ -241,12 +241,14 @@ Intros de categoría (2–3 frases, para SEO; el resto de cada intro lo completa
 - `h1`: **Preguntas frecuentes** · Entrada: la descripción de §6
 - Temas (los grupos de §7, BD-110): Productos · Dónde comprar · Mayoreo · Empresas · Escuelas · General (al final, decisión del usuario) · Índice de temas: Temas (solo para el lector de pantalla)
 - Buscador (BD-110, aprobado el 30 nov 2026): Busca en las preguntas · Sin resultados: **No encontramos «{texto}»** Prueba con otra palabra o revisa los grupos. · Conteo (solo para el lector de pantalla, con una búsqueda escrita): 1 pregunta · {n} preguntas
-- Cierre (BD-110, decisión del usuario): **¿No encontraste tu respuesta?** · Botones: Armar mi cotización · Escribir por WhatsApp (los del CTA final de la home)
+- Cierre (BD-110, decisión del usuario): **¿No encontraste tu respuesta?** · Botones: Armar mi cotización · Escribir por WhatsApp (los del CTA final de la home) · Escríbenos un mensaje → `/contacto` (BD-111, decisión del usuario)
 - Meta: título «Preguntas frecuentes» (docs/10 §1)
 
 ### `/contacto`
 - `h1`: **Hablemos**
 - Accesos: ¿Quieres cotizar? → Armar cotización · ¿Eres un colegio? → Bolik en tu escuela
+- Entrada: la descripción de §6 · Títulos de sección (BD-111, decisión del usuario): **Escríbenos** (formulario) · **Visítanos** (dirección, teléfono, horario y mapa) · Botones: Cómo llegar (Google Maps, el de las tarjetas de tienda) · Escribir por WhatsApp
+- Meta: título «Contacto» (el nombre del pie)
 - Asuntos: Información de productos · Cotización · Escuelas · Distribución · Otro
 - Formulario (BD-076, aprobado el 24 nov 2026): Asunto («Elige un asunto») · Tu nombre · Teléfono · Correo (al menos uno) · Mensaje · Botón: **Enviar mensaje** (cargando: Enviando tu mensaje…)
 

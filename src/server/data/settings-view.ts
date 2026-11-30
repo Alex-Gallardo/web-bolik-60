@@ -46,5 +46,6 @@ export function toSiteSettings(raw: Record<string, string | undefined>): SiteSet
       ? salesExecutivesSchema.parse(JSON.parse(s.sales_executives))
       : [],
     processSteps: s.process_steps ? processStepsSchema.parse(JSON.parse(s.process_steps)) : [],
+    contactMapImage: s.contact_map_image ?? null,
   };
 }

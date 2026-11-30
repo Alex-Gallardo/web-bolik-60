@@ -364,6 +364,10 @@ export const fixturesSource: DataSource = {
     return toSiteSettings(settingsForProfile(seedData().settings, "dev"));
   },
 
+  async getMediaImage(key) {
+    return mediaImage(key);
+  },
+
   // Sin fechas: los JSON no dicen cuándo cambió cada cosa y el sitemap no inventa "ahora".
   async listSitemapEntries() {
     const data = seedData();

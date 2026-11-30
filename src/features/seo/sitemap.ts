@@ -34,6 +34,8 @@ export const STATIC_PAGES: readonly StaticPage[] = [
   // Preguntas frecuentes (BD-110): todas las FAQs publicadas (contenido), incluidas las de las
   // fichas, que salen o entran con su producto (catálogo).
   { path: "/preguntas-frecuentes", changesWith: ["content", "catalog"] },
+  // Contacto (BD-111): sus datos y el mapa salen de los ajustes (contenido).
+  { path: "/contacto", changesWith: ["content"] },
 ];
 
 /** /kits-escolares: va al sitemap solo con kits (kitsIndexable). */

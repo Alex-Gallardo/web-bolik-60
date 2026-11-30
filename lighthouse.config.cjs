@@ -69,6 +69,8 @@ module.exports = {
         `${base}/nuestra-historia`,
         // Preguntas frecuentes (BD-110): todas las FAQs en acordeón, con el buscador (isla pequeña).
         `${base}/preguntas-frecuentes`,
+        // Contacto (BD-111): el formulario (tope propio de 170 KB) y «Cómo llegar», sin librerías de mapa.
+        `${base}/contacto`,
         // Mi cotización (BD-072): el formulario más pesado del sitio (noindex).
         `${base}/cotizacion`,
         // Buscador (BD-066): la página de una búsqueda, con resultados (proxy.ts → /buscar/[q]).
@@ -109,7 +111,7 @@ module.exports = {
           // (Next, React y el layout) ocupa ~150 KB en cualquier página y /productos mide 158.3 KB
           // (BD-047; antes 170). Sin las fichas (abajo).
           matchingUrlPattern:
-            "^https?://[^/]+/(?!productos/[^/]+/[^/]+$)(?!cotizacion(?:$|/))(?!buscar(?:$|\\?))(?!donde-comprar/[^/]+$)(?!escuelas$).+",
+            "^https?://[^/]+/(?!productos/[^/]+/[^/]+$)(?!cotizacion(?:$|/))(?!contacto$)(?!buscar(?:$|\\?))(?!donde-comprar/[^/]+$)(?!escuelas$).+",
           assertions: {
             ...common,
             "categories:performance": ["error", { minScore: 0.9 }],
@@ -165,6 +167,20 @@ module.exports = {
             "largest-contentful-paint": ["error", { maxNumericValue: 3500 }],
             "total-blocking-time": ["error", { maxNumericValue: 150 }],
             "resource-summary:script:size": ["error", { maxNumericValue: 178 * KB }],
+          },
+        },
+        {
+          // Contacto (BD-111, decisión del usuario del 30 nov 2026): como el resto, pero JS ≤ 170 KB.
+          // La página existe para su formulario (BD-076) y va justo debajo del hero: diferido o no,
+          // se descarga al cargar (React Hook Form y el cliente de Server Actions, ~12 KB). 167.0 KB
+          // medidos con el formulario diferido; ahora va directo, sin hueco ni CLS.
+          matchingUrlPattern: "^https?://[^/]+/contacto$",
+          assertions: {
+            ...common,
+            "categories:performance": ["error", { minScore: 0.9 }],
+            "largest-contentful-paint": ["error", { maxNumericValue: 3200 }],
+            "total-blocking-time": ["error", { maxNumericValue: 150 }],
+            "resource-summary:script:size": ["error", { maxNumericValue: 170 * KB }],
           },
         },
         {

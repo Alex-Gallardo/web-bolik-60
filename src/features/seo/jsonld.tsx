@@ -178,29 +178,37 @@ export function collectionPageJsonLd({
   };
 }
 
-/**
- * AboutPage de /nuestra-historia (BD-109, nota de BD-091): `about` apunta al @id de la organización
- * (el Organization con foundingDate 1966-06 ya va en el layout). Nombre y descripción, los de la
- * página.
- */
-export function aboutPageJsonLd({
-  name,
-  description,
-  path,
-}: {
-  name: string;
-  description: string;
-  path: string;
-}): JsonLdObject {
+type OrganizationPageInput = { name: string; description: string; path: string };
+
+/** Una página sobre la organización: `about` apunta a su @id (el Organization va en el layout). */
+function organizationPage(
+  type: "AboutPage" | "ContactPage",
+  { name, description, path }: OrganizationPageInput,
+): JsonLdObject {
   return {
     "@context": "https://schema.org",
-    "@type": "AboutPage",
+    "@type": type,
     name,
     description,
     url: absolute(path),
     about: { "@id": ORGANIZATION_ID },
   };
 }
+
+/**
+ * AboutPage de /nuestra-historia (BD-109, nota de BD-091): `about` apunta al @id de la organización
+ * (el Organization con foundingDate 1966-06 ya va en el layout). Nombre y descripción, los de la
+ * página.
+ */
+export const aboutPageJsonLd = (input: OrganizationPageInput) =>
+  organizationPage("AboutPage", input);
+
+/**
+ * ContactPage de /contacto (BD-111): como el AboutPage, hacia la organización, que ya lleva el NAP
+ * (dirección y teléfono) idéntico al de la página y el pie (docs/10 §11).
+ */
+export const contactPageJsonLd = (input: OrganizationPageInput) =>
+  organizationPage("ContactPage", input);
 
 export type StoreInput = {
   name: string;

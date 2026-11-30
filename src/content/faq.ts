@@ -30,5 +30,7 @@ export const faqPage = {
     title: "¿No encontraste tu respuesta?",
     quote: { label: "Armar mi cotización", href: "/cotizacion" },
     whatsapp: "Escribir por WhatsApp",
+    /** BD-111 (decisión del usuario): el formulario de /contacto. */
+    contact: { label: "Escríbenos un mensaje", href: "/contacto" },
   },
 } as const;
