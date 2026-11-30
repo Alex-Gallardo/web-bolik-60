@@ -2449,7 +2449,7 @@ Todas las FAQs agrupadas.
 
 **Criterios de aceptación**
 
-- [ ] El contenido de las respuestas está en el HTML aunque el acordeón esté cerrado.
+- [x] El contenido de las respuestas está en el HTML aunque el acordeón esté cerrado.
 
 *Nota de BD-091:* un solo `FAQPage` con todas las preguntas que se ven (`faqPageJsonLd`). Agregar la ruta a `expectedTypes` de `tests/e2e/seo.spec.ts`.
 
@@ -2458,6 +2458,16 @@ Todas las FAQs agrupadas.
 *Nota de BD-093:* lleva `<Breadcrumbs>` (`components/layout/breadcrumbs.tsx`) con `breadcrumbsText.home` (`content/breadcrumbs.ts`) y el título de la página. La E2E de `seo.spec.ts` exige migas en cada página del sitemap y que quede a 3 clics o menos de la home.
 
 *Nota de BD-107:* las respuestas pueden traer marcadores (`{pedidoMinimo}`). `listFaqs` (`server/data/content.ts`) ya los llena y quita la pregunta si falta el valor; si esta página lee las FAQs por otro camino, pasarlas por `fillFaqPlaceholders(faqs, faqValues(settings))` (`features/content`). Nunca publicar el marcador tal cual.
+
+**Implementado (BD-110)**
+
+- **Decisiones del usuario (30 nov 2026):** el tema es una **columna nueva** (`Faq.topic`, migración `faq_tema`); las preguntas de General van **al final**; buscador **sí**, con los textos aprobados; cierre con **cotización y WhatsApp**.
+- **Tema:** `FAQ_TOPICS` (`lib/constants.ts`): productos · donde-comprar · mayoreo · empresas · escuelas · general, que es también el orden de los grupos y el ancla de cada uno. El seed lo exige (`faqSchema.topic`) y lo toma de la columna «Grupo» de doc 17 §7. La migración deja «general» en las filas que ya existían y el perfil `prod` (que no actualiza filas) rellena solo las que siguen en «general»: un tema cambiado a mano no se pisa. En la base, un tema desconocido se muestra en General.
+- **Datos:** `listPublishedFaqs` devuelve el tema (las dos fuentes y el contrato). `listFaqGroups()` (`server/data/content.ts`, tags `faqs`, `settings`, `products` y `categories`) llena los marcadores y agrupa con `groupFaqsByTopic` (`features/content/faq-groups.ts`): un tema sin preguntas no forma grupo (en producción, sin `min_custom_order`, Empresas no sale).
+- **Página** (`app/(site)/preguntas-frecuentes/page.tsx`, estática; textos en `content/faq.ts` y el aviso en `feedback.faq`): migas, `h1`, índice de temas, un `h2` por grupo con el acordeón nativo y `#faq-{clave}` en cada pregunta, y el cierre «¿No encontraste tu respuesta?».
+- **Buscador y anclas** (`components/faq/faq-search.tsx`, `.js-only`): filtra sin tildes en pregunta y respuesta (`features/content/faq-search.ts`, sin el motor de `/buscar`), oculta preguntas, grupos y su enlace del índice con `hidden`, como `/donde-comprar`. La región `role="status"` espera 300 ms a que se deje de escribir y dice cuántas preguntas quedan (solo para el lector de pantalla; texto aprobado por el usuario) o, sin coincidencias, muestra el aviso. Abre la pregunta del hash al llegar y al cambiarlo; si la búsqueda la ocultaba, la borra y la lleva a la vista. Las claves con guion bajo también sirven de ancla.
+- **SEO:** un solo `FAQPage` con todas las preguntas que se ven y `BreadcrumbList`; en `STATIC_PAGES` (`changesWith: ["content", "catalog"]`), `seo.spec.ts` y Lighthouse.
+- **Pruebas:** E2E `preguntas-frecuentes.spec.ts` (el criterio con el HTML del servidor, anclas, buscador, 360 px, sin JS y axe); unitarias de la página, el buscador, la agrupación, la búsqueda, el esquema del seed y el contrato; integración del relleno del tema en `prod`.
 
 #### BD-111 · Contacto
 
@@ -2468,6 +2478,8 @@ Datos de contacto y formulario.
 **Pasos**
 
 1. Mapa estático (imagen), horarios, teléfono, WhatsApp, formulario.
+
+*Nota de BD-110:* el cierre de `/preguntas-frecuentes` («¿No encontraste tu respuesta?», `content/faq.ts`) lleva hoy Armar mi cotización y WhatsApp; con esta página, sumarle el enlace a `/contacto`.
 
 *Nota de BD-076:* el formulario es `<ContactForm whatsappUrl />` (`components/forms/contact-form.tsx`); el aviso sin JavaScript va en la página.
 
@@ -2650,6 +2662,8 @@ Hero, cifras, historia, actividades, fondos por sección y ajustes.
 *Nota de BD-031:* `HistoryMilestone.key` y `SchoolActivity.key` son obligatorias y únicas: el formulario las genera con `slugify` del título.
 
 *Nota de BD-054 y BD-056:* las claves de la home son `home.hero` (hero principal; solo fondos oscuros, `brand` o `navy`: el chip y el subrayado son amarillos y sobre un fondo claro o `sun` no se ven), `home.stats`, `home.solutions`, `home.catalog`, `home.spotlight`, `home.schools`, `home.wholesale`, `home.where`, `home.kits`, `home.history`, `home.faq` y `home.final-cta` (la sección de video por capítulos no tiene fondo editable: su fondo es el póster o navy). Guardar la apariencia llama a `updateTag(TAGS.appearance)`; así se cumple el criterio pendiente de BD-054 («cambiar el fondo en el admin se refleja en la home tras guardar»). El tono se deduce del fondo: el formulario no necesita pedirlo.
+
+*Nota de BD-110:* el tema de cada FAQ (`Faq.topic`, uno de `FAQ_TOPICS`) se elige aquí al crear o editar la pregunta; guardar llama a `updateTag(TAGS.faqs)`. Desde entonces el admin manda: quitar el relleno de `prisma/seed/seed.ts` (el `updateMany` del tema en `create-only`), que solo cubre las filas anteriores a la migración `faq_tema`.
 
 *Nota de BD-109:* los pasos de «Hecho en Guatemala» de `/nuestra-historia` se editan aquí (`process_steps`, validar con `processStepsSchema` al guardar), y la verificación de los hitos (`HistoryMilestone.isVerified`): solo los verificados se publican.
 

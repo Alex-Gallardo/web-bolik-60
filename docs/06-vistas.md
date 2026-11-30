@@ -264,6 +264,8 @@ Kits por nivel (Preprimaria, Primaria, Básicos y diversificado) con contenido, 
 ### 3.14 `/preguntas-frecuentes`
 Todas las FAQs agrupadas por tema (Productos, Dónde comprar, Mayoreo, Escuelas, Empresas) con buscador interno y anclas por pregunta. **JSON-LD:** `FAQPage`.
 
+**Implementado (BD-110):** `app/(site)/preguntas-frecuentes/page.tsx`, estática, textos en `content/faq.ts`. Hero con migas, `h1` y la descripción de doc 17 §6; índice de temas con anclas (`#productos`…) y un grupo por tema (`Faq.topic`, la columna «Grupo» de doc 17 §7) en el orden Productos · Dónde comprar · Mayoreo · Empresas · Escuelas · **General** (decisión del usuario: General al final). Cada grupo es un `h2` con el acordeón nativo: las respuestas están en el HTML aunque estén cerradas. Cada pregunta tiene su ancla `#faq-{clave}`, que la abre al llegar o al cambiar el hash. Buscador (`components/faq/faq-search.tsx`, solo con JS): filtra pregunta y respuesta sin tildes, oculta los grupos vacíos y, sin coincidencias, avisa inline. Solo las FAQs publicadas que se ven (sin las de un producto o categoría oculta) y con los marcadores llenos (`listFaqGroups`). Cierre «¿No encontraste tu respuesta?» con Armar mi cotización y WhatsApp (si hay número). JSON-LD: `BreadcrumbList` y un solo `FAQPage` con todas las preguntas que se ven.
+
 ### 3.15 `/contacto`
 Datos NAP, horario, mapa estático de la planta (imagen, no iframe), formulario de contacto (asunto, nombre, correo o teléfono, mensaje), accesos rápidos: "¿Quieres cotizar?" → cotización, "¿Eres un colegio?" → escuelas. **Formulario implementado (BD-076):** `components/forms/contact-form.tsx` con `submitContact` (sin folio ni acuse; el correo va a `MAIL_SALES_TO`). Lo monta BD-111.
 

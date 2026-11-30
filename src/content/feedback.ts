@@ -128,6 +128,15 @@ export const feedback = {
     filtersEmpty: { title: "No hay productos con esos filtros", action: "Quitar filtros" },
     pdfReady: { tone: "success" as ToastTone, title: "Descargando la ficha técnica" },
   },
+  /** Buscador de /preguntas-frecuentes (BD-110): sin preguntas que coincidan, estado inline. */
+  faq: {
+    /** Solo para el lector de pantalla, con una búsqueda escrita (decisión del usuario). */
+    count: (n: number) => (n === 1 ? "1 pregunta" : `${n.toLocaleString("es-GT")} preguntas`),
+    noResults: (q: string) => ({
+      title: `No encontramos «${q}»`,
+      body: "Prueba con otra palabra o revisa los grupos.",
+    }),
+  },
   /** Buscador (BD-066): si no se pudo descargar el motor o el índice. */
   search: {
     loadFailed: "No pudimos cargar el buscador. Toca «Buscar» para ver los resultados.",

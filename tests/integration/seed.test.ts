@@ -217,6 +217,33 @@ describe("seed de la base (BD-031)", () => {
   );
 
   it(
+    "el perfil prod rellena el tema que la migración dejó en «general», sin pisar otro (BD-110)",
+    async () => {
+      // Como tras la migración faq_tema: la fila existente quedó en el valor por defecto.
+      await db.faq.update({ where: { key: "donde-compro" }, data: { topic: "general" } });
+      // Un tema que alguien ya cambió a mano no se pisa.
+      await db.faq.update({
+        where: { key: "lapiceros-personalizados" },
+        data: { topic: "mayoreo" },
+      });
+      try {
+        await seedDatabase(db, data, { profile: "prod" });
+        const topic = async (key: string) =>
+          (await db.faq.findUniqueOrThrow({ where: { key } })).topic;
+        expect(await topic("donde-compro")).toBe("donde-comprar");
+        expect(await topic("lapiceros-personalizados")).toBe("mayoreo");
+        expect(await topic("desde-cuando-existe")).toBe("general");
+      } finally {
+        await seedDatabase(db, data, { profile: "dev" });
+      }
+      expect(
+        (await db.faq.findUniqueOrThrow({ where: { key: "lapiceros-personalizados" } })).topic,
+      ).toBe("empresas");
+    },
+    SEED_TIMEOUT,
+  );
+
+  it(
     "el perfil prod no le quita a otro producto un SKU que ya existe",
     async () => {
       // El Bolik Ultra "renombrado" en el admin: el slug del JSON ya no existe, pero sus SKU sí.

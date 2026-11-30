@@ -84,6 +84,20 @@ export const FAQ_SCOPES = [
   "empresas",
   "tiendas",
 ] as const;
+/**
+ * Faq.topic (BD-110): de qué trata la pregunta, en el orden de los grupos de /preguntas-frecuentes
+ * (docs/06 §3.14 y la columna «Grupo» de docs/17 §7). El scope dice dónde aparece; el tema, de qué
+ * trata: una pregunta de la home puede ser de Mayoreo. El valor es el ancla del grupo.
+ */
+export const FAQ_TOPICS = [
+  "productos",
+  "donde-comprar",
+  "mayoreo",
+  "empresas",
+  "escuelas",
+  "general",
+] as const;
+export type FaqTopic = (typeof FAQ_TOPICS)[number];
 /** MediaAsset.kind (docs/05). Un póster del hero puede subirse como imagen o como póster. */
 export const MEDIA_KINDS = ["image", "video", "poster", "pdf"] as const;
 export const MEDIA_IMAGE_KINDS: readonly (typeof MEDIA_KINDS)[number][] = ["image", "poster"];

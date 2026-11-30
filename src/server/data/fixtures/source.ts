@@ -268,7 +268,7 @@ export const fixturesSource: DataSource = {
           FAQ_SCOPES.indexOf(a.f.scope) - FAQ_SCOPES.indexOf(b.f.scope) ||
           a.sortOrder - b.sortOrder,
       )
-      .map(({ f }) => ({ key: f.key, question: f.question, answer: f.answer }));
+      .map(({ f }) => ({ key: f.key, question: f.question, answer: f.answer, topic: f.topic }));
   },
 
   async listHeroChapters() {

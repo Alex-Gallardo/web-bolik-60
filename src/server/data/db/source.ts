@@ -3,9 +3,11 @@ import type { Prisma } from "@/generated/prisma/client";
 import {
   BRANDS,
   FAQ_SCOPES,
+  FAQ_TOPICS,
   MEDIA_IMAGE_KINDS,
   PRODUCT_IMAGE_KINDS,
   type Brand,
+  type FaqTopic,
   type PackagingCode,
   type ProductImageKind,
 } from "@/lib/constants";
@@ -23,6 +25,7 @@ import type {
   ProductCardView,
   ProductImageView,
   ProductView,
+  PublishedFaqView,
   SchoolActivityView,
   SectionAppearanceView,
   SpecGroupView,
@@ -130,6 +133,10 @@ function toVariant(v: CardRow["variants"][number]): VariantView {
 /** Una marca desconocida en la base (editada a mano) se muestra como Bolik. */
 const toBrand = (value: string): Brand =>
   (BRANDS as readonly string[]).includes(value) ? (value as Brand) : "bolik";
+
+/** Un tema desconocido (editado a mano) va al grupo General de /preguntas-frecuentes (BD-110). */
+const toFaqTopic = (value: string): FaqTopic =>
+  (FAQ_TOPICS as readonly string[]).includes(value) ? (value as FaqTopic) : "general";
 
 function toCard(p: CardRow): ProductCardView {
   return {
@@ -421,7 +428,12 @@ export const dbSource: DataSource = {
           FAQ_SCOPES.indexOf(a.scope as (typeof FAQ_SCOPES)[number]) -
           FAQ_SCOPES.indexOf(b.scope as (typeof FAQ_SCOPES)[number]),
       )
-      .map((f): FaqView => ({ key: f.key, question: f.question, answer: f.answer }));
+      .map((f): PublishedFaqView => ({
+        key: f.key,
+        question: f.question,
+        answer: f.answer,
+        topic: toFaqTopic(f.topic),
+      }));
   },
 
   async listHeroChapters() {

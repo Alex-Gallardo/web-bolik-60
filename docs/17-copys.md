@@ -237,6 +237,13 @@ Intros de categoría (2–3 frases, para SEO; el resto de cada intro lo completa
 - `/donde-comprar/[dep]` `h1`: Dónde comprar Bolik en {departamento} (Guatemala: «Dónde comprar Bolik en el departamento de Guatemala», BD-082)
 - `/donde-comprar/[dep]` (BD-082, aprobado el 27 nov 2026): Departamentos cercanos · Ver todas las tiendas · ¿No hay tienda cerca? Sé distribuidor Bolik → `/mayoreo#distribuidor` · Conteo: {n} tiendas en {departamento}
 
+### `/preguntas-frecuentes`
+- `h1`: **Preguntas frecuentes** · Entrada: la descripción de §6
+- Temas (los grupos de §7, BD-110): Productos · Dónde comprar · Mayoreo · Empresas · Escuelas · General (al final, decisión del usuario) · Índice de temas: Temas (solo para el lector de pantalla)
+- Buscador (BD-110, aprobado el 30 nov 2026): Busca en las preguntas · Sin resultados: **No encontramos «{texto}»** Prueba con otra palabra o revisa los grupos. · Conteo (solo para el lector de pantalla, con una búsqueda escrita): 1 pregunta · {n} preguntas
+- Cierre (BD-110, decisión del usuario): **¿No encontraste tu respuesta?** · Botones: Armar mi cotización · Escribir por WhatsApp (los del CTA final de la home)
+- Meta: título «Preguntas frecuentes» (docs/10 §1)
+
 ### `/contacto`
 - `h1`: **Hablemos**
 - Accesos: ¿Quieres cotizar? → Armar cotización · ¿Eres un colegio? → Bolik en tu escuela
@@ -326,7 +333,7 @@ Texto alternativo de la imagen OG por defecto: "Bolik, útiles escolares y de of
 
 ## 7. Preguntas frecuentes (seed)
 
-Primera oración = respuesta directa (doc 11 §5). Las marcadas **(validar)** no se publican hasta confirmarse.
+Primera oración = respuesta directa (doc 11 §5). Las marcadas **(validar)** no se publican hasta confirmarse. El «Grupo» es el tema de cada pregunta (`Faq.topic`, BD-110): su grupo en `/preguntas-frecuentes`.
 
 | Grupo | Pregunta | Respuesta |
 |---|---|---|

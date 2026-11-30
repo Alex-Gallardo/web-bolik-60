@@ -133,6 +133,19 @@ export function describeDataSourceContract(name: string, getSource: () => DataSo
       expect(companies[0]!.answer).toContain("{pedidoMinimo}");
     });
 
+    it("las FAQs publicadas traen su tema (BD-110): el de doc 17 §7, no el de su página", async () => {
+      const faqs = await source().listPublishedFaqs();
+      const topicOf = (key: string) => faqs.find((f) => f.key === key)?.topic;
+      // Las de la home se reparten por tema; la de la ficha va con Productos.
+      expect(topicOf("donde-se-fabrican")).toBe("productos");
+      expect(topicOf("donde-compro")).toBe("donde-comprar");
+      expect(topicOf("comprar-directo-de-fabrica")).toBe("mayoreo");
+      expect(topicOf("visita-escuelas")).toBe("escuelas");
+      expect(topicOf("desde-cuando-existe")).toBe("general");
+      expect(topicOf("punta-bolik-ultra")).toBe("productos");
+      expect(topicOf("lapiceros-personalizados")).toBe("empresas");
+    });
+
     it("el hero tiene 4 capítulos con su llamado a la acción", async () => {
       const chapters = await source().listHeroChapters();
       expect(chapters.map((c) => c.key)).toEqual(["planta", "aula", "oficina", "libreria"]);

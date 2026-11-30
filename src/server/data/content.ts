@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { fillFaqPlaceholders } from "@/features/content/faq-placeholders";
+import { groupFaqsByTopic } from "@/features/content/faq-groups";
 import { faqValues } from "@/features/content/faq-values";
 import { TAGS } from "@/lib/cache-tags";
 import { dataSource } from "./source";
@@ -48,6 +49,23 @@ export async function listFaqs(filter: FaqFilter) {
   const source = await dataSource();
   const [faqs, settings] = await Promise.all([source.listFaqs(filter), source.getSiteSettings()]);
   return fillFaqPlaceholders(faqs, faqValues(settings));
+}
+
+/**
+ * Todas las FAQs publicadas, agrupadas por tema, para /preguntas-frecuentes (BD-110). Sin las de un
+ * producto o categoría que no se ve (por eso cambian con el catálogo) y con los marcadores llenos:
+ * una pregunta sin su valor no sale y un tema vacío no forma grupo.
+ */
+export async function listFaqGroups() {
+  "use cache";
+  cacheLife("max");
+  cacheTag(TAGS.faqs, TAGS.settings, TAGS.products, TAGS.categories);
+  const source = await dataSource();
+  const [faqs, settings] = await Promise.all([
+    source.listPublishedFaqs(),
+    source.getSiteSettings(),
+  ]);
+  return groupFaqsByTopic(fillFaqPlaceholders(faqs, faqValues(settings)));
 }
 
 /** Kits publicados, con sus librerías (BD-108): cambian también con las tiendas. */

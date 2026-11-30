@@ -35,6 +35,8 @@ const shortDescriptionAllowed = (path: string) =>
   path === "/donde-comprar" ||
   // La de cada departamento, de doc 17 §6 (125–140 según el nombre), BD-082.
   path.startsWith("/donde-comprar/") ||
+  // Descripción aprobada de doc 17 §6 (104 caracteres), BD-110.
+  path === "/preguntas-frecuentes" ||
   path === "/productos/boligrafos/bolik-ultra" ||
   SAMPLE_PRODUCTS.has(path.split("/")[3] ?? "");
 
@@ -91,7 +93,16 @@ async function indexablePaths(request: APIRequestContext): Promise<string[]> {
   // Las páginas de departamento (BD-082) llevan noindex mientras no tengan su texto local (docs/10
   // §9): las revisa donde-comprar-departamento.spec.ts.
   // /nuestra-historia (BD-109): su AboutPage hacia la organización (nota de BD-091).
-  return ["/", "/productos", "/donde-comprar", "/nuestra-historia", ...categories, ...products];
+  // /preguntas-frecuentes (BD-110): un solo FAQPage con todas las preguntas que se ven.
+  return [
+    "/",
+    "/productos",
+    "/donde-comprar",
+    "/nuestra-historia",
+    "/preguntas-frecuentes",
+    ...categories,
+    ...products,
+  ];
 }
 
 /** Ancho y alto de un PNG (cabecera IHDR). */
@@ -458,6 +469,7 @@ function jsonLdBlocks(html: string, path: string): JsonLdBlock[] {
 function expectedTypes(path: string): string[] {
   if (path === "/") return ["WebSite", "FAQPage"];
   if (path === "/nuestra-historia") return ["AboutPage", "BreadcrumbList"];
+  if (path === "/preguntas-frecuentes") return ["FAQPage", "BreadcrumbList"];
   if (path === "/productos") return ["CollectionPage", "BreadcrumbList"];
   if (path === "/donde-comprar" || path.startsWith("/donde-comprar/"))
     return ["ItemList", "BreadcrumbList"];
