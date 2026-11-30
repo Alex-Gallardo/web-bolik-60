@@ -109,3 +109,31 @@ describe("ajustes de /mayoreo (BD-106)", () => {
     expect(problems(data)).not.toContain("unidades de 1 a 9999");
   });
 });
+
+describe("preguntas frecuentes (BD-110)", () => {
+  type Faq = { key: string; topic?: string };
+
+  it("cada pregunta lleva un tema de FAQ_TOPICS (su grupo en /preguntas-frecuentes)", () => {
+    const missing = copy();
+    delete (missing.faqs as Faq[])[0]!.topic;
+    expect(problems(missing)).not.toEqual([]);
+    const unknown = copy();
+    (unknown.faqs as Faq[])[0]!.topic = "envios";
+    expect(problems(unknown)).not.toEqual([]);
+  });
+
+  it("los temas del seed son los de la columna «Grupo» de docs/17 §7", () => {
+    const topics = Object.fromEntries((rawSeedData.faqs as Faq[]).map((f) => [f.key, f.topic]));
+    expect(topics).toMatchObject({
+      "donde-se-fabrican": "productos",
+      "donde-compro": "donde-comprar",
+      "comprar-directo-de-fabrica": "mayoreo",
+      "visita-escuelas": "escuelas",
+      "vende-en-linea": "general",
+      "desde-cuando-existe": "general",
+      "punta-bolik-ultra": "productos",
+      "lapiceros-personalizados": "empresas",
+      "escuelas-costo": "escuelas",
+    });
+  });
+});

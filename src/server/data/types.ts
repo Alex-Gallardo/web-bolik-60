@@ -2,6 +2,7 @@ import type {
   BackgroundPreset,
   Brand,
   FAQ_SCOPES,
+  FaqTopic,
   LINE_GROUPS,
   PackagingCode,
   ProductImageKind,
@@ -157,6 +158,12 @@ export type StoreView = {
 export type StoreFilter = { departmentSlug?: string; onlineOnly?: boolean };
 
 export type FaqView = { key: string; question: string; answer: string };
+
+/** Una FAQ publicada con su tema (BD-110): /preguntas-frecuentes las agrupa por él. */
+export type PublishedFaqView = FaqView & { topic: FaqTopic };
+
+/** Un grupo de /preguntas-frecuentes (BD-110): el tema (también su ancla) y sus preguntas. */
+export type FaqGroupView = { topic: FaqTopic; faqs: FaqView[] };
 
 export type FaqFilter = {
   scope: (typeof FAQ_SCOPES)[number];
@@ -321,7 +328,7 @@ export type DataSource = {
    * Todas las FAQs publicadas, en el orden de FAQ_SCOPES y luego de sortOrder, sin las de un
    * producto o categoría que no se ve (para /llms.txt: nunca habla de lo que el sitio oculta).
    */
-  listPublishedFaqs(): Promise<FaqView[]>;
+  listPublishedFaqs(): Promise<PublishedFaqView[]>;
   listHeroChapters(): Promise<HeroChapterView[]>;
   listSiteStats(): Promise<SiteStatView[]>;
   listMilestones(): Promise<MilestoneView[]>;

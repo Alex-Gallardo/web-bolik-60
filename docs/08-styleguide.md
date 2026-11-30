@@ -155,6 +155,7 @@ En la página: `const look = await getSectionAppearance("home.solutions")` → `
 | Buscar sin resultados | Estado vacío con sugerencias | Inline | `catalog.noResults` |
 | Filtros sin resultados | Estado vacío + "Quitar filtros" | Inline | `catalog.filtersEmpty` |
 | Dónde comprar: buscar una tienda sin resultados (BD-080) | Estado vacío + "Quitar filtros" (quita la búsqueda y el departamento; el foco pasa al conteo) | Inline | `stores.filtersEmpty` |
+| Preguntas frecuentes: buscar (BD-110) | Oculta preguntas, grupos y su enlace del índice; con resultados, el conteo solo para el lector de pantalla; sin resultados, aviso (sin botón: el campo de búsqueda se borra con su ×). La región espera 300 ms a que se deje de escribir | Inline | `faq.count`, `faq.noResults` |
 | Dónde comprar: departamento sin tiendas (BD-080, desde el selector de la home) | Aviso sobre la lista completa | Inline | `stores.noneInDepartment` |
 | Descargar PDF | Toast "Descargando la ficha técnica" | Toast | `catalog.pdfReady` |
 | Usar mi ubicación | Toast "Buscando…" → "Encontramos N tiendas cerca", "No pasa nada, elige tu departamento" (permiso denegado o error) o "No encontramos tiendas cerca de ti" (a más de 150 km, BD-081); sin resultado, el foco pasa al selector de departamento | Toast | `stores.*` |

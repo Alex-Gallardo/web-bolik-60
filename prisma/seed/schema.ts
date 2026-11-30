@@ -3,6 +3,7 @@ import {
   BACKGROUND_PRESETS,
   BRANDS,
   FAQ_SCOPES,
+  FAQ_TOPICS,
   LINE_GROUPS,
   PACKAGING_CODES,
   PRODUCT_IMAGE_KINDS,
@@ -186,6 +187,8 @@ export const faqSchema = z
   .object({
     key,
     scope: z.enum(FAQ_SCOPES),
+    // Grupo en /preguntas-frecuentes (BD-110): la columna «Grupo» de docs/17 §7.
+    topic: z.enum(FAQ_TOPICS),
     categorySlug: slug.optional(),
     productSlug: slug.optional(),
     question: text(200),

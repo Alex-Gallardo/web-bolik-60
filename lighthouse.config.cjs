@@ -67,6 +67,8 @@ module.exports = {
         `${base}/kits-escolares`,
         // Nuestra historia (BD-109): la línea de tiempo se revela por hito sin CLS.
         `${base}/nuestra-historia`,
+        // Preguntas frecuentes (BD-110): todas las FAQs en acordeón, con el buscador (isla pequeña).
+        `${base}/preguntas-frecuentes`,
         // Mi cotización (BD-072): el formulario más pesado del sitio (noindex).
         `${base}/cotizacion`,
         // Buscador (BD-066): la página de una búsqueda, con resultados (proxy.ts → /buscar/[q]).

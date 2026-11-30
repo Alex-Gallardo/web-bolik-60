@@ -178,6 +178,7 @@ export async function seedDatabase(
   for (const [sortOrder, f] of data.faqs.entries()) {
     const row = {
       scope: f.scope,
+      topic: f.topic,
       categoryId: f.categorySlug ? categoryIds.get(f.categorySlug)! : null,
       productId: f.productSlug ? (productIds.get(f.productSlug) ?? null) : null,
       question: f.question,
@@ -190,6 +191,15 @@ export async function seedDatabase(
       create: { key: f.key, ...row },
       update: updateFor(mode, row),
     });
+    // La migración faq_tema (BD-110) deja «general» en las filas que ya existían; en create-only
+    // el upsert no las toca, así que su tema se rellena aquí, solo si sigue en el valor por
+    // defecto. Hasta BD-121 el tema solo lo pone el seed.
+    if (mode !== "sync" && f.topic !== "general") {
+      await db.faq.updateMany({
+        where: { key: f.key, topic: "general" },
+        data: { topic: f.topic },
+      });
+    }
   }
 
   // Imágenes ya procesadas (media.json, BD-050): la fila de MediaAsset que resuelve el póster del

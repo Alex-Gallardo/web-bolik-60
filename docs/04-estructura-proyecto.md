@@ -95,6 +95,7 @@ bolik-digital/
 │  │  ├─ schools/               # activity-cards (A-40) y kids-decor (garabato y figuras, A-41), compartidos por la home y /escuelas; school-visit-form (BD-076) y school-form-loader (diferido, BD-105, sobre deferred-form)
 │  │  ├─ forms/                 # use-request-form, honeypot-field, distributor-form, contact-form (BD-076) · form-noscript (aviso sin JS, BD-105) · deferred-form (formulario que se descarga al acercarse) y distributor-form-loader (BD-106)
 │  │  ├─ history/               # timeline: línea de tiempo con revelado por hito (A-50), de la home y /nuestra-historia (BD-109)
+│  │  ├─ faq/                   # faq-search: buscador y anclas de /preguntas-frecuentes (BD-110, isla pequeña sobre la lista del servidor)
 │  │  ├─ kits/                  # kit-quote-button: «Cotizar para mi colegio» de /kits-escolares (BD-108)
 │  │  ├─ wholesale/             # quick-add-button y quick-add-item: «Agregar a mi cotización» de las tarjetas de /mayoreo (BD-106) y /empresas (BD-107)
 │  │  ├─ whatsapp/              # whatsapp-fab, whatsapp-sheet

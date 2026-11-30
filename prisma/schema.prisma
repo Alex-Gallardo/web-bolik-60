@@ -260,6 +260,8 @@ model Faq {
   id         Int       @id @default(autoincrement())
   key        String    @unique @db.VarChar(80) // clave natural del seed: donde-compro
   scope      String    @db.VarChar(20) // global | home | category | product | mayoreo | escuelas | empresas | tiendas
+  // Tema en /preguntas-frecuentes (BD-110, FAQ_TOPICS): el scope dice dónde aparece; el tema, de qué trata.
+  topic      String    @default("general") @db.VarChar(20)
   categoryId Int?
   category   Category? @relation(fields: [categoryId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   productId  Int?

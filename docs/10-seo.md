@@ -90,7 +90,7 @@ Checklist por página pública:
 | Ficha de producto | `ProductGroup` con variantes `Product` (`sku`, `gtin12`, `color`), `BreadcrumbList`, `FAQPage` |
 | Dónde comprar y departamentos | `ItemList` de `Store` (dirección y coordenadas solo si verificadas), `BreadcrumbList` |
 | Historia | `AboutPage` + `Organization` (`foundingDate: 1966-06`) |
-| Preguntas frecuentes | `FAQPage` |
+| Preguntas frecuentes | `FAQPage` con todas las preguntas que se ven (BD-110), `BreadcrumbList` |
 
 Reglas:
 - **No inventar:** sin `offers`, `price`, `aggregateRating` ni `review`. Google puede no mostrar fragmento enriquecido de producto sin precio; está bien: el objetivo es que Google y la IA **entiendan** el producto, su código y su fabricante.
