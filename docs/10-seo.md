@@ -23,6 +23,7 @@ Cada página apunta a **una intención principal**. No se repite la misma palabr
 | `/kits-escolares` | kit escolar Guatemala 2027 | lista de útiles escolares | Kits escolares 2027 por grado |
 | `/nuestra-historia` | historia de Bolik | Fábrica de Bolígrafos K-66, hecho en Guatemala | 60 años de historia Bolik |
 | `/preguntas-frecuentes` | preguntas frecuentes Bolik | — | Preguntas frecuentes |
+| `/contacto` | contacto Bolik | teléfono, dirección de la planta | Contacto (BD-111: el nombre del pie; el `h1` es «Hablemos») |
 
 Slugs de categorías: `boligrafos`, `lapices-y-lapices-de-colores`, `crayones-de-cera`, `marcadores`, `pegamentos-y-silicon`, `borradores-y-sacapuntas`, `tijeras-reglas-y-geometria`, `articulos-publicitarios`.
 
@@ -91,6 +92,7 @@ Checklist por página pública:
 | Dónde comprar y departamentos | `ItemList` de `Store` (dirección y coordenadas solo si verificadas), `BreadcrumbList` |
 | Historia | `AboutPage` + `Organization` (`foundingDate: 1966-06`) |
 | Preguntas frecuentes | `FAQPage` con todas las preguntas que se ven (BD-110), `BreadcrumbList` |
+| Contacto | `ContactPage` hacia la organización, que lleva el NAP (BD-111), `BreadcrumbList` |
 
 Reglas:
 - **No inventar:** sin `offers`, `price`, `aggregateRating` ni `review`. Google puede no mostrar fragmento enriquecido de producto sin precio; está bien: el objetivo es que Google y la IA **entiendan** el producto, su código y su fabricante.

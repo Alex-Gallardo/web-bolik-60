@@ -68,6 +68,19 @@ export async function listFaqGroups() {
   return groupFaqsByTopic(fillFaqPlaceholders(faqs, faqValues(settings)));
 }
 
+/**
+ * El mapa estático de la planta en /contacto (BD-111): la imagen del ajuste contact_map_image.
+ * Sin el ajuste, o si la imagen ya no está en la biblioteca, null (la página no muestra mapa).
+ */
+export async function getContactMapImage() {
+  "use cache";
+  cacheLife("max");
+  cacheTag(TAGS.settings, TAGS.content);
+  const source = await dataSource();
+  const { contactMapImage } = await source.getSiteSettings();
+  return contactMapImage ? source.getMediaImage(contactMapImage) : null;
+}
+
 /** Kits publicados, con sus librerías (BD-108): cambian también con las tiendas. */
 export async function listKits() {
   "use cache";

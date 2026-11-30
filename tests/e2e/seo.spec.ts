@@ -37,6 +37,8 @@ const shortDescriptionAllowed = (path: string) =>
   path.startsWith("/donde-comprar/") ||
   // Descripción aprobada de doc 17 §6 (104 caracteres), BD-110.
   path === "/preguntas-frecuentes" ||
+  // Descripción aprobada de doc 17 §6 (132 caracteres), BD-111.
+  path === "/contacto" ||
   path === "/productos/boligrafos/bolik-ultra" ||
   SAMPLE_PRODUCTS.has(path.split("/")[3] ?? "");
 
@@ -100,6 +102,8 @@ async function indexablePaths(request: APIRequestContext): Promise<string[]> {
     "/donde-comprar",
     "/nuestra-historia",
     "/preguntas-frecuentes",
+    // /contacto (BD-111): su ContactPage hacia la organización.
+    "/contacto",
     ...categories,
     ...products,
   ];
@@ -470,6 +474,7 @@ function expectedTypes(path: string): string[] {
   if (path === "/") return ["WebSite", "FAQPage"];
   if (path === "/nuestra-historia") return ["AboutPage", "BreadcrumbList"];
   if (path === "/preguntas-frecuentes") return ["FAQPage", "BreadcrumbList"];
+  if (path === "/contacto") return ["ContactPage", "BreadcrumbList"];
   if (path === "/productos") return ["CollectionPage", "BreadcrumbList"];
   if (path === "/donde-comprar" || path.startsWith("/donde-comprar/"))
     return ["ItemList", "BreadcrumbList"];

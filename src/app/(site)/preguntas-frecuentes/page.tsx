@@ -108,14 +108,14 @@ export default async function FaqPage() {
       ) : null}
 
       <Section background="soft" spacing="sm" aria-labelledby="preguntas-cierre">
-        <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 text-center">
           <h2
             id="preguntas-cierre"
             className="font-display text-[length:var(--fs-h2)] font-extrabold"
           >
             {t.closing.title}
           </h2>
-          <div className="mt-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <div className="mt-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
             <Link
               href={t.closing.quote.href as Route}
               prefetch={false}
@@ -136,6 +136,14 @@ export default async function FaqPage() {
                 <span className="sr-only">{` ${ui.cards.newTab}`}</span>
               </a>
             ) : null}
+            {/* BD-111: el formulario de /contacto. */}
+            <Link
+              href={t.closing.contact.href as Route}
+              prefetch={false}
+              className={buttonVariants({ variant: "outline", block: true })}
+            >
+              {t.closing.contact.label}
+            </Link>
           </div>
         </div>
       </Section>

@@ -577,6 +577,21 @@ export const dbSource: DataSource = {
     return toSiteSettings(Object.fromEntries(rows.map((r) => [r.key, r.value])));
   },
 
+  async getMediaImage(key) {
+    const m = await db.mediaAsset.findFirst({
+      where: { key, kind: { in: [...MEDIA_IMAGE_KINDS] } },
+    });
+    return m?.width && m.height
+      ? {
+          src: `/media/${m.key}`,
+          alt: m.defaultAlt ?? "",
+          width: m.width,
+          height: m.height,
+          blurDataUrl: m.blurDataUrl,
+        }
+      : null;
+  },
+
   async listSitemapEntries() {
     const [categories, products, departments, settings, appearance, faqs, kitsEnabled, kits] =
       await Promise.all([

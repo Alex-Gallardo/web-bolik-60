@@ -253,6 +253,8 @@ export type SiteSettings = {
   salesExecutives: SalesExecutiveView[];
   /** «Hecho en Guatemala» de /nuestra-historia (BD-109); vacío sin el ajuste. */
   processSteps: ProcessStepView[];
+  /** Clave (MediaAsset) del mapa estático de /contacto (BD-111); null = sin mapa. */
+  contactMapImage: string | null;
 };
 
 export type ProcessStepView = { title: string; text: string };
@@ -336,5 +338,7 @@ export type DataSource = {
   getSectionAppearance(sectionKey: string): Promise<SectionAppearanceView | null>;
   listKits(): Promise<KitView[]>;
   getSiteSettings(): Promise<SiteSettings>;
+  /** Una imagen de la biblioteca por su clave (BD-111); null si no existe o no es imagen. */
+  getMediaImage(key: string): Promise<ImageView | null>;
   listSitemapEntries(): Promise<SitemapEntriesView>;
 };

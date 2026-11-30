@@ -137,3 +137,33 @@ describe("preguntas frecuentes (BD-110)", () => {
     });
   });
 });
+
+describe("mapa de /contacto (BD-111)", () => {
+  type Settings = Record<string, string>;
+
+  it("contact_map_image es la clave de una imagen real de media.json", () => {
+    const missing = copy();
+    (missing.settings as Settings).contact_map_image = "contacto/mapa-planta-0a1b2c3d";
+    expect(problems(missing)).toContain(
+      "imagen contacto/mapa-planta-0a1b2c3d no está en media.json",
+    );
+    const malformed = copy();
+    (malformed.settings as Settings).contact_map_image = "mapa.png";
+    expect(problems(malformed)).not.toEqual([]);
+    // Una de ejemplo no: producción no la tiene.
+    const sample = copy();
+    (sample.settings as Settings).contact_map_image = "hero/planta-c6dcd764";
+    expect(problems(sample)).toContain(
+      "imagen hero/planta-c6dcd764 es de ejemplo: no sirve de mapa",
+    );
+    const ok = copy();
+    const real = {
+      ...(ok.media as { key: string; sample?: boolean }[])[0]!,
+      key: "contacto/mapa-planta-0a1b2c3d",
+    };
+    delete real.sample;
+    (ok.media as unknown[]).push(real);
+    (ok.settings as Settings).contact_map_image = "contacto/mapa-planta-0a1b2c3d";
+    expect(problems(ok)).toEqual([]);
+  });
+});

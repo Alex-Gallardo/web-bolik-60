@@ -2,6 +2,7 @@ import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import {
   aboutPageJsonLd,
+  contactPageJsonLd,
   breadcrumbListJsonLd,
   collectionPageJsonLd,
   faqPageJsonLd,
@@ -319,6 +320,21 @@ describe("AboutPage (BD-109)", () => {
       name: "60 años escribiendo con Guatemala",
       description: "Desde 1966…",
       url: new URL("/nuestra-historia", ORGANIZATION_ID).toString(),
+      about: { "@id": ORGANIZATION_ID },
+    });
+  });
+});
+
+describe("ContactPage (BD-111)", () => {
+  it("como el AboutPage: la página y about hacia el @id de la organización (que lleva el NAP)", () => {
+    expect(
+      contactPageJsonLd({ name: "Hablemos", description: "Contacta a Bolik…", path: "/contacto" }),
+    ).toEqual({
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      name: "Hablemos",
+      description: "Contacta a Bolik…",
+      url: new URL("/contacto", ORGANIZATION_ID).toString(),
       about: { "@id": ORGANIZATION_ID },
     });
   });

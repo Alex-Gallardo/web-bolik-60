@@ -394,6 +394,11 @@ export const settingsSchema = z
     /** Los de ejemplo (BD-109): solo dev, e2e y fixtures; nunca prod (settingsForProfile). */
     sample_process_steps: processStepsJson.optional(),
     quote_email_to: z.email().optional(),
+    /**
+     * Imagen del mapa estático de la planta en /contacto (BD-111): clave de una imagen de la
+     * biblioteca (MediaAsset). Sin ella, la página no muestra mapa (no hay hueco).
+     */
+    contact_map_image: mediaKey.optional(),
     social_facebook: httpsUrl.optional(),
   })
   .strict(); // una clave mal escrita falla aquí y no queda ignorada
@@ -586,6 +591,14 @@ export const seedDataSchema = z
           fail(["products", i], `la foto ${image.mediaKey} debe empezar con products/${p.slug}-`);
       }
     });
+    // El mapa de /contacto (BD-111): una imagen real de media.json. Una de ejemplo no llega a
+    // producción (el perfil prod la quita) y el ajuste quedaría apuntando a nada.
+    const mapKey = data.settings.contact_map_image;
+    const map = mapKey ? media.get(mapKey) : undefined;
+    if (mapKey && !map)
+      fail(["settings", "contact_map_image"], `imagen ${mapKey} no está en media.json`);
+    if (map?.sample)
+      fail(["settings", "contact_map_image"], `imagen ${mapKey} es de ejemplo: no sirve de mapa`);
     data.content.heroChapters.forEach((h, i) => {
       const poster = h.posterKey ? media.get(h.posterKey) : undefined;
       if (h.posterKey && !poster)

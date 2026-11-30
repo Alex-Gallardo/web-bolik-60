@@ -146,6 +146,13 @@ export function describeDataSourceContract(name: string, getSource: () => DataSo
       expect(topicOf("lapiceros-personalizados")).toBe("empresas");
     });
 
+    it("una imagen de la biblioteca por su clave; una que no existe, null (BD-111)", async () => {
+      const image = await source().getMediaImage("hero/planta-c6dcd764");
+      expect(image).toMatchObject({ src: "/media/hero/planta-c6dcd764", width: 1280, height: 720 });
+      expect(image!.alt).toBeTruthy();
+      expect(await source().getMediaImage("contacto/no-existe-00000000")).toBeNull();
+    });
+
     it("el hero tiene 4 capítulos con su llamado a la acción", async () => {
       const chapters = await source().listHeroChapters();
       expect(chapters.map((c) => c.key)).toEqual(["planta", "aula", "oficina", "libreria"]);

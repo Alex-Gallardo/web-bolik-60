@@ -107,5 +107,7 @@ describe("/preguntas-frecuentes (BD-110)", () => {
     expect(find(without, (el) => el.props.href === faqPage.closing.quote.href)).toHaveLength(1);
     state.whatsappNumber = "5555 1234";
     expect(whatsapp(await FaqPage())).toHaveLength(1);
+    // BD-111: y el formulario de /contacto.
+    expect(find(without, (el) => el.props.href === "/contacto")).toHaveLength(1);
   });
 });

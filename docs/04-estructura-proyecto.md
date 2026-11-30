@@ -93,7 +93,7 @@ bolik-digital/
 │  │  ├─ quote/                 # quote-drawer, quote-button, quote-line, quote-form
 │  │  ├─ stores/                # store-card, store-filters (BD-080); store-map (Leaflet, diferido), store-map-slot y store-map-sheet (BD-081); store-map-layout (columna del mapa y «Ver mapa»), department-stores (BD-082)
 │  │  ├─ schools/               # activity-cards (A-40) y kids-decor (garabato y figuras, A-41), compartidos por la home y /escuelas; school-visit-form (BD-076) y school-form-loader (diferido, BD-105, sobre deferred-form)
-│  │  ├─ forms/                 # use-request-form, honeypot-field, distributor-form, contact-form (BD-076) · form-noscript (aviso sin JS, BD-105) · deferred-form (formulario que se descarga al acercarse) y distributor-form-loader (BD-106)
+│  │  ├─ forms/                 # use-request-form, honeypot-field, distributor-form, contact-form (BD-076) · form-noscript (aviso sin JS, BD-105) · deferred-form (formulario que se descarga al acercarse) y distributor-form-loader (BD-106) · contact-form-loader (BD-111)
 │  │  ├─ history/               # timeline: línea de tiempo con revelado por hito (A-50), de la home y /nuestra-historia (BD-109)
 │  │  ├─ faq/                   # faq-search: buscador y anclas de /preguntas-frecuentes (BD-110, isla pequeña sobre la lista del servidor)
 │  │  ├─ kits/                  # kit-quote-button: «Cotizar para mi colegio» de /kits-escolares (BD-108)
@@ -105,7 +105,7 @@ bolik-digital/
 │  │  ├─ catalog/  (queries.ts, schemas.ts, search.ts, format.ts)
 │  │  ├─ quote/    (store.ts, lines.ts, storage-keys.ts, schemas.ts, actions.ts)
 │  │  ├─ stores/   (directory.ts, prepaint-script.ts; BD-080 · nearby.ts, cercanía; BD-081 · departamentos cercanos y helpers de tienda; BD-082)
-│  │  ├─ schools/ · distributors/ · contact/   (form-fields.ts, schema.ts, actions.ts; BD-076)
+│  │  ├─ schools/ · distributors/ · contact/   (form-fields.ts, schema.ts, actions.ts; BD-076; contact/directions.ts: «Cómo llegar» a la planta, BD-111)
 │  │  ├─ content/  (queries.ts para hero, cifras, hitos, faqs, apariencia) · faq-placeholders y faq-values: {pedidoMinimo} en las FAQs (BD-107)
 │  │  ├─ admin/    (actions por entidad)
 │  │  ├─ analytics/(events.ts, track.ts; outbound.ts y outbound-script.ts: clics salientes, BD-083)

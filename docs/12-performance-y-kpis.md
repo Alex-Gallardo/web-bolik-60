@@ -36,13 +36,14 @@ El JS propio de la home pesa poco (reproductor de video y contador: 3.8 KB; layo
 | Inicio | ≤ 160 KB | ≤ 25 KB | Póster ≤ 120 KB | 2 familias, ≤ 4 archivos woff2 | ≤ 25 |
 | Catálogo / categoría | ≤ 165 KB | ≤ 25 KB | ≤ 6 tarjetas × 25 KB | 2 familias | ≤ 25 |
 | Ficha | ≤ 165 KB | ≤ 25 KB | Imagen principal ≤ 90 KB | 2 familias | ≤ 27 (BD-071, BD-076) |
-| Mi cotización (`/cotizacion`) | ≤ 178 KB (BD-072, BD-047); BD-107: 175.0 KB (la pregunta del logo suma 0.2) | ≤ 25 KB | — | 2 familias | ≤ 25 |
+| Mi cotización (`/cotizacion`) | ≤ 178 KB (BD-072, BD-047); BD-107: 175.0 KB (la pregunta del logo suma 0.2); BD-111: 176.5 KB (los componentes de formulario que comparte con `/contacto` pasan a un archivo común: uno más y 1.5 KB; quedan 1.5 KB de margen) | ≤ 25 KB | — | 2 familias | ≤ 25 (BD-111: 23) |
 | Dónde comprar | ≤ 165 KB (+ mapa diferido ≤ 60 KB); BD-080: 160.8 KB; BD-081: 163.0 KB (+ mapa 44.8 KB) | ≤ 25 KB (+ CSS de Leaflet diferido, 2.7 KB) | — | 2 familias | ≤ 25 (BD-080 y BD-081: 20) |
 | Un departamento (`/donde-comprar/{slug}`, BD-082) | ≤ 165 KB (+ mapa diferido); BD-082: 161.0 KB (sin precarga de `/donde-comprar` en las migas: con ella, 169.7) | ≤ 25 KB | — | 2 familias | ≤ 25 (BD-082: 21) |
 | Escuelas | ≤ 165 KB; BD-105: 160.0 KB (el formulario diferido; con él en la carga, 167.2); rendimiento 0.93 en la CI, tope 0.90 (desvío aceptado del ≥ 0.95 del ticket) | ≤ 25 KB | ≤ 150 KB | 3 familias (incluye Baloo 2, sin precarga) | ≤ 28 (BD-105: 22; Lighthouse CI aplica el tope común de 25) |
 | Mayoreo (BD-106) | ≤ 165 KB; BD-106: 160.0 KB (formulario diferido; el botón de las tarjetas sin tailwind-merge en el navegador: con `cn`, 169.0); BD-107: 160.2 KB (el nombre del botón con la cantidad) | ≤ 25 KB | ≤ 6 tarjetas × 25 KB | 2 familias | ≤ 25 (BD-106: 21) |
 | Nuestra historia (BD-109) | ≤ 165 KB; BD-109: 156.4 KB (`CountUp` de la franja de cifras; el póster sin el componente `Image`) | ≤ 25 KB | póster de la planta (`getImageProps` + `<img>`, diferido, sin `priority`: con el componente `Image`, Turbopack partía un chunk común y todas las páginas pedían un archivo más) | 2 familias | ≤ 25 (BD-109: 22) |
 | Preguntas frecuentes (BD-110) | ≤ 165 KB; BD-110: 159.6 KB (el buscador y las anclas, una isla pequeña sobre la lista del servidor, sin el motor de `/buscar`) | ≤ 25 KB | sin imágenes | 2 familias | ≤ 25 (BD-110: 21) |
+| Contacto (BD-111) | ≤ 170 KB (tope propio, decisión del usuario del 30 nov 2026: la página existe para su formulario); BD-111: 166.0 KB con el formulario directo (diferido midió 167.0: va justo debajo del hero y se descargaba al cargar igual) | ≤ 25 KB | mapa estático solo si hay imagen (`getImageProps` + `<img>`, diferido); sin librerías de mapa | 2 familias | ≤ 25 (BD-111: 22) |
 | Kits escolares (BD-108) | ≤ 165 KB; BD-108: 156.8 KB (el botón descarga zustand al primer toque) | ≤ 25 KB | sin imágenes | 2 familias | ≤ 25 (BD-108: 21) |
 | Empresas (BD-107) | ≤ 165 KB; BD-107: 157.1 KB (sin formulario: el de `/cotizacion`) | ≤ 25 KB | ≤ 6 tarjetas × 25 KB | 2 familias | ≤ 25 (BD-107: 21) |
 

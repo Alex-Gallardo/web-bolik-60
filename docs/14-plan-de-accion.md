@@ -2485,11 +2485,19 @@ Datos de contacto y formulario.
 
 **Criterios de aceptación**
 
-- [ ] Sin librerías de mapa en esta página.
+- [x] Sin librerías de mapa en esta página.
 
 *Nota de BD-092:* al crear la página, agregar su ruta a `STATIC_PAGES` (`src/features/seo/sitemap.ts`, con de qué datos sale su fecha) para que entre al sitemap. La E2E de `seo.spec.ts` comprueba que cada URL del sitemap responda 200, con `index` y canónica propia.
 
 *Nota de BD-093:* lleva `<Breadcrumbs>` (`components/layout/breadcrumbs.tsx`) con `breadcrumbsText.home` (`content/breadcrumbs.ts`) y el título de la página. La E2E de `seo.spec.ts` exige migas en cada página del sitemap y que quede a 3 clics o menos de la home.
+
+**Implementado (BD-111)**
+
+- **Decisiones del usuario (30 nov 2026):** no hay imagen del mapa ni coordenadas verificadas de la planta: «**Cómo llegar**» a Google Maps con la dirección y la imagen desde un **ajuste** (`contact_map_image`) cuando Mercadeo la suba; sin ella, sin mapa ni hueco. Títulos «**Escríbenos**» y «**Visítanos**». En el cierre de `/preguntas-frecuentes`, «**Escríbenos un mensaje**». **Tope propio de JS de 170 KB** para `/contacto` (el resto: 165): la página existe para su formulario, que va justo debajo del hero y se descarga al cargar aunque se difiera (React Hook Form y el cliente de Server Actions, ~12 KB; diferido midió 167.0 KB).
+- **Página** (`app/(site)/contacto/page.tsx`, estática; textos en `content/contact.ts`): migas, `h1` «Hablemos», la descripción de doc 17 §6 y los accesos rápidos; «Escríbenos» con el formulario de BD-076 **directo** (diferirlo no ahorraba nada y dejaba un hueco mientras llegaba: así viene en el HTML, sin CLS) y su aviso sin JS; «Visítanos» con razón social, dirección, teléfono `tel:`, horario y WhatsApp de los ajustes (el NAP del pie), «Cómo llegar» (`features/contact/directions.ts`, `maps_click`) y el mapa si hay imagen (`getImageProps` + `<img>`).
+- **Datos:** ajuste `contact_map_image` (clave de `MediaAsset`; el seed exige que esté en `media.json`), `SiteSettings.contactMapImage`, `DataSource.getMediaImage(key)` en las dos fuentes y el contrato, y `getContactMapImage()` (`server/data/content.ts`, tags `settings` y `content`).
+- **SEO:** `ContactPage` hacia la organización (`contactPageJsonLd`, que comparte armado con `aboutPageJsonLd`) y `BreadcrumbList`; en `STATIC_PAGES` (`changesWith: ["content"]`), `seo.spec.ts` (la descripción aprobada de 132 caracteres entra en las excepciones) y Lighthouse, con su propio bloque de 170 KB.
+- **Pruebas:** E2E `contacto.spec.ts` (el criterio: ni peticiones de librerías o teselas de mapa, ni iframe, ni contenedor de Leaflet; el formulario en el HTML del servidor; el camino feliz; 360 px, sin JS y axe); unitarias de la página (con y sin mapa, con y sin WhatsApp), de «Cómo llegar», del `ContactPage`, del ajuste y del contrato.
 
 #### BD-112 · Páginas legales
 
@@ -2662,6 +2670,8 @@ Hero, cifras, historia, actividades, fondos por sección y ajustes.
 *Nota de BD-031:* `HistoryMilestone.key` y `SchoolActivity.key` son obligatorias y únicas: el formulario las genera con `slugify` del título.
 
 *Nota de BD-054 y BD-056:* las claves de la home son `home.hero` (hero principal; solo fondos oscuros, `brand` o `navy`: el chip y el subrayado son amarillos y sobre un fondo claro o `sun` no se ven), `home.stats`, `home.solutions`, `home.catalog`, `home.spotlight`, `home.schools`, `home.wholesale`, `home.where`, `home.kits`, `home.history`, `home.faq` y `home.final-cta` (la sección de video por capítulos no tiene fondo editable: su fondo es el póster o navy). Guardar la apariencia llama a `updateTag(TAGS.appearance)`; así se cumple el criterio pendiente de BD-054 («cambiar el fondo en el admin se refleja en la home tras guardar»). El tono se deduce del fondo: el formulario no necesita pedirlo.
+
+*Nota de BD-111:* la imagen del mapa estático de `/contacto` se elige aquí (`contact_map_image`, una imagen de la biblioteca de medios, con su `defaultAlt`: sin él saldría como decorativa); guardar llama a `updateTag(TAGS.settings)`. Reemplazar o cambiar el alt de una imagen en la biblioteca debe invalidar `TAGS.content`, como con los pósters del hero. Si Ventas verifica las coordenadas de la planta, «Cómo llegar» puede usarlas (`features/contact/directions.ts`).
 
 *Nota de BD-110:* el tema de cada FAQ (`Faq.topic`, uno de `FAQ_TOPICS`) se elige aquí al crear o editar la pregunta; guardar llama a `updateTag(TAGS.faqs)`. Desde entonces el admin manda: quitar el relleno de `prisma/seed/seed.ts` (el `updateMany` del tema en `create-only`), que solo cubre las filas anteriores a la migración `faq_tema`.
 

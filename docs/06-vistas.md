@@ -269,6 +269,8 @@ Todas las FAQs agrupadas por tema (Productos, Dónde comprar, Mayoreo, Escuelas,
 ### 3.15 `/contacto`
 Datos NAP, horario, mapa estático de la planta (imagen, no iframe), formulario de contacto (asunto, nombre, correo o teléfono, mensaje), accesos rápidos: "¿Quieres cotizar?" → cotización, "¿Eres un colegio?" → escuelas. **Formulario implementado (BD-076):** `components/forms/contact-form.tsx` con `submitContact` (sin folio ni acuse; el correo va a `MAIL_SALES_TO`). Lo monta BD-111.
 
+**Implementado (BD-111):** `app/(site)/contacto/page.tsx`, estática, textos en `content/contact.ts`. Hero con migas, `h1` «Hablemos», la descripción de doc 17 §6 y los accesos rápidos (Armar cotización y Bolik en tu escuela). «**Escríbenos**»: el formulario de BD-076, **directo** (no diferido: va justo debajo del hero y se descargaría al cargar de todos modos; así llega en el HTML, sin hueco ni CLS) y su aviso sin JS. «**Visítanos**»: razón social, dirección, teléfono (`tel:`), horario y WhatsApp (si hay número) de los ajustes, los mismos del pie (NAP idéntico, docs/10 §11), y «Cómo llegar», que abre Google Maps con la razón social y la dirección (`maps_click`). Mapa estático: la imagen del ajuste `contact_map_image` (decisión del usuario: sin imagen no hay mapa ni hueco; hoy no la hay), con `getImageProps` + `<img>`, sin librerías de mapa ni iframe. JSON-LD: `BreadcrumbList` y `ContactPage` hacia la organización.
+
 ### 3.16 `/cotizacion` Mi cotización
 **noindex.** Página completa equivalente al drawer:
 1. Lista de líneas (producto, color, presentación, cantidad editable con stepper, quitar con "Deshacer" A-36).
