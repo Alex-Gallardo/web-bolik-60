@@ -875,6 +875,7 @@ Cargar como reales los productos del catálogo 2026-2027 cuando haya códigos SA
 6. Los 11 productos del Excel sin código de barras (casi todos de «Productos nuevos») y los nombres repetidos («Ultra», «Lápices BOLIK»): confirmar con Mercadeo antes de cargarlos.
 7. **Presentaciones:** `Packaging` tiene `@@unique([productId, code])` y los códigos genéricos no dicen la cantidad, así que un producto no puede tener «Estuche de 12» y «Estuche de 24». Decidir antes de cargar: códigos con la cantidad (`estuche12`) o unicidad por `code` + `unitsPerPack` (migración), y qué identificador va en `presentacion` a SMART-K66 (BD-128, doc 05 §8).
 8. El `shortText` de `tablas-y-estuches` no viene de doc 17: validarlo con Mercadeo (BD-150) antes de publicarla.
+9. *Nota de BD-094:* `features/seo/legacy-redirects.ts` manda los productos del sitio Joomla a fichas del catálogo de ejemplo (`bolik-ultra`, `goma-escolar`…). Con los slugs reales, ajustar esas fichas y sumar las que ahora solo van a su categoría; correr `pnpm check:redirects` y la E2E `redirecciones.spec.ts`. Las tablas de Joomla van a `tablas-y-estuches` (paso 4), aunque el ejemplo tiene «Tabla para escritura» en `tijeras-reglas-y-geometria`: al cargar el catálogo real, que coincidan.
 
 **Criterios de aceptación**
 
@@ -2102,14 +2103,23 @@ No perder el posicionamiento ganado por el sitio actual.
 
 1. Rastrear el sitio actual (Screaming Frog o script) y exportar URLs con tráfico desde Search Console.
 2. Completar `features/seo/legacy-redirects.ts` y la tabla `Redirect`.
-3. `scripts/check-redirects.ts`: verifica 301 y destino 200.
+3. `scripts/check-redirects.mts`: verifica 301 y destino 200.
 
 **Nota de BD-046:** el mapa estático va en el mismo `proxy.ts`, antes de la consulta a la tabla, con las mismas rutas normalizadas (`lib/redirect-path.ts`). El matcher ya incluye extensiones (imágenes viejas); para las que no tienen equivalente, el proxy puede responder 410. El destino sale de `SITE.url` (`NEXT_PUBLIC_SITE_URL`): en staging debe ser la URL de staging, o `check:redirects` terminaría verificando producción.
 
 **Criterios de aceptación**
 
-- [ ] 100 % de las URLs con tráfico redirigen a una página equivalente.
-- [ ] `pnpm check:redirects` en verde.
+- [x] 100 % de las URLs con tráfico redirigen a una página equivalente. *Con el rastreo, por decisión del usuario (1 dic 2026); ver abajo.*
+- [x] `pnpm check:redirects` en verde.
+
+*Decisiones del usuario (1 dic 2026):* cerrar con el rastreo, sin el export de Search Console (lo que el rastreo no encontró llega como 404 a `NotFoundLog` y se corrige con la tabla `Redirect` desde el admin, BD-123); los productos viejos van a su ficha si está publicada y si no a su categoría; las imágenes de Joomla responden 410.
+
+**Implementado (BD-094)**
+
+- **Inventario:** rastreo de bolik66.com el 1 dic 2026: 170 páginas (unos 25 menús, 67 productos de VirtueMart con alias, URLs por id y copias de «Visión y misión») y 260 imágenes y archivos, en `scripts/data/joomla-urls.txt` (solo direcciones públicas, sin datos de tráfico). Las variantes de orden de las listas (`/by,…/dirDesc`) se resuelven por regla, sin listarlas.
+- **Mapa** (`features/seo/legacy-redirects.ts`, función pura): menús, alias de producto, ids de producto y de categoría de VirtueMart. Cada URL da una lista de destinos (la ficha, su categoría y `/productos`); el último es siempre una página fija, nunca una categoría: el perfil `prod` de la semilla despublica las que no tienen productos reales (lo vigila la prueba). Detalle y tabla en docs/10 §6. Cambios frente a la tabla inicial de docs/10: «Estuche escolar» y las tablas van a `tablas-y-estuches` (sin publicar: mientras tanto, `/productos`); `fabik-productos` a `/productos`; los ids 22 y 30 de VirtueMart eran tablas y fluorescentes; el 42 es Bolik Visor.
+- **Proxy:** el paso 0, antes de la tabla `Redirect` (mapa en memoria, sin consultar la base en cada petición): 301 al primer destino publicado (`catalogRouteStore.isPublished`, nuevo), con las `utm_*` y `Cache-Control` de una hora; si la lista del catálogo no cargó (`null`), 302 con `no-store` al último destino; 410 con `noindex` a imágenes y archivos. Lo desconocido sigue a la tabla y a la 404.
+- **`pnpm check:redirects [--base <url>]`** (`scripts/check-redirects.mts`, lógica en `features/seo/legacy-check.ts`): cada URL del inventario da 301 en un salto, al mismo sitio, al primer destino del mapa que existe (falla si se saltó uno que responde 200), o 410. La E2E `redirecciones.spec.ts` corre la misma comprobación contra el build en CI.
 
 #### BD-095 · Pruebas automáticas de SEO
 
@@ -2735,6 +2745,8 @@ Corregir enlaces rotos sin desplegar.
 - [ ] Una redirección creada funciona de inmediato.
 
 **Nota de BD-046:** el mapa de redirecciones vive en memoria y se recarga cada 60 s. Es una sola instancia por proceso (en `globalThis`), así que la acción del admin puede llamar `redirectStore.invalidate()` de `server/seo/redirects.ts`, que lanza una carga nueva y descarta la que estuviera en curso: funciona de inmediato con una sola instancia de Node (doc 15). Validar `fromPath`/`toPath` con `lib/redirect-path.ts` (destino interno). La lista de 404 sale de `NotFoundLog`.
+
+**Nota de BD-094:** el mapa estático de Joomla (`features/seo/legacy-redirects.ts`) corre antes que la tabla: una fila de `Redirect` cuyo `fromPath` ya resuelve el mapa (`/index.php/boligrafos`, `/images/…`) nunca se usa. El formulario debería avisarlo (con `resolveLegacy`). Las URLs viejas que el mapa no conoce sí llegan a la tabla.
 
 #### BD-124 · Usuarios, auditoría y sincronización
 

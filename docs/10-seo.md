@@ -138,31 +138,44 @@ Ejemplo de salida (Bolik Ultra, abreviado):
 **Riesgo principal de la migración:** perder las posiciones que ya tiene bolik66.com. Cada URL vieja con tráfico o enlaces debe responder **301** a su equivalente nuevo, en **un solo salto**.
 
 Proceso (ticket BD-094):
-1. **Inventario:** rastrear el sitio actual (Screaming Frog o script con `fetch` + parseo de enlaces) y exportar de Search Console las páginas con impresiones de los últimos 16 meses.
-2. **Mapear** cada URL vieja → nueva en `src/features/seo/legacy-redirects.ts` (mapa estático) o en la tabla `Redirect` (casos sueltos, editables en el admin).
+1. **Inventario:** rastrear el sitio actual (Screaming Frog o script con `fetch` + parseo de enlaces) y exportar de Search Console las páginas con impresiones de los últimos 16 meses. Hecho con el rastreo (BD-094): `scripts/data/joomla-urls.txt`.
+2. **Mapear** cada URL vieja → nueva en `src/features/seo/legacy-redirects.ts` (mapa estático, que el proxy consulta antes que la tabla) o en la tabla `Redirect` (casos sueltos, editables en el admin; una URL que el mapa ya conoce no se puede cambiar desde ahí).
 3. **Implementación:**
    - Rutas `/index.php/*`, `/index.php?option=com_virtuemart&…` y `/component/virtuemart/*` → `proxy.ts` (mapa estático en memoria, sin BD).
    - Redirecciones de la tabla `Redirect` (las del admin) → también en `proxy.ts` (BD-046), con **301** (o el estado guardado) en un solo salto: el mapa vive en memoria (`server/seo/redirects.ts`), se recarga cada 60 s sin bloquear peticiones y resuelve cadenas; solo acepta destinos internos. Así no se toca la BD en cada petición. (`permanentRedirect()` en `not-found.tsx` respondería 308 y volvería dinámica la 404.)
    - Rutas que dan 404 → `NotFoundLog`: la 404 (estática) avisa con un script mínimo a `/api/not-found`, que cuenta en memoria y escribe en lote cada 30 s, con tope de 500 rutas por lote.
    - `http`, sin `www` → IIS URL Rewrite.
-4. **Prueba automática** `pnpm check:redirects`: lee la lista de URLs viejas, hace petición a cada una contra staging y verifica: estado 301, un solo salto, destino responde 200.
+4. **Prueba automática** `pnpm check:redirects [--base <url>]` (sin `--base`, `NEXT_PUBLIC_SITE_URL`): lee `scripts/data/joomla-urls.txt`, hace petición a cada una y verifica: estado 301, un solo salto, al mismo sitio, a un destino del mapa que responde 200; las imágenes, 410. En CI la corre la E2E `redirecciones.spec.ts` contra el build.
 5. **Después del lanzamiento:** revisar `NotFoundLog` y el informe de cobertura de Search Console cada semana durante 2 meses.
 
-Mapa inicial (completar con el rastreo):
+Mapa (BD-094, rastreo del 1 dic 2026: 170 páginas y 260 imágenes y archivos, en `scripts/data/joomla-urls.txt`). Por decisión del usuario se cerró con el rastreo, sin el export de Search Console: una URL con tráfico que el rastreo no encontró llega como 404 a `NotFoundLog` y se resuelve con una fila de la tabla `Redirect` desde el admin.
+
+- **Cada URL vieja da una lista de destinos en orden:** el proxy usa el primero publicado. El último es siempre una página fija (`/productos`, `/empresas`…; lo vigila la prueba), nunca una categoría: el perfil `prod` de la semilla despublica las categorías sin productos reales, y el admin puede despublicar una. Así un producto viejo va a su ficha nueva cuando está publicada; si no, a su categoría; si tampoco, a `/productos`; siempre en un salto. Si la lista del catálogo no cargó (base caída), **302 sin caché** al último destino: ni el navegador ni Google guardan el respaldo. Las fichas del mapa son las del catálogo de ejemplo: se ajustan al cargar el catálogo real (BD-039).
+- **Se ignoran** `Itemid`, mayúsculas, la barra final y las variantes de orden y página de las listas (`/by,product_name/dirDesc`, `/results,1-20`); los acentos se decodifican (`/silic%C3%B3n-de-30-ml`). Las `utm_*` pasan al destino. El 301 lleva `Cache-Control` de una hora: el destino cambia cuando se publica la ficha. El «un solo salto» se mide sobre `https://www.bolik66.com`: una URL vieja con `http` o sin `www` da antes el salto de IIS.
+- **Imágenes y archivos de Joomla** (`/images/`, `/components/`, `/plugins/`, `/modules/`, `/templates/`): **410** con `noindex`, por decisión del usuario; las fotos nuevas tienen otras URLs. Excepción: `/images/catalogo.pdf` → `/productos`. La carpeta `/media/` de Joomla no pasa por el proxy (la sirve IIS, con los medios nuevos): sus archivos viejos dan 404 de IIS; el rastreo no encontró ninguno enlazado.
+- **Lo que el mapa no conoce:** un producto o categoría de VirtueMart va a `/productos`; cualquier otra `/index.php/{x}` sigue a la tabla `Redirect` y, sin fila, a la 404.
 
 | URL vieja | Destino |
 |---|---|
-| `/index.php/productos` | `/productos` |
+| `/index.php` (sin componente) | `/` |
+| `/index.php/productos`, `productos-nuevos`, `descargar-catalogo-com`, `fabik-productos` (Fabik mezcla lápices y marcadores) | `/productos` |
 | `/index.php/boligrafos` | `/productos/boligrafos` |
-| `/index.php/marcadores-de-pizarra` (y demás marcadores) | `/productos/marcadores` |
-| `/index.php/cepillos-dentales` (era "Estuche escolar") | `/productos` |
-| `/index.php/distribuidores` | `/donde-comprar` |
-| `/index.php/contactenos` | `/contacto` |
-| `/index.php/3-vision-y-mision` | `/nuestra-historia` |
+| `/index.php/lapices`, `lapices-de-colores` | `/productos/lapices-y-lapices-de-colores` |
+| `/index.php/crayones` | `/productos/crayones-de-cera` |
+| `/index.php/marcadores-*` (seis menús) y `tintas-para-recargar` | `/productos/marcadores` |
+| `/index.php/goma-blanca`, `goma-en-barra`, `silicon` | `/productos/pegamentos-y-silicon` |
+| `/index.php/borradores`, `sacapuntas` | `/productos/borradores-y-sacapuntas` |
+| `/index.php/reglas`, `tijera-escolar` | `/productos/tijeras-reglas-y-geometria` |
+| `/index.php/tabla-para-escritura`, `cepillos-dentales` (era «Estuche escolar») | `/productos/tablas-y-estuches`; mientras no se publique, `/productos` |
 | `/index.php/articulos-publicitarios` | `/empresas` |
-| `/index.php?option=com_virtuemart&view=productdetails&virtuemart_product_id=17…` | `/productos/boligrafos/bolik-ultra` |
-| `/component/virtuemart/trio-ultra` | `/productos/boligrafos/bolik-ultra` |
-| Imágenes viejas `/images/stories/virtuemart/product/*` | 301 a la ficha del producto si se conoce; si no, 410 |
+| `/index.php/distribuidores` | `/donde-comprar` |
+| `/index.php/contactenos`, `option=com_visforms` | `/contacto` |
+| `/index.php/3-vision-y-mision` (y sus copias bajo otros menús), `/index.php/component/content/…`, `option=com_content` | `/nuestra-historia` |
+| `/index.php/catalogo-2` («Actividades») | `/escuelas` |
+| `/index.php/component/virtuemart/{alias}` (67 productos, con o sin `/index.php`, `-detail` o bajo su menú) | su ficha si está publicada (p. ej. `trio-ultra` → `/productos/boligrafos/bolik-ultra`), si no su categoría, si no `/productos`; los publicitarios, `/productos/articulos-publicitarios` y si no `/empresas` (el menú «Artículos publicitarios» va directo a `/empresas`: era la página del servicio de personalización) |
+| `/index.php?option=com_virtuemart&…virtuemart_product_id=17` (y los demás ids rastreados) | como su alias (`17` = `trio-ultra`) |
+| `/index.php?option=com_virtuemart&…virtuemart_category_id=30` (y los demás ids) | como su menú (`30` = `marcadores-fluorescentes`) |
+| `/images/stories/virtuemart/product/*`, `/images/*` y demás archivos de Joomla | 410 |
 
 ## 7. Enlazado interno
 

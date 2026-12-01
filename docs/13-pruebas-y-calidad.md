@@ -23,7 +23,7 @@ flowchart TB
 | Accesibilidad | `@axe-core/playwright` | dentro de E2E | CI | 0 violaciones serias/críticas |
 | Rendimiento/SEO | Lighthouse CI 0.15 | `lighthouse.config.cjs` | CI + nocturno | Doc 12 §1 y §2 |
 | Visual | Playwright `toHaveScreenshot` sobre `/styleguide` | `tests/visual` | CI | 0 diferencias no aprobadas |
-| Enlaces y redirecciones | `scripts/check-redirects.ts`, `scripts/check-links.ts` | — | CI + antes del corte | 0 rotos |
+| Enlaces y redirecciones | `scripts/check-redirects.mts` (BD-094), `scripts/check-links.ts` | — | CI (la E2E `redirecciones.spec.ts`) + antes del corte contra staging y producción | 0 rotos |
 
 ## 2. Configuración
 
@@ -109,7 +109,7 @@ El splash se desactiva en E2E con `sessionStorage.setItem("bolik_splash","1")` e
 | `features/quote/schema.ts` (Zod) | teléfono GT (8 dígitos, acepta `+502`, espacios y guiones); NIT opcional con formato válido o "CF"; correo; al menos 1 línea; máximo 50 líneas; honeypot vacío |
 | `features/seo/jsonld.tsx` | `productLd` incluye `hasVariant` con `sku` y `gtin12` solo si el código es válido; sin `offers`; `storesLd` omite `geo` si no está verificada |
 | `features/seo/metadata.ts` | canonical absoluto; título con plantilla; `noindex` respetado; descripción ≤ 160 caracteres |
-| `features/seo/legacy-redirects.ts` + `proxy.ts` | cada URL de la tabla del doc 10 §6 → destino esperado; conserva `utm_*`; decodifica `%20` y mayúsculas |
+| `features/seo/legacy-redirects.ts` + `proxy.ts` (BD-094) | cada URL de la tabla del doc 10 §6 → destino esperado; cada URL de `scripts/data/joomla-urls.txt` tiene respuesta; el último destino de cada entrada es una página fija (nunca una categoría); cada alias, menú e id rastreados están en el mapa; ignora `Itemid`, mayúsculas, barra final y variantes de orden (`/by,…/dirDesc`); decodifica acentos (NFC y NFD); la ficha publicada gana y, si no, su categoría y, si no, `/productos` (sin la lista del catálogo, 302 sin caché al último destino); conserva `utm_*`; imágenes 410; lo desconocido sigue a la tabla `Redirect`. `features/seo/legacy-check.ts`: 301 en un salto, mismo origen, al primer destino del mapa que existe (falla si uno anterior responde 200), con 200, o 410 |
 | `lib/format.ts` · `lib/slug.ts` | números y fechas `es-GT` (hora de Guatemala); teléfonos GT (`normalizeGtPhone`, `formatPhone`); `slugify` con tildes y ñ |
 | `lib/whatsapp.ts` | mensaje prellenado con producto, SKU, empaque y URL; codificación correcta |
 | `lib/image-loader.ts` | elige el ancho generado más cercano hacia arriba; nunca un ancho inexistente |
@@ -147,7 +147,7 @@ Etiqueta `@critico` = corre también en iPhone y bloquea el release.
 | `clics-salientes.spec.ts` @critico | Clics a una tienda en línea y a «Cómo llegar» (BD-083) | el aviso a `/api/beacon` con su evento, tienda, departamento y la ruta sin query, y 204 (WebKit no expone el cuerpo de un `sendBeacon`: ahí solo el 204); un enlace del sitio no manda nada; más de 2 KB, 413. La fila la prueba `tests/integration/beacon.test.ts` |
 | `donde-comprar.spec.ts` @critico | Elegir departamento; buscar por nombre; enlaces por departamento; sin JavaScript (BD-080). Mapa en escritorio y en móvil; "Usar mi ubicación" con geolocalización simulada, con y sin permiso (BD-081) | lista filtrada con `store_filter`; 308 de `?departamento=` a la página del departamento (sin tiendas: 307 a `#slug`, BD-082); `maps_click` y `retailer_click` marcados; lista completa sin JS; Leaflet fuera del HTML y pedido después de `load` (escritorio) o al tocar «Ver mapa» (móvil); un pin filtra; con permiso, el departamento más cercano; denegado, aviso y foco en el selector. Los mapas de OpenStreetMap se responden con un PNG (sin red externa) |
 | `qr.spec.ts` | `/p/PT00058` | 301 a la ficha con `?color=azul` |
-| `redirecciones.spec.ts` | Todas las URL de Joomla del mapa | 301 y destino 200 |
+| `redirecciones.spec.ts` (BD-094) | Las 430 URLs rastreadas del sitio Joomla | la misma comprobación que `pnpm check:redirects` contra el build: 301 en un salto a un destino del mapa con 200, o 410 las imágenes; la ficha publicada gana a su categoría, una categoría sin publicar cede al catálogo, conserva `utm_*`; una URL vieja desconocida, 404 |
 | `escuelas.spec.ts` @critico (BD-105) | `/escuelas` | un `h1` en Baloo 2, migas, las 3 cifras y los 3 kits de ejemplo, 4 pasos, actividades, 4 preguntas con `FAQPage`, axe; el hero baja al formulario; envío con folio `ESC`; con movimiento reducido las figuras no flotan; enlace desde la home; 360 px; sin JS, el aviso del formulario |
 | `historia.spec.ts` @critico (BD-109) | `/nuestra-historia` | un `h1`, migas, los 2 hitos verificados (sin los demás), «Hecho en Guatemala» con 4 pasos, cifras, «Ver productos», `AboutPage` hacia la organización, axe; **revelado por hito sin CLS** (`PerformanceObserver` de `layout-shift` al bajar: 0); con movimiento reducido todo visible; 360 px; sin JS se ve todo |
 | `legal.spec.ts` (BD-112) | `/legal/{privacidad,terminos,cookies}` | `h1`, migas, «Actualizado el…», aviso de borrador (la E2E corre en desarrollo), texto y axe en las tres; **el pie las enlaza y los cuatro formularios llevan la Política de privacidad bajo el botón**; otro slug, 404; 360 px; sin JS se lee todo |

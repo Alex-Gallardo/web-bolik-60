@@ -51,7 +51,7 @@ Se lanza **solo si todo esto es verdadero** el viernes 8 de enero:
 
 - [ ] CI en verde sobre el tag de la versión candidata (unitarias, integración, E2E `@critico`, axe, Lighthouse).
 - [ ] Lighthouse móvil en **producción** (por IP interna): home ≥ 90 rendimiento, resto ≥ 95, SEO 100 en todas.
-- [ ] `pnpm check:redirects` contra producción: 100 % de las URL del mapa → 301 → 200.
+- [ ] `pnpm check:redirects` contra producción: 100 % de las URL del mapa → 301 → 200 (las imágenes de Joomla, 410).
 - [ ] Cotización real de prueba enviada en producción: llega el correo a Ventas, el acuse al cliente y (si aplica) el prospecto a SAP. Luego se borra.
 - [ ] Formularios de escuelas, distribuidor y contacto probados en producción.
 - [ ] Admin: usuarios reales creados, contraseñas entregadas, roles correctos.

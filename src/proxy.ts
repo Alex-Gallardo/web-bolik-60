@@ -9,6 +9,7 @@ import {
   loginUrl,
 } from "@/lib/admin-access";
 import { isUnknownLegalPath } from "@/features/legal/slugs";
+import { isCatalogTarget, resolveLegacy, type LegacyResult } from "@/features/seo/legacy-redirects";
 import { STORES_PATH, storesDepartmentTarget } from "@/features/stores/directory";
 import { clampQuery, searchRewritePath } from "@/lib/search-query";
 import { catalogRouteStore } from "@/server/seo/catalog-routes";
@@ -16,6 +17,11 @@ import { redirectHits, redirectStore } from "@/server/seo/redirects";
 
 /**
  * Proxy (Next 16, antes middleware), BD-046:
+ * 0. El sitio Joomla (BD-094, features/seo/legacy-redirects.ts): mapa estático en memoria, antes
+ *    de la tabla. 301 al primer destino publicado (una ficha que aún no existe cede a su
+ *    categoría, y esta al catálogo; sin la lista del catálogo, 302 sin caché al catálogo o a la
+ *    página fija) y 410 a las imágenes y archivos de Joomla. Lo que el mapa no conoce sigue: la
+ *    tabla Redirect (el admin) o la 404, que queda en NotFoundLog.
  * 1. Redirecciones de la tabla Redirect con 301 (o el estado guardado) en un solo salto
  *    (docs/10 §6). El mapa vive en memoria (server/seo/redirects.ts): ninguna petición espera a la
  *    base, salvo las primeras tras arrancar.
@@ -44,7 +50,6 @@ import { redirectHits, redirectStore } from "@/server/seo/redirects";
  *    /donde-comprar#{slug}, la lista con su aviso; sin la lista en memoria, un 307 a su página.
  * 9. Páginas legales (BD-112): /legal/{slug} con un slug que no existe, 404 real.
  * `x-bolik-path` solo la pone este proxy: si la manda el cliente fuera del admin, se quita.
- * BD-094 agrega aquí el mapa estático de Joomla.
  */
 /** /p/{codigo}, con o sin barra final: el código del empaque (BD-065). */
 const QR_PATH = /^\/p\/([^/]+)\/?$/;
@@ -95,8 +100,50 @@ function adminGate(request: NextRequest) {
   return NextResponse.next({ request: { headers: requestHeaders } });
 }
 
+/**
+ * El sitio Joomla (BD-094): 301 en un solo salto al primer destino publicado, con las utm_* de la
+ * URL vieja; las imágenes y archivos de Joomla, 410. Se guarda una hora, como el QR: el destino
+ * cambia cuando se publica la ficha. Si la lista del catálogo no cargó (base caída), 302 sin caché
+ * al último destino, que siempre existe: ni el navegador ni Google se quedan con el respaldo.
+ */
+async function legacyResponse(request: NextRequest, result: LegacyResult) {
+  if (result.kind === "gone") {
+    return new NextResponse(null, {
+      status: 410,
+      headers: { "Cache-Control": QR_CACHE, "X-Robots-Tag": "noindex" },
+    });
+  }
+  let path = result.targets.at(-1)!;
+  let known = true;
+  for (const candidate of result.targets.slice(0, -1)) {
+    const published = isCatalogTarget(candidate)
+      ? await catalogRouteStore.isPublished(candidate)
+      : true;
+    if (published === null) {
+      known = false;
+      break;
+    }
+    if (published) {
+      path = candidate;
+      break;
+    }
+  }
+  const url = new URL(path, SITE.url);
+  for (const [key, value] of request.nextUrl.searchParams) {
+    if (/^utm_[a-z_]+$/i.test(key)) url.searchParams.set(key.toLowerCase(), value);
+  }
+  const response = NextResponse.redirect(url, known ? 301 : 302);
+  response.headers.set("Cache-Control", known ? QR_CACHE : "no-store");
+  return response;
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  // 0. El sitio Joomla (BD-094), antes que la tabla: mapa en memoria, sin consultar la base en cada
+  // petición.
+  const legacy = resolveLegacy(pathname, request.nextUrl.searchParams);
+  if (legacy) return legacyResponse(request, legacy);
+
   const target = await redirectStore.find(pathname, search);
   if (target) {
     redirectHits.record(target.fromPath);
@@ -164,6 +211,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Todo menos los archivos del build y los medios (los sirve IIS). Las extensiones no se
-  // excluyen: BD-094 redirige imágenes viejas de Joomla (/images/stories/…).
+  // excluyen: las imágenes viejas de Joomla (/images/stories/…) responden 410 (BD-094).
   matcher: ["/((?!_next/|media/|favicon.ico$).*)"],
 };
