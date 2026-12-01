@@ -2133,7 +2133,14 @@ Que nadie rompa el SEO sin darse cuenta.
 
 **Criterios de aceptación**
 
-- [ ] Corren en CI y bloquean el PR si fallan.
+- [x] Corren en CI y bloquean el PR si fallan.
+
+**Implementado (BD-095)**
+
+- **`seo.spec.ts`** ya cubría metadatos, sitemap, robots, JSON-LD, migas e imágenes (BD-090 a BD-093, BD-097). Suma **encabezados**: en cada página del sitemap y en las de utilidad (`/buscar`, `/buscar?q=ultra` con resultados, `/cotizacion`, la de cotización enviada sin su cookie y la 404), un solo `h1`, que va primero, y ningún salto de nivel (`h2` → `h4`). Ninguna página de hoy tenía un problema. La variante de cotización enviada con el resumen la cubre `cotizacion.spec.ts`.
+- **`sin-js.spec.ts`** (nuevo): con el JS apagado, en móvil y en escritorio, recorre cada página del sitemap: un solo `h1`, que se ve; el overlay del splash no se ve; ningún texto de `<main>` con opacidad 0 o `visibility: hidden` salvo lo que se esconde a propósito (`<details>` cerrado, `[hidden]`, `[aria-hidden]`, `<noscript>`, `.js-only`); y **nada llega por streaming**: con Cache Components, lo que queda en un hueco de Suspense viaja en un `<div hidden id="S:…">` que solo el JS pone en su lugar (por eso categorías, fichas, departamentos y legales leen sus params fuera de Suspense). También comprueba el aviso completo de los cuatro formularios con su enlace a WhatsApp. Los detectores se probaron a mano: con `data-reveal-ready` puesto sin JS, encuentra los hitos escondidos de `/nuestra-historia`; un hueco `S:` simulado con texto, también.
+- **Bloqueo en CI:** `E2E` ya es un check obligatorio en `develop` y en `master` (con `Calidad`, `Integración`, `Build`, `Artefacto en Windows` y `Lighthouse`); estas pruebas corren dentro de `E2E`.
+- `llms.txt` en `seo.spec.ts`: nota en BD-100.
 
 #### BD-096 · Search Console y Bing Webmaster
 
@@ -2195,6 +2202,8 @@ Resumen del sitio para asistentes de IA.
 
 - [ ] Responden 200 con `text/markdown`.
 - [ ] Cambiar un producto actualiza el archivo.
+
+**Nota de BD-095:** sumar `/llms.txt` y `/llms-full.txt` (200 y `text/markdown`) a `seo.spec.ts`, como pide doc 13 §5.
 
 #### BD-101 · Catálogo público en JSON
 

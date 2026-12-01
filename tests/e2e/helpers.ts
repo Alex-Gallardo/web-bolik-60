@@ -1,5 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
-import { test as base, expect, type Page, type TestInfo } from "@playwright/test";
+import {
+  test as base,
+  expect,
+  type APIRequestContext,
+  type Page,
+  type TestInfo,
+} from "@playwright/test";
 
 import { SPLASH_KEY } from "../../src/lib/splash";
 
@@ -80,3 +86,17 @@ export const test = base.extend<Options>({
 });
 
 export { expect };
+
+/**
+ * Las rutas de cada página del sitemap, sin el dominio (NEXT_PUBLIC_SITE_URL puede no ser el de
+ * la prueba). Cada `<loc>` debe ser absoluta.
+ */
+export async function sitemapPaths(request: APIRequestContext): Promise<string[]> {
+  const response = await request.get("/sitemap.xml");
+  expect(response.status()).toBe(200);
+  const urls = [...(await response.text()).matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) =>
+    m[1]!.replace(/&amp;/g, "&"),
+  );
+  for (const url of urls) expect(url, url).toMatch(/^https?:\/\//);
+  return urls.map((url) => new URL(url).pathname);
+}
