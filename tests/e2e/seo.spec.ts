@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import type { APIRequestContext } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, skipSplash, test } from "./helpers";
+import { expect, sitemapPaths, skipSplash, test } from "./helpers";
 
 // Metadatos en todas las rutas (BD-090, docs/10 §3). Criterios: títulos y descripciones únicos en
 // todo el sitio; canonical absoluto (el «con www» de producción lo exige src/env.schema.ts).
@@ -219,11 +219,6 @@ function xmlPaths(xml: string, tag: "loc" | "image:loc"): string[] {
   const urls = [...xml.matchAll(pattern)].map((m) => decode(m[1]!));
   for (const url of urls) expect(url, url).toMatch(/^https?:\/\//);
   return urls.map((url) => new URL(url).pathname);
-}
-
-/** Las rutas de cada página del sitemap. */
-async function sitemapPaths(request: APIRequestContext): Promise<string[]> {
-  return xmlPaths(await sitemapXml(request), "loc");
 }
 
 test.describe("sitemap.xml y robots.txt (BD-092)", () => {
@@ -543,5 +538,55 @@ test.describe("datos estructurados (BD-091)", () => {
     const response = await request.get("/buscar?q=ultra");
     expect(response.status()).toBe(200);
     expect(await response.text()).toContain("Bolik Ultra");
+  });
+});
+
+/** Los niveles de los encabezados (h1…h6) en el orden del HTML. */
+function headingLevels(html: string): number[] {
+  const body = html.slice(html.indexOf("<body"));
+  return [...body.matchAll(/<h([1-6])\b/g)].map((m) => Number(m[1]));
+}
+
+test.describe("encabezados (BD-095)", () => {
+  test.beforeEach(({}, testInfo) => {
+    test.skip(testInfo.project.name !== "escritorio", "HTML del servidor: una vez basta");
+  });
+
+  test("un solo h1 por página y sin saltos de nivel (h2 → h4)", async ({ request }) => {
+    test.setTimeout(120_000);
+    // Las del sitemap y las de utilidad (noindex), que también se leen.
+    const pages = await sitemapPaths(request);
+    expect(pages.length).toBeGreaterThan(20);
+    // Solo la home de cotización enviada sin su cookie («Consulta tu cotización»): la variante con
+    // el resumen la revisa cotizacion.spec.ts. /buscar?q=ultra, con resultados (lo comprueba abajo).
+    const paths = [
+      ...pages,
+      "/buscar",
+      "/buscar?q=ultra",
+      "/cotizacion",
+      "/cotizacion/enviada/COT-2026-000001",
+      "/no-existe",
+    ];
+    const problems: string[] = [];
+    for (let i = 0; i < paths.length; i += 6)
+      await Promise.all(
+        paths.slice(i, i + 6).map(async (path) => {
+          const response = await request.get(path);
+          expect(response.status(), path).toBe(path === "/no-existe" ? 404 : 200);
+          const html = await response.text();
+          if (path === "/buscar?q=ultra")
+            expect(html, "resultados de «ultra»").toContain("Bolik Ultra");
+          const levels = headingLevels(html);
+          const h1 = levels.filter((level) => level === 1).length;
+          if (h1 !== 1) problems.push(`${path}: ${h1} h1`);
+          if (levels[0] !== 1) problems.push(`${path}: empieza con h${levels[0]}`);
+          levels.forEach((level, index) => {
+            const previous = levels[index - 1];
+            if (previous !== undefined && level > previous + 1)
+              problems.push(`${path}: h${previous} → h${level}`);
+          });
+        }),
+      );
+    expect(problems).toEqual([]);
   });
 });
