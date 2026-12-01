@@ -40,6 +40,8 @@ export const footerText = {
     links: [
       { label: "Privacidad", href: "/legal/privacidad" },
       { label: "Términos", href: "/legal/terminos" },
+      // BD-112: GA4 y Clarity (BD-125) usan cookies; el ticket la nombra junto a las otras dos.
+      { label: "Cookies", href: "/legal/cookies" },
     ],
   },
   /** Nombre accesible del teléfono: «Llamar al +502 6628 2600». */

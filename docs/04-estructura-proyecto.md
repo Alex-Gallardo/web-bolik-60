@@ -93,8 +93,9 @@ bolik-digital/
 │  │  ├─ quote/                 # quote-drawer, quote-button, quote-line, quote-form
 │  │  ├─ stores/                # store-card, store-filters (BD-080); store-map (Leaflet, diferido), store-map-slot y store-map-sheet (BD-081); store-map-layout (columna del mapa y «Ver mapa»), department-stores (BD-082)
 │  │  ├─ schools/               # activity-cards (A-40) y kids-decor (garabato y figuras, A-41), compartidos por la home y /escuelas; school-visit-form (BD-076) y school-form-loader (diferido, BD-105, sobre deferred-form)
-│  │  ├─ forms/                 # use-request-form, honeypot-field, distributor-form, contact-form (BD-076) · form-noscript (aviso sin JS, BD-105) · deferred-form (formulario que se descarga al acercarse) y distributor-form-loader (BD-106) · contact-form-loader (BD-111)
+│  │  ├─ forms/                 # use-request-form, honeypot-field, distributor-form, contact-form (BD-076) · form-noscript (aviso sin JS, BD-105) · deferred-form (formulario que se descarga al acercarse) y distributor-form-loader (BD-106) · privacy-notice («Al enviar aceptas la Política de privacidad», BD-112) · contact-form-loader (BD-111)
 │  │  ├─ history/               # timeline: línea de tiempo con revelado por hito (A-50), de la home y /nuestra-historia (BD-109)
+│  │  ├─ legal/                 # legal-text: el Markdown legal ya convertido, con React y 0 KB de JS (BD-112)
 │  │  ├─ faq/                   # faq-search: buscador y anclas de /preguntas-frecuentes (BD-110, isla pequeña sobre la lista del servidor)
 │  │  ├─ kits/                  # kit-quote-button: «Cotizar para mi colegio» de /kits-escolares (BD-108)
 │  │  ├─ wholesale/             # quick-add-button y quick-add-item: «Agregar a mi cotización» de las tarjetas de /mayoreo (BD-106) y /empresas (BD-107)
@@ -106,6 +107,7 @@ bolik-digital/
 │  │  ├─ quote/    (store.ts, lines.ts, storage-keys.ts, schemas.ts, actions.ts)
 │  │  ├─ stores/   (directory.ts, prepaint-script.ts; BD-080 · nearby.ts, cercanía; BD-081 · departamentos cercanos y helpers de tienda; BD-082)
 │  │  ├─ schools/ · distributors/ · contact/   (form-fields.ts, schema.ts, actions.ts; BD-076; contact/directions.ts: «Cómo llegar» a la planta, BD-111)
+│  │  ├─ legal/                 # documents.ts (cabecera con Zod, publicado o no) y slugs.ts (los tres, también para proxy.ts) (BD-112)
 │  │  ├─ content/  (queries.ts para hero, cifras, hitos, faqs, apariencia) · faq-placeholders y faq-values: {pedidoMinimo} en las FAQs (BD-107)
 │  │  ├─ admin/    (actions por entidad)
 │  │  ├─ analytics/(events.ts, track.ts; outbound.ts y outbound-script.ts: clics salientes, BD-083)
@@ -124,12 +126,14 @@ bolik-digital/
 │  │  ├─ media/                 # process-image.ts (sharp, BD-034); el registro en data/media.ts
 │  │  ├─ folio.ts · rate-limit.ts · audit.ts · read-body.ts (cuerpo con tope, BD-083)
 │  │  ├─ quote-receipts.ts      # cookie cifrada con los folios que envió el navegador (BD-075)
+│  │  ├─ legal.ts               # los textos legales de src/content/legal y cuáles se publican (BD-112)
 │  │  ├─ form-submit.ts         # camino común de los formularios de BD-076: trampa, tiempo, Zod, límite por IP, éxito falso
 │  ├─ lib/                      # utilidades puras
 │  │  ├─ constants.ts           # estados, tipos, presets (reemplazan enums)
 │  │  ├─ cache-tags.ts · slug.ts · format.ts · cn.ts · image-loader.ts · contrast.ts
 │  │  ├─ redirect-path.ts       # rutas normalizadas y mapa de redirecciones (BD-046)
 │  │  ├─ geo.ts                 # distancia en km (haversine) y puntos válidos (BD-081)
+│  │  ├─ markdown.ts            # Markdown mínimo de los textos legales, sin HTML crudo (BD-112)
 │  │  ├─ folio.ts               # formato, regex y año (hora de Guatemala) de los folios (BD-033)
 │  │  ├─ form-schemas.ts        # piezas de Zod compartidas (teléfono GT, correo, NIT, cantidad)
 │  │  ├─ form-schemas-mini.ts   # las mismas en zod/mini para los formularios públicos, más NIT, cantidad, opciones y fieldErrors (BD-072, BD-076)
@@ -142,7 +146,7 @@ bolik-digital/
 │  │  ├─ forms.ts               # campos y opciones de los formularios de escuelas, distribuidores y contacto (BD-076)
 │  │  ├─ mail.ts                # textos de los correos (cotización y solicitudes)
 │  │  ├─ navigation.ts          # menú y pie
-│  │  └─ legal/*.md
+│  │  └─ legal/*.md             # privacidad, términos y cookies, con cabecera (título, descripción, fecha, estado) (BD-112)
 │  ├─ styles/
 │  │  ├─ tokens.css · backgrounds.css · motion.css · base.css
 │  ├─ env.ts                    # variables validadas con Zod

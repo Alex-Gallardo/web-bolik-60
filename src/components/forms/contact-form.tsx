@@ -17,6 +17,7 @@ import {
   type ContactField,
 } from "@/features/contact/form-fields";
 import { HoneypotField } from "./honeypot-field";
+import { PrivacyNotice } from "./privacy-notice";
 import { useRequestForm } from "./use-request-form";
 
 const IDS: Record<ContactField, string> = {
@@ -104,9 +105,12 @@ export function ContactForm({ whatsappUrl }: ContactFormProps) {
           <Textarea name="message" maxLength={CONTACT_FIELD_MAX.message} />
         </Field>
       </fieldset>
-      <Button type="submit" block size="lg" loading={sending} loadingText={t.sending}>
-        {t.submit}
-      </Button>
+      <div className="flex flex-col gap-2">
+        <Button type="submit" block size="lg" loading={sending} loadingText={t.sending}>
+          {t.submit}
+        </Button>
+        <PrivacyNotice />
+      </div>
     </form>
   );
 }

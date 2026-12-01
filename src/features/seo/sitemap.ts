@@ -57,7 +57,12 @@ function latest(dates: UpdatedAt[]): UpdatedAt {
  * fecha se omite: el sitemap no inventa «ahora»). Cada ficha lleva sus fotos visibles (BD-097,
  * sitemap de imágenes): el WebP más grande, que process-image siempre genera.
  */
-export function buildSitemap(entries: SitemapEntriesView, siteUrl: string): MetadataRoute.Sitemap {
+export function buildSitemap(
+  entries: SitemapEntriesView,
+  siteUrl: string,
+  /** Las páginas legales publicadas (BD-112): en producción, solo las aprobadas por Legal. */
+  legalPages: readonly { path: string; updatedAt: UpdatedAt }[] = [],
+): MetadataRoute.Sitemap {
   const absolute = (path: string) => new URL(path, siteUrl).toString();
   const imageUrl = (src: string) => absolute(bolikImageLoader({ src, width: LARGEST_WIDTH }));
   const catalogUpdatedAt = latest([
@@ -79,6 +84,8 @@ export function buildSitemap(entries: SitemapEntriesView, siteUrl: string): Meta
     // Kits escolares (BD-108): solo con kits activos y publicados; si no, «Próximamente» y noindex.
     // Los kits no tienen fecha propia: la del contenido.
     ...(entries.kitsIndexable ? [entry(KITS_PATH, sourceDate.content)] : []),
+    // Privacidad, términos y cookies (BD-112): su fecha, la de su cabecera.
+    ...legalPages.map((page) => entry(page.path, page.updatedAt)),
     // Los departamentos con tiendas publicadas y su texto local (BD-082, docs/10 §9): su fecha, la
     // de su tienda más reciente. Sin texto, su página lleva noindex.
     ...entries.departments

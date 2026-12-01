@@ -16,8 +16,9 @@ export function DistributorFormLoader(props: FormProps) {
       load={load}
       props={props}
       whatsappUrl={props.whatsappUrl}
-      // Medido (BD-106): 73.5 rem hasta md, donde los campos pasan a dos columnas; 51 rem desde md.
-      reserve="min-h-[73.5rem] md:min-h-[51rem]"
+      // Medido (BD-112, con la línea de la Política de privacidad): 76.75 rem hasta md, donde los
+      // campos pasan a dos columnas; 54.25 rem desde md.
+      reserve="min-h-[76.75rem] md:min-h-[54.25rem]"
     />
   );
 }

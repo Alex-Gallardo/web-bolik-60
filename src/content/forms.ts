@@ -16,6 +16,16 @@ const common = {
   optional: "(opcional)",
 } as const;
 
+/**
+ * Debajo del botón de enviar de los formularios públicos (BD-112, decisión del usuario): «Al enviar
+ * aceptas la Política de privacidad.», sin casilla. components/forms/privacy-notice.tsx.
+ */
+export const privacyNotice = {
+  before: "Al enviar aceptas la",
+  link: "Política de privacidad",
+  href: "/legal/privacidad",
+} as const;
+
 /** Aviso sin JavaScript de los formularios públicos (doc 17 §5): components/forms/form-noscript.tsx. */
 export const formNoScript = {
   text: "Para enviar este formulario activa JavaScript",

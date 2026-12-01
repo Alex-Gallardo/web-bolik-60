@@ -10,6 +10,7 @@ import {
   showToast,
 } from "@/components/feedback/feedback-store";
 import { Button } from "@/components/ui/button";
+import { PrivacyNotice } from "@/components/forms/privacy-notice";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { PhoneInput } from "@/components/ui/phone-input";
@@ -446,6 +447,7 @@ export function QuoteForm({ departments, lines, whatsappUrl }: QuoteFormProps) {
           {t.submit}
         </Button>
         <p className="text-center text-sm text-muted">{t.note}</p>
+        <PrivacyNotice />
       </div>
     </form>
   );

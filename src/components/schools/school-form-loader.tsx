@@ -16,7 +16,9 @@ export function SchoolFormLoader(props: FormProps) {
       load={load}
       props={props}
       whatsappUrl={props.whatsappUrl}
-      reserve="min-h-[64rem] sm:min-h-[56rem]"
+      // Medido (BD-112, con «Al enviar aceptas la Política de privacidad»): 83.5 rem hasta md, donde
+      // los campos pasan a dos columnas; 61 rem desde md. (Antes decía sm: el formulario cambia en md.)
+      reserve="min-h-[83.5rem] md:min-h-[61rem]"
     />
   );
 }

@@ -46,6 +46,19 @@ describe("sitemap.xml (BD-092, docs/10 §5)", () => {
     ]);
   });
 
+  it("las páginas legales que llegan (las publicadas), con la fecha de su cabecera (BD-112)", () => {
+    expect(urls(buildSitemap(entries(), SITE_URL)).some((u) => u.includes("/legal/"))).toBe(false);
+    const legal = buildSitemap(entries(), SITE_URL, [
+      { path: "/legal/privacidad", updatedAt: "2026-11-30T18:00:00.000Z" },
+    ]).filter((e) => e.url.includes("/legal/"));
+    expect(legal).toEqual([
+      {
+        url: "https://www.bolik66.com/legal/privacidad",
+        lastModified: "2026-11-30T18:00:00.000Z",
+      },
+    ]);
+  });
+
   it("/kits-escolares solo con kits activos y publicados, con la fecha del contenido (BD-108)", () => {
     const kits = (indexable: boolean) =>
       buildSitemap(entries({ kitsIndexable: indexable }), SITE_URL).find((e) =>
