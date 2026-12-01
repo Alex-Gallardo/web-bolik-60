@@ -121,6 +121,32 @@ describe("rutas del catálogo para el proxy (BD-061)", () => {
     expect(await store.departmentPages()).toBeNull();
   });
 
+  it("isPublished dice null cuando no lo sabe (redirecciones de Joomla, BD-094)", async () => {
+    const loaded = createCatalogRouteStore({
+      load: async () => ({
+        categories: ["boligrafos"],
+        products: ["boligrafos/bolik-ultra"],
+        codes: [],
+        departments: [],
+      }),
+    });
+    expect(await loaded.isPublished("/productos/boligrafos")).toBe(true);
+    expect(await loaded.isPublished("/productos/boligrafos/bolik-ultra")).toBe(true);
+    expect(await loaded.isPublished("/productos/boligrafos/otra")).toBe(false);
+    expect(await loaded.isPublished("/productos/tablas-y-estuches")).toBe(false);
+    expect(await loaded.isPublished("/empresas")).toBe(true);
+
+    const down = createCatalogRouteStore({
+      load: () => Promise.reject(new Error("sin base")),
+      firstLoadTimeoutMs: 10,
+    });
+    expect(await down.isPublished("/productos/boligrafos")).toBeNull();
+    expect(await down.isPublished("/productos/boligrafos/bolik-ultra")).toBeNull();
+    expect(await down.isPublished("/empresas")).toBe(true);
+    // exists sigue dejando pasar lo que no sabe.
+    expect(await down.exists("/productos/boligrafos")).toBe(true);
+  });
+
   it("resuelve el código de /p/{codigo} por SKU o código de barras (BD-065)", async () => {
     const azul = { path: "/productos/boligrafos/bolik-ultra", color: "azul" };
     const negro = { path: "/productos/boligrafos/bolik-ultra", color: "negro" };

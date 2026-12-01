@@ -18,11 +18,13 @@ vi.mock("@/env", () => ({ env: appEnv }));
 const exists = vi.fn();
 const resolveCode = vi.fn();
 const departmentPages = vi.fn();
+const isPublished = vi.fn();
 vi.mock("@/server/seo/catalog-routes", () => ({
   catalogRouteStore: {
     exists: (...args: unknown[]) => exists(...args),
     resolveCode: (...args: unknown[]) => resolveCode(...args),
     departmentPages: () => departmentPages(),
+    isPublished: (...args: unknown[]) => isPublished(...args),
   },
 }));
 
@@ -36,6 +38,8 @@ beforeEach(() => {
   departmentPages.mockReset();
   departmentPages.mockResolvedValue(new Set(["quetzaltenango", "solola"]));
   find.mockResolvedValue(null);
+  isPublished.mockReset();
+  isPublished.mockResolvedValue(true);
   appEnv.APP_ENV = "development";
 });
 
@@ -114,14 +118,13 @@ describe("proxy: rutas del catálogo (BD-061)", () => {
 
 describe("proxy (BD-046)", () => {
   it("responde 301 a la URL pública del sitio y cuenta el uso", async () => {
-    find.mockResolvedValue({ to: "/contacto", status: 301, fromPath: "/index.php/contactenos" });
-    const response = await proxy(
-      new NextRequest("http://127.0.0.1:3000/index.php/contactenos?x=1"),
-    );
-    expect(find).toHaveBeenCalledWith("/index.php/contactenos", "?x=1");
+    // Una ruta que no es de Joomla: esas las resuelve antes el mapa estático (BD-094).
+    find.mockResolvedValue({ to: "/contacto", status: 301, fromPath: "/contactenos" });
+    const response = await proxy(new NextRequest("http://127.0.0.1:3000/contactenos?x=1"));
+    expect(find).toHaveBeenCalledWith("/contactenos", "?x=1");
     expect(response.status).toBe(301);
     expect(response.headers.get("location")).toBe("https://www.bolik66.com/contacto");
-    expect(record).toHaveBeenCalledWith("/index.php/contactenos");
+    expect(record).toHaveBeenCalledWith("/contactenos");
   });
 
   it("respeta el estado guardado (308)", async () => {
@@ -321,6 +324,87 @@ describe("proxy: páginas legales (BD-112)", () => {
     for (const slug of ["privacidad", "terminos", "cookies"]) {
       const response = await proxy(new NextRequest(`http://127.0.0.1:3000/legal/${slug}`));
       expect(response.headers.get("x-middleware-rewrite"), slug).toBeNull();
+    }
+  });
+});
+
+describe("proxy: sitio Joomla (BD-094)", () => {
+  const legacy = (path: string) => proxy(new NextRequest(`http://127.0.0.1:3000${path}`));
+
+  it("301 en un salto a la ficha publicada, con las utm_* y sin Itemid; antes que la tabla", async () => {
+    const response = await legacy(
+      "/index.php/component/virtuemart/trio-ultra?Itemid=163&utm_source=fb&utm_campaign=regreso",
+    );
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe(
+      "https://www.bolik66.com/productos/boligrafos/bolik-ultra?utm_source=fb&utm_campaign=regreso",
+    );
+    expect(response.headers.get("cache-control")).toBe("public, max-age=3600");
+    expect(isPublished).toHaveBeenCalledWith("/productos/boligrafos/bolik-ultra");
+    expect(find).not.toHaveBeenCalled();
+  });
+
+  it("una ficha sin publicar cede a su categoría, y una categoría sin publicar al catálogo", async () => {
+    isPublished.mockImplementation(async (path: string) => path === "/productos/boligrafos");
+    let response = await legacy("/component/virtuemart/trio-ultra");
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe("https://www.bolik66.com/productos/boligrafos");
+
+    // En producción, una categoría sin productos reales no está publicada (perfil prod).
+    isPublished.mockResolvedValue(false);
+    response = await legacy("/index.php/marcadores-de-pizarra");
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe("https://www.bolik66.com/productos");
+    expect(response.headers.get("cache-control")).toBe("public, max-age=3600");
+  });
+
+  it("sin la lista del catálogo, 302 sin caché al último destino (una página fija)", async () => {
+    isPublished.mockResolvedValue(null);
+    const response = await legacy("/component/virtuemart/trio-ultra?UTM_Source=fb");
+    expect(response.status).toBe(302);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.get("location")).toBe(
+      "https://www.bolik66.com/productos?utm_source=fb",
+    );
+  });
+
+  it("«Estuche escolar» va a «Tablas y estuches» cuando se publique", async () => {
+    isPublished.mockResolvedValue(true);
+    const response = await legacy("/index.php/cepillos-dentales");
+    expect(response.headers.get("location")).toBe(
+      "https://www.bolik66.com/productos/tablas-y-estuches",
+    );
+  });
+
+  it("un destino fijo no consulta el catálogo; la barra final no agrega un salto", async () => {
+    const response = await legacy("/index.php/contactenos/");
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe("https://www.bolik66.com/contacto");
+    expect(isPublished).not.toHaveBeenCalled();
+  });
+
+  it("imágenes de Joomla: 410 con noindex", async () => {
+    const response = await legacy("/images/stories/virtuemart/product/284.jpg");
+    expect(response.status).toBe(410);
+    expect(response.headers.get("x-robots-tag")).toBe("noindex");
+    expect(find).not.toHaveBeenCalled();
+  });
+
+  it("lo que el mapa no conoce sigue a la tabla Redirect", async () => {
+    find.mockResolvedValue({ to: "/empresas", status: 301, fromPath: "/index.php/promos" });
+    const response = await legacy("/index.php/promos");
+    expect(find).toHaveBeenCalled();
+    expect(response.headers.get("location")).toBe("https://www.bolik66.com/empresas");
+  });
+
+  it("el matcher deja pasar las URLs viejas, imágenes incluidas", () => {
+    for (const url of [
+      "/index.php/boligrafos",
+      "/index.php?option=com_virtuemart&virtuemart_product_id=17",
+      "/component/virtuemart/trio-ultra",
+      "/images/stories/virtuemart/product/284.jpg",
+    ]) {
+      expect(unstable_doesMiddlewareMatch({ config, url }), url).toBe(true);
     }
   });
 });

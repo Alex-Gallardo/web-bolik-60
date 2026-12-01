@@ -22,7 +22,8 @@ bolik-digital/
 │  ├─ import-media.mts          # fotos en lote → MEDIA_DIR + MediaAsset (BD-034)
 │  ├─ retry-erp.ts              # reintenta envíos fallidos
 │  ├─ build-search-index.ts     # índice JSON del buscador (también en runtime)
-│  ├─ check-redirects.ts        # valida el mapa de redirecciones de Joomla
+│  ├─ check-redirects.mts       # pnpm check:redirects --base <url>: 301 en un salto y 200, o 410 (BD-094)
+│  ├─ data/joomla-urls.txt      # URLs rastreadas del sitio Joomla (BD-094)
 │  └─ deploy/                   # staging en IIS (BD-016, doc 15 §12)
 │     ├─ staging-preflight.ps1  # revisa el servidor (solo lectura)
 │     ├─ staging-setup.ps1      # carpetas, staging.env, ARR, sitio IIS y servicio
@@ -111,7 +112,7 @@ bolik-digital/
 │  │  ├─ content/  (queries.ts para hero, cifras, hitos, faqs, apariencia) · faq-placeholders y faq-values: {pedidoMinimo} en las FAQs (BD-107)
 │  │  ├─ admin/    (actions por entidad)
 │  │  ├─ analytics/(events.ts, track.ts; outbound.ts y outbound-script.ts: clics salientes, BD-083)
-│  │  └─ seo/      (metadata.ts, jsonld.ts, indexnow.ts, llms.ts)
+│  │  └─ seo/      (metadata.ts, jsonld.ts, indexnow.ts, llms.ts, legacy-redirects.ts y legacy-check.ts: mapa de Joomla y su comprobación, BD-094)
 │  ├─ server/                   # solo servidor ("server-only")
 │  │  ├─ db.ts · db-client.ts   # PrismaClient de la app (singleton) y la fábrica que comparte con el proxy
 │  │  ├─ data/                  # funciones con caché + tags, tipos de vista y fuente (fixtures | db: BD-037, BD-032)
@@ -263,7 +264,7 @@ Reglas:
     "db:reset:test": "node scripts/db-reset-test.mjs",
     "sync:catalog": "tsx scripts/sync-catalog.ts",
     "retry:erp": "tsx scripts/retry-erp.ts",
-    "check:redirects": "tsx scripts/check-redirects.ts",
+    "check:redirects": "tsx scripts/check-redirects.mts",
     "analyze": "next analyze --output",
     "check:colors": "node scripts/check-colors.mjs",
     "admin:create": "tsx scripts/create-admin.ts"

@@ -51,6 +51,11 @@ export type CatalogRouteStore = {
    */
   exists(pathname: string): Promise<boolean>;
   /**
+   * Como `exists`, pero null si la lista no cargó (no se sabe). Las redirecciones de Joomla
+   * (BD-094) solo mandan a una ficha o categoría cuando saben que está publicada.
+   */
+  isPublished(pathname: string): Promise<boolean | null>;
+  /**
    * Los departamentos con página (BD-082), para el 308 de /donde-comprar?departamento=; null si la
    * lista no cargó (no se sabe).
    */
@@ -146,32 +151,37 @@ export function createCatalogRouteStore({
     return routes;
   }
 
+  async function isPublished(pathname: string): Promise<boolean | null> {
+    const department = DEPARTMENT_PATH.exec(pathname);
+    if (department) {
+      const routes = await fresh();
+      if (!routes) return null;
+      const slug = slugOf(department[1]!);
+      return slug !== null && routes.departments.has(slug);
+    }
+    const category = CATEGORY_PATH.exec(pathname);
+    const product = category ? null : PRODUCT_PATH.exec(pathname);
+    if (!category && !product) return true;
+    const routes = await fresh();
+    if (!routes) return null;
+    if (category) {
+      const slug = slugOf(category[1]!);
+      return slug !== null && routes.categories.has(slug);
+    }
+    const categorySlug = slugOf(product![1]!);
+    const productSlug = slugOf(product![2]!);
+    return (
+      categorySlug !== null &&
+      productSlug !== null &&
+      routes.products.has(`${categorySlug}/${productSlug}`)
+    );
+  }
+
   return {
     async exists(pathname) {
-      const department = DEPARTMENT_PATH.exec(pathname);
-      if (department) {
-        const routes = await fresh();
-        if (!routes) return true;
-        const slug = slugOf(department[1]!);
-        return slug !== null && routes.departments.has(slug);
-      }
-      const category = CATEGORY_PATH.exec(pathname);
-      const product = category ? null : PRODUCT_PATH.exec(pathname);
-      if (!category && !product) return true;
-      const routes = await fresh();
-      if (!routes) return true;
-      if (category) {
-        const slug = slugOf(category[1]!);
-        return slug !== null && routes.categories.has(slug);
-      }
-      const categorySlug = slugOf(product![1]!);
-      const productSlug = slugOf(product![2]!);
-      return (
-        categorySlug !== null &&
-        productSlug !== null &&
-        routes.products.has(`${categorySlug}/${productSlug}`)
-      );
+      return (await isPublished(pathname)) ?? true;
     },
+    isPublished,
     async departmentPages() {
       return (await fresh())?.departments ?? null;
     },

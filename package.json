@@ -19,6 +19,7 @@
     "test:e2e": "playwright test",
     "lhci": "lhci autorun --config=lighthouse.config.cjs",
     "check:colors": "node scripts/check-colors.mjs",
+    "check:redirects": "tsx scripts/check-redirects.mts",
     "db:generate": "prisma generate",
     "db:migrate": "node scripts/db-migrate.mjs",
     "db:deploy": "prisma migrate deploy",
