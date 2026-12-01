@@ -17,6 +17,7 @@ import {
   type DistributorField,
 } from "@/features/distributors/form-fields";
 import { HoneypotField } from "./honeypot-field";
+import { PrivacyNotice } from "./privacy-notice";
 import { useRequestForm } from "./use-request-form";
 
 /** id de cada control (el de «tipo» es el prefijo de sus radios). */
@@ -150,9 +151,12 @@ export function DistributorForm({ departments, whatsappUrl }: DistributorFormPro
           </Field>
         </div>
       </fieldset>
-      <Button type="submit" block size="lg" loading={sending} loadingText={t.sending}>
-        {t.submit}
-      </Button>
+      <div className="flex flex-col gap-2">
+        <Button type="submit" block size="lg" loading={sending} loadingText={t.sending}>
+          {t.submit}
+        </Button>
+        <PrivacyNotice />
+      </div>
     </form>
   );
 }

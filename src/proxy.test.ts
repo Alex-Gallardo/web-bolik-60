@@ -308,3 +308,19 @@ describe("proxy: /donde-comprar?departamento= del formulario de la home (BD-080,
     expect(response.headers.get("x-middleware-next")).toBe("1");
   });
 });
+
+describe("proxy: páginas legales (BD-112)", () => {
+  it("un slug que no es privacidad, terminos ni cookies: 404 real", async () => {
+    for (const path of ["/legal/aviso-legal", "/legal/privacidad-2", "/legal/%E0%A4%A"]) {
+      const response = await proxy(new NextRequest(`http://127.0.0.1:3000${path}`));
+      expect(response.headers.get("x-middleware-rewrite"), path).toMatch(/\/_no-existe$/);
+    }
+  });
+
+  it("las tres siguen a su página", async () => {
+    for (const slug of ["privacidad", "terminos", "cookies"]) {
+      const response = await proxy(new NextRequest(`http://127.0.0.1:3000/legal/${slug}`));
+      expect(response.headers.get("x-middleware-rewrite"), slug).toBeNull();
+    }
+  });
+});

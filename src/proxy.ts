@@ -8,6 +8,7 @@ import {
   ADMIN_PATH_HEADER,
   loginUrl,
 } from "@/lib/admin-access";
+import { isUnknownLegalPath } from "@/features/legal/slugs";
 import { STORES_PATH, storesDepartmentTarget } from "@/features/stores/directory";
 import { clampQuery, searchRewritePath } from "@/lib/search-query";
 import { catalogRouteStore } from "@/server/seo/catalog-routes";
@@ -41,6 +42,7 @@ import { redirectHits, redirectStore } from "@/server/seo/redirects";
  *    departamento: la página es estática y no lee la query; con Cache-Control de 1 h, porque el
  *    destino depende de los datos. Un departamento sin tiendas no tiene página (404): un 307 a
  *    /donde-comprar#{slug}, la lista con su aviso; sin la lista en memoria, un 307 a su página.
+ * 9. Páginas legales (BD-112): /legal/{slug} con un slug que no existe, 404 real.
  * `x-bolik-path` solo la pone este proxy: si la manda el cliente fuera del admin, se quita.
  * BD-094 agrega aquí el mapa estático de Joomla.
  */
@@ -142,6 +144,11 @@ export async function proxy(request: NextRequest) {
   if (isStyleguide && env.APP_ENV === "production" && !request.cookies.has(ADMIN_COOKIE)) {
     return NextResponse.rewrite(new URL("/_no-existe", request.url));
   }
+
+  // 9. Páginas legales (BD-112): otro slug que no sea privacidad, terminos o cookies, 404 real (la
+  // página, con Cache Components, ya habría salido con 200).
+  if (isUnknownLegalPath(pathname))
+    return NextResponse.rewrite(new URL("/_no-existe", request.url));
 
   if (!(await catalogRouteStore.exists(pathname))) {
     return NextResponse.rewrite(new URL("/_no-existe", request.url));

@@ -57,6 +57,7 @@ describe("Footer (BD-042)", () => {
       ["Nuestra historia", "/nuestra-historia"],
       ["Privacidad", "/legal/privacidad"],
       ["Términos", "/legal/terminos"],
+      ["Cookies", "/legal/cookies"],
     ])
       expect(within(footer).getByRole("link", { name }).getAttribute("href")).toBe(href);
     expect(

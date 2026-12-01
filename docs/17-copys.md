@@ -18,6 +18,9 @@ Voz (doc 02 §8): **tú**, cálido y directo, frases cortas, orgullo guatemaltec
 | Pie, columnas | Productos · Para ti (Familias, Escuelas, Librerías, Empresas) · Bolik (Nuestra historia, Preguntas frecuentes, Contacto) · Legal |
 | Pie, datos | Industrias Bolik, S.A. **(validar razón social)** · 6a. Avenida 6-31, zona 2, San José Villa Nueva, Guatemala · +502 6628 2600 · Lunes a viernes, 7:30 a 16:30 **(validar horario)** · Facebook: facebook.com/universoBolik **(validar)** |
 | Pie, legal | © {año} Bolik. Hecho en Guatemala. |
+| Pie, columna Legal | Privacidad · Términos · Cookies (BD-112: «Cookies» se suma, el ticket nombra las tres) |
+| Bajo el botón de enviar de los formularios | Al enviar aceptas la **Política de privacidad**. (enlace a `/legal/privacidad`; sin casilla, decisión del usuario, BD-112) |
+| Páginas legales | Actualizado el {fecha} · Borrador en revisión por Legal. (desarrollo y staging) · Próximamente. (producción, mientras Legal no apruebe) · Los textos: `src/content/legal/*.md`, borradores para Legal (BD-112) |
 | Saltar al contenido | Saltar al contenido |
 | Splash | Sin texto: es decorativo (`aria-hidden`, docs/09 §3) y solo muestra el wordmark BOLIK® (BD-043). «Bolik, desde 1966» queda como frase de marca disponible. |
 

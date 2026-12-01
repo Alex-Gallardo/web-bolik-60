@@ -104,6 +104,10 @@ async function indexablePaths(request: APIRequestContext): Promise<string[]> {
     "/preguntas-frecuentes",
     // /contacto (BD-111): su ContactPage hacia la organización.
     "/contacto",
+    // Las legales (BD-112): con APP_ENV=development los borradores se publican.
+    "/legal/privacidad",
+    "/legal/terminos",
+    "/legal/cookies",
     ...categories,
     ...products,
   ];
@@ -475,6 +479,7 @@ function expectedTypes(path: string): string[] {
   if (path === "/nuestra-historia") return ["AboutPage", "BreadcrumbList"];
   if (path === "/preguntas-frecuentes") return ["FAQPage", "BreadcrumbList"];
   if (path === "/contacto") return ["ContactPage", "BreadcrumbList"];
+  if (path.startsWith("/legal/")) return ["BreadcrumbList"];
   if (path === "/productos") return ["CollectionPage", "BreadcrumbList"];
   if (path === "/donde-comprar" || path.startsWith("/donde-comprar/"))
     return ["ItemList", "BreadcrumbList"];

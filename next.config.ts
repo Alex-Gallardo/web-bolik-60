@@ -74,7 +74,12 @@ const nextConfig: NextConfig = {
   // sharp (BD-034) carga un binario por plataforma. El trazado solo copia el de la máquina que
   // construye (Linux en la CI): se agrega el de Windows, donde corre el servidor (IIS). Con la
   // estructura de pnpm en local el patrón no encuentra nada, y no hace falta.
-  outputFileTracingIncludes: { "/*": ["./node_modules/@img/sharp-win32-x64/**/*"] },
+  // Los textos legales (BD-112) se leen de src/content/legal al construir: van también al standalone
+  // por si una página se vuelve a generar en el servidor.
+  outputFileTracingIncludes: {
+    "/*": ["./node_modules/@img/sharp-win32-x64/**/*"],
+    "/legal/*": ["./src/content/legal/*.md"],
+  },
   poweredByHeader: false,
   reactStrictMode: true,
   images: {

@@ -2511,11 +2511,21 @@ Privacidad, términos y cookies.
 
 **Criterios de aceptación**
 
-- [ ] Enlazadas desde el footer y los formularios.
+- [x] Enlazadas desde el footer y los formularios.
 
 *Nota de BD-092:* al crear la página, agregar su ruta a `STATIC_PAGES` (`src/features/seo/sitemap.ts`, con de qué datos sale su fecha) para que entre al sitemap. La E2E de `seo.spec.ts` comprueba que cada URL del sitemap responda 200, con `index` y canónica propia.
 
 *Nota de BD-093:* lleva `<Breadcrumbs>` (`components/layout/breadcrumbs.tsx`) con `breadcrumbsText.home` (`content/breadcrumbs.ts`) y el título de la página. La E2E de `seo.spec.ts` exige migas en cada página del sitemap y que quede a 3 clics o menos de la home.
+
+**Implementado (BD-112)**
+
+- **Decisiones del usuario (30 nov 2026):** no hay texto de Legal: el equipo redacta un **borrador para Legal** que no se publica en producción hasta que lo apruebe; los textos son **Markdown en el repo** (doc 06 §3.18), no en la base como decía el paso 1; van **las tres** páginas (privacidad, términos y cookies); bajo el botón de enviar de los formularios, «**Al enviar aceptas la Política de privacidad.**», sin casilla.
+- **Textos** (`src/content/legal/{privacidad,terminos,cookies}.md`): cabecera validada con Zod (`features/legal/documents.ts`: título, descripción de 140 a 160, fecha y `status: borrador | aprobado`). Los borradores describen solo lo que el sitio hace hoy, revisado en el código (y corregido tras el revisor): los campos de cada formulario, la IP como hash (HMAC), el acuse de la cotización a quien deja su correo, el equipo que atiende cada solicitud (Ventas, o las bandejas de escuelas y distribuidores si se configuran), el sistema de gestión solo con la conexión activa, `bolik_quote`, `bolik_quote_form`, `bolik_cotizacion` (5 folios, 7 días), `bolik_splash`, la cookie del panel (8 h) y los clics salientes sin cookies. GA4 y Clarity van en futuro («cuando activemos…»). **Para Legal:** la razón social está marcada «(validar)» en doc 17; la retención de 24 meses es la política de docs/03 (`QuoteRequest` tiene columnas `utm*` y `landingPath` que nada llena: el texto no las menciona); el borrado automático todavía no existe; no se nombran encargados (correo, alojamiento) ni se citan leyes.
+- **Página** (`app/(site)/legal/[slug]/page.tsx`, estática; textos de la plantilla en `content/legal-page.ts`): migas, `h1`, «Actualizado el {fecha}» (a mediodía en Guatemala: nunca el día anterior por UTC) y el texto (`components/legal/legal-text.tsx`, Server Component, sin HTML crudo). Borrador: con el aviso en desarrollo y staging; «Próximamente.», `noindex` y fuera del sitemap en producción (`isLegalPublished`). Otro slug, 404 real en `proxy.ts` (`features/legal/slugs.ts`, sin Zod: con Cache Components la página ya habría salido con 200). Sin publicar, la metadata no lleva la descripción del borrador (tampoco en Open Graph) y las migas van sin `BreadcrumbList`. `lib/markdown.ts` solo acepta `##` y `###` (un `#`, un encabezado con formato o un ancla vacía o repetida fallan al construir) y deja como texto un enlace que no sea interno, `https:` ni `mailto:` (también `/\otro-sitio`). `next.config` incluye los `.md` en el standalone.
+- **Enlaces:** el pie suma «Cookies»; `components/forms/privacy-notice.tsx` va bajo el botón de cotización, escuelas, distribuidores y contacto. Los altos reservados de los formularios diferidos se volvieron a medir: escuelas 83.5 rem hasta `md` y 61 rem desde `md` (antes decía `sm`, pero el formulario cambia en `md`, y el alto ya no coincidía), distribuidores 76.75 y 54.25 rem.
+- **SEO:** `BreadcrumbList`; el sitemap recibe las páginas publicadas con la fecha de su cabecera (`listPublishedLegalPages`, `buildSitemap(…, legalPages)`); `seo.spec.ts` y Lighthouse (`/legal/privacidad`).
+- **Para decidir antes de producción:** con los textos en borrador, «Al enviar aceptas la Política de privacidad» de los formularios enlaza a una página que dice «Próximamente.». Legal debería aprobar al menos la de privacidad antes del lanzamiento.
+- **Pruebas:** E2E `legal.spec.ts` (también el aviso bajo el botón de cada formulario, contados por página, y que los diferidos de `/escuelas` y `/mayoreo` lleguen por el ancla sin CLS a 360 y 768 px); unitarias del proxy, de `listPublishedLegalPages` en producción (ninguna al sitemap), del Markdown (enlaces inseguros, HTML como texto, `#` prohibido), de la cabecera y los tres archivos del repo, de la página (borrador y aprobado, en desarrollo y en producción, 404), de `LegalText` y del sitemap.
 
 ### E11 · Panel administrativo
 
@@ -2655,6 +2665,8 @@ Mismo patrón que cotizaciones.
 
 *Nota de BD-076:* las tablas son `SchoolVisitRequest`, `DistributorApplication` (con `nit`; `branches` y `monthlyVolume` quedan vacíos desde la web) y `ContactMessage`. Los correos internos ya enlazan a `/admin/escuelas/{id}`, `/admin/distribuidores/{id}` y `/admin/mensajes/{id}` (`adminRequestUrl`).
 
+*Nota de BD-112:* el borrador de `src/content/legal/privacidad.md` no menciona el panel porque hoy no hay bandejas. Con este ticket, sumar que las solicitudes también se ven en el panel interno.
+
 #### BD-121 · Contenido, apariencia y ajustes
 
 **Sprint** S4 · **Días** 1.5 · **Prioridad** Must · **Pista** B · **Depende de** BD-115, BD-050 · **Docs** 06 §4
@@ -2670,6 +2682,8 @@ Hero, cifras, historia, actividades, fondos por sección y ajustes.
 *Nota de BD-031:* `HistoryMilestone.key` y `SchoolActivity.key` son obligatorias y únicas: el formulario las genera con `slugify` del título.
 
 *Nota de BD-054 y BD-056:* las claves de la home son `home.hero` (hero principal; solo fondos oscuros, `brand` o `navy`: el chip y el subrayado son amarillos y sobre un fondo claro o `sun` no se ven), `home.stats`, `home.solutions`, `home.catalog`, `home.spotlight`, `home.schools`, `home.wholesale`, `home.where`, `home.kits`, `home.history`, `home.faq` y `home.final-cta` (la sección de video por capítulos no tiene fondo editable: su fondo es el póster o navy). Guardar la apariencia llama a `updateTag(TAGS.appearance)`; así se cumple el criterio pendiente de BD-054 («cambiar el fondo en el admin se refleja en la home tras guardar»). El tono se deduce del fondo: el formulario no necesita pedirlo.
+
+*Nota de BD-112:* los textos legales no se editan aquí: son Markdown en el repo (decisión del usuario), y aprobarlos es cambiar `status: borrador` por `aprobado` en su cabecera con un PR.
 
 *Nota de BD-111:* la imagen del mapa estático de `/contacto` se elige aquí (`contact_map_image`, una imagen de la biblioteca de medios, con su `defaultAlt`: sin él saldría como decorativa); guardar llama a `updateTag(TAGS.settings)`. Reemplazar o cambiar el alt de una imagen en la biblioteca debe invalidar `TAGS.content`, como con los pósters del hero. Si Ventas verifica las coordenadas de la planta, «Cómo llegar» puede usarlas (`features/contact/directions.ts`).
 
@@ -2763,6 +2777,8 @@ Medición sin afectar la velocidad.
 
 - [ ] Ningún script de analítica en el JS inicial bloqueante.
 - [ ] Eventos visibles en DebugView.
+
+*Nota de BD-112:* el borrador de `src/content/legal/cookies.md` ya describe GA4 y Clarity con sus cookies. Al conectarlos, revisar que el texto siga siendo cierto (qué cookies, para qué) y decidir con el usuario y Legal si hace falta un aviso de consentimiento.
 
 *Nota de BD-075:* `track(event, params)` ya existe en versión mínima: deja el evento en `window.dataLayer` (sin scripts ni red) y omite los parámetros sin valor. Aquí se conecta GA4 a esa cola y se suma `/api/beacon` para los clics salientes. Ya lo usa `quote_submit` (`components/quote/quote-form.tsx`).
 

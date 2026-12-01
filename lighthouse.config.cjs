@@ -71,6 +71,8 @@ module.exports = {
         `${base}/preguntas-frecuentes`,
         // Contacto (BD-111): el formulario (tope propio de 170 KB) y «Cómo llegar», sin librerías de mapa.
         `${base}/contacto`,
+        // Páginas legales (BD-112): texto en Markdown, sin JS propio. Una basta: comparten plantilla.
+        `${base}/legal/privacidad`,
         // Mi cotización (BD-072): el formulario más pesado del sitio (noindex).
         `${base}/cotizacion`,
         // Buscador (BD-066): la página de una búsqueda, con resultados (proxy.ts → /buscar/[q]).

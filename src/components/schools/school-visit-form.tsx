@@ -2,6 +2,7 @@
 
 import { openDialog } from "@/components/feedback/feedback-store";
 import { HoneypotField } from "@/components/forms/honeypot-field";
+import { PrivacyNotice } from "@/components/forms/privacy-notice";
 import { useRequestForm } from "@/components/forms/use-request-form";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
@@ -172,9 +173,12 @@ export function SchoolVisitForm({ departments, whatsappUrl }: SchoolVisitFormPro
           </Select>
         </Field>
       </fieldset>
-      <Button type="submit" block size="lg" loading={sending} loadingText={t.sending}>
-        {t.submit}
-      </Button>
+      <div className="flex flex-col gap-2">
+        <Button type="submit" block size="lg" loading={sending} loadingText={t.sending}>
+          {t.submit}
+        </Button>
+        <PrivacyNotice />
+      </div>
     </form>
   );
 }
