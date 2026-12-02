@@ -27,10 +27,13 @@ Objetivo: que el sitio se sienta **suave, fluido y vivo**, sin costar rendimient
 | A-08 | Sheet / drawer | Menú móvil, cotización, filtros, mapa | Desliza `translateX(100%) → 0` (desktop) o `translateY(100%) → 0` (móvil) + overlay `opacity` | 420 ms out / 240 ms in | Solo opacidad |
 | A-09 | Diálogo | FriendlyDialog | `scale(.96) → 1` + `opacity` (desktop); bottom sheet en móvil | 240 ms out | Solo opacidad |
 | A-10 | Crossfade del hero | Cambio de capítulo | Capas apiladas con `opacity` | 700 ms in-out | Instantáneo, sin video |
-| A-11 | Subrayado de tinta | `h1` del hero, títulos destacados | `stroke-dashoffset` de SVG | 700 ms out, 400 ms de retraso | Subrayado fijo |
+| A-11 | Subrayado de tinta | Títulos destacados (el hero de `/escuelas`; el `h1` de la home lo llevó hasta BD-057) | `stroke-dashoffset` de SVG | 700 ms out, 400 ms de retraso | Subrayado fijo |
 | A-12 | Texto del capítulo | Hero | `fade-up` del bloque de texto (se fuerza con `key`) | 240 ms out | Solo opacidad |
 | A-13 | Progreso del capítulo | Pestañas del hero | `transform: scaleX(progreso)` | lineal, por `timeupdate` | Barra oculta |
-| A-14 | Entrada de la ilustración del hero principal (BD-056) | Bolik Ultra del hero | `fade-up` con `--dur-slower` y `--dur-base` de retraso, solo con JS (`.js .hero-art`) | 700 ms out | Solo opacidad, sin retraso |
+| A-14 | ~~Entrada de la ilustración del hero principal (BD-056)~~ | Salió con BD-057 (el hero de bienvenida no lleva la ilustración del Ultra; sigue en «Producto estrella») | — | — | — |
+| A-15 | Aterrizaje del logo (BD-057) | Hero de bienvenida | El relevo del splash (§3): el logo espera en la pose del splash (mismo centro, `--welcome-mark-y`, y 240 px) y al quitarse el splash crece a `--welcome-mark-scale` con `--ease-spring` (`welcome-land`, `transform`). Después, chip y botones con `fade-up` y decoraciones con `pop-in`, escalonados (`--dur-instant`). El `h1` no se anima (LCP). Solo con JS | 700 ms spring; lo demás 420 ms | Solo opacidad; bajo el splash el logo espera oculto |
+| A-16 | Decoraciones en bucle (BD-057) | Hero de bienvenida | Garabato que se escribe y se borra (`stroke-dashoffset`, `--dur-scribble`), destellos (`--dur-twinkle`), órbita de tres puntos alrededor del logo (`--dur-orbit`), flotación y deriva (`--dur-float`, `--dur-drift`); solo `transform`, `opacity` y trazos. Se pausan pasada una pantalla (`data-scrolled-far`) | 2.4–24 s loop | Quietas |
+| A-17 | Cursor y efectos del puntero (BD-057) | Hero de bienvenida, solo con mouse o trackpad | Cursor propio (la pluma Bolik, SVG en `cursor`); rastro de tinta en `<canvas>` que se desvanece en `--dur-slower`; luz radial que sigue al cursor; profundidad (`translate` de las decoraciones e inclinación del logo, máx. 5°) y botones magnéticos (máx. 6 px). JS puro que se carga con el primer movimiento (`hero-pointer-effects.ts`); un solo `requestAnimationFrame` que se detiene quieto, fuera de pantalla o con la pestaña oculta | Seguimiento suavizado; rastro 700 ms | Sin efectos (el cursor propio sí) |
 | A-20 | Conteo de cifras | Franja de cifras, escuelas | Número de 0 al valor con `requestAnimationFrame` (ease-out cúbica) | 1100 ms | Número final directo |
 | A-21 | Reveal escalonado | Tarjetas de secciones | `fade-up` con retraso `--i × 60 ms` al entrar en pantalla | 420 ms out | Visible directo |
 | A-22 | Reordenar grilla | Filtros del catálogo | Motion `layout` en las tarjetas (FLIP) | 320 ms out | Sin layout animation |
@@ -84,6 +87,7 @@ Decisiones:
 - **Movimiento reducido:** el logo quieto 500 ms y se quita sin transición (las reglas globales de reducido dejan las animaciones en 1 ms).
 - **Marca (BD-043):** wordmark oficial BOLIK® en blanco sobre navy y un trazo amarillo que se dibuja debajo; sin el «cuadro azul» del starter (docs/02: no hay isotipo aprobado) y sin texto (un SVG en línea no compite como LCP). Medido: LCP móvil 2170 ms con splash y 2211 ms sin él (mediana de 3; elemento LCP: el `<h1>` en ambos).
 - **Configurable:** `splash_enabled` en `SiteSetting` (admin › Ajustes).
+- **Relevo con el hero de bienvenida (BD-057, A-15):** el logo del splash está centrado en `(50 %, --welcome-mark-y)`, el mismo punto y tamaño (240 px) que el logo del hero, que sube debajo del header y tiene el mismo navy. Mientras está `data-splash`, el hero espera en esa pose; cuando el script quita el atributo, el logo crece y entra lo demás. Así el splash no «se va»: el logo se queda y aterriza. La E2E mide que los dos coincidan (±1 px).
 - Código: `src/app/head-script.ts` (decisión, con pruebas en jsdom), `src/components/layout/splash.tsx` (overlay) y `motion.css` (estilos). Lighthouse: el LCP no cambia, el Speed Index sube (~1.0 → ~2.0 s, el overlay tapa la página) y la nota de Rendimiento queda igual (0.96–0.99).
 
 ## 4. Transiciones entre páginas
@@ -95,9 +99,9 @@ Decisiones:
 
 ## 5. Hero con video (A-10 a A-13)
 
-> **Desde BD-056** el video por capítulos es la sección 3 de la home («Así nace un Bolik», con `h2`) y el hero principal (`MainHero`, tipográfico, con el `h1`) abre la página. El póster ya no es el LCP: ningún póster se precarga ni se pide con prioridad alta, y póster y video se montan después de `load` y solo cuando la sección entra en pantalla (`IntersectionObserver` sin margen: la sección empieza justo debajo del pliegue y con margen se pediría al abrir). Sin JS, la sección queda sobre navy, sin póster. El diagrama y la lista de abajo describen BD-050; lo del LCP del póster ya no aplica.
+> **Desde BD-056** el video por capítulos es la sección 3 de la home («Así nace un Bolik», con `h2`) y un hero con el `h1` abre la página (desde BD-057, el hero de bienvenida, `WelcomeHero`). El póster ya no es el LCP: ningún póster se precarga ni se pide con prioridad alta, y póster y video se montan después de `load` y solo cuando la sección entra en pantalla (`IntersectionObserver` sin margen: la sección empieza justo debajo del pliegue y con margen se pediría al abrir). Sin JS, la sección queda sobre navy, sin póster. El diagrama y la lista de abajo describen BD-050; lo del LCP del póster ya no aplica.
 >
-> En la primera visita a `/` el splash tapa la página unos 2 s: el subrayado (A-11) y la entrada de la ilustración (A-14) terminan debajo de él. Se acepta: en las visitas siguientes no hay splash y se ven.
+> En la primera visita a `/` el splash tapa la página unos 2 s. Desde BD-057 la entrada del hero no corre debajo: espera en la pose del splash y arranca cuando el splash se quita (A-15, el relevo de §3).
 
 Código de referencia: `starter/src/components/hero/video-hero.tsx`.
 

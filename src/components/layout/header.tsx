@@ -21,7 +21,7 @@ type HeaderProps = {
 // ~1007 px útiles y el contenido pedía 994 + 48 de margen. Logo sin margen extra, separaciones de
 // 4 px y «Cotizar» con 16 px de padding: 40 px menos. Desde xl, como antes.
 const navLink =
-  "flex min-h-11 items-center rounded-md px-2 font-bold whitespace-nowrap text-ink no-underline hover:bg-soft xl:px-3";
+  "flex min-h-11 items-center rounded-md px-2 font-bold whitespace-nowrap text-(--header-fg) no-underline hover:bg-(--header-hover) xl:px-3";
 
 /**
  * Header del sitio (BD-041, docs/06 §2). Server Component: solo son cliente las islas pequeñas
@@ -38,7 +38,7 @@ export function Header({ groups, whatsappUrl }: HeaderProps) {
         <Link
           href="/"
           aria-label={ui.header.home}
-          className="me-2 flex min-h-11 shrink-0 items-center text-ink lg:me-0 xl:me-2"
+          className="me-2 flex min-h-11 shrink-0 items-center text-(--header-fg) lg:me-0 xl:me-2"
         >
           <Logo variant="wordmark" width={104} />
         </Link>
@@ -64,7 +64,11 @@ export function Header({ groups, whatsappUrl }: HeaderProps) {
             {/* md: 44 px o más, también en tablets táctiles (1024–1366 px). */}
             {/* lg:px-4!: el botón no se sobrescribe sin «!» (button.tsx); el alto sigue en 50 px.
                 xl:px-7! repite el px-7 del tamaño md de button-variants.ts: si cambia, cambiarlo aquí. */}
-            <Button asChild className="lg:px-4! xl:px-7!">
+            {/* Colores con --header-cta-*: amarillo sobre el hero de bienvenida (BD-057). */}
+            <Button
+              asChild
+              className="bg-(--header-cta) text-(--header-cta-fg) hover:bg-(--header-cta-hover) lg:px-4! xl:px-7!"
+            >
               <Link href={ui.header.cta.href as Route} prefetch={false}>
                 {ui.header.cta.label}
               </Link>

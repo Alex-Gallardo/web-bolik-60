@@ -40,7 +40,7 @@ export function QuoteLink() {
       aria-haspopup="dialog"
       onClick={openDrawer}
       aria-label={headerText.quoteCount(count)}
-      className="relative grid size-11 place-items-center rounded-md text-ink hover:bg-soft"
+      className="relative grid size-11 place-items-center rounded-md text-(--header-fg) hover:bg-(--header-hover)"
     >
       <svg
         viewBox="0 0 24 24"

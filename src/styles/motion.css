@@ -14,6 +14,10 @@
   --dur-shimmer: 1200ms; /* brillo del skeleton (bucle) */
   --dur-spin: 800ms; /* una vuelta del spinner (bucle) */
   --dur-float: 5000ms; /* flotación lenta de las figuras de /escuelas (A-41, bucle) */
+  --dur-twinkle: 2400ms; /* destellos del hero de bienvenida (A-16, bucle) */
+  --dur-scribble: 6000ms; /* garabato que se escribe y se borra (A-16, bucle) */
+  --dur-drift: 9000ms; /* deriva lenta de las decoraciones (A-16, bucle) */
+  --dur-orbit: 24000ms; /* una vuelta de la órbita alrededor del logo (A-16, bucle) */
 
   /* Curvas */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* entradas: rápido al inicio, suave al final */
@@ -267,11 +271,348 @@ html[data-reveal-ready] [data-reveal][data-revealed="instant"] {
   animation-delay: var(--dur-slow);
 }
 
-/* ── Ilustración del hero principal A-14, BD-056 ──
-   Sube con fade-up después del título; solo con JS (sin JS se ve quieta desde el inicio). No es
-   el LCP (el LCP es el texto del h1). */
-.js .hero-art {
-  animation: fade-up var(--dur-slower) var(--ease-out) var(--dur-base) both;
+/* ── Hero de bienvenida (A-15, A-16, A-17), BD-057 ──
+   La continuación del splash. El logo del hero está donde estaba el del splash (centrado en
+   --welcome-mark-y, a 240 px) y, al quitarse el splash, «aterriza»: crece a --welcome-mark-scale
+   con rebote (A-15). Mientras el splash está (data-splash en <html>) todo espera en esa pose y lo
+   demás oculto; al quitarse, entran las decoraciones (pop) y los botones (fade-up) escalonados.
+   Sin splash, la misma entrada al cargar. Sin JS (sin .js) no hay entrada: todo en su estado
+   final; los bucles de las decoraciones sí corren (son CSS).
+   El h1 nunca se anima: es el LCP.
+   A-16: las decoraciones tienen dos capas: la de afuera entra y se desplaza con el cursor
+   (translate según --px, --py y --depth); la de adentro hace su bucle. Se pausan pasada una
+   pantalla (data-scrolled-far).
+   A-17: el cursor propio y los efectos del puntero (hero-pointer-effects.ts): solo con mouse. */
+:root {
+  --welcome-mark-y: 36svh;
+  --welcome-mark-scale: 1.15;
+}
+@media (min-width: 40rem) {
+  :root {
+    --welcome-mark-scale: 1.35;
+  }
+}
+@media (min-width: 48rem) {
+  :root {
+    --welcome-mark-y: 40svh;
+    --welcome-mark-scale: 1.6;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --welcome-mark-scale: 2;
+  }
+}
+/* Sube debajo del header (que es transparente encima): su borde de arriba es el de la pantalla,
+   como el del splash. */
+.welcome-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  margin-top: calc(-1 * var(--header-h));
+}
+/* El texto empieza debajo del logo: su centro (--welcome-mark-y) más la mitad de su alto escalado
+   (wordmark de 59 px, 8 de separación y el trazo de 24: 91 px, la mitad 2.85 rem). */
+.welcome-hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  padding-top: calc(var(--welcome-mark-y) + 2.85rem * var(--welcome-mark-scale) + var(--space-6));
+  padding-bottom: var(--space-16);
+}
+.welcome-mark {
+  position: absolute;
+  top: var(--welcome-mark-y);
+  left: 50%;
+  z-index: 1;
+  translate: -50% -50%;
+  transform: scale(var(--welcome-mark-scale));
+  color: var(--paper);
+}
+/* La inclinación con el cursor va en su propia capa: no choca con el aterrizaje. */
+.welcome-mark__tilt {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  transform: perspective(60rem) rotateX(calc(var(--py, 0) * -4deg))
+    rotateY(calc(var(--px, 0) * 5deg));
+}
+.welcome-mark__ink path {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+@keyframes welcome-land {
+  from {
+    transform: scale(1);
+  }
+}
+.js .welcome-mark {
+  animation: welcome-land var(--dur-slower) var(--ease-spring) both;
+}
+.js .welcome-enter {
+  animation: fade-up var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(var(--dur-base) + var(--i, 0) * var(--dur-instant));
+}
+.js .welcome-deco,
+.js .welcome-orbit {
+  animation: pop-in var(--dur-slow) var(--ease-spring) both;
+  animation-delay: calc(var(--dur-slow) + var(--i, 0) * var(--dur-instant));
+}
+.js .welcome-cue {
+  animation: fade-in var(--dur-slow) var(--ease-out) var(--dur-slower) both;
+}
+/* Bajo el splash: el logo en la pose del splash y lo demás oculto, sin animar. Al quitarse el
+   atributo, las animaciones de arriba arrancan en ese momento. */
+html[data-splash] .welcome-mark {
+  animation: none;
+  transform: scale(1);
+}
+html[data-splash] :is(.welcome-enter, .welcome-deco, .welcome-orbit, .welcome-cue) {
+  animation: none;
+  opacity: 0;
+}
+
+/* Decoraciones (A-16). */
+.welcome-decos {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.welcome-deco {
+  position: absolute;
+  translate: calc(var(--px, 0) * var(--depth, 0) * 1px) calc(var(--py, 0) * var(--depth, 0) * 1px);
+}
+.welcome-deco[data-wide="true"] {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .welcome-deco[data-wide="true"] {
+    display: block;
+  }
+}
+.welcome-deco svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.welcome-ink-path,
+.welcome-line {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.welcome-loop-twinkle {
+  animation: welcome-twinkle var(--dur-twinkle) var(--ease-in-out) infinite;
+}
+.welcome-loop-float {
+  animation: float var(--dur-float) var(--ease-in-out) infinite;
+}
+.welcome-loop-sway {
+  animation: welcome-sway var(--dur-float) var(--ease-in-out) infinite;
+}
+.welcome-loop-drift {
+  animation: welcome-drift var(--dur-drift) var(--ease-in-out) infinite;
+}
+.welcome-loop-orbit {
+  animation: welcome-spin var(--dur-orbit) linear infinite;
+}
+.welcome-loop-twinkle,
+.welcome-loop-float {
+  animation-delay: calc(var(--loop-delay, 0) * var(--dur-slow));
+}
+.welcome-ink-path {
+  stroke-dasharray: 1;
+  animation: welcome-scribble var(--dur-scribble) var(--ease-in-out) infinite;
+}
+@keyframes welcome-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.6) rotate(45deg);
+  }
+}
+@keyframes welcome-sway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+@keyframes welcome-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(6px, -8px);
+  }
+  66% {
+    transform: translate(-5px, 4px);
+  }
+}
+@keyframes welcome-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Se escribe, queda un momento y se borra hacia adelante. */
+@keyframes welcome-scribble {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  45%,
+  60% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+/* Órbita: una elipse de tres puntos alrededor del logo, con su mismo centro. */
+.welcome-orbit {
+  --orbit-size: calc(18.75rem * var(--welcome-mark-scale));
+  position: absolute;
+  top: var(--welcome-mark-y);
+  left: 50%;
+  width: var(--orbit-size);
+  height: var(--orbit-size);
+  margin: calc(var(--orbit-size) / -2) 0 0 calc(var(--orbit-size) / -2);
+  scale: 1 0.42;
+  translate: calc(var(--px, 0) * var(--depth, 0) * 1px) calc(var(--py, 0) * var(--depth, 0) * 1px);
+}
+.welcome-orbit__ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
+  border-radius: 50%;
+  animation: welcome-spin var(--dur-orbit) linear infinite;
+}
+.welcome-orbit__dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin: -0.3125rem;
+  border-radius: 50%;
+  transform: rotate(var(--a)) translateY(calc(var(--orbit-size) / -2));
+}
+.welcome-orbit__dot:nth-child(1) {
+  --a: 0deg;
+}
+.welcome-orbit__dot:nth-child(2) {
+  --a: 130deg;
+}
+.welcome-orbit__dot:nth-child(3) {
+  --a: 245deg;
+}
+/* Indicador de bajar: el punto baja y se desvanece, en bucle. Desde md. */
+.welcome-cue {
+  position: absolute;
+  bottom: var(--space-6);
+  left: 50%;
+  z-index: 2;
+  display: none;
+  translate: -50% 0;
+  fill: none;
+  stroke: var(--on-dark-muted);
+  stroke-width: 2;
+}
+@media (min-width: 48rem) {
+  .welcome-cue {
+    display: block;
+  }
+}
+.welcome-cue__dot {
+  stroke: var(--yellow);
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: welcome-cue var(--dur-float) var(--ease-in-out) infinite;
+}
+@keyframes welcome-cue {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* Pasada una pantalla, los bucles se detienen (no se ven). */
+html[data-scrolled-far]
+  .welcome-hero
+  :is(.welcome-deco__shape, .welcome-ink-path, .welcome-orbit__ring, .welcome-cue__dot) {
+  animation-play-state: paused;
+}
+
+/* Efectos del puntero (A-17): la luz, el rastro de tinta y los botones magnéticos. */
+.welcome-spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 36rem;
+  height: 36rem;
+  margin: -18rem 0 0 -18rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--yellow) 16%, transparent),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+.welcome-hero[data-pointer] .welcome-spot {
+  opacity: 1;
+  will-change: translate;
+}
+.welcome-ink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.welcome-magnet {
+  display: block;
+  translate: var(--mx, 0) var(--my, 0);
+  transition: translate var(--dur-fast) var(--ease-out);
+}
+/* El cursor propio: la pluma Bolik (con la gota más grande sobre los botones). Solo con mouse. */
+@media (hover: hover) and (pointer: fine) {
+  .welcome-hero {
+    cursor:
+      url("/brand/cursor-pluma.svg") 3 3,
+      auto;
+  }
+  .welcome-hero :is(a, button) {
+    cursor:
+      url("/brand/cursor-pluma-activo.svg") 3 3,
+      pointer;
+  }
 }
 
 /* ── Hero con video (A-10, A-12, A-13), BD-050 ──
@@ -402,6 +743,9 @@ html[data-reveal-ready] [data-reveal]:not([data-revealed]) .scribble path {
 .site-header::before {
   background: var(--paper);
   border-bottom: 2px solid var(--line);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
 }
 .site-header::after {
   box-shadow: var(--shadow-sm);
@@ -423,6 +767,28 @@ html[data-reveal-ready] [data-reveal]:not([data-revealed]) .scribble path {
 }
 [data-scrolled] .site-header__bar {
   transform: translateY(-0.375rem);
+}
+/* Colores de los controles del header (logo, menú, íconos y «Cotizar»): --header-*. Sobre el hero
+   de bienvenida de la home (BD-057, data-welcome en <html>: lo pone el script de <head> en / y lo
+   mantiene la isla del hero) el header es transparente, sus controles blancos y «Cotizar»
+   amarillo hasta bajar 80 px; ahí vuelve el fondo blanco (con opacidad) y los colores de siempre.
+   Solo con JS: sin él nadie pone data-scrolled y el header quedaría blanco sobre lo claro. */
+:root {
+  --header-fg: var(--ink);
+  --header-hover: var(--soft);
+  --header-cta: var(--blue);
+  --header-cta-hover: var(--blue-700);
+  --header-cta-fg: var(--paper);
+}
+html.js[data-welcome]:not([data-scrolled]) .site-header {
+  --header-fg: var(--paper);
+  --header-hover: color-mix(in srgb, var(--paper) 14%, transparent);
+  --header-cta: var(--yellow);
+  --header-cta-hover: var(--yellow-600);
+  --header-cta-fg: var(--ink);
+}
+html.js[data-welcome]:not([data-scrolled]) .site-header::before {
+  opacity: 0;
 }
 
 /* ── Flotantes (BD-042, docs/06 §2) ──
@@ -594,8 +960,7 @@ html[data-splash] .splash {
   position: fixed;
   inset: 0;
   z-index: var(--z-splash);
-  display: grid;
-  place-items: center;
+  display: block;
   background: var(--navy);
   color: var(--paper);
   animation: fade-out var(--dur-slow) var(--ease-in) calc(var(--dur-splash) - var(--dur-slow)) both;
@@ -612,7 +977,13 @@ html[data-splash="out"] .splash {
     opacity: 0;
   }
 }
+/* Centrado en (50 %, --welcome-mark-y): el mismo punto que el logo del hero de bienvenida
+   (BD-057), que lo releva al quitarse el splash. */
 .splash__inner {
+  position: absolute;
+  top: var(--welcome-mark-y);
+  left: 50%;
+  translate: -50% -50%;
   display: grid;
   justify-items: center;
   gap: var(--space-2);
@@ -1082,10 +1453,31 @@ html[data-splash]:not([data-splash="reduced"]) .splash__ink path {
   .ink-draw-late {
     animation-delay: 0ms;
   }
-  /* Ilustración del hero: solo opacidad, sin subir. */
-  .js .hero-art {
+  /* Hero de bienvenida (BD-057): todo entra solo con opacidad y sin bucles; el logo, en su
+     tamaño final; el cursor no mueve nada. Bajo el splash, el logo espera oculto. */
+  .js .welcome-mark,
+  .js .welcome-enter,
+  .js .welcome-deco,
+  .js .welcome-orbit,
+  .js .welcome-cue {
     animation-name: fade-in;
     animation-delay: 0ms;
+  }
+  html[data-splash] .welcome-mark {
+    opacity: 0;
+  }
+  .welcome-deco__shape,
+  .welcome-ink-path,
+  .welcome-orbit__ring,
+  .welcome-cue__dot {
+    animation: none;
+  }
+  .welcome-deco,
+  .welcome-orbit,
+  .welcome-mark__tilt,
+  .welcome-magnet {
+    translate: none;
+    transform: none;
   }
   /* Zoom de la galería: amplía, pero desde el centro (no se desplaza con el puntero). */
   .gallery-slide[data-zoomed] .gallery-image {
@@ -1179,9 +1571,29 @@ html[data-reveal-ready][data-reduced-motion] [data-reveal]:not([data-revealed]) 
 [data-reduced-motion] .ink-draw-late {
   animation-delay: 0ms;
 }
-.js[data-reduced-motion] .hero-art {
+.js[data-reduced-motion] .welcome-mark,
+.js[data-reduced-motion] .welcome-enter,
+.js[data-reduced-motion] .welcome-deco,
+.js[data-reduced-motion] .welcome-orbit,
+.js[data-reduced-motion] .welcome-cue {
   animation-name: fade-in;
   animation-delay: 0ms;
+}
+html[data-splash][data-reduced-motion] .welcome-mark {
+  opacity: 0;
+}
+[data-reduced-motion] .welcome-deco__shape,
+[data-reduced-motion] .welcome-ink-path,
+[data-reduced-motion] .welcome-orbit__ring,
+[data-reduced-motion] .welcome-cue__dot {
+  animation: none;
+}
+[data-reduced-motion] .welcome-deco,
+[data-reduced-motion] .welcome-orbit,
+[data-reduced-motion] .welcome-mark__tilt,
+[data-reduced-motion] .welcome-magnet {
+  translate: none;
+  transform: none;
 }
 [data-reduced-motion] .accordion-item::details-content {
   transition: none;

@@ -1,12 +1,10 @@
 /**
- * Hero principal (docs/17 §2, docs/06 §3.1 sección 1, BD-056): abre la home con el único h1;
- * `emphasis` lleva el subrayado de tinta (A-11). El texto es la primera frase de la descripción de
- * la home (docs/17 §6).
+ * Hero de bienvenida (docs/17 §2, docs/06 §3.1 sección 1, BD-057): abre la home con el único h1;
+ * `emphasis` va en amarillo. El texto de una línea salió con BD-057 (hero minimalista).
  */
 export const mainHero = {
   chip: "60 años · Hecho en Guatemala",
   title: { lead: "De la materia prima a", emphasis: "tu primer trazo." },
-  text: "Útiles escolares y de oficina fabricados en Guatemala desde 1966.",
   primary: { label: "Ver productos", href: "/productos" },
   secondary: { label: "Cotizar por mayor", href: "/mayoreo" },
 } as const;

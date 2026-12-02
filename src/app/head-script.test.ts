@@ -44,6 +44,7 @@ afterEach(() => {
   root.removeAttribute("data-splash");
   root.removeAttribute("data-splash-enabled");
   root.classList.remove("js");
+  root.removeAttribute("data-welcome");
 });
 
 describe("script de <head> (BD-025, BD-043)", () => {
@@ -52,6 +53,16 @@ describe("script de <head> (BD-025, BD-043)", () => {
     run();
     expect(root.classList.contains("js")).toBe(true);
     expect(splash()).toBeNull();
+  });
+
+  it("en / marca data-welcome (header sobre el hero de bienvenida, BD-057); en otra ruta, no", () => {
+    run();
+    expect(root.hasAttribute("data-welcome")).toBe(true);
+    root.removeAttribute("data-welcome");
+    root.removeAttribute("data-splash");
+    history.replaceState(null, "", "/productos");
+    run();
+    expect(root.hasAttribute("data-welcome")).toBe(false);
   });
 
   it("primera visita a /: splash y se recuerda en la sesión", () => {

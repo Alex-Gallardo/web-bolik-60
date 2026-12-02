@@ -26,12 +26,13 @@ Voz (doc 02 §8): **tú**, cálido y directo, frases cortas, orgullo guatemaltec
 
 ## 2. Inicio
 
-### Hero principal (BD-056)
+### Hero de bienvenida (BD-057; antes el hero principal de BD-056)
 
-`h1`: **De la materia prima a tu primer trazo.**
+`h1`: **De la materia prima a tu primer trazo.** («tu primer trazo.» en amarillo)
 Chip: **60 años · Hecho en Guatemala**
-Texto: Útiles escolares y de oficina fabricados en Guatemala desde 1966. *(primera frase de la descripción de la home, §6)*
 Botones: Ver productos · Cotizar por mayor
+*El texto «Útiles escolares y de oficina fabricados en Guatemala desde 1966.» salió del hero con BD-057 (decisión del usuario: hero minimalista); sigue como primera frase de la descripción de la home (§6).*
+El logo, las decoraciones y el indicador de bajar no llevan texto (decorativos).
 
 ### Video por capítulos (sección 3)
 

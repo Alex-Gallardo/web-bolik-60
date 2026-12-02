@@ -34,6 +34,34 @@ test.describe("splash", () => {
     await expect(html).not.toHaveAttribute("data-splash", /.*/);
   });
 
+  test("relevo con el hero de bienvenida (BD-057): el logo del hero está donde estaba el del splash y aterriza", async ({
+    page,
+  }) => {
+    await page.goto("/", { waitUntil: "commit" });
+    const html = page.locator("html");
+    await expect(html).toHaveAttribute("data-splash", "on");
+    const center = (selector: string) =>
+      page.locator(selector).evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return { x: box.left + box.width / 2, y: box.top + box.height / 2, width: box.width };
+      });
+    // Bajo el splash, el logo del hero espera en la pose del splash: mismo centro y mismo ancho.
+    // Se miden los contenedores (logo y trazo): el wordmark del splash todavía sube con fade-up.
+    const [splash, hero] = await Promise.all([center(".splash__inner"), center(".welcome-mark")]);
+    expect(Math.abs(splash.x - hero.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(splash.y - hero.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs(splash.width - hero.width)).toBeLessThanOrEqual(1);
+    // Las decoraciones y los botones esperan ocultos.
+    await expect(page.locator(".welcome-deco").first()).toHaveCSS("opacity", "0");
+    await expect(page.locator(".welcome-enter").first()).toHaveCSS("opacity", "0");
+    // Al quitarse el splash, el logo crece y lo demás entra.
+    await expect(html).not.toHaveAttribute("data-splash", /.*/, { timeout: 2300 });
+    await expect
+      .poll(async () => (await center(".welcome-mark__word")).width)
+      .toBeGreaterThan(hero.width);
+    await expect(page.locator(".welcome-enter").last()).toHaveCSS("opacity", "1");
+  });
+
   test("Escape lo salta con un fundido corto que ya no captura clics", async ({ page }) => {
     await page.goto("/", { waitUntil: "commit" });
     const html = page.locator("html");
@@ -71,7 +99,10 @@ test.describe("splash", () => {
     // Primero aparece (sin animación) y luego se va solo en ~500 ms.
     await expect(html).toHaveAttribute("data-splash", "reduced");
     await expect(page.locator(".splash")).toHaveCSS("animation-name", "none");
+    // El logo del hero espera oculto debajo (BD-057) y después aparece en su tamaño final.
+    await expect(page.locator(".welcome-mark")).toHaveCSS("opacity", "0");
     await expect(html).not.toHaveAttribute("data-splash", /.*/, { timeout: 700 });
+    await expect(page.locator(".welcome-mark")).toHaveCSS("opacity", "1");
   });
 });
 
