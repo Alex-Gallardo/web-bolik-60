@@ -6,6 +6,12 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["dev"],
       "port": 3000
+    },
+    {
+      "name": "web-standalone",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["start:local"],
+      "port": 3000
     }
   ]
 }
