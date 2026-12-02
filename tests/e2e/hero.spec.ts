@@ -1,8 +1,8 @@
 import type { Page } from "@playwright/test";
 import { collectConsoleErrors, expect, expectNoA11yViolations, skipSplash, test } from "./helpers";
 
-// Hero principal (BD-056) y video por capítulos, que desde BD-056 es la sección 3 (BD-050,
-// docs/09 §5). En la CI los pósters y videos son reemplazos (scripts/ci/sample-media.mjs): el
+// Hero de bienvenida (BD-057; antes el hero principal de BD-056) y video por capítulos, que desde
+// BD-056 es la sección 3 (BD-050, docs/09 §5). En la CI los pósters y videos son reemplazos (scripts/ci/sample-media.mjs): el
 // «video» no se puede reproducir y la sección se queda con el póster. En local, con
 // `pnpm media:samples`, son los de la demo.
 
@@ -34,7 +34,7 @@ test.beforeEach(async ({ page }) => {
   await skipSplash(page);
 });
 
-test.describe("hero principal (BD-056)", () => {
+test.describe("hero de bienvenida (BD-057)", () => {
   test("un solo h1 en el hero, sus CTA, sin imagen precargada, sin errores y pasa axe @critico", async ({
     page,
   }) => {
@@ -83,16 +83,94 @@ test.describe("hero principal (BD-056)", () => {
     expect(errors, "errores en la consola").toEqual([]);
   });
 
-  test("la ilustración del Ultra sube con fade-up y, con movimiento reducido, no se desplaza", async ({
+  test("el logo aterriza, las decoraciones entran y hacen su bucle; con movimiento reducido, solo opacidad", async ({
     page,
   }) => {
     await page.goto("/");
-    const art = page.locator(".hero-art");
-    await expect(art).toBeVisible();
-    expect(await art.evaluate((el) => getComputedStyle(el).animationName)).toBe("fade-up");
+    const mark = page.locator(".welcome-mark");
+    await expect(mark).toBeVisible();
+    const animation = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((el) => getComputedStyle(el).animationName);
+    expect(await animation(".welcome-mark")).toBe("welcome-land");
+    expect(await animation(".welcome-deco")).toBe("pop-in");
+    expect(await animation(".welcome-orbit__ring")).toBe("welcome-spin");
+    expect(await animation(".welcome-loop-twinkle")).toBe("welcome-twinkle");
+    expect(await animation(".welcome-ink-path")).toBe("welcome-scribble");
+    // El h1 no se anima: es el LCP.
+    expect(await animation("#hero-titulo")).toBe("none");
+    // Al terminar, el logo queda más grande que el del splash (240 px) y los botones se ven.
+    await expect.poll(async () => (await mark.boundingBox())?.width ?? 0).toBeGreaterThan(240);
+    await expect(page.locator(".welcome-enter").last()).toHaveCSS("opacity", "1");
+
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.reload();
-    expect(await art.evaluate((el) => getComputedStyle(el).animationName)).toBe("fade-in");
+    expect(await animation(".welcome-mark")).toBe("fade-in");
+    expect(await animation(".welcome-deco")).toBe("fade-in");
+    expect(await animation(".welcome-orbit__ring")).toBe("none");
+    expect(await animation(".welcome-loop-twinkle")).toBe("none");
+    expect(await animation(".welcome-ink-path")).toBe("none");
+  });
+
+  test("sin desplazarse, el header es transparente y blanco sobre el hero; al bajar, vuelve", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const header = page.locator(".site-header");
+    const background = () => header.evaluate((el) => getComputedStyle(el, "::before").opacity);
+    const homeLink = header.getByRole("link", { name: "Bolik, inicio" });
+    await expect.poll(background).toBe("0");
+    await expect(homeLink).toHaveCSS("color", "rgb(255, 255, 255)");
+    // El hero sube debajo del header: su borde de arriba es el de la pantalla.
+    expect((await page.locator(".welcome-hero").boundingBox())!.y).toBe(0);
+    await page.mouse.wheel(0, 400);
+    await expect(page.locator("html")).toHaveAttribute("data-scrolled", "");
+    await expect.poll(background).toBe("1");
+    await expect(homeLink).not.toHaveCSS("color", "rgb(255, 255, 255)");
+    // Al ir a otra página desde el hero (navegación del cliente: con Cache Components la home
+    // queda oculta en el DOM), el header de siempre.
+    await page.mouse.wheel(0, -2000);
+    await expect(page.locator("html")).not.toHaveAttribute("data-scrolled", "");
+    await page.locator("#hero-bienvenida").getByRole("link", { name: "Ver productos" }).click();
+    await expect(page).toHaveURL(/\/productos$/);
+    await expect(page.locator("html")).not.toHaveAttribute("data-welcome", "");
+    await expect.poll(background).toBe("1");
+    await expect(homeLink).not.toHaveCSS("color", "rgb(255, 255, 255)");
+    // De vuelta a la home (cliente): otra vez transparente.
+    await page.goBack();
+    await expect(page.locator("html")).toHaveAttribute("data-welcome", "");
+    await expect.poll(background).toBe("0");
+  });
+
+  test("efectos del puntero: no se cargan al abrir; con el mouse, sí (solo escritorio)", async ({
+    page,
+  }, testInfo) => {
+    const scripts: string[] = [];
+    page.on("request", (request) => {
+      if (request.resourceType() === "script") scripts.push(request.url());
+    });
+    await page.goto("/");
+    await settle(page);
+    const hero = page.locator("#hero-bienvenida");
+    const atLoad = scripts.length;
+    await expect(hero.locator("canvas")).toHaveCount(0);
+    const box = (await hero.boundingBox())!;
+    await page.mouse.move(box.x + 100, box.y + 200);
+    await page.mouse.move(box.x + 300, box.y + 260, { steps: 8 });
+    if (testInfo.project.name === "escritorio") {
+      // Cursor propio y, con el primer movimiento, los efectos: un archivo más y el rastro.
+      await expect(hero).toHaveCSS("cursor", /cursor-pluma\.svg/);
+      await expect(hero.locator("canvas.welcome-ink")).toHaveCount(1);
+      await expect(hero).toHaveAttribute("data-pointer", "");
+      expect(scripts.length).toBeGreaterThan(atLoad);
+    } else {
+      // Táctil: ni cursor ni efectos.
+      await page.waitForTimeout(500);
+      await expect(hero.locator("canvas")).toHaveCount(0);
+      expect(scripts.length).toBe(atLoad);
+    }
   });
 });
 
@@ -235,15 +313,19 @@ test.describe("video por capítulos, sección 3 (BD-050 y BD-056)", () => {
   });
 });
 
-// Sin JavaScript (CLAUDE.md: todo contenido es visible sin JS): el h1 del hero y el texto y los
+// Sin JavaScript (CLAUDE.md: todo contenido es visible sin JS): el h1, el logo y los CTA del hero, y el texto y los
 // CTA de los cuatro capítulos están en el HTML; sin JS la sección de video queda sobre navy.
-test.describe("hero y video sin JavaScript (BD-056)", () => {
+test.describe("hero y video sin JavaScript (BD-056, BD-057)", () => {
   test.use({ javaScriptEnabled: false });
 
   test("se ven el h1, sus CTA y los cuatro capítulos con sus CTA", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator(".hero-art")).toBeVisible();
+    await expect(page.locator(".welcome-mark")).toBeVisible();
+    await expect(page.getByText("60 años · Hecho en Guatemala")).toBeVisible();
+    await expect(
+      page.locator("#hero-bienvenida").getByRole("link", { name: "Ver productos" }),
+    ).toBeVisible();
     const section = page.getByRole("region", { name: "Así nace un Bolik" });
     await expect(section.getByRole("tabpanel")).toHaveCount(4);
     await expect(section.locator("img")).toHaveCount(0);

@@ -215,6 +215,15 @@ BD-056,E4,Inicio,Hero principal nuevo,S2,1.5,Must,A,BD-050,"06 §3.1, 09, 12","T
 - La sección de video no pide pósters ni video en la carga inicial.
 - ~~LCP de la home ≤ 2.0 s en Lighthouse móvil, junto con BD-055~~: pasó a medición de campo en BD-126.
 - Visible sin JavaScript y con movimiento reducido respetado.",Sí
+BD-057,E4,Inicio,"Hero de bienvenida, la continuación del splash",S3,1.5,Should,A,BD-043 BD-056,"06 §3.1, 09 §2–3, 12, 17 §2","Ticket nuevo (pedido del usuario): un hero limpio, minimalista e impactante que continúa el splash: el logo se queda en el centro y aterriza, con decoraciones en bucle, efectos del cursor y cursor propio.","1. El hero con el logo en la pose del splash, el chip, el h1 y los CTA; las decoraciones.
+2. La coreografía en CSS: relevo con el splash, entrada, bucles, pausa fuera de pantalla y movimiento reducido.
+3. El header transparente sobre el hero hasta bajar 80 px.
+4. El cursor propio y los efectos del puntero, cargados con el primer movimiento del mouse.
+5. Pruebas, Lighthouse y docs 06, 09, 12, 13 y 17.","- Al terminar el splash el logo del hero está donde estaba el del splash (±1 px) y crece a su tamaño final; sin CLS.
+- Un solo h1, que es el LCP y nunca se anima; visible y completo sin JavaScript.
+- Decoraciones en bucle solo con transform, opacity y trazos, con tokens; quietas con movimiento reducido.
+- Cursor propio y efectos del puntero solo con mouse o trackpad y sin movimiento reducido, fuera de la carga inicial.
+- La home dentro de su presupuesto de JS (160 KB) y de su guardia de LCP (3.2 s).",No
 BD-060,E5,"Catálogo, fichas y búsqueda",Catálogo /productos,S2,1,Must,A,BD-023 BD-037,06 §3.2,Todos los productos con filtros por uso.,"1. Server Component con la grilla completa.
 2. Isla cliente para filtros (uso, línea, color) que actualiza la URL (`?uso=oficina`) sin recargar.
 3. Estado vacío amigable.","- Filtrar no hace peticiones al servidor.

@@ -62,7 +62,7 @@ export function MobileMenu({ groups, whatsappUrl }: MobileMenuProps) {
         onClick={() => void openMenu()}
         onPointerEnter={warm}
         onFocus={warm}
-        className="grid size-11 cursor-pointer place-items-center rounded-md text-ink hover:bg-soft lg:hidden"
+        className="grid size-11 cursor-pointer place-items-center rounded-md text-(--header-fg) hover:bg-(--header-hover) lg:hidden"
       >
         <svg
           viewBox="0 0 24 24"

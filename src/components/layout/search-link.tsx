@@ -101,7 +101,7 @@ export function SearchLink({ whatsappUrl }: { whatsappUrl: string | null }) {
         aria-keyshortcuts="/ Control+K Meta+K"
         data-event="search_open"
         onClick={onClick}
-        className="grid size-11 place-items-center rounded-md text-ink hover:bg-soft"
+        className="grid size-11 place-items-center rounded-md text-(--header-fg) hover:bg-(--header-hover)"
       >
         <svg
           viewBox="0 0 24 24"

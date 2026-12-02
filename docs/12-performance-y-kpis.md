@@ -103,7 +103,7 @@ Verificación: `pnpm analyze` (bundle analyzer) y `pnpm lhci` con las aserciones
 - [ ] `next/image` siempre; `sizes` exactos; `priority` solo en el LCP; `loading="lazy"` en el resto (por defecto).
 - [ ] Formato WebP (AVIF opcional), 6 anchos generados al subir; `placeholder="blur"` con `blurDataURL`.
 - [ ] Contenedores con proporción fija (`aspect-ratio`) para evitar CLS.
-- [ ] Video por capítulos (sección 3 desde BD-056): póster y video tras `load` y al entrar la sección en pantalla; sin video con Save-Data o 2g/3g; `preload="none"` en capítulos no activos. El LCP de la home es el texto del h1 del hero principal.
+- [ ] Video por capítulos (sección 3 desde BD-056): póster y video tras `load` y al entrar la sección en pantalla; sin video con Save-Data o 2g/3g; `preload="none"` en capítulos no activos. El LCP de la home es el texto del h1 del hero de bienvenida (BD-057): se pinta desde el primer cuadro, sin animación; el logo es un SVG en línea y las decoraciones también. Los efectos del puntero (BD-057) no entran en la carga: una isla de menos de 1 KB espera el primer movimiento del mouse y recién ahí pide `hero-pointer-effects.ts` (Lighthouse nunca mueve el mouse).
 - [ ] Se precargan las dos fuentes del sitio (Bricolage y DM Sans); Baloo 2, no (BD-055).
 - [ ] Mapa estático (imagen) en `/contacto`; mapa interactivo solo en `/donde-comprar` y al entrar en pantalla.
 
@@ -122,7 +122,7 @@ Nombres en `snake_case`. Implementación en `src/features/analytics/track.ts` co
 | Evento | Cuándo | Parámetros |
 |---|---|---|
 | `hero_chapter_view` | Cambia el capítulo del hero (por clic) | `chapter` |
-| `hero_cta_click` | Clic en CTA del hero principal o de la sección de video | `chapter` (`principal` en el hero principal; la clave del capítulo en el video), `cta` (`productos`/`mayoreo` en el hero principal; `principal`/`secundario` en el video) |
+| `hero_cta_click` | Clic en CTA del hero de bienvenida (BD-057; antes el hero principal) o de la sección de video | `chapter` (`principal` en el hero de bienvenida; la clave del capítulo en el video), `cta` (`productos`/`mayoreo` en el hero de bienvenida; `principal`/`secundario` en el video) |
 | `solution_click` | Tarjeta de público en home | `audience` |
 | `category_click` | Tarjeta de categoría | `category` |
 | `search_open` / `search` / `search_no_results` | Buscador | `query`, `results` |

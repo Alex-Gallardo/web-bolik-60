@@ -31,7 +31,7 @@ function posterProps(chapter: HeroChapterView): PosterProps | null {
 /**
  * Video por capítulos (docs/06 §3.1 sección 3; BD-050, bajó con BD-056). El h2 se arma aquí, en el
  * servidor; el póster, el video, el texto de cada capítulo y las pestañas los maneja HeroPlayer.
- * El h1 de la home está en el hero principal (MainHero).
+ * El h1 de la home está en el hero de bienvenida (WelcomeHero, BD-057).
  */
 export function VideoHero({ chapters }: { chapters: HeroChapterView[] }) {
   if (chapters.length === 0) return null;

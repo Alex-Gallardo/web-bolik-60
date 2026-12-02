@@ -51,7 +51,7 @@ export function ProductsMenu({ groups }: { groups: NavGroup[] }) {
   const productos = headerText.products;
   return (
     <details ref={details} className="group relative">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-md px-2 font-bold whitespace-nowrap text-ink hover:bg-soft xl:px-3 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-md px-2 font-bold whitespace-nowrap text-(--header-fg) hover:bg-(--header-hover) xl:px-3 [&::-webkit-details-marker]:hidden">
         {productos.label}
         <svg
           viewBox="0 0 24 24"

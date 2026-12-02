@@ -1326,6 +1326,42 @@ Diseño elegido con el usuario: tipográfico con ilustración, el video como sec
   - Sin JS, la sección queda sobre navy, sin póster, con los cuatro capítulos y sus CTA.
 - **LCP:** Lighthouse móvil da 3.04 a 3.34 s (representativo 3.04 s); en el navegador real es de 0.49 s, igual al FCP. Lantern lo estima alto por el «render delay» (2.57 s): el h1 comparte el ancho de banda con unos 164 KB de JS y las dos fuentes precargadas. El límite temporal de 3.2 s sigue; el criterio de 2.0 s se cierra en BD-055.
 
+**Nota de BD-057:** `MainHero` (y su prueba) salió: lo reemplaza el hero de bienvenida. La sección de video sigue igual.
+
+#### BD-057 · Hero de bienvenida, la continuación del splash
+
+**Sprint** S3 · **Días** 1.5 · **Prioridad** Should · **Pista** A · **Depende de** BD-043, BD-056 · **Docs** 06 §3.1, 09 §2–3, 12, 17 §2 · *Ticket nuevo (1 dic 2026, pedido del usuario)*
+
+Un hero nuevo, limpio, minimalista e impactante, que sea la continuación del splash: al terminar el splash el logo se queda en el centro y aterriza, con decoraciones en bucle alrededor, efectos del cursor y un cursor propio.
+
+**Pasos**
+
+1. El hero (`components/home/welcome-hero.tsx`) con el logo en la pose del splash, el chip, el h1 y los CTA; las decoraciones (`hero-decorations.tsx`).
+2. La coreografía en CSS (`motion.css`): relevo con el splash, entrada, bucles, pausa fuera de pantalla y movimiento reducido.
+3. El header transparente sobre el hero hasta bajar 80 px.
+4. El cursor propio y los efectos del puntero, cargados con el primer movimiento del mouse.
+5. Pruebas, Lighthouse y docs 06, 09, 12, 13 y 17.
+
+**Criterios de aceptación**
+
+- [x] Al terminar el splash el logo del hero está donde estaba el del splash (±1 px) y crece a su tamaño final; sin CLS.
+- [x] Un solo h1, que es el LCP y nunca se anima; visible y completo sin JavaScript.
+- [x] Decoraciones en bucle solo con `transform`, `opacity` y trazos, con tokens; quietas con movimiento reducido.
+- [x] Cursor propio y efectos del puntero solo con mouse o trackpad y sin movimiento reducido, fuera de la carga inicial.
+- [x] La home dentro de su presupuesto de JS (160 KB) y de su guardia de LCP (3.2 s).
+
+*Decisiones del usuario (1 dic 2026):* sin el texto de una línea (chip, h1 y dos botones); header transparente sobre el hero; cursor propio solo en el hero; fondo navy fijo (sin `SectionAppearance`, el relevo con el splash necesita el mismo color); los cuatro efectos del puntero; en táctil, solo los bucles.
+
+**Implementado (BD-057)**
+
+- **`components/home/welcome-hero.tsx`** (sección 1, Server Component): navy fijo (`data-bg="navy"`), a pantalla completa y debajo del header (margen negativo de `--header-h`). El wordmark BOLIK® a 240 px con el trazo de tinta del splash, centrado en `(50 %, --welcome-mark-y)` (36svh en móvil, 40svh desde md) y escalado a `--welcome-mark-scale` (1.15 → 2). Debajo, el chip, el h1 (la segunda parte en amarillo) y los CTA en su capa magnética (`hero_cta_click` con `data-cta`, como antes). Un indicador de bajar desde md. Todo lo que no es texto es `aria-hidden`.
+- **Relevo con el splash (A-15):** el `.splash__inner` se centra en el mismo punto que el logo del hero. Mientras está `data-splash`, el hero espera en esa pose (logo a 240 px, lo demás con opacidad 0); al quitarse, el logo crece con `--ease-spring` y entran chip, botones (`fade-up`) y decoraciones (`pop-in`), escalonados. Sin splash, la misma entrada al cargar. Sin JS, todo en su estado final. Con movimiento reducido, solo opacidad (bajo el splash, el logo espera oculto).
+- **Decoraciones (A-16, `hero-decorations.tsx`):** garabato, destellos, punta de bolígrafo, puntos, onda, anillo y una órbita elíptica de tres puntos alrededor del logo, en SVG con colores de los tokens. Dos capas: la de afuera entra y se mueve con el cursor según su profundidad (`translate`); la de adentro hace su bucle. Tokens nuevos: `--dur-twinkle`, `--dur-scribble`, `--dur-drift` y `--dur-orbit`. En móvil solo 3 y la órbita; se pausan pasada una pantalla.
+- **Header:** los controles usan `--header-fg` y `--header-hover` (antes `text-ink` y `hover:bg-soft`) y «Cotizar», `--header-cta*`. Sobre el hero (`html.js[data-welcome]:not([data-scrolled])`), fondo con opacidad 0, controles blancos y «Cotizar» amarillo; al bajar 80 px, vuelve el fondo blanco. `data-welcome` lo pone el script de `<head>` en `/` (primer cuadro) y lo mantiene la isla del hero, que lo quita al ocultarse: con Cache Components, Next no desmonta la home al navegar (la oculta con `<Activity>`), así que `html:has(.welcome-hero)` dejaba el header blanco sobre blanco en la página siguiente. Sin JS, el header de siempre (sin `data-scrolled` quedaría transparente sobre lo claro). En las demás páginas, igual que antes.
+- **Cursor y efectos (A-17):** `public/brand/cursor-pluma.svg` y `cursor-pluma-activo.svg` (solo con `hover: hover` y `pointer: fine`). `hero-pointer.tsx` (isla de menos de 1 KB) espera el primer movimiento del mouse y carga `hero-pointer-effects.ts` (JS puro): rastro de tinta en `<canvas>`, luz radial, profundidad e inclinación del logo, botones magnéticos. Un solo `requestAnimationFrame` que se detiene con el cursor quieto, fuera de pantalla o con la pestaña oculta; las posiciones se leen al empezar, al cambiar de tamaño y tras un desplazamiento, nunca en cada cuadro. Las duraciones salen de `motion.css`.
+- **Fuera:** `main-hero.tsx` y su prueba, las reglas `.hero-art` y el texto de una línea de `content/home.ts`. `UltraIllustration` sigue en «Producto estrella».
+- **Medido (Lighthouse móvil local, 5 corridas, 1 dic 2026):** la home con 154.3 KB de JS (10 archivos, 17 peticiones; antes 154.0), LCP 2.87–3.05 s, TBT 62–84 ms, rendimiento 0.94–0.95, CLS 0. Los efectos del puntero no entran en la carga.
+
 ### E5 · Catálogo, fichas y búsqueda
 
 #### BD-060 · Catálogo /productos
@@ -2700,7 +2736,7 @@ Hero, cifras, historia, actividades, fondos por sección y ajustes.
 
 *Nota de BD-031:* `HistoryMilestone.key` y `SchoolActivity.key` son obligatorias y únicas: el formulario las genera con `slugify` del título.
 
-*Nota de BD-054 y BD-056:* las claves de la home son `home.hero` (hero principal; solo fondos oscuros, `brand` o `navy`: el chip y el subrayado son amarillos y sobre un fondo claro o `sun` no se ven), `home.stats`, `home.solutions`, `home.catalog`, `home.spotlight`, `home.schools`, `home.wholesale`, `home.where`, `home.kits`, `home.history`, `home.faq` y `home.final-cta` (la sección de video por capítulos no tiene fondo editable: su fondo es el póster o navy). Guardar la apariencia llama a `updateTag(TAGS.appearance)`; así se cumple el criterio pendiente de BD-054 («cambiar el fondo en el admin se refleja en la home tras guardar»). El tono se deduce del fondo: el formulario no necesita pedirlo.
+*Nota de BD-054 y BD-056:* las claves de la home son ~~`home.hero`~~ (desde BD-057 el hero de bienvenida tiene fondo navy fijo y no lee apariencia: el relevo con el splash necesita el mismo color; no mostrar la clave en el admin), `home.stats`, `home.solutions`, `home.catalog`, `home.spotlight`, `home.schools`, `home.wholesale`, `home.where`, `home.kits`, `home.history`, `home.faq` y `home.final-cta` (la sección de video por capítulos no tiene fondo editable: su fondo es el póster o navy). Guardar la apariencia llama a `updateTag(TAGS.appearance)`; así se cumple el criterio pendiente de BD-054 («cambiar el fondo en el admin se refleja en la home tras guardar»). El tono se deduce del fondo: el formulario no necesita pedirlo.
 
 *Nota de BD-112:* los textos legales no se editan aquí: son Markdown en el repo (decisión del usuario), y aprobarlos es cambiar `status: borrador` por `aprobado` en su cabecera con un PR.
 

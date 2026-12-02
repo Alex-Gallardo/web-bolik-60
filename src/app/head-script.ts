@@ -6,7 +6,9 @@ import { SPLASH_KEY, SPLASH_MS } from "@/lib/splash";
  * hashes, este texto es constante: se agrega su sha256 a script-src.
  *
  * 1. Clase `js` en <html> (BD-025): lo que se oculta o anima solo con JS depende de ella; sin JS
- *    todo queda visible.
+ *    todo queda visible. En `/`, también `data-welcome` (BD-057): el header es transparente sobre
+ *    el hero de bienvenida desde el primer cuadro. Después lo mantiene la isla del hero
+ *    (hero-pointer.tsx), que lo quita al salir de la home.
  * 2. Splash (BD-043, docs/09 §3, A-01). Se muestra solo si se cumple todo:
  *    - `data-splash-enabled="true"` en <html> (ajuste `splash_enabled`);
  *    - el visitante aterriza en `/` sin ancla (quien llega a una ficha o a una sección busca algo);
@@ -30,7 +32,8 @@ const BOTS =
 /** Lo que salta el splash: no bloquea nada, quien quiere usar la página la usa. */
 const SKIP_EVENTS = ["keydown", "pointerdown", "wheel", "scroll"];
 
-export const HEAD_SCRIPT = `(function(d){d.classList.add("js");try{
+export const HEAD_SCRIPT =
+  `(function(d){d.classList.add("js");if(location.pathname==="/")d.setAttribute("data-welcome","");try{
 if(d.getAttribute("data-splash-enabled")!=="true"||location.pathname!=="/"||location.hash||/${BOTS}/i.test(navigator.userAgent)||sessionStorage.getItem("${SPLASH_KEY}"))return;
 var go=function(){
 sessionStorage.setItem("${SPLASH_KEY}","1");

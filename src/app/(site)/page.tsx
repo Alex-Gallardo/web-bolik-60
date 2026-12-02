@@ -4,11 +4,11 @@ import { FaqSection } from "@/components/home/faq-section";
 import { FinalCtaSection } from "@/components/home/final-cta-section";
 import { HistorySection } from "@/components/home/history-section";
 import { KitsSection } from "@/components/home/kits-section";
-import { MainHero } from "@/components/home/main-hero";
 import { ProductSpotlight } from "@/components/home/product-spotlight";
 import { SchoolsSection } from "@/components/home/schools-section";
 import { SolutionsSection } from "@/components/home/solutions-section";
 import { StatsBand } from "@/components/home/stats-band";
+import { WelcomeHero } from "@/components/home/welcome-hero";
 import { WhereToBuySection } from "@/components/home/where-to-buy-section";
 import { WholesaleSection } from "@/components/home/wholesale-section";
 import { JsonLd, webSiteJsonLd } from "@/features/seo/jsonld";
@@ -35,7 +35,8 @@ export const metadata = buildMetadata({
 });
 
 /**
- * Home (docs/06 §3.1), en el orden del doc: hero principal con el h1 (BD-056), cifras (BD-052),
+ * Home (docs/06 §3.1), en el orden del doc: hero de bienvenida con el h1, la continuación del
+ * splash (BD-057), cifras (BD-052),
  * video por capítulos (BD-050), soluciones por público y catálogo destacado (BD-051), producto
  * estrella (BD-052), escuelas, mayoreo y empresas, dónde comprar (BD-053), kits, historia,
  * preguntas frecuentes y el cierre (BD-054). Cada sección lee su fondo de SectionAppearance.
@@ -76,7 +77,7 @@ export default async function HomePage() {
     : null;
   return (
     <>
-      <MainHero colors={featured?.variants.map((variant) => variant.color) ?? []} />
+      <WelcomeHero />
       {/* Las cifras de /escuelas (BD-105) no van en la franja de la home. */}
       <StatsBand items={stats.filter((stat) => !isSchoolStatKey(stat.key))} />
       <VideoHero chapters={chapters} />
