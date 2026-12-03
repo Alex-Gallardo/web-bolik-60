@@ -77,6 +77,27 @@ describe("StatsBand (BD-052)", () => {
     expect(within(items[1]!).getByText("1,800+", { selector: ".sr-only" })).toBeTruthy();
   });
 
+  it("fondo de colores en bucle (BD-058): tres capas decorativas que avisan al entrar; etiquetas en --heading", async () => {
+    await renderAsync(<StatsBand items={[stat("anios", 60, "años escribiendo con Guatemala")]} />);
+    const section = screen.getByRole("region", { name: "Bolik en cifras" });
+    expect(section.classList.contains("stats-band")).toBe(true);
+    const colors = section.querySelector(".stats-colors")!;
+    expect(colors.getAttribute("aria-hidden")).toBe("true");
+    // RevealObserver le pone data-revealed al entrar en pantalla: así arranca la vuelta rápida.
+    expect(colors.hasAttribute("data-reveal")).toBe(true);
+    const layers = [...colors.querySelectorAll(".stats-colors__layer")];
+    expect(
+      layers.map((layer, i) =>
+        layer.classList.contains(`stats-colors__layer--${["red", "green", "navy"][i]}`),
+      ),
+    ).toEqual([true, true, true]);
+    // Las capas van a todo el ancho: fuera del contenedor de 1280 px.
+    expect(colors.parentElement).toBe(section);
+    expect(
+      screen.getByText("años escribiendo con Guatemala").classList.contains("text-heading"),
+    ).toBe(true);
+  });
+
   it("sin cifras publicadas no hay franja", async () => {
     const { container } = await renderAsync(<StatsBand items={[]} />);
     expect(container.innerHTML).toBe("");

@@ -145,6 +145,57 @@ test.describe("home: cifras y Bolik Ultra (BD-052)", () => {
   });
 });
 
+test.describe("fondo de colores de las cifras (BD-058)", () => {
+  test("espera fuera de pantalla; al entrar, una vuelta rápida y el bucle lento; con movimiento reducido, azul fijo", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const stats = page.getByRole("region", { name: "Bolik en cifras" });
+    const colors = stats.locator(".stats-colors");
+    const red = stats.locator(".stats-colors__layer--red");
+    // Debajo del hero: todavía no corre (la vuelta rápida es para cuando se ve).
+    await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
+    await expect(colors).not.toHaveAttribute("data-revealed");
+    await expect(red).toHaveCSS("animation-name", "none");
+    // La opacidad máxima del rojo en cada cuadro, desde antes de bajar: la vuelta rápida pasa por
+    // el rojo en menos de un segundo y un sondeo desde la prueba podría llegar tarde.
+    await red.evaluate((el) => {
+      const w = window as Window & { __maxRed?: number };
+      w.__maxRed = 0;
+      const end = performance.now() + 4_000;
+      const sample = () => {
+        w.__maxRed = Math.max(w.__maxRed ?? 0, Number(getComputedStyle(el).opacity));
+        if (performance.now() < end) requestAnimationFrame(sample);
+      };
+      requestAnimationFrame(sample);
+    });
+    await stats.scrollIntoViewIfNeeded();
+    await expect(colors).toHaveAttribute("data-revealed", "");
+    await expect(red).toHaveCSS("animation-name", "stats-red, stats-red");
+    await expect(red).toHaveCSS("animation-duration", "1.6s, 20s");
+    await expect
+      .poll(() => page.evaluate(() => (window as Window & { __maxRed?: number }).__maxRed ?? 0), {
+        timeout: 3_000,
+      })
+      .toBeGreaterThan(0.9);
+    // Las etiquetas en blanco: AA sobre azul, rojo, verde y navy.
+    await expect(stats.getByText("años escribiendo con Guatemala")).toHaveCSS(
+      "color",
+      "rgb(255, 255, 255)",
+    );
+
+    // Si el admin elige otro fondo para la sección (SectionAppearance), no hay capas.
+    await stats.evaluate((el) => el.setAttribute("data-bg", "paper"));
+    await expect(colors).toBeHidden();
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    await expect(
+      page.getByRole("region", { name: "Bolik en cifras" }).locator(".stats-colors"),
+    ).toBeHidden();
+  });
+});
+
 test.describe("cifras sin JavaScript (BD-052)", () => {
   test.use({ javaScriptEnabled: false });
 
@@ -153,6 +204,11 @@ test.describe("cifras sin JavaScript (BD-052)", () => {
     const stats = page.getByRole("region", { name: "Bolik en cifras" });
     await expect(stats.locator(".sr-only", { hasText: /^60$/ })).toHaveCount(1);
     await expect(stats.getByText("años escribiendo con Guatemala")).toBeVisible();
+    // Sin JS, el fondo de colores hace solo el bucle lento (BD-058).
+    await expect(stats.locator(".stats-colors__layer--red")).toHaveCSS(
+      "animation-name",
+      "stats-red",
+    );
     await expect(
       page
         .getByRole("region", { name: "Bolik Ultra" })
