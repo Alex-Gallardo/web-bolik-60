@@ -146,38 +146,74 @@ test.describe("home: cifras y Bolik Ultra (BD-052)", () => {
 });
 
 test.describe("fondo de colores de las cifras (BD-058)", () => {
-  test("espera fuera de pantalla; al entrar, una vuelta rápida y el bucle lento; con movimiento reducido, azul fijo", async ({
+  test("espera fuera de pantalla; al entrar, cambios bruscos que se frenan; con movimiento reducido, azul fijo", async ({
     page,
   }) => {
     await page.goto("/");
     const stats = page.getByRole("region", { name: "Bolik en cifras" });
     const colors = stats.locator(".stats-colors");
     const red = stats.locator(".stats-colors__layer--red");
-    // Debajo del hero: todavía no corre (la vuelta rápida es para cuando se ve).
+    // Debajo del hero: todavía no corre (el ciclo empieza rápido cuando se ve).
     await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
     await expect(colors).not.toHaveAttribute("data-revealed");
     await expect(red).toHaveCSS("animation-name", "none");
-    // La opacidad máxima del rojo en cada cuadro, desde antes de bajar: la vuelta rápida pasa por
-    // el rojo en menos de un segundo y un sondeo desde la prueba podría llegar tarde.
-    await red.evaluate((el) => {
-      const w = window as Window & { __maxRed?: number };
-      w.__maxRed = 0;
-      const end = performance.now() + 4_000;
-      const sample = () => {
-        w.__maxRed = Math.max(w.__maxRed ?? 0, Number(getComputedStyle(el).opacity));
-        if (performance.now() < end) requestAnimationFrame(sample);
-      };
-      requestAnimationFrame(sample);
-    });
     await stats.scrollIntoViewIfNeeded();
     await expect(colors).toHaveAttribute("data-revealed", "");
-    await expect(red).toHaveCSS("animation-name", "stats-red, stats-red");
-    await expect(red).toHaveCSS("animation-duration", "1.6s, 20s");
-    await expect
-      .poll(() => page.evaluate(() => (window as Window & { __maxRed?: number }).__maxRed ?? 0), {
-        timeout: 3_000,
-      })
-      .toBeGreaterThan(0.9);
+    await expect(red).toHaveCSS("animation-name", "stats-red");
+    await expect(red).toHaveCSS("animation-iteration-count", "infinite");
+    // Se recorre el ciclo con la animación en pausa (cada 5 ms): en cada momento se ve una sola
+    // capa o ninguna (el azul), la opacidad nunca queda a medias (cambio brusco) y cada tramo dura
+    // más que el anterior.
+    const cycle = await colors.evaluate((el) => {
+      const layers = [...el.querySelectorAll<HTMLElement>(".stats-colors__layer")];
+      const animations = layers.map((layer) => {
+        const animation = layer
+          .getAnimations()
+          .find((a) => a instanceof CSSAnimation && a.animationName.startsWith("stats-"));
+        if (!animation) throw new Error("sin la animación de colores");
+        return animation;
+      });
+      const duration = Number(animations[0]!.effect!.getTiming().duration);
+      animations.forEach((animation) => animation.pause());
+      const names = ["rojo", "verde", "navy"];
+      const segments: { color: string; ms: number }[] = [];
+      let halfway = 0;
+      let both = 0;
+      for (let t = 0; t <= duration; t += 5) {
+        animations.forEach((animation) => (animation.currentTime = t));
+        const opacities = layers.map((layer) => Number(getComputedStyle(layer).opacity));
+        if (opacities.some((o) => o > 0 && o < 1)) halfway++;
+        if (opacities.filter((o) => o === 1).length > 1) both++;
+        const on = opacities.findIndex((o) => o === 1);
+        const color = on < 0 ? "azul" : names[on]!;
+        const last = segments.at(-1);
+        if (last?.color === color) last.ms += 5;
+        else segments.push({ color, ms: 5 });
+      }
+      // Al terminar vuelve a empezar rápido: otra vez el rojo.
+      const restart = [duration + 5, duration + 100].map((t) => {
+        animations.forEach((animation) => (animation.currentTime = t));
+        return Number(getComputedStyle(layers[0]!).opacity);
+      });
+      animations.forEach((animation) => animation.play());
+      return { duration, halfway, both, segments, restart };
+    });
+    expect(cycle.halfway, "opacidades a medias").toBe(0);
+    expect(cycle.both, "dos colores a la vez").toBe(0);
+    expect(cycle.segments.map((segment) => segment.color)).toEqual(
+      Array.from({ length: 4 }, () => ["rojo", "verde", "navy", "azul"]).flat(),
+    );
+    const lengths = cycle.segments.map((segment) => segment.ms);
+    // El ciclo está atado a sus keyframes; nunca un tramo de menos de 200 ms (WCAG 2.3.1).
+    expect(cycle.duration).toBeGreaterThanOrEqual(14_500);
+    expect(cycle.duration).toBeLessThanOrEqual(14_700);
+    expect(lengths[0]).toBeGreaterThanOrEqual(190);
+    expect(lengths[0]).toBeLessThanOrEqual(210);
+    expect(cycle.restart, "vuelve a empezar en rojo").toEqual([1, 1]);
+    expect(lengths.at(-1)).toBeGreaterThan(2_000);
+    for (let i = 1; i < lengths.length; i++) {
+      expect(lengths[i], `tramo ${i + 1}`).toBeGreaterThan(lengths[i - 1]!);
+    }
     // Las etiquetas en blanco: AA sobre azul, rojo, verde y navy.
     await expect(stats.getByText("años escribiendo con Guatemala")).toHaveCSS(
       "color",
@@ -204,11 +240,11 @@ test.describe("cifras sin JavaScript (BD-052)", () => {
     const stats = page.getByRole("region", { name: "Bolik en cifras" });
     await expect(stats.locator(".sr-only", { hasText: /^60$/ })).toHaveCount(1);
     await expect(stats.getByText("años escribiendo con Guatemala")).toBeVisible();
-    // Sin JS, el fondo de colores hace solo el bucle lento (BD-058).
-    await expect(stats.locator(".stats-colors__layer--red")).toHaveCSS(
-      "animation-name",
-      "stats-red",
-    );
+    // Sin JS, el ciclo de colores corre desde la carga (BD-058).
+    const red = stats.locator(".stats-colors__layer--red");
+    await expect(red).toHaveCSS("animation-name", "stats-red");
+    await expect(red).toHaveCSS("animation-duration", "14.589s");
+    await expect(red).toHaveCSS("animation-iteration-count", "infinite");
     await expect(
       page
         .getByRole("region", { name: "Bolik Ultra" })

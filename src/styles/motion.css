@@ -18,8 +18,7 @@
   --dur-scribble: 6000ms; /* garabato que se escribe y se borra (A-16, bucle) */
   --dur-drift: 9000ms; /* deriva lenta de las decoraciones (A-16, bucle) */
   --dur-orbit: 24000ms; /* una vuelta de la órbita alrededor del logo (A-16, bucle) */
-  --dur-colors-fast: 1600ms; /* vuelta rápida de colores de la franja de cifras (A-23) */
-  --dur-colors: 20000ms; /* vuelta lenta de colores de la franja de cifras (A-23, bucle) */
+  --dur-colors-cycle: 14589ms; /* ciclo de colores de la franja de cifras: 16 cambios que se frenan (A-23, bucle); no se cambia sin recalcular sus keyframes */
 
   /* Curvas */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* entradas: rápido al inicio, suave al final */
@@ -206,13 +205,22 @@ html[data-reveal-ready] [data-reveal][data-revealed="instant"] {
 }
 
 /* ── Fondo de colores de la franja de cifras A-23, BD-058 (stats-band.tsx) ──
-   Azul (el de la sección) → rojo → verde → navy → azul. No se anima background-color: tres capas
-   de color encima del azul y un fundido de opacity. Cada capa se queda en 1 hasta que navy la tapa,
-   y navy se va al final dejando ver el azul. Al entrar en pantalla (data-revealed de
-   RevealObserver), una vuelta rápida y después el bucle lento; sin JS, solo el lento. Con JS (.js,
-   desde el script de <head>) quietas hasta entrar: así las dos animaciones nacen juntas al revelar
-   y la lenta no arrastra un inicio anterior. Solo sobre el fondo de marca: si el admin elige otro
-   fondo para la sección, no hay capas. La sección ya es relative e isolate ([data-bg]). */
+   Azul (el de la sección), rojo, verde y navy con cambios bruscos, sin fundido: el bucle empieza
+   rápido y se va volviendo lento. 16 tramos (cuatro vueltas de colores), cada uno 18 % más largo
+   que el anterior: de 200 ms a 2.4 s (--dur-colors-cycle, ~14.6 s); al terminar el azul de 2.4 s,
+   vuelve a empezar rápido. Destellos (WCAG 2.3.1): el segundo más rápido tiene 4 cambios (0, 200,
+   436 y 714 ms) y solo la oscilación entre navy y rojo o verde supera el 10 % de luminancia
+   (ΔL ≈ 0.15), una vez por vuelta: como mucho 1 destello por segundo (el límite es 3). Nunca un
+   tramo de menos de 200 ms. No se anima background-color: tres capas de color encima del azul cuya
+   opacity salta de 0 a 1 (step-end); en cada tramo se ve una sola, o ninguna (el azul).
+   Con JS (.js, desde el script de <head>) quietas hasta entrar en pantalla (data-revealed de
+   RevealObserver): el ciclo arranca rápido cuando la franja ya se ve. Sin JS, desde la carga.
+   Solo sobre el fondo de marca: si el admin elige otro fondo para la sección, no hay capas. La
+   sección ya es relative e isolate ([data-bg]).
+   Keyframes: tramo k (0 a 15) = round(200 × 1.18^k) ms; cortes acumulados en ms: 0, 200, 436,
+   714, 1043, 1431, 1889, 2429, 3066, 3818, 4705, 5752, 6987, 8445, 10165, 12194 y 14589 (el
+   total, --dur-colors-cycle); cada porcentaje es el corte entre el total. Colores por tramo:
+   rojo, verde, navy, azul, cuatro veces. step-end es la excepción a las curvas de docs/09 §1. */
 .stats-colors {
   position: absolute;
   inset: 0;
@@ -232,7 +240,7 @@ html[data-reveal-ready] .stats-colors[data-reveal] {
   position: absolute;
   inset: 0;
   opacity: 0;
-  animation: var(--lap) var(--dur-colors) var(--ease-in-out) infinite;
+  animation: var(--lap) var(--dur-colors-cycle) step-end infinite;
 }
 .stats-colors__layer--red {
   --lap: stats-red;
@@ -250,47 +258,73 @@ html[data-reveal-ready] .stats-colors[data-reveal] {
   animation: none;
 }
 html[data-reveal-ready] .stats-colors[data-revealed] .stats-colors__layer {
-  animation:
-    var(--lap) var(--dur-colors-fast) var(--ease-in-out),
-    var(--lap) var(--dur-colors) var(--ease-in-out) var(--dur-colors-fast) infinite;
+  animation: var(--lap) var(--dur-colors-cycle) step-end infinite;
 }
 @keyframes stats-red {
   0%,
-  17% {
-    opacity: 0;
-  }
-  25%,
-  75% {
+  7.15%,
+  21.02%,
+  47.89% {
     opacity: 1;
   }
-  76%,
+  1.37%,
+  2.99%,
+  4.89%,
+  9.81%,
+  12.95%,
+  16.65%,
+  26.17%,
+  32.25%,
+  39.43%,
+  57.89%,
+  69.68%,
+  83.58%,
   100% {
     opacity: 0;
   }
 }
 @keyframes stats-green {
-  0%,
-  42% {
-    opacity: 0;
-  }
-  50%,
-  75% {
+  1.37%,
+  9.81%,
+  26.17%,
+  57.89% {
     opacity: 1;
   }
-  76%,
+  0%,
+  2.99%,
+  4.89%,
+  7.15%,
+  12.95%,
+  16.65%,
+  21.02%,
+  32.25%,
+  39.43%,
+  47.89%,
+  69.68%,
+  83.58%,
   100% {
     opacity: 0;
   }
 }
 @keyframes stats-navy {
-  0%,
-  67% {
-    opacity: 0;
-  }
-  75%,
-  92% {
+  2.99%,
+  12.95%,
+  32.25%,
+  69.68% {
     opacity: 1;
   }
+  0%,
+  1.37%,
+  4.89%,
+  7.15%,
+  9.81%,
+  16.65%,
+  21.02%,
+  26.17%,
+  39.43%,
+  47.89%,
+  57.89%,
+  83.58%,
   100% {
     opacity: 0;
   }

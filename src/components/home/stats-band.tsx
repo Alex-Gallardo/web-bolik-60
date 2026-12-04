@@ -4,7 +4,7 @@ import { CountUp } from "@/components/motion/count-up";
 import { stats as text } from "@/content/home";
 import type { SiteStatView } from "@/server/data/types";
 
-/** Capas del fondo en bucle (A-23), encima del azul de la sección: el color y su fundido, en motion.css. */
+/** Capas del fondo en bucle (A-23), encima del azul de la sección: el color y sus cambios, en motion.css. */
 const COLOR_LAYERS = ["red", "green", "navy"] as const;
 
 /**
@@ -13,10 +13,10 @@ const COLOR_LAYERS = ["red", "green", "navy"] as const;
  * false). Con menos de 4 quedan centradas; sin ninguna, no hay franja. CountUp (A-20) trae el
  * número final en el HTML: lo leen el buscador y el lector de pantalla, y sin JS se ve igual.
  *
- * Fondo de colores en bucle (A-23, BD-058): azul, rojo, verde y navy, rápido al entrar en pantalla
- * y después despacio. Solo sobre el fondo de marca y sin movimiento reducido (motion.css). Las
- * etiquetas van en --heading (blanco sobre los cuatro colores; --on-dark no llega a AA sobre rojo
- * ni verde).
+ * Fondo de colores en bucle (A-23, BD-058): azul, rojo, verde y navy con cambios bruscos; cada
+ * ciclo empieza rápido y se va frenando. Solo sobre el fondo de marca y sin movimiento reducido
+ * (motion.css). Las etiquetas van en --heading (blanco sobre los cuatro colores; --on-dark no
+ * llega a AA sobre rojo ni verde).
  */
 export function StatsBand({
   items,
