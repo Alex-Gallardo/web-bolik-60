@@ -37,6 +37,7 @@ Objetivo: que el sitio se sienta **suave, fluido y vivo**, sin costar rendimient
 | A-20 | Conteo de cifras | Franja de cifras, escuelas | Número de 0 al valor con `requestAnimationFrame` (ease-out cúbica) | 1100 ms | Número final directo |
 | A-21 | Reveal escalonado | Tarjetas de secciones | `fade-up` con retraso `--i × 60 ms` al entrar en pantalla | 420 ms out | Visible directo |
 | A-22 | Reordenar grilla | Filtros del catálogo | Motion `layout` en las tarjetas (FLIP) | 320 ms out | Sin layout animation |
+| A-23 | Fondo de colores (BD-058) | Franja de cifras (`StatsBand`, home y `/nuestra-historia`), solo sobre el fondo de marca | Azul → rojo → verde → navy → azul con tres capas de color encima del azul y fundido de `opacity` (no se anima `background-color`). Al entrar en pantalla (`data-revealed` de A-21), una vuelta rápida (`--dur-colors-fast`); después, el bucle lento (`--dur-colors`). Sin JS, solo el bucle lento. Sin amarillo: el texto blanco no llega a AA sobre él | 1.6 s y luego 20 s por vuelta, in-out | Azul fijo, sin capas |
 | A-30 | Elevar tarjeta | Hover en tarjetas (solo `hover: hover`) | `translateY(-4px)` + sombra vía `opacity` de pseudo-elemento | 160 ms out | Sin elevar |
 | A-31 | Cambio de color | Ficha y spotlight | Crossfade de imagen (`opacity`) + anillo del swatch con `scale` | 240 ms in-out | Solo opacidad |
 | A-32 | Sheet de filtros | Catálogo móvil | = A-08 | 420 ms | Opacidad |

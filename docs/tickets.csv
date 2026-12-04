@@ -224,6 +224,13 @@ BD-057,E4,Inicio,"Hero de bienvenida, la continuación del splash",S3,1.5,Should
 - Decoraciones en bucle solo con transform, opacity y trazos, con tokens; quietas con movimiento reducido.
 - Cursor propio y efectos del puntero solo con mouse o trackpad y sin movimiento reducido, fuera de la carga inicial.
 - La home dentro de su presupuesto de JS (160 KB) y de su guardia de LCP (3.2 s).",No
+BD-058,E4,Inicio,Fondo de colores en bucle en la franja de cifras,S3,0.5,Should,A,BD-052 BD-044,"06 §3.1, 09","Ticket nuevo (pedido del usuario): la franja de cifras cambia de color de fondo en bucle con los colores de marca, al principio rápido y luego más despacio.","1. Tres capas de color (rojo, verde y navy) encima del azul de la sección, con fundido de opacity (A-23).
+2. Arranque al entrar en pantalla con RevealObserver: una vuelta rápida y después el bucle lento.
+3. Etiquetas en --heading para AA sobre los cuatro colores; movimiento reducido y sin JS.
+4. Pruebas y docs 06, 09, 13 y 14.","- El fondo pasa por azul, rojo, verde y navy en bucle, solo con opacity y tokens: una vuelta rápida al entrar en pantalla y después despacio.
+- Texto con contraste AA sobre cada color; axe sin errores.
+- Con movimiento reducido, el azul fijo; sin JS, las cifras se ven y el bucle lento corre.
+- Sin JS nuevo en la home ni CLS.",No
 BD-060,E5,"Catálogo, fichas y búsqueda",Catálogo /productos,S2,1,Must,A,BD-023 BD-037,06 §3.2,Todos los productos con filtros por uso.,"1. Server Component con la grilla completa.
 2. Isla cliente para filtros (uso, línea, color) que actualiza la URL (`?uso=oficina`) sin recargar.
 3. Estado vacío amigable.","- Filtrar no hace peticiones al servidor.

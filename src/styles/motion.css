@@ -18,6 +18,8 @@
   --dur-scribble: 6000ms; /* garabato que se escribe y se borra (A-16, bucle) */
   --dur-drift: 9000ms; /* deriva lenta de las decoraciones (A-16, bucle) */
   --dur-orbit: 24000ms; /* una vuelta de la órbita alrededor del logo (A-16, bucle) */
+  --dur-colors-fast: 1600ms; /* vuelta rápida de colores de la franja de cifras (A-23) */
+  --dur-colors: 20000ms; /* vuelta lenta de colores de la franja de cifras (A-23, bucle) */
 
   /* Curvas */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* entradas: rápido al inicio, suave al final */
@@ -201,6 +203,97 @@ html[data-reveal-ready] [data-reveal][data-revealed="instant"] {
 }
 .count-up__value {
   justify-self: end;
+}
+
+/* ── Fondo de colores de la franja de cifras A-23, BD-058 (stats-band.tsx) ──
+   Azul (el de la sección) → rojo → verde → navy → azul. No se anima background-color: tres capas
+   de color encima del azul y un fundido de opacity. Cada capa se queda en 1 hasta que navy la tapa,
+   y navy se va al final dejando ver el azul. Al entrar en pantalla (data-revealed de
+   RevealObserver), una vuelta rápida y después el bucle lento; sin JS, solo el lento. Con JS (.js,
+   desde el script de <head>) quietas hasta entrar: así las dos animaciones nacen juntas al revelar
+   y la lenta no arrastra un inicio anterior. Solo sobre el fondo de marca: si el admin elige otro
+   fondo para la sección, no hay capas. La sección ya es relative e isolate ([data-bg]). */
+.stats-colors {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.stats-band:not([data-bg="brand"]) .stats-colors {
+  display: none;
+}
+/* Es un [data-reveal] solo para saber cuándo entra en pantalla: no se oculta ni sube. */
+html[data-reveal-ready] .stats-colors[data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.stats-colors__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: var(--lap) var(--dur-colors) var(--ease-in-out) infinite;
+}
+.stats-colors__layer--red {
+  --lap: stats-red;
+  background-color: var(--red);
+}
+.stats-colors__layer--green {
+  --lap: stats-green;
+  background-color: var(--green);
+}
+.stats-colors__layer--navy {
+  --lap: stats-navy;
+  background-color: var(--navy);
+}
+.js .stats-colors__layer {
+  animation: none;
+}
+html[data-reveal-ready] .stats-colors[data-revealed] .stats-colors__layer {
+  animation:
+    var(--lap) var(--dur-colors-fast) var(--ease-in-out),
+    var(--lap) var(--dur-colors) var(--ease-in-out) var(--dur-colors-fast) infinite;
+}
+@keyframes stats-red {
+  0%,
+  17% {
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+  76%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes stats-green {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  50%,
+  75% {
+    opacity: 1;
+  }
+  76%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes stats-navy {
+  0%,
+  67% {
+    opacity: 0;
+  }
+  75%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 /* ── Spinner de carga (botones, BD-021) ── */
@@ -1501,6 +1594,10 @@ html[data-splash]:not([data-splash="reduced"]) .splash__ink path {
   .quote-line-leave {
     animation-name: fade-out;
   }
+  /* A-23: la franja de cifras queda en su azul. */
+  .stats-colors {
+    display: none;
+  }
 }
 
 /* ── Movimiento reducido simulado (BD-026) ──
@@ -1611,4 +1708,7 @@ html[data-splash][data-reduced-motion] .welcome-mark {
 }
 [data-reduced-motion] .quote-line-leave {
   animation-name: fade-out;
+}
+[data-reduced-motion] .stats-colors {
+  display: none;
 }

@@ -55,7 +55,7 @@ Si solo hay una persona, la decisión (de Gerencia, no del desarrollador) es: su
 | **S0** | mié 28 oct – vie 6 nov 2026 | Fundaciones, CI y staging | 9.75 (4.25 / 5.5) |
 | **S1** | lun 9 nov – vie 20 nov | Sistema de diseño, datos, estructura global | 16.25 (9.25 / 7) |
 | **S2** | lun 23 nov – vie 4 dic | Home, catálogo, ficha, cotización, SEO base | 23 (13 / 10) |
-| **S3** | lun 7 dic – vie 18 dic | Dónde comprar, páginas por público, admin, IA · **congelamiento de funcionalidades** | 22.5 (11 / 11.5) |
+| **S3** | lun 7 dic – vie 18 dic | Dónde comprar, páginas por público, admin, IA · **congelamiento de funcionalidades** | 24.5 (13 / 11.5) |
 | **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 19.25 (7.5 / 11.75) |
 | **S5** | lun 11 ene – vie 22 ene 2027 | **Lanzamiento** e hipercuidado | 3 (1 / 2) |
 
@@ -1361,6 +1361,34 @@ Un hero nuevo, limpio, minimalista e impactante, que sea la continuación del sp
 - **Cursor y efectos (A-17):** `public/brand/cursor-pluma.svg` y `cursor-pluma-activo.svg` (solo con `hover: hover` y `pointer: fine`). `hero-pointer.tsx` (isla de menos de 1 KB) espera el primer movimiento del mouse y carga `hero-pointer-effects.ts` (JS puro): rastro de tinta en `<canvas>`, luz radial, profundidad e inclinación del logo, botones magnéticos. Un solo `requestAnimationFrame` que se detiene con el cursor quieto, fuera de pantalla o con la pestaña oculta; las posiciones se leen al empezar, al cambiar de tamaño y tras un desplazamiento, nunca en cada cuadro. Las duraciones salen de `motion.css`.
 - **Fuera:** `main-hero.tsx` y su prueba, las reglas `.hero-art` y el texto de una línea de `content/home.ts`. `UltraIllustration` sigue en «Producto estrella».
 - **Medido (Lighthouse móvil local, 5 corridas, 1 dic 2026):** la home con 154.3 KB de JS (10 archivos, 17 peticiones; antes 154.0), LCP 2.87–3.05 s, TBT 62–84 ms, rendimiento 0.94–0.95, CLS 0. Los efectos del puntero no entran en la carga.
+
+#### BD-058 · Fondo de colores en bucle en la franja de cifras
+
+**Sprint** S3 · **Días** 0.5 · **Prioridad** Should · **Pista** A · **Depende de** BD-052, BD-044 · **Docs** 06 §3.1, 09 · *Ticket nuevo (2 dic 2026, pedido del usuario)*
+
+La franja de cifras (`StatsBand`) cambia de color de fondo en bucle con los colores de marca del styleguide: al principio rápido y luego más despacio.
+
+**Pasos**
+
+1. Tres capas de color (rojo, verde y navy) encima del azul de la sección, con fundido de `opacity`, en `stats-band.tsx` y `motion.css` (A-23).
+2. Arranque al entrar en pantalla con `RevealObserver` (A-21): una vuelta rápida y después el bucle lento; tokens `--dur-colors-fast` y `--dur-colors`.
+3. Etiquetas en `--heading` (blanco) para AA sobre los cuatro colores; movimiento reducido y sin JS.
+4. Pruebas y docs 06, 09, 13 y 14.
+
+**Criterios de aceptación**
+
+- [x] El fondo pasa por azul, rojo, verde y navy en bucle, solo con `opacity` y tokens: una vuelta rápida al entrar en pantalla y después despacio.
+- [x] Texto con contraste AA sobre cada color; axe sin errores.
+- [x] Con movimiento reducido, el azul fijo; sin JS, las cifras se ven y el bucle lento corre.
+- [x] Sin JS nuevo en la home ni CLS.
+
+*Decisiones del usuario (2 dic 2026):* sin amarillo (el blanco sobre amarillo da 1.6:1); una vuelta rápida y luego la lenta; en la home y en `/nuestra-historia` (el mismo componente); si el admin elige otro fondo para `home.stats`, no hay bucle.
+
+**Implementado (BD-058)**
+
+- **`stats-band.tsx`:** la sección va sin contenedor (`contained={false}`, clase `stats-band`) para que las capas cubran todo el ancho; el contenido, en su `Container`. Las capas (`.stats-colors`, `aria-hidden`) llevan `data-reveal` solo para saber cuándo entran en pantalla: `motion.css` anula el ocultar y subir del reveal para ellas. Las etiquetas pasan de `text-text` (`--on-dark`, 3.97:1 sobre rojo y 4.09:1 sobre verde) a `text-heading` (blanco: 5.06:1 y 5.22:1; 7.91:1 sobre azul y 18.07:1 sobre navy). En los fundidos el contraste no baja del peor color puro (5.06:1), y la vuelta rápida queda lejos del umbral de destellos (WCAG 2.3.1).
+- **A-23 (`motion.css`):** cada capa se queda en 1 hasta que navy la tapa y navy se va al final dejando ver el azul; `stats-red`, `stats-green` y `stats-navy` comparten el reparto de cuartos. Al entrar, `animation: <capa> --dur-colors-fast, <capa> --dur-colors --dur-colors-fast infinite` (la segunda empieza cuando termina la primera). Con JS (`.js`), quietas hasta entrar en pantalla: así las dos animaciones nacen juntas al revelar (si el bucle lento ya corría desde el primer pintado, al revelar se cortaba de golpe). Sin JS, solo el bucle lento. El bucle no se pausa fuera de pantalla: es solo `opacity` en el compositor; con movimiento reducido no hay bucle.
+- **Medido (Lighthouse móvil local, 3 corridas, 2 dic 2026):** la home sigue en 154.3 KB de JS y 17 peticiones (sin JS nuevo), LCP 2.87–3.04 s, TBT 65–83 ms, CLS 0; `/nuestra-historia`, 156.0 KB, CLS 0. Con otro fondo que el de marca (`SectionAppearance`) o con movimiento reducido (y su espejo `[data-reduced-motion]`), sin capas.
 
 ### E5 · Catálogo, fichas y búsqueda
 
