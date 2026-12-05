@@ -83,7 +83,7 @@ describe("StatsBand (BD-052)", () => {
     expect(section.classList.contains("stats-band")).toBe(true);
     const colors = section.querySelector(".stats-colors")!;
     expect(colors.getAttribute("aria-hidden")).toBe("true");
-    // RevealObserver le pone data-revealed al entrar en pantalla: así arranca la vuelta rápida.
+    // RevealObserver le pone data-revealed al entrar en pantalla: así arranca el ciclo.
     expect(colors.hasAttribute("data-reveal")).toBe(true);
     const layers = [...colors.querySelectorAll(".stats-colors__layer")];
     expect(

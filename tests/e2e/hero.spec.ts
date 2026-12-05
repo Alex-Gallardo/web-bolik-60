@@ -1,5 +1,12 @@
 import type { Page } from "@playwright/test";
-import { collectConsoleErrors, expect, expectNoA11yViolations, skipSplash, test } from "./helpers";
+import {
+  collectConsoleErrors,
+  expect,
+  expectNoA11yViolations,
+  skipSplash,
+  test,
+  waitForEntranceAnimations,
+} from "./helpers";
 
 // Hero de bienvenida (BD-057; antes el hero principal de BD-056) y video por capítulos, que desde
 // BD-056 es la sección 3 (BD-050, docs/09 §5). En la CI los pósters y videos son reemplazos (scripts/ci/sample-media.mjs): el
@@ -133,6 +140,10 @@ test.describe("hero de bienvenida (BD-057)", () => {
     // queda oculta en el DOM), el header de siempre.
     await page.mouse.wheel(0, -2000);
     await expect(page.locator("html")).not.toHaveAttribute("data-scrolled", "");
+    // El botón quieto y la página arriba al hacer clic: a media entrada Playwright lo esperaba y la
+    // página quedaba desplazada; al volver se restauraba esa posición (con el header ya blanco).
+    await waitForEntranceAnimations(page);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
     await page.locator("#hero-bienvenida").getByRole("link", { name: "Ver productos" }).click();
     await expect(page).toHaveURL(/\/productos$/);
     await expect(page.locator("html")).not.toHaveAttribute("data-welcome", "");

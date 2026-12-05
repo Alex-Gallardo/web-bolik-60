@@ -39,6 +39,24 @@ export function collectConsoleErrors(page: Page): string[] {
   return errors;
 }
 
+/**
+ * Espera a que terminen las animaciones y transiciones de CSS que tienen fin (las entradas del hero,
+ * BD-057); las infinitas (los bucles decorativos) siguen. Tope de 5 s por si alguna está en pausa.
+ */
+export async function waitForEntranceAnimations(page: Page) {
+  await page.evaluate(() =>
+    Promise.race([
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+          .map((a) => a.finished.catch(() => undefined)),
+      ),
+      new Promise((resolve) => setTimeout(resolve, 5000)),
+    ]),
+  );
+}
+
 /** Impactos de axe que fallan la prueba (docs/13: 0 violaciones serias o críticas). */
 const BLOCKING_IMPACTS = new Set(["serious", "critical"]);
 
@@ -55,6 +73,9 @@ export async function expectNoA11yViolations(page: Page, testInfo: TestInfo = te
       .querySelectorAll("[data-reveal]")
       .forEach((el) => el.setAttribute("data-revealed", "")),
   );
+  // Lo mismo con las entradas animadas (los botones del hero): bajo carga, axe corría a media
+  // entrada y medía el contraste con la opacidad todavía baja.
+  await waitForEntranceAnimations(page);
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();

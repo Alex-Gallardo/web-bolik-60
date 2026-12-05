@@ -1364,31 +1364,32 @@ Un hero nuevo, limpio, minimalista e impactante, que sea la continuación del sp
 
 #### BD-058 · Fondo de colores en bucle en la franja de cifras
 
-**Sprint** S3 · **Días** 0.5 · **Prioridad** Should · **Pista** A · **Depende de** BD-052, BD-044 · **Docs** 06 §3.1, 09 · *Ticket nuevo (2 dic 2026, pedido del usuario)*
+**Sprint** S3 · **Días** 0.5 · **Prioridad** Should · **Pista** A · **Depende de** BD-052, BD-044 · **Docs** 06 §3.1, 09 · *Ticket nuevo (2 dic 2026, pedido del usuario; rehecho el 4 dic)*
 
-La franja de cifras (`StatsBand`) cambia de color de fondo en bucle con los colores de marca del styleguide: al principio rápido y luego más despacio.
+La franja de cifras (`StatsBand`) cambia de color de fondo en bucle con los colores de marca del styleguide, con cambios bruscos (sin fundidos ni degradados): el bucle empieza rápido y se va volviendo más lento.
 
 **Pasos**
 
-1. Tres capas de color (rojo, verde y navy) encima del azul de la sección, con fundido de `opacity`, en `stats-band.tsx` y `motion.css` (A-23).
-2. Arranque al entrar en pantalla con `RevealObserver` (A-21): una vuelta rápida y después el bucle lento; tokens `--dur-colors-fast` y `--dur-colors`.
+1. Tres capas de color (rojo, verde y navy) encima del azul de la sección, cuya `opacity` salta de 0 a 1 (`step-end`), en `stats-band.tsx` y `motion.css` (A-23).
+2. Un ciclo de 16 tramos que se alargan (de 200 ms a 2.4 s) y se repite; arranque al entrar en pantalla con `RevealObserver` (A-21); token `--dur-colors-cycle`.
 3. Etiquetas en `--heading` (blanco) para AA sobre los cuatro colores; movimiento reducido y sin JS.
 4. Pruebas y docs 06, 09, 13 y 14.
 
 **Criterios de aceptación**
 
-- [x] El fondo pasa por azul, rojo, verde y navy en bucle, solo con `opacity` y tokens: una vuelta rápida al entrar en pantalla y después despacio.
+- [x] El fondo pasa por azul, rojo, verde y navy en bucle con cambios bruscos, sin fundido, solo con `opacity` y tokens.
+- [x] Cada ciclo empieza rápido y se va volviendo más lento; como mucho 1 destello por segundo (WCAG 2.3.1 pide ≤ 3).
 - [x] Texto con contraste AA sobre cada color; axe sin errores.
-- [x] Con movimiento reducido, el azul fijo; sin JS, las cifras se ven y el bucle lento corre.
+- [x] Con movimiento reducido, el azul fijo; sin JS, las cifras se ven y el bucle corre.
 - [x] Sin JS nuevo en la home ni CLS.
 
-*Decisiones del usuario (2 dic 2026):* sin amarillo (el blanco sobre amarillo da 1.6:1); una vuelta rápida y luego la lenta; en la home y en `/nuestra-historia` (el mismo componente); si el admin elige otro fondo para `home.stats`, no hay bucle.
+*Decisiones del usuario:* (2 dic 2026) sin amarillo (el blanco sobre amarillo da 1.6:1); en la home y en `/nuestra-historia` (el mismo componente); si el admin elige otro fondo para `home.stats`, no hay bucle. (4 dic 2026) La primera versión (una vuelta rápida de 1.6 s con fundidos y después un bucle lento de 20 s) no era lo pedido: cambios bruscos, sin transiciones, y un bucle que empieza rápido y se va frenando; el ciclo completo se repite (al terminar vuelve a empezar rápido), de 0.20 s a 2.40 s en 4 vueltas. En el mismo PR.
 
 **Implementado (BD-058)**
 
-- **`stats-band.tsx`:** la sección va sin contenedor (`contained={false}`, clase `stats-band`) para que las capas cubran todo el ancho; el contenido, en su `Container`. Las capas (`.stats-colors`, `aria-hidden`) llevan `data-reveal` solo para saber cuándo entran en pantalla: `motion.css` anula el ocultar y subir del reveal para ellas. Las etiquetas pasan de `text-text` (`--on-dark`, 3.97:1 sobre rojo y 4.09:1 sobre verde) a `text-heading` (blanco: 5.06:1 y 5.22:1; 7.91:1 sobre azul y 18.07:1 sobre navy). En los fundidos el contraste no baja del peor color puro (5.06:1), y la vuelta rápida queda lejos del umbral de destellos (WCAG 2.3.1).
-- **A-23 (`motion.css`):** cada capa se queda en 1 hasta que navy la tapa y navy se va al final dejando ver el azul; `stats-red`, `stats-green` y `stats-navy` comparten el reparto de cuartos. Al entrar, `animation: <capa> --dur-colors-fast, <capa> --dur-colors --dur-colors-fast infinite` (la segunda empieza cuando termina la primera). Con JS (`.js`), quietas hasta entrar en pantalla: así las dos animaciones nacen juntas al revelar (si el bucle lento ya corría desde el primer pintado, al revelar se cortaba de golpe). Sin JS, solo el bucle lento. El bucle no se pausa fuera de pantalla: es solo `opacity` en el compositor; con movimiento reducido no hay bucle.
-- **Medido (Lighthouse móvil local, 3 corridas, 2 dic 2026):** la home sigue en 154.3 KB de JS y 17 peticiones (sin JS nuevo), LCP 2.87–3.04 s, TBT 65–83 ms, CLS 0; `/nuestra-historia`, 156.0 KB, CLS 0. Con otro fondo que el de marca (`SectionAppearance`) o con movimiento reducido (y su espejo `[data-reduced-motion]`), sin capas.
+- **`stats-band.tsx`:** la sección va sin contenedor (`contained={false}`, clase `stats-band`) para que las capas cubran todo el ancho; el contenido, en su `Container`. Las capas (`.stats-colors`, `aria-hidden`) llevan `data-reveal` solo para saber cuándo entran en pantalla: `motion.css` anula el ocultar y subir del reveal para ellas. Las etiquetas pasan de `text-text` (`--on-dark`, 3.97:1 sobre rojo y 4.09:1 sobre verde) a `text-heading` (blanco: 5.06:1 y 5.22:1; 7.91:1 sobre azul y 18.07:1 sobre navy). Sin fundidos no hay mezclas intermedias.
+- **A-23 (`motion.css`):** 16 tramos (rojo, verde, navy y azul, cuatro veces), cada uno 18 % más largo que el anterior: 0.20, 0.24, 0.28, 0.33 · 0.39, 0.46, 0.54, 0.64 · 0.75, 0.89, 1.05, 1.24 · 1.46, 1.72, 2.03 y 2.40 s; el ciclo, `--dur-colors-cycle` (14 589 ms), se repite. `stats-red`, `stats-green` y `stats-navy` ponen su capa en 1 en sus tramos y en 0 en los demás, con `step-end`: la opacidad salta, nunca queda a medias, y en cada tramo se ve una sola capa o ninguna (el azul). Los porcentajes salen de esos tramos (comentario en `motion.css`). Con JS (`.js`), quietas hasta entrar en pantalla, así el ciclo arranca rápido cuando la franja ya se ve; sin JS, desde la carga. **Destellos (WCAG 2.3.1):** El segundo más rápido tiene 4 cambios (0, 200, 436 y 714 ms); solo la oscilación entre navy y rojo o verde supera el 10 % de luminancia (ΔL ≈ 0.15), una vez por vuelta: como mucho 1 destello por segundo (WCAG 2.3.1 pide ≤ 3; la franja, a todo el ancho, supera el área mínima, así que la frecuencia es lo que la protege). El rojo de marca no es «rojo saturado» (R/(R+G+B) = 0.74 < 0.8). La E2E exige que el primer tramo dure 190–210 ms y el ciclo 14.5–14.7 s: bajar `--dur-colors-cycle` sin recalcular haría tramos de menos de 200 ms. El bucle no se pausa fuera de pantalla: son 16 cambios de `opacity` cada 14.6 s; con movimiento reducido no hay bucle. Con otro fondo que el de marca (`SectionAppearance`) o con movimiento reducido (y su espejo `[data-reduced-motion]`), sin capas.
+- **Medido (Lighthouse móvil local):** la home sigue en 154.3 KB de JS y 17 peticiones (sin JS nuevo), LCP 2.89–2.91 s, TBT 39–77 ms, rendimiento 0.90–0.95, CLS 0; `/nuestra-historia`, 156.0 KB, LCP 2.94–2.97 s, CLS 0 (5 corridas, 4 dic 2026).
 
 ### E5 · Catálogo, fichas y búsqueda
 
