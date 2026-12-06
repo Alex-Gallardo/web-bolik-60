@@ -35,6 +35,69 @@ describe("fotos del seed (BD-097, docs/10 §8)", () => {
   });
 });
 
+describe("fotos reales del catálogo (BD-068)", () => {
+  type Product = {
+    slug: string;
+    sample?: boolean;
+    variants: { colorKey: string; barcode: string | null }[];
+    images?: { mediaKey: string; kind: string; colorKey?: string }[];
+  };
+  const products = rawSeedData.products as Product[];
+  const media = rawSeedData.media as { key: string; sample?: boolean }[];
+  const photos = media.filter((m) => m.key.startsWith("products/"));
+
+  it("las fotos de producto son las reales de Mercadeo y cada una la usa un solo producto", () => {
+    expect(photos).toHaveLength(57);
+    expect(photos.every((m) => !m.sample)).toBe(true);
+    const used = products.flatMap((p) => (p.images ?? []).map((image) => image.mediaKey));
+    expect(used.toSorted()).toEqual(photos.map((m) => m.key).toSorted());
+  });
+
+  it("los bolígrafos y marcadores traen sus fotos por color; el Hot Color, sus 5 colores", () => {
+    const hot = products.find((p) => p.slug === "bolik-ultra-hot-color")!;
+    expect(hot.variants.map((v) => v.colorKey)).toEqual([
+      "morado",
+      "naranja",
+      "rosado",
+      "turquesa",
+      "verde",
+    ]);
+    for (const slug of [
+      "bolik-ultra",
+      "bolik-ultra-fino",
+      "bolik-ultra-hot-color",
+      "marcador-permanente-bolik-punta-biselada",
+      "marcador-permanente-bolik-punta-redonda",
+    ]) {
+      const product = products.find((p) => p.slug === slug)!;
+      for (const { colorKey } of product.variants) {
+        const kinds = product.images!.filter((i) => i.colorKey === colorKey).map((i) => i.kind);
+        expect(kinds, `${slug} ${colorKey}`).toContain("main");
+      }
+    }
+  });
+
+  it("los productos nuevos son de ejemplo (sin código SAP) con los códigos de barras del catálogo", () => {
+    const added = [
+      "bolik-ultra-hot-color",
+      "bolik-284",
+      "bolik-comfort-284",
+      "bolik-triangular",
+      "bolik-eco-triangular",
+      "lapices-de-colores-largos-24",
+      "lapices-de-colores-cortos-12",
+      "lapices-de-colores-triangulares-12",
+      "crayones-de-cera-triangulares-12",
+      "marcador-permanente-bolik-punta-biselada",
+      "marcador-permanente-bolik-punta-redonda",
+    ].map((slug) => products.find((p) => p.slug === slug)!);
+    expect(added.every((p) => p.sample)).toBe(true);
+    expect(added.flatMap((p) => p.variants).every((v) => v.barcode?.startsWith("759364"))).toBe(
+      true,
+    );
+  });
+});
+
 describe("ajustes de /mayoreo (BD-106)", () => {
   type Settings = Record<string, string>;
   const zone = (departments: string[]) =>

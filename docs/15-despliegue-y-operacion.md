@@ -213,6 +213,8 @@ pnpm build
 bash scripts/ci/package.sh "bolik-$env:BUILD_ID.tar.gz"
 ```
 
+**Fotos de producto (BD-068):** no van en el paquete. El seed (`--profile prod`) registra las fotos reales de los productos reales (hoy, las 9 del Bolik Ultra) y la ficha las pide a `/media`: antes del primer despliegue que las incluya, y cada vez que cambie `prisma/seed/media.json`, correr en ese servidor, con su `MEDIA_DIR`, `pnpm media:samples "<carpeta imgs_bolik>"` (§12, paso 2). Comprobar después que responde `/media/products/<clave de la foto principal del Bolik Ultra>-640.webp`; sin los archivos, la foto LCP de la ficha y las imágenes del sitemap dan 404.
+
 ### `scripts/deploy.ps1` (resumen)
 
 ```powershell
@@ -468,11 +470,11 @@ Aunque las páginas se generen en el build, el servicio necesita la base disponi
 
 **Datos de ejemplo (BD-016, hasta BD-038).** Con `-SampleData`, staging muestra el catálogo de ejemplo en lugar de solo el Bolik Ultra. La bandera `--allow-sample-data` solo funciona con el perfil `dev`, `APP_ENV=staging` y la base `BolikDigital_Stg`; nunca en producción ni en otra base del mismo SQL Server. Cuando llegue el catálogo real, el DBA recrea `BolikDigital_Stg` vacía y se construye sin `-SampleData`. El perfil `prod` no borra los ejemplos que ya estén.
 
-Los pósters y videos de ejemplo del hero (BD-050) y las fotos de producto provisionales (BD-062) tampoco van en el paquete. Con `-SampleData` (o `DATA_SOURCE=fixtures`), se ponen una vez en el `MEDIA_DIR` de staging desde la carpeta de la demo y la de fotos («recursos web bolik»):
+Los pósters y videos de ejemplo del hero (BD-050) y las fotos de producto (BD-068, carpeta «imgs_bolik» de Mercadeo) tampoco van en el paquete. Se ponen una vez en el `MEDIA_DIR` de cada servidor: las fotos del Bolik Ultra también en producción; los pósters, solo con `-SampleData` (o `DATA_SOURCE=fixtures`):
 
 ```powershell
 $env:MEDIA_DIR = "D:\bolik-stg\media"
-pnpm media:samples "<carpeta de la demo>\videos" "<carpeta recursos web bolik>"
+pnpm media:samples "<carpeta de la demo>\videos" "<carpeta imgs_bolik>"
 Remove-Item Env:MEDIA_DIR
 ```
 

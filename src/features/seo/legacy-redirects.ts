@@ -109,21 +109,21 @@ export const LEGACY_PRODUCTS: Readonly<Record<string, Targets>> = {
   "trio-punto-mediano": category(PENS),
   "trio-skul": category(PENS),
   "trio-spacial": category(PENS),
-  "ultra-hot-color": category(PENS),
+  "ultra-hot-color": product(PENS, "bolik-ultra-hot-color"),
   // Lápices de grafito y de colores
-  "lápiz-triangular": product(PENCILS, "lapiz-de-grafito-triangular"),
+  "lápiz-triangular": product(PENCILS, "bolik-triangular"),
   black: category(PENCILS),
-  "bolik-284": category(PENCILS),
-  "confort-284": category(PENCILS),
+  "bolik-284": product(PENCILS, "bolik-284"),
+  "confort-284": product(PENCILS, "bolik-comfort-284"),
   económico: category(PENCILS),
-  "bolik-24-colores": product(PENCILS, "lapices-de-colores-x24"),
-  "bolik-corto": category(PENCILS),
-  "bolik-triangular": category(PENCILS), // de colores, no el de grafito
+  "bolik-24-colores": product(PENCILS, "lapices-de-colores-largos-24"),
+  "bolik-corto": product(PENCILS, "lapices-de-colores-cortos-12"),
+  "bolik-triangular": product(PENCILS, "lapices-de-colores-triangulares-12"), // de colores
   "fabik-color": category(PENCILS),
   "fabik-largo": category(PENCILS),
   // Crayones
   "jumbo-celeste": product(CRAYONS, "crayon-de-cera-jumbo"),
-  "bolik-cera": category(CRAYONS),
+  "bolik-cera": product(CRAYONS, "crayones-de-cera-triangulares-12"),
   // Marcadores y tintas
   "bolik-visor": product(MARKERS, "marcador-fluorescente"),
   "bolik-visor-42": category(MARKERS),

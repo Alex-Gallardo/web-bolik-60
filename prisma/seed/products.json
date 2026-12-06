@@ -17,7 +17,7 @@
     "featured": true,
     "published": true,
     "uses": ["escolar", "oficina", "arte-y-manualidades"],
-    "related": ["bolik-ultra-fino", "fabik-pizarra", "lapiz-de-grafito-triangular"],
+    "related": ["bolik-ultra-fino", "bolik-ultra-hot-color", "bolik-triangular"],
     "variants": [
       {
         "sku": "PT00058",
@@ -164,47 +164,47 @@
     ],
     "images": [
       {
-        "mediaKey": "products/bolik-ultra-azul-principal-c9384adc",
+        "mediaKey": "products/bolik-ultra-azul-principal-aafd7090",
         "kind": "main",
         "colorKey": "azul"
       },
       {
-        "mediaKey": "products/bolik-ultra-azul-punta-fb7192e5",
+        "mediaKey": "products/bolik-ultra-azul-punta-860e7b00",
         "kind": "detail",
         "colorKey": "azul"
       },
       {
-        "mediaKey": "products/bolik-ultra-azul-cajilla-12-4d0030ac",
+        "mediaKey": "products/bolik-ultra-azul-cajilla-12-92392eb4",
         "kind": "pack",
         "colorKey": "azul"
       },
       {
-        "mediaKey": "products/bolik-ultra-negro-principal-a1fd4f50",
+        "mediaKey": "products/bolik-ultra-negro-principal-041b48ff",
         "kind": "main",
         "colorKey": "negro"
       },
       {
-        "mediaKey": "products/bolik-ultra-negro-punta-5f2ebede",
+        "mediaKey": "products/bolik-ultra-negro-punta-dbf44176",
         "kind": "detail",
         "colorKey": "negro"
       },
       {
-        "mediaKey": "products/bolik-ultra-negro-cajilla-12-b9882dc4",
+        "mediaKey": "products/bolik-ultra-negro-cajilla-12-417cff51",
         "kind": "pack",
         "colorKey": "negro"
       },
       {
-        "mediaKey": "products/bolik-ultra-rojo-principal-bf75c098",
+        "mediaKey": "products/bolik-ultra-rojo-principal-265a2601",
         "kind": "main",
         "colorKey": "rojo"
       },
       {
-        "mediaKey": "products/bolik-ultra-rojo-punta-d721b00c",
+        "mediaKey": "products/bolik-ultra-rojo-punta-8ec90dc5",
         "kind": "detail",
         "colorKey": "rojo"
       },
       {
-        "mediaKey": "products/bolik-ultra-rojo-cajilla-12-635793df",
+        "mediaKey": "products/bolik-ultra-rojo-cajilla-12-9a787598",
         "kind": "pack",
         "colorKey": "rojo"
       }
@@ -217,13 +217,13 @@
     "name": "Bolik Ultra Fino",
     "categorySlug": "boligrafos",
     "sample": true,
-    "shortDescription": "Bolígrafo de punta fina para escritura precisa.",
+    "shortDescription": "Bolígrafo de punta fina de 0.7 mm para escritura precisa: trazo delgado y limpio en apuntes, formularios y cuadernos.",
     "published": true,
     "uses": ["escolar", "oficina"],
     "variants": [
       {
         "sku": "EJ-0001",
-        "barcode": null,
+        "barcode": "759364663733",
         "colorKey": "azul",
         "colorName": "Azul",
         "colorHex": "#1D3FCE",
@@ -231,14 +231,14 @@
       },
       {
         "sku": "EJ-0002",
-        "barcode": null,
+        "barcode": "759364663726",
         "colorKey": "negro",
         "colorName": "Negro",
         "colorHex": "#111318"
       },
       {
         "sku": "EJ-0003",
-        "barcode": null,
+        "barcode": "759364663740",
         "colorKey": "rojo",
         "colorName": "Rojo",
         "colorHex": "#D42A22"
@@ -246,101 +246,809 @@
     ],
     "images": [
       {
-        "mediaKey": "products/bolik-ultra-fino-azul-principal-aea697fc",
+        "mediaKey": "products/bolik-ultra-fino-azul-principal-64cd46ab",
         "kind": "main",
         "colorKey": "azul"
       },
       {
-        "mediaKey": "products/bolik-ultra-fino-azul-punta-416ce1fe",
+        "mediaKey": "products/bolik-ultra-fino-azul-punta-972311f1",
         "kind": "detail",
         "colorKey": "azul"
       },
       {
-        "mediaKey": "products/bolik-ultra-fino-azul-cajilla-12-19f76b6d",
+        "mediaKey": "products/bolik-ultra-fino-azul-cajilla-12-26baccf6",
         "kind": "pack",
         "colorKey": "azul"
       },
       {
-        "mediaKey": "products/bolik-ultra-fino-negro-principal-ca8c89c1",
+        "mediaKey": "products/bolik-ultra-fino-negro-principal-d6d95587",
         "kind": "main",
         "colorKey": "negro"
       },
       {
-        "mediaKey": "products/bolik-ultra-fino-negro-punta-733bdde6",
+        "mediaKey": "products/bolik-ultra-fino-negro-punta-260da6fc",
         "kind": "detail",
         "colorKey": "negro"
       },
       {
-        "mediaKey": "products/bolik-ultra-fino-rojo-principal-7cc70118",
+        "mediaKey": "products/bolik-ultra-fino-negro-cajilla-12-447dc30f",
+        "kind": "pack",
+        "colorKey": "negro"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-fino-rojo-principal-06c7519a",
         "kind": "main",
         "colorKey": "rojo"
       },
       {
-        "mediaKey": "products/bolik-ultra-fino-rojo-punta-a24c79b7",
+        "mediaKey": "products/bolik-ultra-fino-rojo-punta-28fc0eee",
         "kind": "detail",
         "colorKey": "rojo"
       },
       {
-        "mediaKey": "products/bolik-ultra-fino-rojo-cajilla-12-8974ab61",
+        "mediaKey": "products/bolik-ultra-fino-rojo-cajilla-12-ca22eec7",
         "kind": "pack",
         "colorKey": "rojo"
+      }
+    ],
+    "tagline": "Bolígrafo de punta fina de 0.7 mm.",
+    "description": "La versión de punta fina del Bolik Ultra, con tintas y puntas de nueva generación. Su trazo de 0.7 mm deja la letra clara aun en espacios pequeños.",
+    "keyFacts": [
+      "Bolígrafo de la línea Bolik Ultra con punta fina de 0.7 mm.",
+      "Tintas y puntas de nueva generación.",
+      "Colores: azul, negro y rojo.",
+      "Se vende en cajilla de 12; fardo de 100 cajillas."
+    ],
+    "safetyWarning": "Uso bajo supervisión de un adulto con niños menores de 3 años. Contiene partes pequeñas que pueden ser ingeridas o inhaladas. Evitar temperaturas superiores a 45 °C y la exposición directa al sol. Almacenar en un lugar seco y ventilado.",
+    "related": ["bolik-ultra", "bolik-ultra-hot-color"],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Tipo de punta",
+        "value": "Fina 0.7 mm"
+      },
+      {
+        "groupName": "General",
+        "label": "Línea",
+        "value": "Bolik Ultra"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "cajilla12",
+        "name": "Cajilla de 12",
+        "unitsPerPack": 12,
+        "isWholesale": true
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (100 cajillas)",
+        "unitsPerPack": 1200,
+        "innerPacks": 100,
+        "isWholesale": true
+      }
+    ],
+    "benefits": [
+      {
+        "iconKey": "new-tip",
+        "title": "Punta de última generación"
       }
     ]
   },
   {
-    "slug": "lapiz-de-grafito-triangular",
-    "name": "Lápiz de grafito triangular",
-    "categorySlug": "lapices-y-lapices-de-colores",
+    "slug": "bolik-ultra-hot-color",
+    "name": "Bolik Ultra Hot Color",
+    "categorySlug": "boligrafos",
     "sample": true,
-    "shortDescription": "Lápiz de grafito con cuerpo triangular para un buen agarre.",
+    "tagline": "El Bolik Ultra en cinco colores que se notan.",
+    "shortDescription": "Bolígrafo Bolik Ultra en morado, naranja, rosado, turquesa y verde: el mismo trazo suave del Ultra, con colores para apuntes, títulos y tareas.",
+    "description": "Los colores Hot Color del Bolik Ultra para resaltar ideas, ordenar apuntes por materia y decorar tareas. Vienen en bandeja transparente de 12 bolígrafos de un mismo color.",
+    "keyFacts": [
+      "Bolígrafo de la línea Bolik Ultra en cinco colores: morado, naranja, rosado, turquesa y verde.",
+      "Se vende en bandeja de 12 bolígrafos de un color.",
+      "Fardo de 40 bandejas."
+    ],
+    "safetyWarning": "Uso bajo supervisión de un adulto con niños menores de 3 años. Contiene partes pequeñas que pueden ser ingeridas o inhaladas. Evitar temperaturas superiores a 45 °C y la exposición directa al sol. Almacenar en un lugar seco y ventilado.",
     "published": true,
-    "uses": ["escolar"],
+    "uses": ["escolar", "arte-y-manualidades", "oficina"],
+    "related": ["bolik-ultra", "bolik-ultra-fino"],
     "variants": [
       {
-        "sku": "EJ-0004",
-        "barcode": null,
+        "sku": "EJ-0038",
+        "barcode": "759364663962",
+        "colorKey": "morado",
+        "colorName": "Morado",
+        "colorHex": "#783898",
+        "isDefault": true
+      },
+      {
+        "sku": "EJ-0039",
+        "barcode": "759364663979",
+        "colorKey": "naranja",
+        "colorName": "Naranja",
+        "colorHex": "#FF7A52"
+      },
+      {
+        "sku": "EJ-0040",
+        "barcode": "759364663955",
+        "colorKey": "rosado",
+        "colorName": "Rosado",
+        "colorHex": "#E848A8"
+      },
+      {
+        "sku": "EJ-0041",
+        "barcode": "759364663986",
+        "colorKey": "turquesa",
+        "colorName": "Turquesa",
+        "colorHex": "#08B8B8"
+      },
+      {
+        "sku": "EJ-0042",
+        "barcode": "759364663993",
+        "colorKey": "verde",
+        "colorName": "Verde",
+        "colorHex": "#08A808"
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Colores",
+        "value": "Morado, naranja, rosado, turquesa y verde"
+      },
+      {
+        "groupName": "General",
+        "label": "Línea",
+        "value": "Bolik Ultra"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "bandeja",
+        "name": "Bandeja de 12",
+        "unitsPerPack": 12,
+        "isWholesale": true
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (40 bandejas)",
+        "unitsPerPack": 480,
+        "innerPacks": 40,
+        "isWholesale": true
+      }
+    ],
+    "benefits": [
+      {
+        "iconKey": "colors",
+        "title": "Cinco colores intensos"
+      },
+      {
+        "iconKey": "new-tip",
+        "title": "Punta de última generación"
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-morado-principal-d804e558",
+        "kind": "main",
+        "colorKey": "morado"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-morado-punta-849dba1a",
+        "kind": "detail",
+        "colorKey": "morado"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-morado-bandeja-12-a74fb9a8",
+        "kind": "pack",
+        "colorKey": "morado"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-naranja-principal-9b96b828",
+        "kind": "main",
+        "colorKey": "naranja"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-naranja-punta-2b84b081",
+        "kind": "detail",
+        "colorKey": "naranja"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-naranja-bandeja-12-dda88561",
+        "kind": "pack",
+        "colorKey": "naranja"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-rosado-principal-4995e18e",
+        "kind": "main",
+        "colorKey": "rosado"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-rosado-punta-78970b97",
+        "kind": "detail",
+        "colorKey": "rosado"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-rosado-bandeja-12-dcdab490",
+        "kind": "pack",
+        "colorKey": "rosado"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-turquesa-principal-1140b9e5",
+        "kind": "main",
+        "colorKey": "turquesa"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-turquesa-punta-33f9abed",
+        "kind": "detail",
+        "colorKey": "turquesa"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-turquesa-bandeja-12-86d49105",
+        "kind": "pack",
+        "colorKey": "turquesa"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-verde-principal-76b4f98a",
+        "kind": "main",
+        "colorKey": "verde"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-verde-punta-0e588b7e",
+        "kind": "detail",
+        "colorKey": "verde"
+      },
+      {
+        "mediaKey": "products/bolik-ultra-hot-color-verde-bandeja-12-36c44b1e",
+        "kind": "pack",
+        "colorKey": "verde"
+      }
+    ]
+  },
+  {
+    "slug": "bolik-284",
+    "name": "Bolik 284",
+    "categorySlug": "lapices-y-lapices-de-colores",
+    "sample": true,
+    "tagline": "El lápiz de grafito de siempre, con borrador.",
+    "shortDescription": "Lápiz de grafito Bolik 284 de cuerpo amarillo, con borrador: el lápiz clásico para escribir, hacer tareas y llenar planas.",
+    "description": "Un lápiz de grafito de trazo parejo, con borrador en la punta para corregir sin buscar otro útil.",
+    "keyFacts": [
+      "Lápiz de grafito con borrador.",
+      "Cuerpo amarillo.",
+      "Se vende en caja de 12; fardo de 120 cajas."
+    ],
+    "published": true,
+    "uses": ["escolar", "oficina"],
+    "related": ["bolik-comfort-284", "bolik-triangular", "bolik-eco-triangular"],
+    "variants": [
+      {
+        "sku": "EJ-0043",
+        "barcode": "759364862099",
         "colorKey": "grafito",
         "colorName": "Grafito",
         "colorHex": "#4B5368",
         "isDefault": true
       }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Tipo",
+        "value": "Lápiz de grafito"
+      },
+      {
+        "groupName": "General",
+        "label": "Borrador",
+        "value": "Sí, en la punta"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "cajilla12",
+        "name": "Caja de 12",
+        "unitsPerPack": 12,
+        "isWholesale": true
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (120 cajas)",
+        "unitsPerPack": 1440,
+        "innerPacks": 120,
+        "isWholesale": true
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/bolik-284-principal-75d830ff",
+        "kind": "main",
+        "colorKey": "grafito"
+      },
+      {
+        "mediaKey": "products/bolik-284-caja-12-4438c800",
+        "kind": "pack",
+        "colorKey": "grafito"
+      }
     ]
   },
   {
-    "slug": "lapices-de-colores-x12",
-    "name": "Lápices de colores x12",
+    "slug": "bolik-comfort-284",
+    "name": "Bolik Comfort 284",
     "categorySlug": "lapices-y-lapices-de-colores",
     "sample": true,
-    "shortDescription": "Doce colores para dibujar y colorear.",
+    "tagline": "Lápiz de grafito con agarre, para escribir más cómodo.",
+    "shortDescription": "Lápiz de grafito Bolik 284 con agarre y borrador: los dedos no se resbalan y la mano se cansa menos en jornadas largas.",
+    "description": "El Bolik 284 con un agarre que acompaña los dedos al escribir. Ideal para quienes están aprendiendo a tomar el lápiz.",
+    "keyFacts": [
+      "Lápiz de grafito 284 con agarre y borrador.",
+      "Se vende en caja de 12; fardo de 72 cajas."
+    ],
     "published": true,
-    "uses": ["escolar", "arte-y-manualidades"],
+    "uses": ["escolar", "oficina"],
+    "related": ["bolik-284", "bolik-triangular", "bolik-eco-triangular"],
     "variants": [
       {
-        "sku": "EJ-0005",
-        "barcode": null,
+        "sku": "EJ-0044",
+        "barcode": "759364862136",
+        "colorKey": "grafito",
+        "colorName": "Grafito",
+        "colorHex": "#4B5368",
+        "isDefault": true
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Tipo",
+        "value": "Lápiz de grafito"
+      },
+      {
+        "groupName": "General",
+        "label": "Agarre",
+        "value": "Sí"
+      },
+      {
+        "groupName": "General",
+        "label": "Borrador",
+        "value": "Sí, en la punta"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "cajilla12",
+        "name": "Caja de 12",
+        "unitsPerPack": 12,
+        "isWholesale": true
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (72 cajas)",
+        "unitsPerPack": 864,
+        "innerPacks": 72,
+        "isWholesale": true
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/bolik-comfort-284-principal-edcf68b9",
+        "kind": "main",
+        "colorKey": "grafito"
+      },
+      {
+        "mediaKey": "products/bolik-comfort-284-caja-12-da0c2cef",
+        "kind": "pack",
+        "colorKey": "grafito"
+      }
+    ]
+  },
+  {
+    "slug": "bolik-triangular",
+    "name": "Bolik Triangular",
+    "categorySlug": "lapices-y-lapices-de-colores",
+    "sample": true,
+    "tagline": "Lápiz de grafito HB #2 de cuerpo triangular.",
+    "shortDescription": "Lápiz de grafito HB #2 de cuerpo triangular, con borrador: se toma con firmeza y no rueda en la mesa.",
+    "description": "Su forma triangular guía los dedos a la posición correcta para escribir y no deja que el lápiz ruede de la mesa.",
+    "keyFacts": [
+      "Lápiz de grafito HB #2 con borrador.",
+      "Cuerpo triangular para un agarre firme.",
+      "Se vende en caja de 12; fardo de 72 cajas."
+    ],
+    "published": true,
+    "uses": ["escolar", "oficina"],
+    "related": ["bolik-eco-triangular", "bolik-284", "bolik-comfort-284"],
+    "variants": [
+      {
+        "sku": "EJ-0045",
+        "barcode": "759364862204",
+        "colorKey": "grafito",
+        "colorName": "Grafito",
+        "colorHex": "#4B5368",
+        "isDefault": true
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Dureza",
+        "value": "HB #2"
+      },
+      {
+        "groupName": "General",
+        "label": "Forma",
+        "value": "Triangular"
+      },
+      {
+        "groupName": "General",
+        "label": "Borrador",
+        "value": "Sí, en la punta"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "cajilla12",
+        "name": "Caja de 12",
+        "unitsPerPack": 12,
+        "isWholesale": true
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (72 cajas)",
+        "unitsPerPack": 864,
+        "innerPacks": 72,
+        "isWholesale": true
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/bolik-triangular-principal-f25394a1",
+        "kind": "main",
+        "colorKey": "grafito"
+      },
+      {
+        "mediaKey": "products/bolik-triangular-caja-12-4241d16d",
+        "kind": "pack",
+        "colorKey": "grafito"
+      }
+    ]
+  },
+  {
+    "slug": "bolik-eco-triangular",
+    "name": "Bolik Eco Triangular",
+    "categorySlug": "lapices-y-lapices-de-colores",
+    "sample": true,
+    "tagline": "Lápiz de grafito #2 HB triangular, para la lista de útiles.",
+    "shortDescription": "Lápiz de grafito #2 HB de cuerpo triangular, con borrador: el agarre del Bolik Triangular en una opción económica para la lista de útiles.",
+    "description": "Pensado para comprar por caja al inicio del ciclo escolar: el mismo cuerpo triangular y la misma dureza HB #2.",
+    "keyFacts": [
+      "Lápiz de grafito #2 HB con borrador.",
+      "Cuerpo triangular.",
+      "Se vende en caja de 12; fardo de 288 cajas."
+    ],
+    "published": true,
+    "uses": ["escolar", "oficina"],
+    "related": ["bolik-triangular", "bolik-284", "bolik-comfort-284"],
+    "variants": [
+      {
+        "sku": "EJ-0046",
+        "barcode": "759364010186",
+        "colorKey": "grafito",
+        "colorName": "Grafito",
+        "colorHex": "#4B5368",
+        "isDefault": true
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Dureza",
+        "value": "HB #2"
+      },
+      {
+        "groupName": "General",
+        "label": "Forma",
+        "value": "Triangular"
+      },
+      {
+        "groupName": "General",
+        "label": "Borrador",
+        "value": "Sí, en la punta"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "cajilla12",
+        "name": "Caja de 12",
+        "unitsPerPack": 12,
+        "isWholesale": true
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (288 cajas)",
+        "unitsPerPack": 3456,
+        "innerPacks": 288,
+        "isWholesale": true
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/bolik-eco-triangular-principal-e72c66ad",
+        "kind": "main",
+        "colorKey": "grafito"
+      },
+      {
+        "mediaKey": "products/bolik-eco-triangular-caja-12-5cc47a15",
+        "kind": "pack",
+        "colorKey": "grafito"
+      }
+    ]
+  },
+  {
+    "slug": "lapices-de-colores-largos-24",
+    "name": "Lápices de colores Bolik largos x24",
+    "categorySlug": "lapices-y-lapices-de-colores",
+    "sample": true,
+    "tagline": "24 colores largos y triangulares, con sacapuntas.",
+    "shortDescription": "Caja de 24 lápices de colores Bolik largos y triangulares, con sacapuntas incluido: todos los tonos para dibujar y colorear.",
+    "description": "Veinticuatro colores intensos para proyectos de arte, mapas y tareas. El cuerpo triangular ayuda a colorear con control.",
+    "keyFacts": [
+      "24 lápices de colores largos, de cuerpo triangular.",
+      "Incluye sacapuntas.",
+      "Fardo de 144 cajas."
+    ],
+    "published": true,
+    "uses": ["escolar", "arte-y-manualidades"],
+    "related": [
+      "lapices-de-colores-cortos-12",
+      "lapices-de-colores-triangulares-12",
+      "crayones-de-cera-triangulares-12"
+    ],
+    "variants": [
+      {
+        "sku": "EJ-0047",
+        "barcode": "759364862044",
         "colorKey": "surtido",
         "colorName": "Surtido",
         "colorHex": "#FFC72C",
         "isDefault": true
       }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Colores",
+        "value": "24"
+      },
+      {
+        "groupName": "General",
+        "label": "Tamaño",
+        "value": "Largos"
+      },
+      {
+        "groupName": "General",
+        "label": "Forma",
+        "value": "Triangular"
+      },
+      {
+        "groupName": "General",
+        "label": "Incluye",
+        "value": "Sacapuntas"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "caja",
+        "name": "Caja de 24 colores",
+        "unitsPerPack": 1
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (144 cajas)",
+        "unitsPerPack": 144,
+        "innerPacks": 144,
+        "isWholesale": true
+      }
+    ],
+    "benefits": [
+      {
+        "iconKey": "intense",
+        "title": "Colores intensos"
+      },
+      {
+        "iconKey": "resistant",
+        "title": "Resistentes"
+      },
+      {
+        "iconKey": "durable",
+        "title": "Durables"
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/lapices-de-colores-largos-24-principal-091d2b29",
+        "kind": "main",
+        "colorKey": "surtido"
+      },
+      {
+        "mediaKey": "products/lapices-de-colores-largos-24-caja-24-c3b14ef7",
+        "kind": "pack",
+        "colorKey": "surtido"
+      }
     ]
   },
   {
-    "slug": "lapices-de-colores-x24",
-    "name": "Lápices de colores x24",
+    "slug": "lapices-de-colores-cortos-12",
+    "name": "Lápices de colores Bolik cortos x12",
     "categorySlug": "lapices-y-lapices-de-colores",
     "sample": true,
-    "shortDescription": "Veinticuatro colores para proyectos más completos.",
+    "tagline": "12 colores cortos en estuche, con sacapuntas.",
+    "shortDescription": "Estuche de 12 lápices de colores Bolik cortos, con sacapuntas incluido: un tamaño práctico para llevar en la mochila.",
+    "description": "Doce colores intensos en un estuche que se cierra y se guarda fácil, con sacapuntas incluido.",
+    "keyFacts": [
+      "12 lápices de colores cortos.",
+      "Estuche con sacapuntas incluido.",
+      "Fardo de 288 estuches."
+    ],
     "published": true,
     "uses": ["escolar", "arte-y-manualidades"],
+    "related": [
+      "lapices-de-colores-largos-24",
+      "lapices-de-colores-triangulares-12",
+      "crayones-de-cera-triangulares-12"
+    ],
     "variants": [
       {
-        "sku": "EJ-0006",
-        "barcode": null,
+        "sku": "EJ-0048",
+        "barcode": "759364862068",
         "colorKey": "surtido",
         "colorName": "Surtido",
         "colorHex": "#FFC72C",
         "isDefault": true
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Colores",
+        "value": "12"
+      },
+      {
+        "groupName": "General",
+        "label": "Tamaño",
+        "value": "Cortos"
+      },
+      {
+        "groupName": "General",
+        "label": "Incluye",
+        "value": "Sacapuntas"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "estuche",
+        "name": "Estuche de 12 colores",
+        "unitsPerPack": 1
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (288 estuches)",
+        "unitsPerPack": 288,
+        "innerPacks": 288,
+        "isWholesale": true
+      }
+    ],
+    "benefits": [
+      {
+        "iconKey": "intense",
+        "title": "Colores intensos"
+      },
+      {
+        "iconKey": "resistant",
+        "title": "Resistentes"
+      },
+      {
+        "iconKey": "durable",
+        "title": "Durables"
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/lapices-de-colores-cortos-12-principal-4edd75b8",
+        "kind": "main",
+        "colorKey": "surtido"
+      },
+      {
+        "mediaKey": "products/lapices-de-colores-cortos-12-estuche-12-6f3cd41a",
+        "kind": "pack",
+        "colorKey": "surtido"
+      }
+    ]
+  },
+  {
+    "slug": "lapices-de-colores-triangulares-12",
+    "name": "Lápices de colores Bolik triangulares x12",
+    "categorySlug": "lapices-y-lapices-de-colores",
+    "sample": true,
+    "tagline": "12 colores largos y triangulares en tubo.",
+    "shortDescription": "Tubo de 12 lápices de colores Bolik largos y triangulares: colores intensos, resistentes y durables para dibujar y colorear.",
+    "description": "La tapa transparente deja ver los colores y el tubo los mantiene juntos en la mochila o en el escritorio.",
+    "keyFacts": [
+      "12 lápices de colores largos, de cuerpo triangular.",
+      "Tubo con tapa transparente.",
+      "Fardo de 72 tubos."
+    ],
+    "published": true,
+    "uses": ["escolar", "arte-y-manualidades"],
+    "related": [
+      "lapices-de-colores-largos-24",
+      "lapices-de-colores-cortos-12",
+      "crayones-de-cera-triangulares-12"
+    ],
+    "variants": [
+      {
+        "sku": "EJ-0049",
+        "barcode": "759364663535",
+        "colorKey": "surtido",
+        "colorName": "Surtido",
+        "colorHex": "#FFC72C",
+        "isDefault": true
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Colores",
+        "value": "12"
+      },
+      {
+        "groupName": "General",
+        "label": "Tamaño",
+        "value": "Largos"
+      },
+      {
+        "groupName": "General",
+        "label": "Forma",
+        "value": "Triangular"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "tubo",
+        "name": "Tubo de 12 colores",
+        "unitsPerPack": 1
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (72 tubos)",
+        "unitsPerPack": 72,
+        "innerPacks": 72,
+        "isWholesale": true
+      }
+    ],
+    "benefits": [
+      {
+        "iconKey": "intense",
+        "title": "Colores intensos"
+      },
+      {
+        "iconKey": "resistant",
+        "title": "Resistentes"
+      },
+      {
+        "iconKey": "durable",
+        "title": "Durables"
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/lapices-de-colores-triangulares-12-principal-e4b53b06",
+        "kind": "main",
+        "colorKey": "surtido"
+      },
+      {
+        "mediaKey": "products/lapices-de-colores-triangulares-12-tubo-12-9da817d8",
+        "kind": "pack",
+        "colorKey": "surtido"
       }
     ]
   },
@@ -364,21 +1072,90 @@
     ]
   },
   {
-    "slug": "crayones-x12",
-    "name": "Crayones x12",
+    "slug": "crayones-de-cera-triangulares-12",
+    "name": "Crayones de cera Bolik triangulares x12",
     "categorySlug": "crayones-de-cera",
     "sample": true,
-    "shortDescription": "Doce crayones de cera de colores intensos.",
+    "tagline": "12 crayones de cera triangulares en estuche.",
+    "shortDescription": "Estuche de 12 crayones de cera Bolik triangulares: colores intensos, resistentes y durables, fáciles de tomar para manos pequeñas.",
+    "description": "La forma triangular evita que el crayón ruede y ayuda a los más pequeños a tomarlo bien desde el principio.",
+    "keyFacts": [
+      "12 crayones de cera de cuerpo triangular.",
+      "Estuche con tapa.",
+      "Fardo de 144 estuches."
+    ],
     "published": true,
     "uses": ["escolar", "arte-y-manualidades"],
+    "related": [
+      "crayones-x24",
+      "lapices-de-colores-triangulares-12",
+      "lapices-de-colores-cortos-12"
+    ],
     "variants": [
       {
-        "sku": "EJ-0008",
-        "barcode": null,
+        "sku": "EJ-0050",
+        "barcode": "759364980014",
         "colorKey": "surtido",
         "colorName": "Surtido",
         "colorHex": "#FFC72C",
         "isDefault": true
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Colores",
+        "value": "12"
+      },
+      {
+        "groupName": "General",
+        "label": "Forma",
+        "value": "Triangular"
+      },
+      {
+        "groupName": "General",
+        "label": "Material",
+        "value": "Cera"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "estuche",
+        "name": "Estuche de 12 colores",
+        "unitsPerPack": 1
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (144 estuches)",
+        "unitsPerPack": 144,
+        "innerPacks": 144,
+        "isWholesale": true
+      }
+    ],
+    "benefits": [
+      {
+        "iconKey": "intense",
+        "title": "Colores intensos"
+      },
+      {
+        "iconKey": "resistant",
+        "title": "Resistentes"
+      },
+      {
+        "iconKey": "durable",
+        "title": "Durables"
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/crayones-de-cera-triangulares-12-principal-adeb1189",
+        "kind": "main",
+        "colorKey": "surtido"
+      },
+      {
+        "mediaKey": "products/crayones-de-cera-triangulares-12-estuche-12-78c654ea",
+        "kind": "pack",
+        "colorKey": "surtido"
       }
     ]
   },
@@ -399,7 +1176,8 @@
         "colorHex": "#FFC72C",
         "isDefault": true
       }
-    ]
+    ],
+    "related": ["crayones-de-cera-triangulares-12"]
   },
   {
     "slug": "fabik-pizarra",
@@ -471,6 +1249,200 @@
         "colorKey": "rojo",
         "colorName": "Rojo",
         "colorHex": "#D42A22"
+      }
+    ]
+  },
+  {
+    "slug": "marcador-permanente-bolik-punta-biselada",
+    "name": "Marcador permanente Bolik punta biselada",
+    "categorySlug": "marcadores",
+    "sample": true,
+    "tagline": "Marcador permanente de punta biselada.",
+    "shortDescription": "Marcador permanente Bolik de punta biselada en negro, azul, rojo y verde: trazo grueso o delgado según cómo lo tomes.",
+    "description": "Tinta permanente para rotular cajas, carteles y materiales del aula o la oficina.",
+    "keyFacts": [
+      "Marcador permanente de punta biselada.",
+      "Colores: negro, azul, rojo y verde.",
+      "Se vende en caja de 12; fardo de 48 cajas."
+    ],
+    "published": true,
+    "uses": ["oficina", "escolar"],
+    "related": ["marcador-permanente-bolik-punta-redonda", "fabik-permanente"],
+    "variants": [
+      {
+        "sku": "EJ-0051",
+        "barcode": "759364662248",
+        "colorKey": "negro",
+        "colorName": "Negro",
+        "colorHex": "#111318",
+        "isDefault": true
+      },
+      {
+        "sku": "EJ-0052",
+        "barcode": "759364663627",
+        "colorKey": "azul",
+        "colorName": "Azul",
+        "colorHex": "#1D3FCE"
+      },
+      {
+        "sku": "EJ-0053",
+        "barcode": "759364663603",
+        "colorKey": "rojo",
+        "colorName": "Rojo",
+        "colorHex": "#D42A22"
+      },
+      {
+        "sku": "EJ-0054",
+        "barcode": "759364663634",
+        "colorKey": "verde",
+        "colorName": "Verde",
+        "colorHex": "#0E7C52"
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Tipo de punta",
+        "value": "Biselada"
+      },
+      {
+        "groupName": "Tinta",
+        "label": "Tipo",
+        "value": "Permanente"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "cajilla12",
+        "name": "Caja de 12",
+        "unitsPerPack": 12,
+        "isWholesale": true
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (48 cajas)",
+        "unitsPerPack": 576,
+        "innerPacks": 48,
+        "isWholesale": true
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-biselada-negro-principal-c341603e",
+        "kind": "main",
+        "colorKey": "negro"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-biselada-azul-principal-2630ad93",
+        "kind": "main",
+        "colorKey": "azul"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-biselada-rojo-principal-f8aa4b74",
+        "kind": "main",
+        "colorKey": "rojo"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-biselada-verde-principal-587c9aa0",
+        "kind": "main",
+        "colorKey": "verde"
+      }
+    ]
+  },
+  {
+    "slug": "marcador-permanente-bolik-punta-redonda",
+    "name": "Marcador permanente Bolik punta redonda",
+    "categorySlug": "marcadores",
+    "sample": true,
+    "tagline": "Marcador permanente de punta redonda.",
+    "shortDescription": "Marcador permanente Bolik de punta redonda en negro, azul, rojo y verde: trazo parejo para rotular y escribir.",
+    "description": "Tinta permanente para rotular cajas, carteles y materiales del aula o la oficina.",
+    "keyFacts": [
+      "Marcador permanente de punta redonda.",
+      "Colores: negro, azul, rojo y verde.",
+      "Se vende en caja de 12; fardo de 48 cajas."
+    ],
+    "published": true,
+    "uses": ["oficina", "escolar"],
+    "related": ["marcador-permanente-bolik-punta-biselada", "fabik-permanente"],
+    "variants": [
+      {
+        "sku": "EJ-0055",
+        "barcode": "759364663498",
+        "colorKey": "negro",
+        "colorName": "Negro",
+        "colorHex": "#111318",
+        "isDefault": true
+      },
+      {
+        "sku": "EJ-0056",
+        "barcode": "759364663504",
+        "colorKey": "azul",
+        "colorName": "Azul",
+        "colorHex": "#1D3FCE"
+      },
+      {
+        "sku": "EJ-0057",
+        "barcode": "759364663511",
+        "colorKey": "rojo",
+        "colorName": "Rojo",
+        "colorHex": "#D42A22"
+      },
+      {
+        "sku": "EJ-0058",
+        "barcode": "759364663528",
+        "colorKey": "verde",
+        "colorName": "Verde",
+        "colorHex": "#0E7C52"
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Tipo de punta",
+        "value": "Redonda"
+      },
+      {
+        "groupName": "Tinta",
+        "label": "Tipo",
+        "value": "Permanente"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "cajilla12",
+        "name": "Caja de 12",
+        "unitsPerPack": 12,
+        "isWholesale": true
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (48 cajas)",
+        "unitsPerPack": 576,
+        "innerPacks": 48,
+        "isWholesale": true
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-redonda-negro-principal-6df85546",
+        "kind": "main",
+        "colorKey": "negro"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-redonda-azul-principal-08401e4b",
+        "kind": "main",
+        "colorKey": "azul"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-redonda-rojo-principal-71e0dde4",
+        "kind": "main",
+        "colorKey": "rojo"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-redonda-verde-principal-7b6dc3e3",
+        "kind": "main",
+        "colorKey": "verde"
       }
     ]
   },

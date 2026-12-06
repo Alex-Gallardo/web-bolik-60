@@ -29,8 +29,8 @@ describe("fuente de ejemplo: productos de muestra", () => {
     const ultra = await fixturesSource.getProduct("boligrafos", "bolik-ultra");
     expect(ultra!.related.map((p) => p.slug)).toEqual([
       "bolik-ultra-fino",
-      "fabik-pizarra",
-      "lapiz-de-grafito-triangular",
+      "bolik-ultra-hot-color",
+      "bolik-triangular",
     ]);
   });
 });

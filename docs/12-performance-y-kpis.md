@@ -34,7 +34,7 @@ El JS propio de la home pesa poco (reproductor de video y contador: 3.8 KB; layo
 | Página | JS inicial (gzip) | CSS (gzip) | Imágenes arriba del pliegue | Fuentes | Peticiones iniciales |
 |---|---|---|---|---|---|
 | Inicio | ≤ 160 KB | ≤ 25 KB | Póster ≤ 120 KB | 2 familias, ≤ 4 archivos woff2 | ≤ 25 |
-| Catálogo / categoría | ≤ 165 KB | ≤ 25 KB | ≤ 6 tarjetas × 25 KB | 2 familias | ≤ 25 |
+| Catálogo / categoría | ≤ 165 KB | ≤ 25 KB | ≤ 6 tarjetas × 25 KB | 2 familias | categoría ≤ 25; `/productos` ≤ 34 (BD-068: 32, una foto por tarjeta, ~5 KB cada una) |
 | Ficha | ≤ 165 KB | ≤ 25 KB | Imagen principal ≤ 90 KB | 2 familias | ≤ 27 (BD-071, BD-076) |
 | Mi cotización (`/cotizacion`) | ≤ 178 KB (BD-072, BD-047); BD-107: 175.0 KB (la pregunta del logo suma 0.2); BD-111: 176.5 KB (los componentes de formulario que comparte con `/contacto` pasan a un archivo común: uno más y 1.5 KB; quedan 1.5 KB de margen) | ≤ 25 KB | — | 2 familias | ≤ 25 (BD-111: 23) |
 | Dónde comprar | ≤ 165 KB (+ mapa diferido ≤ 60 KB); BD-080: 160.8 KB; BD-081: 163.0 KB (+ mapa 44.8 KB) | ≤ 25 KB (+ CSS de Leaflet diferido, 2.7 KB) | — | 2 familias | ≤ 25 (BD-080 y BD-081: 20) |

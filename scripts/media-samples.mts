@@ -1,14 +1,16 @@
-// pnpm media:samples <carpeta> [<carpeta>…] (BD-050, BD-062): pone en MEDIA_DIR los pósters y
-// videos de ejemplo del hero (carpeta de la demo, bolik-demo-offline/videos: planta.jpg,
-// planta.mp4…) y las fotos de producto provisionales (carpeta «recursos web bolik»). No van al
-// repo, que es público: el repo solo guarda sus claves y medidas (prisma/seed/media.json).
-// - Cada imagen de media.json (sample) se busca como <carpeta>/<originalName> en las carpetas, en
-//   orden, y se procesa con process-image.ts con el nombre de su clave; la clave que sale debe ser
-//   la del manifiesto (mismo archivo, mismo hash). La que no está en ninguna carpeta se avisa y se
-//   salta (en la CI la reemplaza scripts/ci/sample-media.mjs).
+// pnpm media:samples <carpeta> [<carpeta>…] (BD-050, BD-062, BD-068): pone en MEDIA_DIR los
+// pósters y videos de ejemplo del hero (carpeta de la demo, bolik-demo-offline/videos:
+// planta.jpg, planta.mp4…) y las fotos de producto de media.json: las reales del catálogo (carpeta
+// «imgs_bolik» de Mercadeo, BD-068) y las de ejemplo que queden. No van al repo, que es público:
+// el repo solo guarda sus claves y medidas (prisma/seed/media.json).
+// - Cada imagen de media.json, real o de ejemplo, se busca como <carpeta>/<originalName> en las
+//   carpetas, en orden, y se procesa con process-image.ts con el nombre de su clave; la clave que
+//   sale debe ser la del manifiesto (mismo archivo, mismo hash). La que no está en ninguna carpeta
+//   se avisa y se salta (en la CI la reemplaza scripts/ci/sample-media.mjs).
 // - Cada video del hero (/media/video/<nombre>-demo.mp4) se copia desde <carpeta>/<nombre>.mp4.
 // Reemplaza los archivos de relleno que deja scripts/ci/sample-media.mjs. La fila de MediaAsset la
-// crea `pnpm db:seed` (perfiles dev y e2e). Lee los .env como `next dev`.
+// crea `pnpm db:seed` (el perfil prod, solo la de las reales). En staging y producción se corre EN
+// ese servidor, con su MEDIA_DIR. Lee los .env como `next dev`.
 import { copyFile, mkdir, mkdtemp, readFile, rm, stat } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -54,7 +56,7 @@ async function findSource(file: string): Promise<string | null> {
 }
 
 let skipped = 0;
-for (const asset of data.media.filter((m) => m.sample)) {
+for (const asset of data.media) {
   const folder = path.posix.dirname(asset.key);
   // El nombre sale de la clave («hero/planta-c6dcd764» → planta): el archivo original puede
   // llamarse distinto («fotos ultra-04.jpg» → bolik-ultra-azul-principal).

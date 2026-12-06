@@ -36,7 +36,7 @@ describe("índice del buscador", () => {
       colorKey: "azul",
     });
     // Un producto sin códigos de barras no inventa ninguno.
-    expect(index.find((e) => e.sample)!.barcodes).toEqual([]);
+    expect(index.find((e) => e.slug === "fabik-pizarra")!.barcodes).toEqual([]);
     expect(tags).toEqual(expect.arrayContaining([TAGS.searchIndex, TAGS.products]));
   });
 });
@@ -69,7 +69,7 @@ describe("entradas del sitemap", () => {
     });
     // Las fotos de la galería (BD-097): rutas base, sin ancho; buildSitemap las vuelve absolutas.
     expect(ultra.images).toHaveLength(9);
-    expect(ultra.images).toContain("/media/products/bolik-ultra-azul-principal-c9384adc");
+    expect(ultra.images).toContain("/media/products/bolik-ultra-azul-principal-aafd7090");
     expect(ultra.images.every((src) => src.startsWith("/media/products/bolik-ultra-"))).toBe(true);
     expect(departments.map((d) => d.slug)).toContain("quetzaltenango");
     expect(departments.map((d) => d.slug)).not.toContain("peten"); // sin tiendas

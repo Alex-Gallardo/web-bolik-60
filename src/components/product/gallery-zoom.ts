@@ -2,7 +2,7 @@ import { zoomScale } from "@/lib/zoom";
 
 /**
  * Zoom de la galería con mouse (BD-062): la foto se amplía hacia el puntero lo que da su
- * resolución (lib/zoom.ts, en píxeles CSS: ~1.3x con las de 750 px, 2x con las grandes) y, con la
+ * resolución (lib/zoom.ts, en píxeles CSS: ~1.3x con una de 750 px, 2x con las de 2000 px) y, con la
  * foto ya cargada, se pide el archivo del srcset que haga falta (process-image nunca agranda; antes
  * de cargar no, para no competir con la LCP). Solo transform (motion.css). La isla lo descarga al
  * primer movimiento del mouse sobre la galería: en móvil no se baja (docs/12 §2). Solo con mouse:

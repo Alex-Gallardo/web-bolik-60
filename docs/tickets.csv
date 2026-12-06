@@ -261,6 +261,13 @@ BD-066,E5,"Catálogo, fichas y búsqueda",Buscador,S2,1.5,Must,B,BD-032 BD-025,"
 - Sin resultados: sugerencias + WhatsApp.",Sí
 BD-067,E5,"Catálogo, fichas y búsqueda",WhatsApp contextual,S2,0.25,Must,A,BD-009,07,Mensajes prellenados según dónde esté el visitante.,"1. `lib/whatsapp.ts` con plantillas (producto, cotización, general) y número desde `SiteSetting`.","- El mensaje incluye producto, SKU, empaque y URL.
 - Evento `whatsapp_open`.",Sí
+BD-068,E5,"Catálogo, fichas y búsqueda",Fotos reales del catálogo y productos nuevos,S3,1,Must,B,BD-062 BD-038,"03 §7, 05 §6",Ticket nuevo (pedido del usuario): cargar las 57 fotos finales de Mercadeo (imgs_bolik) y los productos del catálogo 2026-2027 que aparecen en ellas.,"1. Agrupar las fotos por producto, color y toma, y cruzarlas con el Excel del catálogo (fuera del repo).
+2. `media.json`: las 57 como reales; fuera las 17 provisionales.
+3. `pnpm media:samples` procesa también las reales.
+4. `products.json`: 11 productos nuevos de ejemplo (`EJ-`) con códigos de barras del catálogo; fuera los ejemplos que el catálogo cubre.
+5. Redirecciones de Joomla, ajustes de /mayoreo y pruebas.","- Cada foto está en la ficha de su producto, por color y toma, con alt descriptivo.
+- Los productos con foto existen en el sitio; 12 y 24 como productos distintos.
+- Sin códigos SAP inventados.",Sí
 BD-070,E6,Cotización y formularios,Estado de la cotización,S2,0.5,Must,A,BD-024,07 §2.3,Lista de productos a cotizar que se guarda en el navegador.,"1. Copiar `starter/src/features/quote/store.ts`.
 2. Acciones: agregar, quitar, cambiar cantidad, vaciar; badge en el header: `useQuoteCount` (`features/quote/quote-count.ts`) pasa de leer `localStorage` a un selector del store, sin tocar el header (BD-041).","- Recargar la página conserva la lista.
 - Pruebas unitarias del doc 13 §3.",Sí
