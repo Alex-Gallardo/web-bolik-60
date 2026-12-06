@@ -72,8 +72,10 @@ export function dataForProfile(data: SeedData, profile: SeedProfile): SeedData {
   const skus = new Set(products.flatMap((p) => p.variants.map((v) => v.sku)));
 
   const withProducts = new Set(products.filter((p) => p.published).map((p) => p.categorySlug));
-  // Las fotos provisionales (BD-062) son de ejemplo: el producto real va sin ellas.
+  // Las imágenes de ejemplo no van; las fotos reales (BD-068), solo las de productos reales: las de
+  // los productos de ejemplo quedarían en MediaAsset sin uso (y sin archivo en ese servidor).
   const sampleMedia = new Set(data.media.filter((m) => m.sample).map((m) => m.key));
+  const productPhotos = new Set(products.flatMap((p) => p.images.map((image) => image.mediaKey)));
 
   return {
     ...data,
@@ -104,7 +106,9 @@ export function dataForProfile(data: SeedData, profile: SeedProfile): SeedData {
           : h,
       ),
     },
-    media: data.media.filter((m) => !m.sample),
+    media: data.media.filter(
+      (m) => !m.sample && (!m.key.startsWith("products/") || productPhotos.has(m.key)),
+    ),
     kits: data.kits
       .filter((k) => !k.sample)
       .map((k) => ({

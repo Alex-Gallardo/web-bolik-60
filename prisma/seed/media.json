@@ -36,156 +36,459 @@
     "sample": true
   },
   {
-    "key": "products/bolik-ultra-azul-principal-c9384adc",
-    "originalName": "Fotos_Ultras/fotos ultra-04.jpg",
-    "width": 750,
-    "height": 750,
-    "bytes": 815943,
-    "alt": "Bolígrafo Bolik Ultra azul con el tapón separado.",
-    "sample": true
+    "key": "products/bolik-ultra-azul-principal-aafd7090",
+    "originalName": "Fotos_Ultra_2000x2000_px/ultra azul 2000x2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 129523,
+    "alt": "Bolígrafo Bolik Ultra azul con el tapón separado."
   },
   {
-    "key": "products/bolik-ultra-azul-punta-fb7192e5",
-    "originalName": "Fotos_Ultras/fotos ultra-05.jpg",
-    "width": 750,
-    "height": 750,
-    "bytes": 971448,
-    "alt": "Punta del bolígrafo Bolik Ultra azul en primer plano.",
-    "sample": true
+    "key": "products/bolik-ultra-azul-punta-860e7b00",
+    "originalName": "Fotos_Ultra_2000x2000_px/punta azul 2000x200.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 132961,
+    "alt": "Punta del bolígrafo Bolik Ultra azul en primer plano."
   },
   {
-    "key": "products/bolik-ultra-azul-cajilla-12-4d0030ac",
-    "originalName": "Fotos_Ultras/fotos ultra-06.jpg",
-    "width": 750,
-    "height": 750,
-    "bytes": 1134940,
-    "alt": "Cajilla de 12 bolígrafos Bolik Ultra azul.",
-    "sample": true
+    "key": "products/bolik-ultra-azul-cajilla-12-92392eb4",
+    "originalName": "Fotos_Ultra_2000x2000_px/caja azul 2000x2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 213429,
+    "alt": "Cajilla de 12 bolígrafos Bolik Ultra azul."
   },
   {
-    "key": "products/bolik-ultra-negro-principal-a1fd4f50",
-    "originalName": "Fotos_Ultras/fotos ultra_Mesa de trabajo 1.jpg",
-    "width": 750,
-    "height": 750,
-    "bytes": 827593,
-    "alt": "Bolígrafo Bolik Ultra negro con el tapón separado.",
-    "sample": true
+    "key": "products/bolik-ultra-negro-principal-041b48ff",
+    "originalName": "Fotos_Ultra_2000x2000_px/ultra negro 2000x200.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 114344,
+    "alt": "Bolígrafo Bolik Ultra negro con el tapón separado."
   },
   {
-    "key": "products/bolik-ultra-negro-punta-5f2ebede",
-    "originalName": "Fotos_Ultras/fotos ultra-02.jpg",
-    "width": 750,
-    "height": 750,
-    "bytes": 953195,
-    "alt": "Punta del bolígrafo Bolik Ultra negro en primer plano.",
-    "sample": true
+    "key": "products/bolik-ultra-negro-punta-dbf44176",
+    "originalName": "Fotos_Ultra_2000x2000_px/punta ultra negro.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 117598,
+    "alt": "Punta del bolígrafo Bolik Ultra negro en primer plano."
   },
   {
-    "key": "products/bolik-ultra-negro-cajilla-12-b9882dc4",
-    "originalName": "Fotos_Ultras/fotos ultra-03.jpg",
-    "width": 750,
-    "height": 750,
-    "bytes": 1123253,
-    "alt": "Cajilla de 12 bolígrafos Bolik Ultra negro.",
-    "sample": true
+    "key": "products/bolik-ultra-negro-cajilla-12-417cff51",
+    "originalName": "Fotos_Ultra_2000x2000_px/caja ultra negro 2000x2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 171764,
+    "alt": "Cajilla de 12 bolígrafos Bolik Ultra negro."
   },
   {
-    "key": "products/bolik-ultra-rojo-principal-bf75c098",
-    "originalName": "Fotos_Ultras/fotos ultra-07.jpg",
-    "width": 750,
-    "height": 750,
-    "bytes": 807950,
-    "alt": "Bolígrafo Bolik Ultra rojo con el tapón separado.",
-    "sample": true
+    "key": "products/bolik-ultra-rojo-principal-265a2601",
+    "originalName": "Fotos_Ultra_2000x2000_px/ultra rojo 2000x2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 115158,
+    "alt": "Bolígrafo Bolik Ultra rojo con el tapón separado."
   },
   {
-    "key": "products/bolik-ultra-rojo-punta-d721b00c",
-    "originalName": "Fotos_Ultras/fotos ultra-08.jpg",
-    "width": 750,
-    "height": 750,
-    "bytes": 896881,
-    "alt": "Punta del bolígrafo Bolik Ultra rojo en primer plano.",
-    "sample": true
+    "key": "products/bolik-ultra-rojo-punta-8ec90dc5",
+    "originalName": "Fotos_Ultra_2000x2000_px/punta ultra rojo 2000x2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 146883,
+    "alt": "Punta del bolígrafo Bolik Ultra rojo en primer plano."
   },
   {
-    "key": "products/bolik-ultra-rojo-cajilla-12-635793df",
-    "originalName": "Fotos_Ultras/fotos ultra-09.jpg",
-    "width": 750,
-    "height": 750,
-    "bytes": 1059843,
-    "alt": "Cajilla de 12 bolígrafos Bolik Ultra rojo.",
-    "sample": true
+    "key": "products/bolik-ultra-rojo-cajilla-12-9a787598",
+    "originalName": "Fotos_Ultra_2000x2000_px/caja ultra Rojo 2000x2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 228689,
+    "alt": "Cajilla de 12 bolígrafos Bolik Ultra rojo."
   },
   {
-    "key": "products/bolik-ultra-fino-azul-principal-aea697fc",
-    "originalName": "Fotos_Ultra_fino/ultras fino para pagina -04.jpg",
-    "width": 3125,
-    "height": 3125,
-    "bytes": 1460166,
-    "alt": "Bolígrafo Bolik Ultra Fino azul con el tapón separado.",
-    "sample": true
+    "key": "products/bolik-ultra-fino-azul-principal-64cd46ab",
+    "originalName": "Fotos_Ultra_fino_0.7/ultra fino azul 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 114376,
+    "alt": "Bolígrafo Bolik Ultra Fino azul con el tapón separado."
   },
   {
-    "key": "products/bolik-ultra-fino-azul-punta-416ce1fe",
-    "originalName": "Fotos_Ultra_fino/ultras fino para pagina -05.jpg",
-    "width": 3125,
-    "height": 3125,
-    "bytes": 2456520,
-    "alt": "Punta del bolígrafo Bolik Ultra Fino azul en primer plano.",
-    "sample": true
+    "key": "products/bolik-ultra-fino-azul-punta-972311f1",
+    "originalName": "Fotos_Ultra_fino_0.7/ultra fino azul 2000 copia.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 121998,
+    "alt": "Punta del bolígrafo Bolik Ultra Fino azul en primer plano."
   },
   {
-    "key": "products/bolik-ultra-fino-azul-cajilla-12-19f76b6d",
-    "originalName": "Fotos_Ultra_fino/ultras fino para pagina -06.jpg",
-    "width": 3125,
-    "height": 3125,
-    "bytes": 5420036,
-    "alt": "Cajilla de 12 bolígrafos Bolik Ultra Fino azul.",
-    "sample": true
+    "key": "products/bolik-ultra-fino-azul-cajilla-12-26baccf6",
+    "originalName": "Fotos_Ultra_fino_0.7/Cartón BOLIK azul Cristal Ultra Fino.png",
+    "width": 979,
+    "height": 1606,
+    "bytes": 1724685,
+    "alt": "Cajilla de 12 bolígrafos Bolik Ultra Fino 0.7 mm azul."
   },
   {
-    "key": "products/bolik-ultra-fino-negro-principal-ca8c89c1",
-    "originalName": "Fotos_Ultra_fino/ultras fino para pagina -07.jpg",
-    "width": 3125,
-    "height": 3125,
-    "bytes": 1517542,
-    "alt": "Bolígrafo Bolik Ultra Fino negro con el tapón separado.",
-    "sample": true
+    "key": "products/bolik-ultra-fino-negro-principal-d6d95587",
+    "originalName": "Fotos_Ultra_fino_0.7/ultra fino negro 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 108050,
+    "alt": "Bolígrafo Bolik Ultra Fino negro con el tapón separado."
   },
   {
-    "key": "products/bolik-ultra-fino-negro-punta-733bdde6",
-    "originalName": "Fotos_Ultra_fino/ultras fino para pagina -08.jpg",
-    "width": 3125,
-    "height": 3125,
-    "bytes": 2155679,
-    "alt": "Punta del bolígrafo Bolik Ultra Fino negro en primer plano.",
-    "sample": true
+    "key": "products/bolik-ultra-fino-negro-punta-260da6fc",
+    "originalName": "Fotos_Ultra_fino_0.7/punta ultrafino negro 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 205109,
+    "alt": "Punta del bolígrafo Bolik Ultra Fino negro en primer plano."
   },
   {
-    "key": "products/bolik-ultra-fino-rojo-principal-7cc70118",
-    "originalName": "Fotos_Ultra_fino/ultras fino para pagina _Mesa de trabajo 1.jpg",
-    "width": 3125,
-    "height": 3125,
-    "bytes": 1417704,
-    "alt": "Bolígrafo Bolik Ultra Fino rojo con el tapón separado.",
-    "sample": true
+    "key": "products/bolik-ultra-fino-negro-cajilla-12-447dc30f",
+    "originalName": "Fotos_Ultra_fino_0.7/caja ultra real.jpg",
+    "width": 1215,
+    "height": 2125,
+    "bytes": 211399,
+    "alt": "Cajilla de 12 bolígrafos Bolik Ultra Fino 0.7 mm negro."
   },
   {
-    "key": "products/bolik-ultra-fino-rojo-punta-a24c79b7",
-    "originalName": "Fotos_Ultra_fino/ultras fino para pagina -02.jpg",
-    "width": 3125,
-    "height": 3125,
-    "bytes": 3149856,
-    "alt": "Punta del bolígrafo Bolik Ultra Fino rojo en primer plano.",
-    "sample": true
+    "key": "products/bolik-ultra-fino-rojo-principal-06c7519a",
+    "originalName": "Fotos_Ultra_fino_0.7/ultra fino rojo completo 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 263844,
+    "alt": "Bolígrafo Bolik Ultra Fino rojo con el tapón separado."
   },
   {
-    "key": "products/bolik-ultra-fino-rojo-cajilla-12-8974ab61",
-    "originalName": "Fotos_Ultra_fino/ultras fino para pagina -03.jpg",
-    "width": 3125,
-    "height": 3125,
-    "bytes": 6048605,
-    "alt": "Cajilla de 12 bolígrafos Bolik Ultra Fino rojo.",
-    "sample": true
+    "key": "products/bolik-ultra-fino-rojo-punta-28fc0eee",
+    "originalName": "Fotos_Ultra_fino_0.7/punta puntofino rojo 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 351110,
+    "alt": "Punta del bolígrafo Bolik Ultra Fino rojo en primer plano."
+  },
+  {
+    "key": "products/bolik-ultra-fino-rojo-cajilla-12-ca22eec7",
+    "originalName": "Fotos_Ultra_fino_0.7/Cartón Bolik Cristal rojo.png",
+    "width": 979,
+    "height": 1606,
+    "bytes": 1804022,
+    "alt": "Cajilla de 12 bolígrafos Bolik Ultra Fino 0.7 mm rojo."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-morado-principal-d804e558",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/morado cuerpo 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 209769,
+    "alt": "Bolígrafo Bolik Ultra Hot Color morado con el tapón separado."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-morado-punta-849dba1a",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/punta de ultra morado 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 321457,
+    "alt": "Punta del bolígrafo Bolik Ultra Hot Color morado en primer plano."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-morado-bandeja-12-a74fb9a8",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/docena hot color morados 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 446786,
+    "alt": "Bandeja transparente con 12 bolígrafos Bolik Ultra Hot Color morado."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-naranja-principal-9b96b828",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/ultra naranja.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 236779,
+    "alt": "Bolígrafo Bolik Ultra Hot Color naranja con el tapón separado."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-naranja-punta-2b84b081",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/punta ultra naranja2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 346624,
+    "alt": "Punta del bolígrafo Bolik Ultra Hot Color naranja en primer plano."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-naranja-bandeja-12-dda88561",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/docena hot colors naranja 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 468867,
+    "alt": "Bandeja transparente con 12 bolígrafos Bolik Ultra Hot Color naranja."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-rosado-principal-4995e18e",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/ultra rosado 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 223861,
+    "alt": "Bolígrafo Bolik Ultra Hot Color rosado con el tapón separado."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-rosado-punta-78970b97",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/punta ultra rosado 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 296953,
+    "alt": "Punta del bolígrafo Bolik Ultra Hot Color rosado en primer plano."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-rosado-bandeja-12-dcdab490",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/docena hot colors rosados2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 479436,
+    "alt": "Bandeja transparente con 12 bolígrafos Bolik Ultra Hot Color rosado."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-turquesa-principal-1140b9e5",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/ultra turquesa 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 213525,
+    "alt": "Bolígrafo Bolik Ultra Hot Color turquesa con el tapón separado."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-turquesa-punta-33f9abed",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/punta ultra turquesa 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 372336,
+    "alt": "Punta del bolígrafo Bolik Ultra Hot Color turquesa en primer plano."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-turquesa-bandeja-12-86d49105",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/docena hot colors turquesa 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 432406,
+    "alt": "Bandeja transparente con 12 bolígrafos Bolik Ultra Hot Color turquesa."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-verde-principal-76b4f98a",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/ultra verde 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 221429,
+    "alt": "Bolígrafo Bolik Ultra Hot Color verde con el tapón separado."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-verde-punta-0e588b7e",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/punta ultra verde 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 332957,
+    "alt": "Punta del bolígrafo Bolik Ultra Hot Color verde en primer plano."
+  },
+  {
+    "key": "products/bolik-ultra-hot-color-verde-bandeja-12-36c44b1e",
+    "originalName": "Fotos_ULTRA_de_colores_Hot_colors/docena hot colors verde 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 431971,
+    "alt": "Bandeja transparente con 12 bolígrafos Bolik Ultra Hot Color verde."
+  },
+  {
+    "key": "products/bolik-284-principal-75d830ff",
+    "originalName": "Linea_de_lápices_BOLIK/lapiz 284 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 276229,
+    "alt": "Lápiz de grafito Bolik 284 amarillo con borrador rosado."
+  },
+  {
+    "key": "products/bolik-284-caja-12-4438c800",
+    "originalName": "Linea_de_lápices_BOLIK/caja bolik 284 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 624758,
+    "alt": "Caja de 12 lápices de grafito Bolik 284."
+  },
+  {
+    "key": "products/bolik-comfort-284-principal-edcf68b9",
+    "originalName": "Linea_de_lápices_BOLIK/lapiz comfort 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 284090,
+    "alt": "Lápiz de grafito Bolik Comfort 284 con agarre azul y borrador."
+  },
+  {
+    "key": "products/bolik-comfort-284-caja-12-da0c2cef",
+    "originalName": "Linea_de_lápices_BOLIK/caja comfort 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 700452,
+    "alt": "Caja de 12 lápices de grafito Bolik Comfort 284 con agarre de colores."
+  },
+  {
+    "key": "products/bolik-triangular-principal-f25394a1",
+    "originalName": "Linea_de_lápices_BOLIK/lapiz triangular 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 267136,
+    "alt": "Lápiz de grafito Bolik Triangular amarillo con borrador."
+  },
+  {
+    "key": "products/bolik-triangular-caja-12-4241d16d",
+    "originalName": "Linea_de_lápices_BOLIK/caja bolik triangular 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 540884,
+    "alt": "Caja negra de 12 lápices de grafito Bolik Triangular HB #2."
+  },
+  {
+    "key": "products/bolik-eco-triangular-principal-e72c66ad",
+    "originalName": "Linea_de_lápices_BOLIK/lapiz ecotriangular 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 245319,
+    "alt": "Lápiz de grafito Bolik Eco Triangular HB con borrador."
+  },
+  {
+    "key": "products/bolik-eco-triangular-caja-12-5cc47a15",
+    "originalName": "Linea_de_lápices_BOLIK/caja Bolik eco triangular 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 568926,
+    "alt": "Caja de 12 lápices de grafito Bolik Eco Triangular #2 HB."
+  },
+  {
+    "key": "products/lapices-de-colores-largos-24-principal-091d2b29",
+    "originalName": "Linea_Crayones_Bolik/crayon 24 Bolik largo 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 98519,
+    "alt": "Lápiz de color Bolik largo y triangular, azul navy."
+  },
+  {
+    "key": "products/lapices-de-colores-largos-24-caja-24-c3b14ef7",
+    "originalName": "Linea_Crayones_Bolik/caja 24 Bolik largo 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 186913,
+    "alt": "Caja de 24 lápices de colores Bolik largos y triangulares, con sacapuntas."
+  },
+  {
+    "key": "products/lapices-de-colores-cortos-12-principal-4edd75b8",
+    "originalName": "Linea_Crayones_Bolik/crayon bolik corto 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 193917,
+    "alt": "Lápiz de color Bolik corto, amarillo."
+  },
+  {
+    "key": "products/lapices-de-colores-cortos-12-estuche-12-6f3cd41a",
+    "originalName": "Linea_Crayones_Bolik/estuche de crayones Bolik 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 786848,
+    "alt": "Estuche triangular negro con 12 lápices de colores Bolik y un sacapuntas verde."
+  },
+  {
+    "key": "products/lapices-de-colores-triangulares-12-principal-e4b53b06",
+    "originalName": "Linea_Crayones_Bolik/crayon bolik largo 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 273739,
+    "alt": "Lápiz de color Bolik triangular largo, rojo."
+  },
+  {
+    "key": "products/lapices-de-colores-triangulares-12-tubo-12-9da817d8",
+    "originalName": "Linea_Crayones_Bolik/estuche crayones largo.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 497374,
+    "alt": "Tubo negro con tapa transparente y 12 lápices de colores Bolik triangulares."
+  },
+  {
+    "key": "products/crayones-de-cera-triangulares-12-principal-adeb1189",
+    "originalName": "Linea_Crayones_Bolik/crayon de cera BOLIK 2026.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 326422,
+    "alt": "Crayón de cera Bolik triangular, verde claro."
+  },
+  {
+    "key": "products/crayones-de-cera-triangulares-12-estuche-12-78c654ea",
+    "originalName": "Linea_Crayones_Bolik/estuche cera 2000.jpg",
+    "width": 2000,
+    "height": 2000,
+    "bytes": 641903,
+    "alt": "Estuche triangular negro con 12 crayones de cera Bolik triangulares."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-biselada-negro-principal-c341603e",
+    "originalName": "Marcadores_permanente_biselados-redondos/marcador permanente negro biselado 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 122931,
+    "alt": "Marcador permanente Bolik de punta biselada negro, con la tapa separada."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-redonda-negro-principal-6df85546",
+    "originalName": "Marcadores_permanente_biselados-redondos/marador permanente negro punta redonda.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 151260,
+    "alt": "Marcador permanente Bolik de punta redonda negro, con la tapa separada."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-biselada-azul-principal-2630ad93",
+    "originalName": "Marcadores_permanente_biselados-redondos/marcador permanente biselado azul 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 145339,
+    "alt": "Marcador permanente Bolik de punta biselada azul, con la tapa separada."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-redonda-azul-principal-08401e4b",
+    "originalName": "Marcadores_permanente_biselados-redondos/marcador permanente redondo azul 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 163545,
+    "alt": "Marcador permanente Bolik de punta redonda azul, con la tapa separada."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-biselada-rojo-principal-f8aa4b74",
+    "originalName": "Marcadores_permanente_biselados-redondos/Marcador permanente rojo punta biselas 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 130228,
+    "alt": "Marcador permanente Bolik de punta biselada rojo, con la tapa separada."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-redonda-rojo-principal-71e0dde4",
+    "originalName": "Marcadores_permanente_biselados-redondos/marcador permanente rojo punta redonda 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 149640,
+    "alt": "Marcador permanente Bolik de punta redonda rojo, con la tapa separada."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-biselada-verde-principal-587c9aa0",
+    "originalName": "Marcadores_permanente_biselados-redondos/Marcador permanente biselado verde 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 155413,
+    "alt": "Marcador permanente Bolik de punta biselada verde, con la tapa separada."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-redonda-verde-principal-7b6dc3e3",
+    "originalName": "Marcadores_permanente_biselados-redondos/marcador permanente verde punta redonda 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 143904,
+    "alt": "Marcador permanente Bolik de punta redonda verde, con la tapa separada."
   }
 ]

@@ -66,7 +66,18 @@ describe("perfiles del seed (BD-031)", () => {
     expect(Object.keys(prod.settings).some((key) => key.startsWith("sample_"))).toBe(false);
     expect(prod.settings).not.toHaveProperty("sample_whatsapp_number");
     expect(prod.settings.whatsapp_number).toBeUndefined();
-    expect(prod.products.flatMap((p) => p.images)).toEqual([]);
+    // Las fotos reales del catálogo sí van (BD-068): las del Bolik Ultra, todas del manifiesto real.
+    const realMedia = new Set(prod.media.map((m) => m.key));
+    const prodImages = prod.products.flatMap((p) => p.images.map((image) => image.mediaKey));
+    expect(prodImages).toHaveLength(9);
+    expect(prodImages.every((key) => realMedia.has(key))).toBe(true);
+    // Sin fotos de productos de ejemplo registradas sin uso.
+    expect(
+      prod.media
+        .filter((m) => m.key.startsWith("products/"))
+        .map((m) => m.key)
+        .toSorted(),
+    ).toEqual(prodImages.toSorted());
   });
 
   it("dev usa los productos y ejecutivos de ejemplo de /mayoreo, sin pisar los reales (BD-106)", () => {

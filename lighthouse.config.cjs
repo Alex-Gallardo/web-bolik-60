@@ -111,9 +111,9 @@ module.exports = {
           // de regresión de 3.2 s que la home (la meta de 2.0 s es de campo, BD-126: Lantern da
           // ~3.0 s por el JS y las fuentes aunque se pinte a los ~0.4 s); JS ≤ 165 KB: la parte común
           // (Next, React y el layout) ocupa ~150 KB en cualquier página y /productos mide 158.3 KB
-          // (BD-047; antes 170). Sin las fichas (abajo).
+          // (BD-047; antes 170). Sin las fichas ni el índice del catálogo (abajo).
           matchingUrlPattern:
-            "^https?://[^/]+/(?!productos/[^/]+/[^/]+$)(?!cotizacion(?:$|/))(?!contacto$)(?!buscar(?:$|\\?))(?!donde-comprar/[^/]+$)(?!escuelas$).+",
+            "^https?://[^/]+/(?!productos$)(?!productos/[^/]+/[^/]+$)(?!cotizacion(?:$|/))(?!contacto$)(?!buscar(?:$|\\?))(?!donde-comprar/[^/]+$)(?!escuelas$).+",
           assertions: {
             ...common,
             "categories:performance": ["error", { minScore: 0.9 }],
@@ -183,6 +183,21 @@ module.exports = {
             "largest-contentful-paint": ["error", { maxNumericValue: 3200 }],
             "total-blocking-time": ["error", { maxNumericValue: 150 }],
             "resource-summary:script:size": ["error", { maxNumericValue: 170 * KB }],
+          },
+        },
+        {
+          // El índice del catálogo (BD-068, decisión del usuario del 5 dic 2026): como el resto, pero
+          // 34 peticiones. Con las fotos reales, cada tarjeta trae la suya (WebP de 480 px, ~5 KB;
+          // ~80 KB las 13): 32 medidas en las 6 corridas. Son lazy: con más productos (BD-039),
+          // Chrome solo descarga las que están a ~1250 px del viewport, así que el número se estabiliza.
+          matchingUrlPattern: "^https?://[^/]+/productos$",
+          assertions: {
+            ...common,
+            "categories:performance": ["error", { minScore: 0.9 }],
+            "largest-contentful-paint": ["error", { maxNumericValue: 3200 }],
+            "total-blocking-time": ["error", { maxNumericValue: 150 }],
+            "resource-summary:script:size": ["error", { maxNumericValue: 165 * KB }],
+            "resource-summary:total:count": ["error", { maxNumericValue: 34 }],
           },
         },
         {

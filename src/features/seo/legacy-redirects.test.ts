@@ -111,10 +111,14 @@ describe("mapa del sitio Joomla (BD-094, docs/10 §6)", () => {
     expect(
       targets("/index.php?option=com_virtuemart&view=productdetails&virtuemart_product_id=18"),
     ).toEqual(ultraFino);
-    // De colores, no el de grafito.
+    // De colores, no el de grafito (BD-068: el tubo de 12 triangulares).
     expect(
       targets("/index.php?option=com_virtuemart&view=productdetails&virtuemart_product_id=24"),
-    ).toEqual(["/productos/lapices-y-lapices-de-colores", "/productos"]);
+    ).toEqual([
+      "/productos/lapices-y-lapices-de-colores/lapices-de-colores-triangulares-12",
+      "/productos/lapices-y-lapices-de-colores",
+      "/productos",
+    ]);
   });
 
   it("categorías de VirtueMart por id, y lo que no conoce de VirtueMart, al catálogo", () => {

@@ -273,17 +273,25 @@ test.describe("ficha: zoom adaptado y scripts previos al pintado", () => {
     expect(errors, "errores en la consola").toEqual([]);
   });
 
-  for (const [slug, expected] of [
-    ["bolik-ultra", "~1.3x con la foto de 750 px"],
-    ["bolik-ultra-fino", "2x con la foto de 3125 px"],
+  // Fotos reales (BD-068): la principal del Ultra mide 2000 px (tope de 2x); la cajilla azul del
+  // Ultra Fino, 979 px de ancho (menos de 2x).
+  for (const [slug, index, min, max, expected] of [
+    ["bolik-ultra", 0, 2, 2, "2x con la principal de 2000 px"],
+    ["bolik-ultra-fino", 2, 1.15, 1.99, "menos de 2x con la cajilla de 979 px"],
   ] as const) {
-    test(`con mouse, la foto principal se amplía (${slug}: ${expected})`, async ({
+    test(`con mouse, la foto se amplía según su tamaño (${slug}: ${expected})`, async ({
       page,
     }, testInfo) => {
       test.skip(testInfo.project.name !== "escritorio", "el zoom es con mouse");
       await page.goto(`/productos/boligrafos/${slug}`);
       await page.waitForLoadState("networkidle");
-      const slide = page.locator(".gallery-set[data-default] .gallery-slide").first();
+      const set = page.locator(".gallery-set[data-default]");
+      const slide = set.locator(".gallery-slide").nth(index);
+      if (index > 0) {
+        await set.locator(".gallery-thumb").nth(index).click();
+        await expect(set.locator(".gallery-thumb").nth(index)).toHaveAttribute("aria-current");
+        await expect(slide).toBeInViewport({ ratio: 0.95 });
+      }
       const box = (await slide.boundingBox())!;
       // El zoom se descarga al primer movimiento: se mueve el mouse hasta que se active.
       let step = 0;
@@ -295,14 +303,96 @@ test.describe("ficha: zoom adaptado y scripts previos al pintado", () => {
       const scale = Number(
         await slide.evaluate((el) => getComputedStyle(el).getPropertyValue("--zoom-scale")),
       );
-      if (slug === "bolik-ultra") {
-        expect(scale).toBeGreaterThan(1.15);
-        expect(scale).toBeLessThan(2);
-      } else {
-        expect(scale).toBe(2);
-      }
+      expect(scale).toBeGreaterThanOrEqual(min);
+      expect(scale).toBeLessThanOrEqual(max);
       await page.mouse.move(0, 0);
       await expect(slide).not.toHaveAttribute("data-zoomed", "");
     });
   }
+});
+
+test.describe("fichas con las fotos reales del catálogo (BD-068)", () => {
+  test("Hot Color: cinco colores, cada uno con sus tres fotos y su código de barras; pasa axe", async ({
+    page,
+  }) => {
+    const errors = collectConsoleErrors(page);
+    await page.goto("/productos/boligrafos/bolik-ultra-hot-color");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bolik Ultra Hot Color");
+    const group = (await jsonLd(page)).find((b) => b["@type"] === "ProductGroup")!;
+    expect((group.hasVariant as Record<string, string>[]).map((v) => [v.gtin12, v.color])).toEqual([
+      ["759364663962", "Morado"],
+      ["759364663979", "Naranja"],
+      ["759364663955", "Rosado"],
+      ["759364663986", "Turquesa"],
+      ["759364663993", "Verde"],
+    ]);
+    for (const color of ["morado", "naranja", "rosado", "turquesa", "verde"])
+      await expect(
+        page.locator(`.gallery-set[data-color-variant='${color}'] .gallery-slide`),
+      ).toHaveCount(3);
+    await page.waitForLoadState("networkidle");
+    await page.getByRole("radio", { name: /Turquesa/ }).check({ force: true });
+    await expect(page).toHaveURL(/\?color=turquesa$/);
+    const main = page.getByRole("img", { name: /Bolik Ultra Hot Color turquesa con el tapón/ });
+    await expect(main).toBeVisible();
+    await expect
+      .poll(() => main.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    await expectNoA11yViolations(page);
+    expect(errors, "errores en la consola").toEqual([]);
+  });
+
+  for (const [path, name, photo, pack] of [
+    [
+      "lapices-y-lapices-de-colores/bolik-284",
+      "Bolik 284",
+      /Lápiz de grafito Bolik 284/,
+      /Caja de 12 lápices de grafito Bolik 284/,
+    ],
+    [
+      "lapices-y-lapices-de-colores/lapices-de-colores-largos-24",
+      "Lápices de colores Bolik largos x24",
+      /Lápiz de color Bolik largo/,
+      /Caja de 24 lápices de colores/,
+    ],
+    [
+      "crayones-de-cera/crayones-de-cera-triangulares-12",
+      "Crayones de cera Bolik triangulares x12",
+      /Crayón de cera Bolik triangular/,
+      /Estuche triangular negro con 12 crayones/,
+    ],
+  ] as const) {
+    test(`${name}: la foto del producto y la de su empaque; pasa axe`, async ({ page }) => {
+      const errors = collectConsoleErrors(page);
+      await page.goto(`/productos/${path}`);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+      const main = page.getByRole("img", { name: photo });
+      await expect(main).toBeVisible();
+      await expect
+        .poll(() => main.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+      await expect(page.getByRole("img", { name: pack })).toBeAttached();
+      await expectNoA11yViolations(page);
+      expect(errors, "errores en la consola").toEqual([]);
+    });
+  }
+
+  test("los marcadores permanentes Bolik: una foto por color, en biselada y en redonda", async ({
+    page,
+  }) => {
+    for (const tip of ["biselada", "redonda"]) {
+      await page.goto(`/productos/marcadores/marcador-permanente-bolik-punta-${tip}`);
+      for (const color of ["negro", "azul", "rojo", "verde"])
+        await expect(
+          page.locator(`.gallery-set[data-color-variant='${color}'] .gallery-slide`),
+        ).toHaveCount(1);
+      const black = page.getByRole("img", {
+        name: `Marcador permanente Bolik de punta ${tip} negro, con la tapa separada.`,
+      });
+      await expect(black).toBeVisible();
+      await expect
+        .poll(() => black.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+  });
 });

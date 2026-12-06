@@ -51,7 +51,7 @@ pnpm db:reset:test    # borra y recrea BolikDigital_Test (manual; nunca lo corre
 pnpm db:seed          # datos iniciales: --profile dev (por defecto) | e2e | prod (solo crea lo que falta, sin ejemplos)
 pnpm admin:create     # crea un usuario del admin (pide la contraseña sin mostrarla; --remoto fuera de _Dev/_Test)
 pnpm import:media     # procesa en lote las fotos de una carpeta (WebP 320…1920) y las registra en MediaAsset
-pnpm media:samples    # pósters y videos del hero y fotos de producto provisionales en MEDIA_DIR (carpetas de la demo y de fotos; no van al repo)
+pnpm media:samples    # pósters y videos del hero y fotos de producto (imgs_bolik) en MEDIA_DIR (carpetas de la demo y de fotos; no van al repo)
 pnpm sync:catalog     # sincroniza artículos desde SMART-K66
 ```
 
@@ -80,7 +80,7 @@ Detalle en `docs/04-estructura-proyecto.md`.
 ### Rendimiento (lo más importante junto con SEO)
 
 - Todas las páginas públicas son **Server Components** y se generan estáticas (SSG) con revalidación por **tags**. `"use client"` solo en hojas interactivas pequeñas.
-- Presupuesto de JS inicial por página (transferido, gzip, como lo mide Lighthouse): **≤ 160 KB** (home) y **≤ 165 KB** (resto, incluida la ficha); en Lighthouse CI, `/cotizacion` tiene un tope propio de 178 KB (BD-072) y `/contacto` uno de 170 KB (BD-111) y la ficha admite 27 peticiones (BD-071, BD-076). Next 16 + React 19 ocupan ~140 KB y el layout del sitio (header, pie, flotantes, avisos) ~10 KB más: lo de cada página va encima (docs/12 §2, medido en BD-047). Las cabeceras de documento (CSP y compañía) van solo en documentos, nunca en `/_next/static` ni `/media`. Mapa, buscador (Fuse), PDF, Motion y analítica se cargan con `dynamic()` o al interactuar.
+- Presupuesto de JS inicial por página (transferido, gzip, como lo mide Lighthouse): **≤ 160 KB** (home) y **≤ 165 KB** (resto, incluida la ficha); en Lighthouse CI, `/cotizacion` tiene un tope propio de 178 KB (BD-072) y `/contacto` uno de 170 KB (BD-111) la ficha admite 27 peticiones (BD-071, BD-076) y `/productos`, 34 (BD-068). Next 16 + React 19 ocupan ~140 KB y el layout del sitio (header, pie, flotantes, avisos) ~10 KB más: lo de cada página va encima (docs/12 §2, medido en BD-047). Las cabeceras de documento (CSP y compañía) van solo en documentos, nunca en `/_next/static` ni `/media`. Mapa, buscador (Fuse), PDF, Motion y analítica se cargan con `dynamic()` o al interactuar.
 - LCP móvil **≤ 2.0 s** (p75 de campo, BD-126), INP **≤ 150 ms** (máximo 200), CLS **≤ 0.05**. En Lighthouse el LCP es una guardia de regresión de **3.2 s** en todas las páginas y de **3.5 s** en las fichas de producto (su LCP es la foto; BD-062) y en `/cotizacion` (la página con más JS; BD-106): la simulación da ~3.0 s por el JS y las fuentes aunque el navegador pinte a los ~0.4 s (docs/12 §1). Lighthouse móvil ≥ 90 en Rendimiento en todas las páginas (cae por esa misma simulación; con BD-047 las páginas que no son la home dan 0.93–0.98) y 100 en SEO. Detalle en `docs/12`.
 - Imágenes siempre con `next/image`, `sizes` correcto, `alt` real, dimensiones declaradas. `priority` **solo** en la imagen LCP.
 - Fuentes con `next/font` (autohospedadas, `display: swap`, subset latin). Máximo 2 familias por página (Baloo 2 solo en la sección escuelas).

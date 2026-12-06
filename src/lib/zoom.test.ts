@@ -3,7 +3,7 @@ import { zoomScale } from "./zoom";
 
 describe("zoomScale (BD-062)", () => {
   it("amplía lo que da la resolución de la foto, hasta 2x", () => {
-    // Foto provisional del Bolik Ultra (750 px) vista a 560 px.
+    // Foto de 750 px vista a 560 px.
     expect(zoomScale(750, 560)).toBe(1.34);
     // Foto de 3125 px: tope de 2x.
     expect(zoomScale(3125, 560)).toBe(2);

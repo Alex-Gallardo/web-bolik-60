@@ -1,5 +1,5 @@
-// Reemplazos de los medios de ejemplo (BD-050, BD-062) para la CI y para `pnpm start:local` sin
-// `pnpm media:samples`: las ilustraciones y videos de la demo y las fotos de producto provisionales
+// Reemplazos de los medios (BD-050, BD-062, BD-068) para la CI y para `pnpm start:local` sin
+// `pnpm media:samples`: las ilustraciones y videos de la demo y las fotos de producto de Mercadeo
 // no van al repo (es público), pero el hero y la ficha las piden. Para cada imagen de prisma/seed/media.json escribe los 6 WebP con su clave (un
 // degradado de marca con grano, de peso parecido al de una ilustración real, para que Lighthouse
 // mida un LCP con imagen) y, para cada video del hero, un archivo que no es un video: el hero lo

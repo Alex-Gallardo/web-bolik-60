@@ -52,7 +52,8 @@ describe("datos de prisma/seed", () => {
     const data = clone();
     const ultra = data.products[0]!;
     ultra.specs!.push({ ...ultra.specs![0]!, label: ultra.specs![0]!.label.toUpperCase() });
-    ultra.packagings!.push({ ...ultra.packagings![0]! });
+    // El JSON trae empaques de formas distintas: la copia se agrega como uno más de la lista.
+    (ultra.packagings as unknown[]).push({ ...ultra.packagings![0]! });
     expect(issuesOf(data)).toEqual(
       expect.arrayContaining(["especificación con clave repetida", "empaque con clave repetida"]),
     );

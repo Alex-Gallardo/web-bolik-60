@@ -51,7 +51,7 @@ export function describeDataSourceContract(name: string, getSource: () => DataSo
       expect(ultra!.benefits).toHaveLength(4);
       expect(ultra!.keyFacts.length).toBeGreaterThan(0);
       expect(ultra!.safetyWarning).toContain("menores de 3 años");
-      // Title de docs/10 §1 y fotos provisionales por color (BD-062).
+      // Title de docs/10 §1 y fotos reales por color (BD-062, BD-068).
       expect(ultra!.seoTitle).toBe("Bolik Ultra, bolígrafo hexagonal punta 1.0 mm");
       expect(ultra!.seoDescription).toMatch(/^Bolik Ultra: bolígrafo hexagonal/);
       expect(ultra!.images.map((i) => [i.colorKey, i.kind])).toEqual([
@@ -66,9 +66,9 @@ export function describeDataSourceContract(name: string, getSource: () => DataSo
         ["rojo", "pack"],
       ]);
       expect(ultra!.images[0]).toMatchObject({
-        src: "/media/products/bolik-ultra-azul-principal-c9384adc",
-        width: 750,
-        height: 750,
+        src: "/media/products/bolik-ultra-azul-principal-aafd7090",
+        width: 2000,
+        height: 2000,
         alt: "Bolígrafo Bolik Ultra azul con el tapón separado.",
       });
       // La tarjeta lleva la principal del color por defecto.
