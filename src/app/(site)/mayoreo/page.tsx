@@ -23,6 +23,8 @@ import { whatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 import { getProduct, listProducts } from "@/server/data/catalog";
 import { getSiteSettings, listFaqs } from "@/server/data/content";
 import { listDepartments } from "@/server/data/stores";
+import { Icon } from "@/components/icons/icon";
+import { quoteIcon, storeIcon } from "@/components/icons/action-icons";
 
 const PATH = "/mayoreo";
 /** Ancla del formulario (docs/06 §3.10): el hero, el pie y /donde-comprar llevan aquí. */
@@ -112,9 +114,11 @@ export default async function WholesalePage() {
               prefetch={false}
               className={buttonVariants({ variant: "primary", block: true })}
             >
+              <Icon node={quoteIcon} />
               {t.quoteCta}
             </Link>
             <a href={`#${FORM_ID}`} className={buttonVariants({ variant: "outline", block: true })}>
+              <Icon node={storeIcon} />
               {t.distributorCta}
             </a>
           </div>

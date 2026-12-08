@@ -16,6 +16,8 @@ import { buildMetadata } from "@/features/seo/metadata";
 import type { BackgroundPreset } from "@/lib/constants";
 import { getProduct, listProducts } from "@/server/data/catalog";
 import { getSiteSettings, listFaqs } from "@/server/data/content";
+import { Icon } from "@/components/icons/icon";
+import { quoteIcon } from "@/components/icons/action-icons";
 
 const PATH = "/empresas";
 /** La categoría de los productos con logo (docs/17 §3, «Artículos publicitarios»). */
@@ -81,6 +83,7 @@ export default async function CompaniesPage() {
       prefetch={false}
       className={buttonVariants({ variant: "primary", block: true })}
     >
+      <Icon node={quoteIcon} />
       {t.quoteCta}
     </Link>
   );

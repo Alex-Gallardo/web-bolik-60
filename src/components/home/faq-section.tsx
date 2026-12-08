@@ -6,6 +6,8 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { homeFaq } from "@/content/home";
 import { JsonLd, faqPageJsonLd } from "@/features/seo/jsonld";
 import type { FaqView } from "@/server/data/types";
+import { Icon } from "@/components/icons/icon";
+import { moreIcon } from "@/components/icons/action-icons";
 
 /**
  * Preguntas frecuentes de la home (docs/06 §3.1 sección 12, BD-054): las de scope «home» en el
@@ -38,6 +40,7 @@ export function FaqSection({ faqs }: { faqs: FaqView[] }) {
             className={buttonVariants({ variant: "link" })}
           >
             {homeFaq.cta.label}
+            <Icon node={moreIcon} />
           </Link>
         </div>
       </div>

@@ -8,6 +8,8 @@ import { MobileMenu } from "./mobile-menu";
 import { ProductsMenu, type NavGroup } from "./products-menu";
 import { QuoteLinkWithDrawer } from "./quote-link";
 import { SearchLink } from "./search-link";
+import { Icon } from "@/components/icons/icon";
+import { quoteIcon } from "@/components/icons/action-icons";
 
 type HeaderProps = {
   /** Categorías por línea, para el menú de Productos (las da el layout desde server/data). */
@@ -21,7 +23,7 @@ type HeaderProps = {
 // ~1007 px útiles y el contenido pedía 994 + 48 de margen. Logo sin margen extra, separaciones de
 // 4 px y «Cotizar» con 16 px de padding: 40 px menos. Desde xl, como antes.
 const navLink =
-  "flex min-h-11 items-center rounded-md px-2 font-bold whitespace-nowrap text-(--header-fg) no-underline hover:bg-(--header-hover) xl:px-3";
+  "flex min-h-11 items-center rounded-md px-1.5 font-bold whitespace-nowrap text-(--header-fg) no-underline hover:bg-(--header-hover) xl:px-3";
 
 /**
  * Header del sitio (BD-041, docs/06 §2). Server Component: solo son cliente las islas pequeñas
@@ -62,12 +64,14 @@ export function Header({ groups, whatsappUrl }: HeaderProps) {
           {/* El contenedor se oculta en móvil: en el botón, hidden chocaría con su inline-flex. */}
           <div className="ms-2 hidden lg:block">
             {/* md: 44 px o más, también en tablets táctiles (1024–1366 px). */}
-            {/* lg:px-4!: el botón no se sobrescribe sin «!» (button.tsx); el alto sigue en 50 px.
+            {/* lg:px-3!: el botón no se sobrescribe sin «!» (button.tsx); el alto sigue en 50 px. Con
+                su ícono (BD-029), a 1024 px el menú usa px-1.5 y el botón px-3 para caber (BD-048).
                 xl:px-7! repite el px-7 del tamaño md de button-variants.ts: si cambia, cambiarlo aquí. */}
             {/* Colores con --header-cta-*: amarillo sobre el hero de bienvenida (BD-057). */}
             <Button
               asChild
-              className="bg-(--header-cta) text-(--header-cta-fg) hover:bg-(--header-cta-hover) lg:px-4! xl:px-7!"
+              startIcon={<Icon node={quoteIcon} />}
+              className="bg-(--header-cta) text-(--header-cta-fg) hover:bg-(--header-cta-hover) lg:px-3! xl:px-7!"
             >
               <Link href={ui.header.cta.href as Route} prefetch={false}>
                 {ui.header.cta.label}

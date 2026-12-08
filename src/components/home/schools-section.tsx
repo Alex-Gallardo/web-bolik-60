@@ -6,6 +6,8 @@ import { KidsScribble } from "@/components/schools/kids-decor";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { schools } from "@/content/home";
 import type { SchoolActivityView } from "@/server/data/types";
+import { Icon } from "@/components/icons/icon";
+import { schoolIcon } from "@/components/icons/action-icons";
 
 /**
 /**
@@ -38,6 +40,7 @@ export function SchoolsSection({ activities }: { activities: SchoolActivityView[
           data-event="solution_click"
           data-audience="colegios"
         >
+          <Icon node={schoolIcon} />
           {schools.cta.label}
         </Link>
       </div>

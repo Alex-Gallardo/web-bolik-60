@@ -1,5 +1,42 @@
+import type { IconNode } from "lucide";
 import type { ReactNode } from "react";
 import { ToneIcon } from "@/components/feedback/tone-icon";
+import {
+  addToQuoteIcon,
+  cancelIcon,
+  catalogIcon,
+  clearIcon,
+  companyIcon,
+  confirmIcon,
+  copyIcon,
+  directionsIcon,
+  downloadIcon,
+  faqIcon,
+  filterIcon,
+  historyIcon,
+  homeIcon,
+  kitsIcon,
+  locateIcon,
+  loginIcon,
+  logoutIcon,
+  mailIcon,
+  mapIcon,
+  moreIcon,
+  phoneIcon,
+  quoteIcon,
+  removeIcon,
+  retryIcon,
+  saveIcon,
+  schoolIcon,
+  searchIcon,
+  sendIcon,
+  storeIcon,
+  undoIcon,
+  uploadIcon,
+  whatsappIcon,
+  whereToBuyIcon,
+} from "@/components/icons/action-icons";
+import { Icon } from "@/components/icons/icon";
 import { Pending } from "../_components/pending";
 import { SgSection } from "../_components/sg-section";
 
@@ -65,13 +102,66 @@ const ICONS: { name: string; use: string; icon: ReactNode }[] = [
   },
 ];
 
-/** 13 · Íconos: los propios en uso; el set de Lucide llega con el header. */
+/** Íconos de los botones (BD-029, docs/08 §5): uno por acción, de Lucide salvo WhatsApp. */
+const ACTIONS: { name: string; use: string; node: IconNode }[] = [
+  { name: "Cotizar", use: "Mi cotización, mayoreo", node: quoteIcon },
+  { name: "Agregar a mi cotización", use: "Ficha, kits, mayoreo", node: addToQuoteIcon },
+  { name: "Enviar", use: "Formularios", node: sendIcon },
+  { name: "Ver productos", use: "Catálogo y categorías", node: catalogIcon },
+  { name: "Dónde comprar", use: "Tiendas y departamentos", node: whereToBuyIcon },
+  { name: "Comprar en / distribuidor", use: "Tiendas en línea", node: storeIcon },
+  { name: "Cómo llegar", use: "Mapa de la tienda", node: directionsIcon },
+  { name: "Usar mi ubicación", use: "Dónde comprar", node: locateIcon },
+  { name: "Ver mapa", use: "Dónde comprar", node: mapIcon },
+  { name: "WhatsApp", use: "Contacto (trazo propio)", node: whatsappIcon },
+  { name: "Llamar", use: "Tiendas y contacto", node: phoneIcon },
+  { name: "Escribir", use: "Contacto", node: mailIcon },
+  { name: "Buscar", use: "Buscador y filtros", node: searchIcon },
+  { name: "Filtros", use: "Catálogo", node: filterIcon },
+  { name: "Limpiar filtros", use: "Catálogo y tiendas", node: clearIcon },
+  { name: "Confirmar / aplicar", use: "Diálogos y filtros", node: confirmIcon },
+  { name: "Cancelar", use: "Diálogos", node: cancelIcon },
+  { name: "Quitar / descartar", use: "Cotización y diálogos", node: removeIcon },
+  { name: "Deshacer", use: "Cotización", node: undoIcon },
+  { name: "Copiar", use: "Mensaje de WhatsApp", node: copyIcon },
+  { name: "Reintentar", use: "Errores", node: retryIcon },
+  { name: "Inicio", use: "404", node: homeIcon },
+  { name: "Escuelas", use: "Bolik en tu escuela", node: schoolIcon },
+  { name: "Kits escolares", use: "Kits", node: kitsIcon },
+  { name: "Empresas", use: "Personalizados", node: companyIcon },
+  { name: "Nuestra historia", use: "Historia", node: historyIcon },
+  { name: "Preguntas frecuentes", use: "FAQ", node: faqIcon },
+  { name: "Descargar", use: "Ficha técnica en PDF", node: downloadIcon },
+  { name: "Guardar", use: "Admin", node: saveIcon },
+  { name: "Subir imagen", use: "Admin", node: uploadIcon },
+  { name: "Entrar", use: "Admin", node: loginIcon },
+  { name: "Salir", use: "Admin", node: logoutIcon },
+  { name: "Ver más", use: "Al final, enlaces de texto", node: moreIcon },
+];
+
+/** 13 · Íconos: los de los botones (uno por acción) y los propios en uso. */
 export function IconsSection() {
   return (
     <SgSection
       id="iconos"
       intro="Siempre junto a un texto o con nombre accesible: el ícono solo nunca es el único indicador."
     >
+      <h3>Botones: uno por acción</h3>
+      <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+        {ACTIONS.map((item) => (
+          <li
+            key={item.name}
+            className="flex items-center gap-3 rounded-lg border-2 border-line p-4 text-ink"
+          >
+            <Icon node={item.node} className="size-6" />
+            <span className="flex flex-col">
+              <span className="font-bold">{item.name}</span>
+              <span className="text-sm text-muted">{item.use}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <h3>Propios del sitio</h3>
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
         {ICONS.map((item) => (
           <li
@@ -86,7 +176,7 @@ export function IconsSection() {
           </li>
         ))}
       </ul>
-      <Pending what="Set de Lucide e íconos de beneficios" ticket="BD-041 y BD-062" />
+      <Pending what="Íconos de beneficios" ticket="BD-062" />
     </SgSection>
   );
 }

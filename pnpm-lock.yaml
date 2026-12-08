@@ -44,6 +44,9 @@ importers:
       leaflet:
         specifier: 1.9.4
         version: 1.9.4
+      lucide:
+        specifier: 1.88.0
+        version: 1.88.0
       motion:
         specifier: 14.6.0
         version: 14.6.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -4058,6 +4061,9 @@ packages:
   lru.min@1.1.5:
     resolution: {integrity: sha512-5J9ysMYUpYIg9RF2vJpy9SinEmSviFSe0GyPpCQ4L5QSkLAgeLXlTAOu2ZwWUU5m+0SBl6gUU1R1ZQB3aKypfA==}
     engines: {bun: '>=1.0.0', deno: '>=1.30.0', node: '>=8.0.0'}
+
+  lucide@1.88.0:
+    resolution: {integrity: sha512-Dxp2j4fuvfYSrjOtQj+xMAN45fhSGbiajM3xrwXy9rO5D09W+e1/8IMgIBNSZnHuS/7RcTWGgeeL4SyfuLCfeA==}
 
   lz-string@1.5.0:
     resolution: {integrity: sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==}
@@ -9633,6 +9639,8 @@ snapshots:
   lru-cache@7.18.3: {}
 
   lru.min@1.1.5: {}
+
+  lucide@1.88.0: {}
 
   lz-string@1.5.0: {}
 

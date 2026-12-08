@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { retryableImport } from "@/components/feedback/feedback-store";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { Icon } from "@/components/icons/icon";
+import { addToQuoteIcon } from "@/components/icons/action-icons";
 
 // zustand, el store y los textos de feedback.ts se descargan al primer toque, como en /mayoreo.
 const loadAdd = retryableImport(() => import("@/components/product/add-to-quote"));
@@ -83,6 +85,7 @@ export function KitQuoteButton({
       data-source="kits"
       className={buttonVariants({ variant: "primary", block: true })}
     >
+      <Icon node={addToQuoteIcon} />
       {label}
     </button>
   );

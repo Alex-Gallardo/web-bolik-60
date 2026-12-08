@@ -21,6 +21,8 @@ import { feedback } from "@/content/feedback";
 import { SPLASH_MS } from "@/lib/splash";
 import type { SiteStatView } from "@/server/data/types";
 import { EXAMPLES } from "./examples";
+import { Icon } from "@/components/icons/icon";
+import { dialogIcon, playIcon, pressIcon, previewIcon, sheetIcon } from "../_components/demo-icons";
 
 type Row = {
   code: string;
@@ -122,7 +124,11 @@ export function MotionLab({ stats }: { stats: SiteStatView[] }) {
       code: "A-01",
       name: "Splash",
       demo: () => (
-        <Button variant="outline" onClick={() => playSplash(reduced)}>
+        <Button
+          startIcon={<Icon node={playIcon} />}
+          variant="outline"
+          onClick={() => playSplash(reduced)}
+        >
           Ver splash
         </Button>
       ),
@@ -143,7 +149,7 @@ export function MotionLab({ stats }: { stats: SiteStatView[] }) {
     {
       code: "A-03",
       name: "Presionar",
-      demo: () => <Button>Mantén presionado</Button>,
+      demo: () => <Button startIcon={<Icon node={pressIcon} />}>Mantén presionado</Button>,
     },
     {
       code: "A-04",
@@ -175,7 +181,9 @@ export function MotionLab({ stats }: { stats: SiteStatView[] }) {
       demo: () => (
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline">Abrir sheet</Button>
+            <Button startIcon={<Icon node={sheetIcon} />} variant="outline">
+              Abrir sheet
+            </Button>
           </SheetTrigger>
           <SheetContent title="Sheet de ejemplo">
             <p className="text-muted">
@@ -190,6 +198,7 @@ export function MotionLab({ stats }: { stats: SiteStatView[] }) {
       name: "Diálogo",
       demo: () => (
         <Button
+          startIcon={<Icon node={dialogIcon} />}
           variant="outline"
           onClick={() => dialog(feedback.quote.sent(EXAMPLES.quoteFolio), { kind: "success" })}
         >
@@ -293,6 +302,7 @@ export function MotionLab({ stats }: { stats: SiteStatView[] }) {
       name: "Éxito",
       demo: () => (
         <Button
+          startIcon={<Icon node={previewIcon} />}
           variant="outline"
           onClick={() =>
             dialog(feedback.forms.schoolSent(EXAMPLES.schoolFolio, EXAMPLES.schoolName), {
@@ -351,6 +361,7 @@ export function MotionLab({ stats }: { stats: SiteStatView[] }) {
                 </h3>
                 {row.demo ? (
                   <Button
+                    startIcon={<Icon node={playIcon} />}
                     variant="link"
                     size="sm"
                     onClick={() => setRuns((all) => ({ ...all, [row.code]: run + 1 }))}

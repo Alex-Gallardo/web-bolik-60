@@ -6,6 +6,8 @@ import { Select } from "@/components/ui/select";
 import { whereToBuy } from "@/content/home";
 import { ui } from "@/content/ui";
 import type { DepartmentView, StoreView } from "@/server/data/types";
+import { Icon } from "@/components/icons/icon";
+import { moreIcon, searchIcon, storeIcon } from "@/components/icons/action-icons";
 
 type WhereToBuySectionProps = {
   departments: DepartmentView[];
@@ -52,6 +54,7 @@ export function WhereToBuySection({ departments, onlineStores }: WhereToBuySecti
                 </Select>
               </div>
               <button type="submit" className={buttonVariants({ variant: "primary", block: true })}>
+                <Icon node={searchIcon} />
                 {whereToBuy.submit}
               </button>
             </form>
@@ -73,6 +76,7 @@ export function WhereToBuySection({ departments, onlineStores }: WhereToBuySecti
                       data-event="retailer_click"
                       data-retailer={store.slug}
                     >
+                      <Icon node={storeIcon} />
                       {whereToBuy.buyAt(store.name)}
                       <span className="sr-only">{` ${ui.cards.newTab}`}</span>
                     </a>
@@ -88,6 +92,7 @@ export function WhereToBuySection({ departments, onlineStores }: WhereToBuySecti
               className={buttonVariants({ variant: "link" })}
             >
               {whereToBuy.allStores.label}
+              <Icon node={moreIcon} />
             </Link>
           </div>
         </div>

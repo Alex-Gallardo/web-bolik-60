@@ -23,6 +23,8 @@ import {
   requiredText,
   withPhoneOrEmail,
 } from "@/lib/form-schemas";
+import { Icon } from "@/components/icons/icon";
+import { sendIcon } from "@/components/icons/action-icons";
 
 /** Opciones de tipo de cliente de /cotizacion (doc 17 §4); los valores son de CUSTOMER_TYPES. */
 const CUSTOMER_OPTIONS: { value: (typeof CUSTOMER_TYPES)[number]; label: string }[] = [
@@ -174,7 +176,13 @@ export function FormDemo({ departments }: FormDemoProps) {
         {...register("remember")}
       />
       <div>
-        <Button type="submit" block size="lg" loading={isSubmitting}>
+        <Button
+          startIcon={<Icon node={sendIcon} />}
+          type="submit"
+          block
+          size="lg"
+          loading={isSubmitting}
+        >
           Enviar cotización
         </Button>
       </div>

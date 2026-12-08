@@ -7,6 +7,8 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { openQuoteDrawer } from "@/features/quote/storage-keys";
 import { formatNumber } from "@/lib/format";
 import type { QuickAddItem } from "@/features/quote/quick-add-item";
+import { Icon } from "@/components/icons/icon";
+import { addToQuoteIcon } from "@/components/icons/action-icons";
 
 // zustand, el store y los textos de feedback.ts se descargan al primer toque, como en la ficha.
 const loadAdd = retryableImport(() => import("@/components/product/add-to-quote"));
@@ -79,6 +81,7 @@ export function QuickAddButton({ item, label, quantity, source }: QuickAddButton
       // que pesa ~8 KB en el navegador). El li es flex-col: el botón ocupa el ancho de la tarjeta.
       className={cx(buttonVariants({ variant: "primary", block: true }), "max-sm:px-3!")}
     >
+      <Icon node={addToQuoteIcon} />
       {label}
     </button>
   );

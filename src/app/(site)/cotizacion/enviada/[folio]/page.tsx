@@ -14,6 +14,9 @@ import { whatsappEventData, whatsappMessage, whatsappUrl } from "@/lib/whatsapp"
 import { getSiteSettings } from "@/server/data/content";
 import { getQuoteSummary } from "@/server/data/quote-requests";
 import { readQuoteReceipts } from "@/server/quote-receipts";
+import { Icon } from "@/components/icons/icon";
+import { whatsappIcon } from "@/components/icons/action-icons";
+import { iconForHref } from "@/components/icons/route-icon";
 
 const QUOTE_PATH = "/cotizacion";
 
@@ -132,7 +135,7 @@ export default async function QuoteSentPage({ params }: PageProps<"/cotizacion/e
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         {whatsapp ? (
-          <Button asChild variant="whatsapp">
+          <Button startIcon={<Icon node={whatsappIcon} />} asChild variant="whatsapp">
             <a
               href={whatsapp}
               target="_blank"
@@ -143,7 +146,11 @@ export default async function QuoteSentPage({ params }: PageProps<"/cotizacion/e
             </a>
           </Button>
         ) : null}
-        <Button asChild variant={whatsapp ? "outline" : "primary"}>
+        <Button
+          startIcon={<Icon node={iconForHref(t.keepBrowsing.href)} />}
+          asChild
+          variant={whatsapp ? "outline" : "primary"}
+        >
           <Link href={t.keepBrowsing.href as Route} prefetch={false}>
             {t.keepBrowsing.label}
           </Link>

@@ -3,7 +3,7 @@
 import type { Route } from "next";
 import { getImageProps } from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { QuantityStepper } from "@/components/ui/quantity-stepper";
 import { quoteDrawer as t } from "@/content/quote";
 import type { QuoteLine } from "@/features/quote/lines";
@@ -19,6 +19,8 @@ type QuoteLineItemProps = {
   onRemove: (line: QuoteLine) => void;
   /** Cierra el drawer al ir a la ficha (no con Ctrl+clic: se abre aparte). */
   onNavigate: (event: MouseEvent) => void;
+  /** Ícono de «Quitar» (16 px): el drawer lo dibuja; en /cotizacion llega del servidor (BD-029). */
+  removeIcon: ReactNode;
 };
 
 /**
@@ -27,7 +29,13 @@ type QuoteLineItemProps = {
  * movimiento reducido, solo opacidad) y al terminar se quita del store: Motion pesaría ≈ 50 KB y el
  * drawer tiene un tope de 30 KB al abrirse (docs/09 §7).
  */
-export function QuoteLineItem({ line, onQuantity, onRemove, onNavigate }: QuoteLineItemProps) {
+export function QuoteLineItem({
+  line,
+  onQuantity,
+  onRemove,
+  onNavigate,
+  removeIcon,
+}: QuoteLineItemProps) {
   const [leaving, setLeaving] = useState(false);
   const done = useRef(false);
   const quantityId = useId();
@@ -95,8 +103,9 @@ export function QuoteLineItem({ line, onQuantity, onRemove, onNavigate }: QuoteL
               aria-label={t.removeLabel(line.detail ? `${line.name} ${line.detail}` : line.name)}
               aria-disabled={leaving || undefined}
               onClick={() => setLeaving(true)}
-              className="min-h-11 min-w-11 cursor-pointer rounded-md px-2 font-bold text-blue underline underline-offset-4 hover:bg-soft"
+              className="inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-1.5 rounded-md px-2 font-bold text-blue underline underline-offset-4 hover:bg-soft"
             >
+              {removeIcon}
               {t.remove}
             </button>
           </div>

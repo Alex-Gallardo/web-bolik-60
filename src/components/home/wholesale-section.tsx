@@ -5,6 +5,8 @@ import type { CSSProperties } from "react";
 import { Section } from "@/components/layout/section";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { wholesale } from "@/content/home";
+import { Icon } from "@/components/icons/icon";
+import { quoteIcon } from "@/components/icons/action-icons";
 
 const card = cva("flex h-full flex-col gap-3 rounded-xl p-8", {
   variants: {
@@ -39,10 +41,18 @@ export function WholesaleSection() {
                 <Link
                   href={item.href as Route}
                   prefetch={false}
-                  className={buttonVariants({ variant: "accent", block: true })}
+                  // A 360 px, «Cotizar personalizados» con su ícono cabe en una línea con menos
+                  // margen interno (BD-029).
+                  className={buttonVariants({
+                    variant: "accent",
+                    block: true,
+                    className: "max-sm:px-5!",
+                  })}
                   data-event="solution_click"
                   data-audience={item.key}
                 >
+                  {/* Las dos tarjetas dicen «Cotizar…»: el ícono de cotizar, como en /mayoreo y /empresas. */}
+                  <Icon node={quoteIcon} />
                   {item.cta}
                 </Link>
               </div>

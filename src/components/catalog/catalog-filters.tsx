@@ -27,6 +27,8 @@ import {
 } from "@/features/catalog/filters";
 import { FilterGroups, type FilterOptions } from "./catalog-filter-groups";
 import type { CatalogFiltersSheetProps } from "./catalog-filters-sheet";
+import { Icon } from "@/components/icons/icon";
+import { clearIcon, filterIcon } from "@/components/icons/action-icons";
 
 // El Sheet (Radix Dialog, ~10 KB) se descarga al primer toque de «Filtros», como el menú móvil.
 const loadSheet = retryableImport(() => import("./catalog-filters-sheet"));
@@ -169,6 +171,7 @@ export function CatalogFilters({
               onClick={clear}
               className={buttonVariants({ variant: "link", size: "sm" })}
             >
+              <Icon node={clearIcon} />
               {empty.action}
             </button>
           ) : null}
@@ -184,6 +187,7 @@ export function CatalogFilters({
             onFocus={warm}
             className={buttonVariants({ variant: "outline", size: "sm" })}
           >
+            <Icon node={filterIcon} />
             {catalogPage.filters.open(active)}
           </button>
           {active > 0 ? (
@@ -192,6 +196,7 @@ export function CatalogFilters({
               onClick={clear}
               className={buttonVariants({ variant: "link", size: "sm" })}
             >
+              <Icon node={clearIcon} />
               {empty.action}
             </button>
           ) : null}
@@ -216,6 +221,7 @@ export function CatalogFilters({
         <div className="flex flex-col items-center gap-4 rounded-xl bg-soft px-6 py-12 text-center">
           <p className="text-lg font-bold text-heading">{empty.title}</p>
           <button type="button" onClick={clear} className={buttonVariants({ variant: "primary" })}>
+            <Icon node={clearIcon} />
             {empty.action}
           </button>
         </div>

@@ -20,6 +20,8 @@ import {
   SCHOOL_MAX_STUDENTS,
   type SchoolField,
 } from "@/features/schools/form-fields";
+import { Icon } from "@/components/icons/icon";
+import { sendIcon } from "@/components/icons/action-icons";
 
 /** id de cada control (el de «nivel» es el prefijo de sus radios). */
 const IDS: Record<SchoolField, string> = {
@@ -174,7 +176,14 @@ export function SchoolVisitForm({ departments, whatsappUrl }: SchoolVisitFormPro
         </Field>
       </fieldset>
       <div className="flex flex-col gap-2">
-        <Button type="submit" block size="lg" loading={sending} loadingText={t.sending}>
+        <Button
+          startIcon={<Icon node={sendIcon} />}
+          type="submit"
+          block
+          size="lg"
+          loading={sending}
+          loadingText={t.sending}
+        >
           {t.submit}
         </Button>
         <PrivacyNotice />

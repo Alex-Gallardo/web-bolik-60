@@ -101,7 +101,7 @@ bolik-digital/
 │  │  ├─ kits/                  # kit-quote-button: «Cotizar para mi colegio» de /kits-escolares (BD-108)
 │  │  ├─ wholesale/             # quick-add-button y quick-add-item: «Agregar a mi cotización» de las tarjetas de /mayoreo (BD-106) y /empresas (BD-107)
 │  │  ├─ whatsapp/              # whatsapp-fab, whatsapp-sheet
-│  │  ├─ icons/                 # logo, íconos de beneficios
+│  │  ├─ icons/                 # logo, íconos de beneficios; icon (trazos de lucide sin JS), action-icons (uno por acción), whatsapp-icon y route-icon (iconForHref) (BD-029)
 │  │  └─ admin/                 # data-table, form-field, image-uploader, status-badge
 │  ├─ features/                 # lógica por dominio (sin JSX de presentación pesada)
 │  │  ├─ catalog/  (queries.ts, schemas.ts, search.ts, format.ts)

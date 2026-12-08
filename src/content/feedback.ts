@@ -8,6 +8,14 @@ import { systemFeedback } from "./feedback-system";
 
 export type ToastTone = "success" | "info" | "warning" | "error";
 
+/**
+ * Ícono de cada botón de un diálogo (BD-029): lo dice el mensaje, porque la acción depende del
+ * texto y no de la posición. Sin él, el principal lleva ✓ (o el bote si es destructivo) y el
+ * secundario ×. FriendlyDialog los traduce a los de components/icons/action-icons.ts.
+ */
+export type DialogIcon =
+  "confirm" | "cancel" | "retry" | "whatsapp" | "quote" | "catalog" | "remove";
+
 export const feedback = {
   quote: {
     added: (name: string, qty: number, unit: string) => ({
@@ -28,13 +36,17 @@ export const feedback = {
       title: "¡Listo! Recibimos tu cotización",
       body: `Tu número de seguimiento es ${folio}. Un ejecutivo de ventas te contactará en un día hábil con precios y disponibilidad.`,
       primary: "Ver resumen",
+      primaryIcon: "quote" as DialogIcon,
       secondary: "Seguir viendo productos",
+      secondaryIcon: "catalog" as DialogIcon,
     }),
     failed: {
       title: "No pudimos enviar tu cotización",
       body: "Tus productos siguen guardados. Revisa tu conexión e inténtalo de nuevo, o envíanosla por WhatsApp.",
       primary: "Intentar de nuevo",
+      primaryIcon: "retry" as DialogIcon,
       secondary: "Enviar por WhatsApp",
+      secondaryIcon: "whatsapp" as DialogIcon,
     },
     empty: {
       title: "Tu cotización está vacía",
@@ -73,7 +85,9 @@ export const feedback = {
       /** Sin número de WhatsApp en los ajustes: sin prometerlo. */
       bodyNoWhatsapp: "Espera unos minutos e inténtalo de nuevo. Si es urgente, llámanos.",
       primary: "Escribir por WhatsApp",
+      primaryIcon: "whatsapp" as DialogIcon,
       secondary: "Entendido",
+      secondaryIcon: "confirm" as DialogIcon,
     },
     schoolSent: (folio: string, school: string) => ({
       title: `¡Qué emoción, ${school}!`,
@@ -97,7 +111,9 @@ export const feedback = {
       /** Sin número de WhatsApp en los ajustes: sin prometerlo. */
       bodyNoWhatsapp: "Revisa tu conexión e inténtalo de nuevo.",
       primary: "Intentar de nuevo",
+      primaryIcon: "retry" as DialogIcon,
       secondary: "Escribir por WhatsApp",
+      secondaryIcon: "whatsapp" as DialogIcon,
     },
     /** El mensaje de contacto que no se pudo enviar (BD-076). */
     contactFailed: {
@@ -105,7 +121,9 @@ export const feedback = {
       body: "Revisa tu conexión e inténtalo de nuevo, o escríbenos por WhatsApp.",
       bodyNoWhatsapp: "Revisa tu conexión e inténtalo de nuevo.",
       primary: "Intentar de nuevo",
+      primaryIcon: "retry" as DialogIcon,
       secondary: "Escribir por WhatsApp",
+      secondaryIcon: "whatsapp" as DialogIcon,
     },
   },
   whatsapp: {
@@ -191,7 +209,9 @@ export const feedback = {
       title: `¿Eliminar ${what}?`,
       body: "Esta acción no se puede deshacer.",
       primary: "Sí, eliminar",
+      primaryIcon: "remove" as DialogIcon,
       secondary: "Cancelar",
+      secondaryIcon: "cancel" as DialogIcon,
     }),
     uploadOk: {
       tone: "success" as ToastTone,

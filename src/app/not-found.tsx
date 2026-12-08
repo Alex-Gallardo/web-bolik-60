@@ -6,12 +6,14 @@ import { MainContent } from "@/components/layout/main-content";
 import { notFoundText } from "@/content/not-found";
 import { listCategories } from "@/server/data/catalog";
 import { NOT_FOUND_BEACON } from "./not-found-beacon";
+import { Icon } from "@/components/icons/icon";
+import { iconForHref } from "@/components/icons/route-icon";
 
 // Sin robots: Next ya pone <meta name="robots" content="noindex"> en el 404 (uno solo).
 export const metadata: Metadata = { title: notFoundText.metaTitle };
 
 const linkClass =
-  "press inline-flex min-h-12 items-center rounded-md px-5 font-bold no-underline focus-visible:outline-2";
+  "btn press inline-flex min-h-12 items-center gap-2 rounded-md px-5 font-bold no-underline focus-visible:outline-2";
 
 /**
  * 404 (BD-046, docs/06 §3.19, textos de docs/17): queda fuera de los layouts de grupo, así que pone
@@ -41,12 +43,15 @@ export default async function NotFound() {
             href={links.home.href}
             className={cx(linkClass, "bg-blue text-paper hover:bg-blue-700")}
           >
+            <Icon node={iconForHref(links.home.href)} />
             {links.home.label}
           </a>
           <a href={links.catalog.href} className={cx(linkClass, "border-2 border-blue text-blue")}>
+            <Icon node={iconForHref(links.catalog.href)} />
             {links.catalog.label}
           </a>
           <a href={links.stores.href} className={cx(linkClass, "border-2 border-blue text-blue")}>
+            <Icon node={iconForHref(links.stores.href)} />
             {links.stores.label}
           </a>
         </nav>

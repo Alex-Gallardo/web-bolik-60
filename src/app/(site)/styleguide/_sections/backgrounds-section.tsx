@@ -2,6 +2,8 @@ import { Section, resolveTone } from "@/components/layout/section";
 import { Button } from "@/components/ui/button";
 import { BACKGROUND_PRESETS, type BackgroundPreset } from "@/lib/constants";
 import { SgSection } from "../_components/sg-section";
+import { Icon } from "@/components/icons/icon";
+import { quoteIcon } from "@/components/icons/action-icons";
 
 /** Para qué sirve cada fondo (docs/08 §3). */
 const BACKGROUND_USES: Record<BackgroundPreset, string> = {
@@ -44,7 +46,10 @@ export function BackgroundsSection() {
                 {resolveTone(preset) === "dark" ? "oscuro" : "claro"}.
               </p>
               <div>
-                <Button variant={preset === "brand" || preset === "navy" ? "accent" : "primary"}>
+                <Button
+                  startIcon={<Icon node={quoteIcon} />}
+                  variant={preset === "brand" || preset === "navy" ? "accent" : "primary"}
+                >
                   Botón sobre {preset}
                 </Button>
               </div>

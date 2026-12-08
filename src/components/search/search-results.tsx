@@ -1,6 +1,8 @@
 import { buttonVariants } from "@/components/ui/button-variants";
 import { searchText as t } from "@/content/search";
 import type { SearchResult } from "@/lib/search";
+import { Icon } from "@/components/icons/icon";
+import { catalogIcon, whatsappIcon } from "@/components/icons/action-icons";
 
 type SearchResultsProps = {
   query: string;
@@ -65,10 +67,12 @@ export function SearchResults({
               data-event="whatsapp_open"
               className={buttonVariants({ variant: "whatsapp" })}
             >
+              <Icon node={whatsappIcon} />
               {t.noResults.whatsapp}
             </a>
           ) : null}
           <a href={t.noResults.catalog.href} className={buttonVariants({ variant: "outline" })}>
+            <Icon node={catalogIcon} />
             {t.noResults.catalog.label}
           </a>
         </div>

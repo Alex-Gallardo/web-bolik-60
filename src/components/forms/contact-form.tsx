@@ -19,6 +19,8 @@ import {
 import { HoneypotField } from "./honeypot-field";
 import { PrivacyNotice } from "./privacy-notice";
 import { useRequestForm } from "./use-request-form";
+import { Icon } from "@/components/icons/icon";
+import { sendIcon } from "@/components/icons/action-icons";
 
 const IDS: Record<ContactField, string> = {
   subject: "contacto-asunto",
@@ -106,7 +108,14 @@ export function ContactForm({ whatsappUrl }: ContactFormProps) {
         </Field>
       </fieldset>
       <div className="flex flex-col gap-2">
-        <Button type="submit" block size="lg" loading={sending} loadingText={t.sending}>
+        <Button
+          startIcon={<Icon node={sendIcon} />}
+          type="submit"
+          block
+          size="lg"
+          loading={sending}
+          loadingText={t.sending}
+        >
           {t.submit}
         </Button>
         <PrivacyNotice />

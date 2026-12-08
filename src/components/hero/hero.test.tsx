@@ -1,9 +1,16 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { HeroChapterView } from "@/server/data/types";
-import { HeroPlayer, type PosterProps } from "./hero-player";
+import {
+  catalogIcon,
+  historyIcon,
+  kitsIcon,
+  quoteIcon,
+  schoolIcon,
+} from "@/components/icons/action-icons";
+import { HeroPlayer, type CtaIcons, type PosterProps } from "./hero-player";
 import { canPlayVideo, HERO_MOBILE_QUERY, pickVideo } from "./video-policy";
-import { VideoHero } from "./video-hero";
+import { ctaIcons as iconsFor, VideoHero } from "./video-hero";
 
 const poster = (key: string) => ({
   src: `/media/hero/${key}-a1b2c3d4`,
@@ -124,10 +131,16 @@ const posters: (PosterProps | null)[] = chapters.map((c) =>
     : null,
 );
 
+/** Íconos de los CTA (BD-029): VideoHero los elige por destino; aquí basta uno cualquiera. */
+const ctaIcons: CtaIcons[] = chapters.map((c) => ({
+  primary: catalogIcon,
+  secondary: c.secondaryCta ? schoolIcon : null,
+}));
+
 /** Monta el reproductor y, salvo { near: false }, acerca la sección a la pantalla. */
 const renderPlayer = ({ near = true } = {}) => {
   const result = render(
-    <HeroPlayer chapters={chapters} posters={posters}>
+    <HeroPlayer chapters={chapters} posters={posters} ctaIcons={ctaIcons}>
       <h2>Título</h2>
     </HeroPlayer>,
   );
@@ -376,5 +389,14 @@ describe("VideoHero (BD-050, sección 3 desde BD-056)", () => {
 
     const { container } = render(<VideoHero chapters={[]} />);
     expect(container.innerHTML).toBe("");
+  });
+});
+
+describe("ctaIcons (BD-029)", () => {
+  it("elige el ícono por destino; el CTA de cotizar lleva el de cotizar y sin secundario, null", () => {
+    expect(iconsFor(chapters[0]!)).toEqual({ primary: catalogIcon, secondary: historyIcon });
+    expect(iconsFor(chapters[1]!)).toEqual({ primary: kitsIcon, secondary: null });
+    // «Cotizar por mayor» abre la cotización (no es un enlace); «Ser distribuidor» va a /mayoreo.
+    expect(iconsFor(chapters[2]!)).toEqual({ primary: quoteIcon, secondary: quoteIcon });
   });
 });

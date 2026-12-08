@@ -1,7 +1,9 @@
 import { getImageProps } from "next/image";
 import { hero } from "@/content/home";
 import type { HeroChapterView } from "@/server/data/types";
-import { HeroPlayer, type PosterProps } from "./hero-player";
+import { quoteIcon } from "@/components/icons/action-icons";
+import { iconForHref } from "@/components/icons/route-icon";
+import { HeroPlayer, type CtaIcons, type PosterProps } from "./hero-player";
 
 /**
  * Atributos del <img> de cada póster, calculados aquí con getImageProps de next/image (mismo
@@ -28,6 +30,14 @@ function posterProps(chapter: HeroChapterView): PosterProps | null {
   };
 }
 
+/** Íconos de los CTA (BD-029): por destino; «Cotizar» de un tipo va a /cotizacion. */
+export function ctaIcons(chapter: HeroChapterView): CtaIcons {
+  return {
+    primary: chapter.cta.kind === "link" ? iconForHref(chapter.cta.href) : quoteIcon,
+    secondary: chapter.secondaryCta ? iconForHref(chapter.secondaryCta.href) : null,
+  };
+}
+
 /**
  * Video por capítulos (docs/06 §3.1 sección 3; BD-050, bajó con BD-056). El h2 se arma aquí, en el
  * servidor; el póster, el video, el texto de cada capítulo y las pestañas los maneja HeroPlayer.
@@ -38,7 +48,11 @@ export function VideoHero({ chapters }: { chapters: HeroChapterView[] }) {
   const titleId = "video-titulo";
   return (
     <section aria-labelledby={titleId}>
-      <HeroPlayer chapters={chapters} posters={chapters.map(posterProps)}>
+      <HeroPlayer
+        chapters={chapters}
+        posters={chapters.map(posterProps)}
+        ctaIcons={chapters.map(ctaIcons)}
+      >
         <h2
           id={titleId}
           className="font-display text-[length:var(--fs-h2)] leading-[var(--lh-heading)] font-extrabold text-paper"

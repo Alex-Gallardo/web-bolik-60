@@ -5,6 +5,8 @@ import { feedback } from "@/content/feedback";
 import { logout } from "@/features/admin/actions";
 import { ADMIN_PERMISSIONS, DENIED_PARAM } from "@/lib/admin-access";
 import { requireRole } from "@/server/auth/guards";
+import { Icon } from "@/components/icons/icon";
+import { logoutIcon } from "@/components/icons/action-icons";
 
 export const metadata: Metadata = {
   title: { absolute: adminText.title },
@@ -30,7 +32,7 @@ export default async function AdminHomePage({ searchParams }: PageProps<"/admin"
       ) : null}
       <h1 className="text-[length:var(--fs-h2)]">{adminText.home.greeting(user.name)}</h1>
       <form action={logout}>
-        <Button type="submit" variant="outline">
+        <Button startIcon={<Icon node={logoutIcon} />} type="submit" variant="outline">
           {adminText.home.logout}
         </Button>
       </form>

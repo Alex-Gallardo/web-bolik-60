@@ -20,7 +20,8 @@ export const buttonVariants = cva(
   // Cargando (aria-busy) también lleva aria-disabled, pero se ve con su color normal.
   // Sin "relative" en la base: así `fixed`/`absolute` en className funcionan (botón flotante).
   // Cargando sigue recibiendo el puntero (cursor de espera); handleClick bloquea el clic.
-  "press inline-flex items-center justify-center gap-2 rounded-md border-2 font-bold disabled:cursor-not-allowed disabled:opacity-60 aria-busy:cursor-progress aria-disabled:not-aria-busy:pointer-events-none aria-disabled:not-aria-busy:opacity-60 [&_svg]:shrink-0",
+  // `btn` no da estilo: marca todo lo que se ve como botón, que lleva ícono (BD-029, E2E).
+  "btn press inline-flex items-center justify-center gap-2 rounded-md border-2 font-bold disabled:cursor-not-allowed disabled:opacity-60 aria-busy:cursor-progress aria-disabled:not-aria-busy:pointer-events-none aria-disabled:not-aria-busy:opacity-60 [&_svg]:shrink-0",
   {
     variants: {
       variant: {

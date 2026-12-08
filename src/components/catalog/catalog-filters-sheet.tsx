@@ -5,6 +5,8 @@ import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { catalogPage } from "@/content/catalog";
 import type { CatalogFilters, FilterKey } from "@/features/catalog/filters";
 import { FilterGroups, type FilterOptions } from "./catalog-filter-groups";
+import { Icon } from "@/components/icons/icon";
+import { confirmIcon } from "@/components/icons/action-icons";
 
 export type CatalogFiltersSheetProps = {
   open: boolean;
@@ -47,6 +49,7 @@ export default function CatalogFiltersSheet({
             className={buttonVariants({ variant: "primary", block: true })}
             onClick={() => onOpenChange(false)}
           >
+            <Icon node={confirmIcon} />
             {catalogPage.filters.apply(visible)}
           </button>
         }

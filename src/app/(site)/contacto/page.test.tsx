@@ -25,6 +25,8 @@ const { default: ContactPage } = await import("./page");
 const { ContactForm } = await import("@/components/forms/contact-form");
 const { FormNoScript } = await import("@/components/forms/form-noscript");
 const { ui } = await import("@/content/ui");
+const { Icon } = await import("@/components/icons/icon");
+const { directionsIcon } = await import("@/components/icons/action-icons");
 
 type El = { type: unknown; props: Record<string, unknown> };
 function find(node: ReactNode, match: (el: El) => boolean): El[] {
@@ -58,7 +60,11 @@ describe("/contacto (BD-111)", () => {
     const [maps] = find(tree, href("https://www.google.com/maps/dir/"));
     expect(maps!.props["data-event"]).toBe("maps_click");
     expect(maps!.props.target).toBe("_blank");
-    expect((maps!.props.children as unknown[])[0]).toBe(ui.cards.directions);
+    // El primer hijo es el ícono de «Cómo llegar» (BD-029); después, el texto.
+    const [icon, ...rest] = maps!.props.children as ReactNode[];
+    expect(isValidElement(icon) && icon.type === Icon).toBe(true);
+    expect((icon as unknown as El).props.node).toBe(directionsIcon);
+    expect(rest.filter((c) => typeof c === "string")).toContain(ui.cards.directions);
   });
 
   it("WhatsApp solo con número", async () => {

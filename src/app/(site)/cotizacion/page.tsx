@@ -1,4 +1,6 @@
 import { FormNoScript } from "@/components/forms/form-noscript";
+import { Icon } from "@/components/icons/icon";
+import { catalogIcon, kitsIcon, removeIcon, sendIcon } from "@/components/icons/action-icons";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Section } from "@/components/layout/section";
 import { QuotePageIsland } from "@/components/quote/quote-page-island";
@@ -52,6 +54,12 @@ export default async function QuotePage() {
           departments={departments.map(({ slug, name }) => ({ slug, name }))}
           whatsappPhone={settings.whatsappNumber}
           kitsEnabled={settings.kitsEnabled}
+          icons={{
+            catalog: <Icon node={catalogIcon} />,
+            kits: <Icon node={kitsIcon} />,
+            send: <Icon node={sendIcon} />,
+            remove: <Icon node={removeIcon} className="size-4" />,
+          }}
         />
       </div>
     </Section>

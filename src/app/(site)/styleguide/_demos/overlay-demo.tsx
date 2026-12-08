@@ -16,6 +16,9 @@ import {
   SheetTrigger,
   type SheetSide,
 } from "@/components/ui/sheet";
+import { Icon } from "@/components/icons/icon";
+import { dialogIcon, popoverIcon, sheetIcon } from "../_components/demo-icons";
+import { confirmIcon } from "@/components/icons/action-icons";
 
 const SHEETS: { side: SheetSide; label: string; title: string; text: string }[] = [
   {
@@ -39,7 +42,9 @@ export function OverlayDemo() {
       {SHEETS.map((sheet) => (
         <Sheet key={sheet.side}>
           <SheetTrigger asChild>
-            <Button variant="outline">{sheet.label}</Button>
+            <Button startIcon={<Icon node={sheetIcon} />} variant="outline">
+              {sheet.label}
+            </Button>
           </SheetTrigger>
           <SheetContent
             side={sheet.side}
@@ -47,7 +52,9 @@ export function OverlayDemo() {
             description={sheet.text}
             footer={
               <SheetClose asChild>
-                <Button className="w-full">Listo</Button>
+                <Button startIcon={<Icon node={confirmIcon} />} className="w-full">
+                  Listo
+                </Button>
               </SheetClose>
             }
           >
@@ -59,7 +66,9 @@ export function OverlayDemo() {
       ))}
       <Dialog>
         <DialogTrigger asChild>
-          <Button variant="outline">Dialog</Button>
+          <Button startIcon={<Icon node={dialogIcon} />} variant="outline">
+            Dialog
+          </Button>
         </DialogTrigger>
         <DialogContent>
           <DialogTitle>Precio de fábrica</DialogTitle>
@@ -71,7 +80,9 @@ export function OverlayDemo() {
       </Dialog>
       <Popover>
         <PopoverTrigger asChild>
-          <Button variant="outline">Popover</Button>
+          <Button startIcon={<Icon node={popoverIcon} />} variant="outline">
+            Popover
+          </Button>
         </PopoverTrigger>
         <PopoverContent title="Cajilla">
           <p className="text-sm text-muted">

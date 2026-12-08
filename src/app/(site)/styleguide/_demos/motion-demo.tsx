@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { feedback } from "@/content/feedback";
 import { lineExit } from "@/lib/motion";
 import { EXAMPLES } from "./examples";
+import { Icon } from "@/components/icons/icon";
+import { removeIcon, undoIcon } from "@/components/icons/action-icons";
 
 /** Líneas de ejemplo con los colores del Bolik Ultra (docs/17 §2). */
 const LINES = EXAMPLES.colors.map((color) => `Bolik Ultra ${color.name} · Cajilla de 12`);
@@ -60,14 +62,26 @@ export function MotionDemo() {
                 className="flex items-center justify-between gap-3 rounded-md border-2 border-line px-3 py-1 text-sm"
               >
                 <span>{line}</span>
-                <Button data-focus-key={line} variant="link" size="sm" onClick={() => remove(line)}>
+                <Button
+                  startIcon={<Icon node={removeIcon} />}
+                  data-focus-key={line}
+                  variant="link"
+                  size="sm"
+                  onClick={() => remove(line)}
+                >
                   Quitar<span className="sr-only"> {line}</span>
                 </Button>
               </m.li>
             ))}
           </AnimatePresence>
         </ul>
-        <Button data-focus-key={RESTORE} variant="link" className="self-start" onClick={restore}>
+        <Button
+          startIcon={<Icon node={undoIcon} />}
+          data-focus-key={RESTORE}
+          variant="link"
+          className="self-start"
+          onClick={restore}
+        >
           Restaurar
         </Button>
         <p className="sr-only" aria-live="polite">

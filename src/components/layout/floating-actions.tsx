@@ -4,30 +4,13 @@ import { Button } from "@/components/ui/button";
 import { floatingText } from "@/content/footer";
 import { ui } from "@/content/ui";
 import { whatsappEventData } from "@/lib/whatsapp-event";
+import { Icon } from "@/components/icons/icon";
+import { quoteIcon, whatsappIcon } from "@/components/icons/action-icons";
 
 type FloatingActionsProps = {
   /** Enlace de WhatsApp con el mensaje general; null mientras no haya número en los ajustes. */
   whatsappUrl: string | null;
 };
-
-function WhatsAppIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" />
-      <path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5" />
-    </svg>
-  );
-}
 
 /**
  * Flotantes del sitio (BD-042, docs/06 §2). Server Component, sin JS propio:
@@ -66,25 +49,29 @@ export function FloatingActions({ whatsappUrl }: FloatingActionsProps) {
           className="floating-item floating-whatsapp"
           {...whatsappEventData("general")}
         >
-          <WhatsAppIcon className="size-7" />
+          <Icon node={whatsappIcon} className="size-7" />
         </a>
       ) : null}
       <nav aria-label={t.label} className="floating-item mobile-bar">
         {whatsappUrl ? (
-          <Button asChild variant="whatsapp" className="flex-1">
+          <Button
+            asChild
+            variant="whatsapp"
+            className="flex-1"
+            startIcon={<Icon node={whatsappIcon} />}
+          >
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               {...whatsappEventData("general")}
             >
-              <WhatsAppIcon className="size-5" />
               {t.whatsappShort}
               <span className="sr-only"> {ui.header.newTab}</span>
             </a>
           </Button>
         ) : null}
-        <Button asChild className="flex-1">
+        <Button asChild className="flex-1" startIcon={<Icon node={quoteIcon} />}>
           <Link href={ui.header.cta.href as Route} prefetch={false}>
             {ui.header.cta.label}
           </Link>

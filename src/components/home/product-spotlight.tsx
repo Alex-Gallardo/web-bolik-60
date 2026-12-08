@@ -6,6 +6,8 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { spotlight } from "@/content/home";
 import type { ProductView } from "@/server/data/types";
 import { UltraIllustration } from "./ultra-illustration";
+import { Icon } from "@/components/icons/icon";
+import { moreIcon, whereToBuyIcon } from "@/components/icons/action-icons";
 
 /**
  * Producto estrella (docs/06 §3.1 sección 6, BD-052): el producto `featured` (el Bolik Ultra) con
@@ -110,6 +112,7 @@ export function ProductSpotlight({ product }: { product: ProductView }) {
             >
               {spotlight.viewProduct}
               <span className="sr-only">{` ${spotlight.viewProductOf(product.name)}`}</span>
+              <Icon node={moreIcon} />
             </Link>
             <Link
               href={spotlight.whereToBuy.href as Route}
@@ -118,6 +121,7 @@ export function ProductSpotlight({ product }: { product: ProductView }) {
               data-event="retailer_click"
               data-product={product.slug}
             >
+              <Icon node={whereToBuyIcon} />
               {spotlight.whereToBuy.label}
             </Link>
           </div>

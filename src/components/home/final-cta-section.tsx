@@ -5,6 +5,8 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { finalCta } from "@/content/home";
 import { ui } from "@/content/ui";
 import { whatsappEventData } from "@/lib/whatsapp-event";
+import { Icon } from "@/components/icons/icon";
+import { quoteIcon, whatsappIcon } from "@/components/icons/action-icons";
 
 /**
  * Cierre de la home (docs/06 §3.1 sección 13, BD-054): «¿Compras por mayor?» con Armar mi
@@ -27,6 +29,7 @@ export function FinalCtaSection({ whatsappUrl }: { whatsappUrl: string | null })
             className={buttonVariants({ variant: "accent", block: true })}
             data-event="quote_open"
           >
+            <Icon node={quoteIcon} />
             {finalCta.quote.label}
           </Link>
           {whatsappUrl && (
@@ -37,6 +40,7 @@ export function FinalCtaSection({ whatsappUrl }: { whatsappUrl: string | null })
               className={buttonVariants({ variant: "whatsapp", block: true })}
               {...whatsappEventData("general")}
             >
+              <Icon node={whatsappIcon} />
               {finalCta.whatsapp}
               <span className="sr-only">{` ${ui.cards.newTab}`}</span>
             </a>

@@ -18,6 +18,8 @@ import { formatPhone, toInternationalPhone } from "@/lib/format";
 import { whatsappEventData } from "@/lib/whatsapp-event";
 import { whatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 import { getContactMapImage, getSiteSettings } from "@/server/data/content";
+import { Icon } from "@/components/icons/icon";
+import { directionsIcon, moreIcon, phoneIcon, whatsappIcon } from "@/components/icons/action-icons";
 
 const PATH = "/contacto";
 
@@ -68,6 +70,7 @@ export default async function ContactPage() {
                   className={buttonVariants({ variant: "link" })}
                 >
                   {shortcut.label}
+                  <Icon node={moreIcon} />
                 </Link>
               </li>
             ))}
@@ -102,6 +105,7 @@ export default async function ContactPage() {
                   aria-label={footerText.call(formatPhone(settings.phone))}
                   className={buttonVariants({ variant: "link", className: "w-fit tnum" })}
                 >
+                  <Icon node={phoneIcon} />
                   {formatPhone(settings.phone)}
                 </a>
               ) : (
@@ -117,6 +121,7 @@ export default async function ContactPage() {
                 data-event="maps_click"
                 className={buttonVariants({ variant: "outline", block: true })}
               >
+                <Icon node={directionsIcon} />
                 {ui.cards.directions}
                 <span className="sr-only">{` ${ui.cards.newTab}`}</span>
               </a>
@@ -128,6 +133,7 @@ export default async function ContactPage() {
                   className={buttonVariants({ variant: "whatsapp", block: true })}
                   {...whatsappEventData("general")}
                 >
+                  <Icon node={whatsappIcon} />
                   {finalCta.whatsapp}
                   <span className="sr-only">{` ${ui.cards.newTab}`}</span>
                 </a>
