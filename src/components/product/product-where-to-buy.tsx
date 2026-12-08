@@ -6,6 +6,8 @@ import { productPage } from "@/content/product";
 import { whereToBuy } from "@/content/home";
 import { ui } from "@/content/ui";
 import type { StoreView } from "@/server/data/types";
+import { Icon } from "@/components/icons/icon";
+import { storeIcon, whereToBuyIcon } from "@/components/icons/action-icons";
 
 type ProductWhereToBuyProps = {
   /** Puntos de venta publicados: de aquí salen las cadenas y la compra en línea. */
@@ -72,6 +74,7 @@ export function ProductWhereToBuy({ stores, sku }: ProductWhereToBuyProps) {
                       data-retailer={store.slug}
                       data-sku={sku}
                     >
+                      <Icon node={storeIcon} />
                       {whereToBuy.buyAt(store.name)}
                       <span className="sr-only">{` ${ui.cards.newTab}`}</span>
                     </a>
@@ -85,6 +88,7 @@ export function ProductWhereToBuy({ stores, sku }: ProductWhereToBuyProps) {
             prefetch={false}
             className={buttonVariants({ variant: "primary", className: "self-start" })}
           >
+            <Icon node={whereToBuyIcon} />
             {whereToBuy.allStores.label}
           </Link>
         </div>

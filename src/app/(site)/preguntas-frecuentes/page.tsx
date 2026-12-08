@@ -14,6 +14,9 @@ import { buildMetadata } from "@/features/seo/metadata";
 import { whatsappEventData } from "@/lib/whatsapp-event";
 import { whatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 import { getSiteSettings, listFaqGroups } from "@/server/data/content";
+import { Icon } from "@/components/icons/icon";
+import { quoteIcon, whatsappIcon } from "@/components/icons/action-icons";
+import { iconForHref } from "@/components/icons/route-icon";
 
 const PATH = "/preguntas-frecuentes";
 
@@ -122,6 +125,7 @@ export default async function FaqPage() {
               className={buttonVariants({ variant: "accent", block: true })}
               data-event="quote_open"
             >
+              <Icon node={quoteIcon} />
               {t.closing.quote.label}
             </Link>
             {whatsapp ? (
@@ -132,6 +136,7 @@ export default async function FaqPage() {
                 className={buttonVariants({ variant: "whatsapp", block: true })}
                 {...whatsappEventData("general")}
               >
+                <Icon node={whatsappIcon} />
                 {t.closing.whatsapp}
                 <span className="sr-only">{` ${ui.cards.newTab}`}</span>
               </a>
@@ -142,6 +147,7 @@ export default async function FaqPage() {
               prefetch={false}
               className={buttonVariants({ variant: "outline", block: true })}
             >
+              <Icon node={iconForHref(t.closing.contact.href)} />
               {t.closing.contact.label}
             </Link>
           </div>

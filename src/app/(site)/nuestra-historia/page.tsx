@@ -17,6 +17,8 @@ import {
   listMilestones,
   listSiteStats,
 } from "@/server/data/content";
+import { Icon } from "@/components/icons/icon";
+import { iconForHref } from "@/components/icons/route-icon";
 
 const PATH = "/nuestra-historia";
 
@@ -135,6 +137,7 @@ export default async function HistoryPage() {
             prefetch={false}
             className={buttonVariants({ variant: "primary", block: true })}
           >
+            <Icon node={iconForHref(t.cta.href)} />
             {t.cta.label}
           </Link>
         </div>

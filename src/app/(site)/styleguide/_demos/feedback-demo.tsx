@@ -12,6 +12,21 @@ import { QuantityStepper } from "@/components/ui/quantity-stepper";
 import { feedback } from "@/content/feedback";
 import { ui } from "@/content/ui";
 import { EXAMPLES } from "./examples";
+import { Icon } from "@/components/icons/icon";
+import { crashIcon, previewIcon, simulateIcon } from "../_components/demo-icons";
+import {
+  addToQuoteIcon,
+  clearIcon,
+  copyIcon,
+  downloadIcon,
+  locateIcon,
+  mapIcon,
+  removeIcon,
+  saveIcon,
+  sendIcon,
+  uploadIcon,
+  whatsappIcon,
+} from "@/components/icons/action-icons";
 
 type Row = {
   action: string;
@@ -100,6 +115,7 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       demo: (
         <div className="flex items-center gap-3">
           <Button
+            startIcon={<Icon node={addToQuoteIcon} />}
             onClick={() => {
               setCount((n) => n + 1);
               // «Ver cotización» abrirá el drawer (BD-071); aquí cierra el aviso.
@@ -136,7 +152,12 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       demo: lineVisible ? (
         <div className="flex items-center justify-between gap-3 rounded-md border-2 border-line px-4 py-2">
           <span>{productName}</span>
-          <Button variant="link" size="sm" onClick={removeLine}>
+          <Button
+            startIcon={<Icon node={removeIcon} />}
+            variant="link"
+            size="sm"
+            onClick={removeLine}
+          >
             Quitar
           </Button>
         </div>
@@ -150,6 +171,7 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       textKey: "quote.sending",
       demo: (
         <Button
+          startIcon={<Icon node={sendIcon} />}
           loading={sending}
           loadingText={feedback.quote.sending.title}
           onClick={async () => {
@@ -168,6 +190,7 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       textKey: "quote.sent",
       demo: (
         <Button
+          startIcon={<Icon node={previewIcon} />}
           onClick={() => dialog(feedback.quote.sent(EXAMPLES.quoteFolio), { kind: "success" })}
         >
           Ver diálogo de éxito
@@ -179,7 +202,7 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       type: "Dialog",
       textKey: "quote.failed",
       demo: (
-        <Button variant="outline" onClick={retrySend}>
+        <Button startIcon={<Icon node={previewIcon} />} variant="outline" onClick={retrySend}>
           Ver diálogo de error
         </Button>
       ),
@@ -207,7 +230,12 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
           <Field id="demo-name" label="Tu nombre" required error={nameError} shakeKey={shake}>
             <Input value={name} onChange={(event) => setName(event.target.value)} />
           </Field>
-          <Button type="submit" variant="outline" className="self-start">
+          <Button
+            startIcon={<Icon node={sendIcon} />}
+            type="submit"
+            variant="outline"
+            className="self-start"
+          >
             Enviar vacío
           </Button>
         </form>
@@ -219,6 +247,7 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       textKey: "forms.rateLimited",
       demo: (
         <Button
+          startIcon={<Icon node={previewIcon} />}
           variant="outline"
           onClick={() => dialog(feedback.forms.rateLimited, { kind: "error" })}
         >
@@ -232,6 +261,7 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       textKey: "forms.schoolSent",
       demo: (
         <Button
+          startIcon={<Icon node={previewIcon} />}
           variant="accent"
           onClick={() =>
             dialog(feedback.forms.schoolSent(EXAMPLES.schoolFolio, EXAMPLES.schoolName), {
@@ -250,6 +280,7 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       textKey: "forms.distributorSent",
       demo: (
         <Button
+          startIcon={<Icon node={previewIcon} />}
           variant="outline"
           onClick={() =>
             dialog(feedback.forms.distributorSent(EXAMPLES.distributorFolio), { kind: "success" })
@@ -265,6 +296,7 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       textKey: "forms.contactSent",
       demo: (
         <Button
+          startIcon={<Icon node={previewIcon} />}
           variant="outline"
           onClick={() => dialog(feedback.forms.contactSent, { kind: "success" })}
         >
@@ -278,10 +310,15 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       textKey: "forms.failed",
       demo: (
         <Button
+          startIcon={<Icon node={previewIcon} />}
           variant="outline"
           onClick={() => {
-            const { title, body, primary, secondary } = feedback.forms.failed;
-            dialog({ title, body, primary, secondary }, { kind: "error" });
+            const { title, body, primary, secondary, primaryIcon, secondaryIcon } =
+              feedback.forms.failed;
+            dialog(
+              { title, body, primary, secondary, primaryIcon, secondaryIcon },
+              { kind: "error" },
+            );
           }}
         >
           Ver error de solicitud
@@ -299,6 +336,7 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
             {EXAMPLES.whatsappMessage(productName)}
           </p>
           <Button
+            startIcon={<Icon node={whatsappIcon} />}
             variant="whatsapp"
             className="self-start"
             onClick={() => toast(feedback.whatsapp.opened)}
@@ -313,7 +351,7 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       type: "Toast",
       textKey: "whatsapp.copied / copyFailed",
       demo: (
-        <Button variant="outline" onClick={() => void copy()}>
+        <Button startIcon={<Icon node={copyIcon} />} variant="outline" onClick={() => void copy()}>
           Copiar mensaje
         </Button>
       ),
@@ -365,7 +403,7 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
           headingLevel={4}
           title={feedback.catalog.filtersEmpty.title}
         >
-          <Button variant="outline" size="sm">
+          <Button startIcon={<Icon node={clearIcon} />} variant="outline" size="sm">
             {feedback.catalog.filtersEmpty.action}
           </Button>
         </EmptyState>
@@ -381,7 +419,7 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
           headingLevel={4}
           title={feedback.stores.filtersEmpty.title}
         >
-          <Button variant="outline" size="sm">
+          <Button startIcon={<Icon node={clearIcon} />} variant="outline" size="sm">
             {feedback.stores.filtersEmpty.action}
           </Button>
         </EmptyState>
@@ -404,7 +442,11 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       type: "Toast",
       textKey: "catalog.pdfReady",
       demo: (
-        <Button variant="outline" onClick={() => toast(feedback.catalog.pdfReady)}>
+        <Button
+          startIcon={<Icon node={downloadIcon} />}
+          variant="outline"
+          onClick={() => toast(feedback.catalog.pdfReady)}
+        >
           Descargar ficha técnica
         </Button>
       ),
@@ -415,13 +457,25 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       textKey: "stores.*",
       demo: (
         <div className="flex flex-wrap gap-3">
-          <Button variant="outline" onClick={() => void locate("ok")}>
+          <Button
+            startIcon={<Icon node={locateIcon} />}
+            variant="outline"
+            onClick={() => void locate("ok")}
+          >
             Con permiso
           </Button>
-          <Button variant="outline" onClick={() => void locate("denied")}>
+          <Button
+            startIcon={<Icon node={locateIcon} />}
+            variant="outline"
+            onClick={() => void locate("denied")}
+          >
             Sin permiso
           </Button>
-          <Button variant="outline" onClick={() => void locate("far")}>
+          <Button
+            startIcon={<Icon node={locateIcon} />}
+            variant="outline"
+            onClick={() => void locate("far")}
+          >
             Lejos de las tiendas
           </Button>
         </div>
@@ -436,7 +490,11 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
           <p className="grid h-32 w-full place-items-center rounded-xl bg-soft px-6 text-center text-muted">
             {feedback.stores.mapFailed.title}
           </p>
-          <Button variant="outline" onClick={() => toast(feedback.stores.mapFailed)}>
+          <Button
+            startIcon={<Icon node={mapIcon} />}
+            variant="outline"
+            onClick={() => toast(feedback.stores.mapFailed)}
+          >
             Ver mapa (móvil)
           </Button>
         </div>
@@ -448,10 +506,18 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       textKey: "system.offline / system.online",
       demo: (
         <div className="flex flex-wrap gap-3">
-          <Button variant="outline" onClick={() => window.dispatchEvent(new Event("offline"))}>
+          <Button
+            startIcon={<Icon node={simulateIcon} />}
+            variant="outline"
+            onClick={() => window.dispatchEvent(new Event("offline"))}
+          >
             Simular sin conexión
           </Button>
-          <Button variant="outline" onClick={() => window.dispatchEvent(new Event("online"))}>
+          <Button
+            startIcon={<Icon node={simulateIcon} />}
+            variant="outline"
+            onClick={() => window.dispatchEvent(new Event("online"))}
+          >
             Simular reconexión
           </Button>
         </div>
@@ -464,7 +530,11 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       demo: (
         <>
           <Thrower armed={crash} />
-          <Button variant="danger" onClick={() => setCrash(true)}>
+          <Button
+            startIcon={<Icon node={crashIcon} />}
+            variant="danger"
+            onClick={() => setCrash(true)}
+          >
             Provocar un error
           </Button>
         </>
@@ -476,7 +546,12 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       textKey: "admin.saved",
       later: "panel admin (enlace «Ver en el sitio»)",
       demo: (
-        <Button onClick={() => toast(feedback.admin.saved, { onAction: () => {} })}>Guardar</Button>
+        <Button
+          startIcon={<Icon node={saveIcon} />}
+          onClick={() => toast(feedback.admin.saved, { onAction: () => {} })}
+        >
+          Guardar
+        </Button>
       ),
     },
     {
@@ -485,6 +560,7 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       textKey: "admin.confirmDelete / admin.deleted",
       demo: (
         <Button
+          startIcon={<Icon node={removeIcon} />}
           variant="danger"
           onClick={() =>
             dialog(feedback.admin.confirmDelete(`la tienda ${storeName}`), {
@@ -506,6 +582,7 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       demo: (
         <div className="flex flex-col gap-3">
           <Button
+            startIcon={<Icon node={uploadIcon} />}
             variant="outline"
             className="self-start"
             loading={progress !== null}
@@ -542,7 +619,11 @@ export function FeedbackDemo({ productName, storeName }: FeedbackDemoProps) {
       textKey: "admin.sessionExpired",
       later: "panel admin (redirección al login)",
       demo: (
-        <Button variant="outline" onClick={() => toast(feedback.admin.sessionExpired)}>
+        <Button
+          startIcon={<Icon node={simulateIcon} />}
+          variant="outline"
+          onClick={() => toast(feedback.admin.sessionExpired)}
+        >
           Simular sesión vencida
         </Button>
       ),

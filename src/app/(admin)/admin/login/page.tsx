@@ -18,6 +18,8 @@ import {
   type LoginError,
 } from "@/lib/admin-access";
 import { checkRole } from "@/server/auth/guards";
+import { Icon } from "@/components/icons/icon";
+import { loginIcon } from "@/components/icons/action-icons";
 
 /** Fuera de buscadores (docs/10 §2) y sin vista previa en redes. */
 export const metadata: Metadata = {
@@ -93,6 +95,7 @@ export default async function AdminLoginPage({ searchParams }: PageProps<"/admin
           <Input name="password" type="password" autoComplete="current-password" />
         </Field>
         <button type="submit" className={buttonVariants({ block: true })}>
+          <Icon node={loginIcon} />
           {adminText.login.submit}
         </button>
       </form>

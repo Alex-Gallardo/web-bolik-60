@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { feedback } from "@/content/feedback";
+import { Icon } from "@/components/icons/icon";
+import { retryIcon, whatsappIcon } from "@/components/icons/action-icons";
 
 type Loader<P> = () => Promise<ComponentType<P>>;
 
@@ -81,6 +83,7 @@ export function DeferredForm<P extends object>({
               onClick={retry}
               className={buttonVariants({ variant: "primary" })}
             >
+              <Icon node={retryIcon} />
               {error.primary}
             </button>
             {whatsappUrl ? (
@@ -90,6 +93,7 @@ export function DeferredForm<P extends object>({
                 rel="noopener noreferrer"
                 className={buttonVariants({ variant: "whatsapp" })}
               >
+                <Icon node={whatsappIcon} />
                 {error.whatsapp}
               </a>
             ) : null}

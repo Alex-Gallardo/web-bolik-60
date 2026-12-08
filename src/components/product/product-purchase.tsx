@@ -19,6 +19,8 @@ import { purchaseText as t } from "@/content/product-purchase";
 import { openQuoteDrawer } from "@/features/quote/storage-keys";
 import type { PackagingCode } from "@/lib/constants";
 import type { ProductWhatsAppSheetProps } from "./product-whatsapp-sheet";
+import { Icon } from "@/components/icons/icon";
+import { addToQuoteIcon, whatsappIcon, whereToBuyIcon } from "@/components/icons/action-icons";
 
 // zustand, el store y los textos de feedback.ts se descargan al primer «Agregar»; el Sheet de
 // WhatsApp (Radix Dialog) y lib/whatsapp.ts, al primer toque de WhatsApp (docs/12 §2).
@@ -74,24 +76,6 @@ type ProductPurchaseProps = {
   /** Script previo al pintado con ?color= (features/catalog/variant-color.ts); null con un color. */
   prepaintScript: string | null;
 };
-
-function WhatsAppIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" />
-      <path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5" />
-    </svg>
-  );
-}
 
 /**
  * Compra de la ficha (docs/06 §3.4, BD-062): color, presentación, cantidad con el total de
@@ -224,6 +208,7 @@ export function ProductPurchase({
       data-sku={variant.sku}
       className={cx(buttonVariants({ variant: "primary", block: true }), className)}
     >
+      <Icon node={addToQuoteIcon} />
       {label}
     </button>
   );
@@ -238,7 +223,7 @@ export function ProductPurchase({
         aria-haspopup="dialog"
         className={cx(buttonVariants({ variant: "whatsapp", block: true }), className)}
       >
-        <WhatsAppIcon />
+        <Icon node={whatsappIcon} />
         {label}
         <span className="sr-only">{` ${t.newTab}`}</span>
       </a>
@@ -350,6 +335,7 @@ export function ProductPurchase({
           prefetch={false}
           className={buttonVariants({ variant: "outline", block: true })}
         >
+          <Icon node={whereToBuyIcon} />
           {whereToBuy.label}
         </Link>
         {whatsappLink(t.whatsapp)}

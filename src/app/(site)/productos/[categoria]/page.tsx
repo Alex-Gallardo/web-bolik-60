@@ -15,6 +15,9 @@ import { collectionPageJsonLd, faqPageJsonLd, JsonLd } from "@/features/seo/json
 import { buildMetadata } from "@/features/seo/metadata";
 import { getCategory, listCategories, listProducts } from "@/server/data/catalog";
 import { listFaqs } from "@/server/data/content";
+import { Icon } from "@/components/icons/icon";
+import { whereToBuyIcon } from "@/components/icons/action-icons";
+import { iconForHref } from "@/components/icons/route-icon";
 
 /**
  * Las categorías publicadas, en el build. Con Cache Components no hay dynamicParams: un slug que no
@@ -135,6 +138,7 @@ export default async function CategoryPage({ params }: PageProps<"/productos/[ca
             prefetch={false}
             className={buttonVariants({ variant: "primary", block: true })}
           >
+            <Icon node={iconForHref(categoryPage.ctas.wholesale.href)} />
             {categoryPage.ctas.wholesale.label}
           </Link>
           <Link
@@ -142,6 +146,7 @@ export default async function CategoryPage({ params }: PageProps<"/productos/[ca
             prefetch={false}
             className={buttonVariants({ variant: "outline", block: true })}
           >
+            <Icon node={whereToBuyIcon} />
             {categoryPage.ctas.whereToBuy.label}
           </Link>
         </div>

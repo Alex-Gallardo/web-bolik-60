@@ -19,6 +19,8 @@ import {
 } from "@/features/stores/directory";
 import { nearestDepartments } from "@/features/stores/nearby";
 import { getDepartment, listDepartments, listStores } from "@/server/data/stores";
+import { Icon } from "@/components/icons/icon";
+import { moreIcon, whereToBuyIcon } from "@/components/icons/action-icons";
 
 /** Departamentos cercanos que enlaza cada página (docs/10 §7). */
 const NEARBY_LINKS = 3;
@@ -151,6 +153,7 @@ export default async function DepartmentPage({
                     prefetch={false}
                     className={buttonVariants({ variant: "outline", size: "sm" })}
                   >
+                    <Icon node={whereToBuyIcon} />
                     {d.name}
                   </Link>
                 </li>
@@ -165,6 +168,7 @@ export default async function DepartmentPage({
             className={buttonVariants({ variant: "link", block: true })}
           >
             {storesPage.department.allStores.label}
+            <Icon node={moreIcon} />
           </Link>
           <Link
             href={storesPage.department.distributorCta.href as Route}
@@ -172,6 +176,7 @@ export default async function DepartmentPage({
             className={buttonVariants({ variant: "link", block: true })}
           >
             {storesPage.department.distributorCta.label}
+            <Icon node={moreIcon} />
           </Link>
         </p>
       </Section>

@@ -7,6 +7,8 @@ import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { feedback } from "@/content/feedback";
 import { whatsappText } from "@/content/whatsapp";
 import type { whatsappEventData } from "@/lib/whatsapp-event";
+import { Icon } from "@/components/icons/icon";
+import { copyIcon, whatsappIcon } from "@/components/icons/action-icons";
 
 export type WhatsAppSheetProps = {
   open: boolean;
@@ -72,6 +74,7 @@ export default function WhatsAppSheet({
               onClick={() => void copy()}
               className={buttonVariants({ variant: "outline", block: true })}
             >
+              <Icon node={copyIcon} />
               {t.copy}
             </button>
             <a
@@ -82,6 +85,7 @@ export default function WhatsAppSheet({
               className={buttonVariants({ variant: "whatsapp", block: true })}
               {...eventData}
             >
+              <Icon node={whatsappIcon} />
               {t.open}
               <span className="sr-only">{` ${t.newTab}`}</span>
             </a>

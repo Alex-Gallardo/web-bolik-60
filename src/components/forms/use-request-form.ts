@@ -7,7 +7,7 @@ import {
   retryableImport,
   showToast,
 } from "@/components/feedback/feedback-store";
-import { feedback } from "@/content/feedback";
+import { feedback, type DialogIcon } from "@/content/feedback";
 import type { FormMeta } from "@/lib/form-guard";
 // Solo el tipo: se borra al compilar (el módulo es de servidor).
 import type { FormSubmitResult as Result } from "@/server/form-submit";
@@ -21,6 +21,8 @@ type FailedMessage = {
   bodyNoWhatsapp: string;
   primary: string;
   secondary: string;
+  primaryIcon?: DialogIcon;
+  secondaryIcon?: DialogIcon;
 };
 
 type Options<F extends string, D> = {
@@ -161,11 +163,12 @@ export function useRequestForm<F extends string, D>({
       return;
     }
     if (result?.error === "rateLimited") {
-      const { title, body, bodyNoWhatsapp, primary, secondary } = feedback.forms.rateLimited;
+      const { title, body, bodyNoWhatsapp, primary, secondary, primaryIcon, secondaryIcon } =
+        feedback.forms.rateLimited;
       openDialog(
         whatsappUrl
-          ? { title, body, primary, secondary }
-          : { title, body: bodyNoWhatsapp, primary: secondary },
+          ? { title, body, primary, secondary, primaryIcon, secondaryIcon }
+          : { title, body: bodyNoWhatsapp, primary: secondary, primaryIcon: secondaryIcon },
         { kind: "error", onPrimary: whatsappUrl ? openWhatsApp : undefined },
       );
       return;
@@ -179,9 +182,11 @@ export function useRequestForm<F extends string, D>({
       return;
     }
     // No se pudo enviar: lo escrito sigue en el formulario; reintentar o escribir por WhatsApp.
-    const { title, body, bodyNoWhatsapp, primary, secondary } = failed;
+    const { title, body, bodyNoWhatsapp, primary, secondary, primaryIcon, secondaryIcon } = failed;
     openDialog(
-      whatsappUrl ? { title, body, primary, secondary } : { title, body: bodyNoWhatsapp, primary },
+      whatsappUrl
+        ? { title, body, primary, secondary, primaryIcon, secondaryIcon }
+        : { title, body: bodyNoWhatsapp, primary, primaryIcon },
       {
         kind: "error",
         onPrimary: () => send(values),

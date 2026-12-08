@@ -53,7 +53,7 @@ Cada componente vive en `src/components/ui` (primitivas) o en su carpeta de domi
 | `whatsapp` | `--whatsapp` / blanco | Solo WhatsApp |
 | `link` | sin fondo / `--blue` | Acciones terciarias |
 
-Tamaños: `sm` 40 px (solo admin y desktop), `md` **48–52 px** (por defecto), `lg` 56 px. Ancho completo en móvil para CTAs de formulario. Ícono opcional a la izquierda (o a la derecha si es "↗ externo"). **Cargando:** el texto se mantiene, aparece un spinner de 16 px y el botón queda deshabilitado (sin cambiar de ancho). Presionado: `scale(.97)` (A-03).
+Tamaños: `sm` 40 px (solo admin y desktop), `md` **48–52 px** (por defecto), `lg` 56 px. Ancho completo en móvil para CTAs de formulario. **Todo botón lleva ícono (BD-029):** el de su acción a la izquierda (`startIcon`, o el primer hijo en un enlace con `buttonVariants`); la navegación genérica («ver más», «ver ficha»), en cualquier variante, la flecha a la derecha (`endIcon` o último hijo). Es decorativo (`aria-hidden`): el nombre accesible es el texto. Al cargar, el spinner reemplaza al ícono inicial. **Cargando:** el texto se mantiene, aparece un spinner de 16 px y el botón queda deshabilitado (sin cambiar de ancho). Presionado: `scale(.97)` (A-03).
 
 ### Otros componentes
 
@@ -198,7 +198,9 @@ En la página: `const look = await getSectionAppearance("home.solutions")` → `
 - No tapan la barra inferior móvil (offset `--mobile-bar-h`).
 
 ## 5. Iconos e ilustraciones
-- Lucide, trazo 2 px, 20 px en botones.
+- Lucide, trazo 2 px, 20 px en botones (16 px en `sm`). Se dibujan con `<Icon node={…} />` (`src/components/icons/icon.tsx`) a partir del paquete `lucide` (solo los trazos): el componente base de `lucide-react` es `"use client"` y llevaría su JS a todas las páginas; `Icon` en el servidor cuesta solo el HTML (BD-029).
+- **Un ícono por acción** (`src/components/icons/action-icons.ts`, reexportaciones de `lucide`, para que un componente cliente se lleve solo los suyos): cotizar `ClipboardList`, agregar a la cotización `ClipboardPlus`, enviar `Send`, ver productos `LayoutGrid`, dónde comprar `MapPin`, comprar en una tienda o ser distribuidor `Store`, cómo llegar `Navigation`, mi ubicación `LocateFixed`, mapa `Map`, llamar `Phone`, escribir `Mail`, buscar `Search`, filtros `SlidersHorizontal`, limpiar `RotateCcw`, confirmar `Check`, cancelar `X`, quitar `Trash2`, deshacer `Undo2`, copiar `Copy`, reintentar `RotateCw`, inicio `House`, escuelas `School`, kits `Backpack`, empresas `Building2`, historia `History`, FAQ `CircleHelp`, descargar `Download`, guardar `Save`, subir `Upload`, entrar y salir del admin `LogIn`/`LogOut`, ver más `ArrowRight`. WhatsApp usa el trazo propio del botón flotante (Lucide no trae marcas). La lista con su uso está en `/styleguide#iconos`.
+- Los botones cuyo destino viene de datos (CTAs del hero, textos de `content/`) eligen el ícono por la ruta con `iconForHref()` (`route-icon.ts`); en un componente cliente, el servidor lo calcula y lo pasa como dato (el hero de video).
 - Ilustraciones de estados vacíos y errores: SVG propios, simples, con trazo de tinta azul y un acento amarillo (lapicero sin tinta para 404, cuaderno vacío para cotización vacía, lupa con signo de pregunta para búsqueda sin resultados). Cada SVG < 3 KB.
 
 <a id="vista-styleguide"></a>

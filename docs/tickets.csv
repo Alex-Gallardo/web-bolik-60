@@ -102,6 +102,13 @@ BD-027,E1,Sistema de diseño y /styleguide,Logo e ilustraciones,S1,0.5,Must,A,BD
 BD-028,E1,Sistema de diseño y /styleguide,Favicon e íconos de Bolik,S3,0.25,Must,A,BD-027,02,"Ticket nuevo (de BD-055): el sitio usa todavía el favicon por defecto de Next.js.","1. Pedir a Mercadeo la versión cuadrada para el ícono (el logo no tiene isotipo).
 2. `src/app/favicon.ico` con cuadros PNG de 16, 32 y 48 px; `icon.svg` y `apple-icon.png` (180 px).","- Ningún ícono de Next.js en el sitio.
 - `favicon.ico` ≤ 4 KB.",Sí
+BD-029,E1,Sistema de diseño y /styleguide,Ícono representativo en todos los botones,S3,1,Must,A,BD-021,08,"Ticket nuevo (pedido del usuario, 7 dic 2026): todo botón del sitio y del admin lleva un ícono que representa su acción (Lucide, docs/08 §5).","1. `Icon` (`src/components/icons/icon.tsx`) con los trazos del paquete `lucide`, sin JS de cliente.
+2. Un ícono por acción (`action-icons.ts`) e `iconForHref()` (`route-icon.ts`).
+3. Aplicarlo en cada `Button` y en cada enlace o `<button>` con `buttonVariants`, la pantalla de error y la 404.
+4. `/styleguide`: botones con ícono y la lista por acción.","- Todo lo que se ve como botón lleva ícono a la izquierda («ver más» y «ver ficha», la flecha a la derecha); el nombre accesible sigue siendo el texto.
+- La misma acción usa el mismo ícono en todo el sitio.
+- Sin JS nuevo en los Server Components; presupuestos de JS intactos.
+- E2E que recorre cada página del sitemap, las de utilidad, la 404 y el admin.",Sí
 BD-030,E2,"Datos, medios e integración base",Esquema completo y migraciones,S0,0.5,Must,B,BD-010,05,Todas las tablas del MVP.,"1. Usar `starter/prisma/schema.prisma` completo.
 2. `pnpm db:migrate --name schema_mvp`.
 3. Revisar índices del doc 05 §6.","- `prisma validate` OK.

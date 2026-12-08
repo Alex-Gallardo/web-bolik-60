@@ -7,6 +7,8 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { mainHero } from "@/content/home";
 import { HeroDecorations } from "./hero-decorations";
 import { HeroPointer } from "./hero-pointer";
+import { Icon } from "@/components/icons/icon";
+import { iconForHref } from "@/components/icons/route-icon";
 
 /** El id de la sección: lo usa el componente de los efectos del puntero para encontrarla. */
 export const WELCOME_HERO_ID = "hero-bienvenida";
@@ -79,6 +81,7 @@ export function WelcomeHero() {
               data-chapter="principal"
               data-cta="productos"
             >
+              <Icon node={iconForHref(mainHero.primary.href)} />
               {mainHero.primary.label}
             </Link>
           </span>
@@ -91,6 +94,7 @@ export function WelcomeHero() {
               data-chapter="principal"
               data-cta="mayoreo"
             >
+              <Icon node={iconForHref(mainHero.secondary.href)} />
               {mainHero.secondary.label}
             </Link>
           </span>

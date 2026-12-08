@@ -4,6 +4,8 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import { PAGE_ID } from "@/components/layout/page-id";
 import { systemFeedback } from "@/content/feedback-system";
 import { whatsappEventData } from "@/lib/whatsapp-event";
+import { Icon } from "@/components/icons/icon";
+import { phoneIcon, retryIcon, whatsappIcon } from "@/components/icons/action-icons";
 
 type ErrorScreenProps = {
   /** El valor que llegó al error boundary (`unknown` en Next 16.4). */
@@ -56,8 +58,9 @@ export function ErrorScreen({ error, retry }: ErrorScreenProps) {
         <button
           type="button"
           onClick={retry}
-          className="press min-h-11 rounded-md bg-blue px-6 font-bold text-paper"
+          className="btn press inline-flex min-h-11 items-center gap-2 rounded-md bg-blue px-6 font-bold text-paper"
         >
+          <Icon node={retryIcon} />
           {text.primary}
         </button>
         {whatsapp && (
@@ -66,13 +69,15 @@ export function ErrorScreen({ error, retry }: ErrorScreenProps) {
             target="_blank"
             rel="noopener noreferrer"
             {...whatsappEventData("general")}
-            className="press inline-flex min-h-11 items-center rounded-md border-2 border-blue px-6 font-bold text-blue no-underline"
+            className="btn press inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-blue px-6 font-bold text-blue no-underline"
           >
+            <Icon node={whatsappIcon} />
             {text.whatsapp}
           </a>
         )}
         {tel && contact?.contactPhone && (
-          <a href={tel} className="inline-flex min-h-11 items-center tnum">
+          <a href={tel} className="inline-flex min-h-11 items-center gap-2 tnum">
+            <Icon node={phoneIcon} />
             {text.call(contact.contactPhone)}
           </a>
         )}

@@ -106,6 +106,7 @@ Detalle en `docs/04-estructura-proyecto.md`.
 - Mobile first: diseña a 360 px y luego amplía. Objetivos táctiles ≥ 44 × 44 px.
 - Contraste AA mínimo. Foco visible en todo elemento interactivo.
 - Botones reales (`<button>`), enlaces reales (`<a>`/`<Link>`), etiquetas reales en formularios.
+- **Todo botón lleva el ícono de su acción** (BD-029): `<Icon node={…} />` con el de `src/components/icons/action-icons.ts` (o `iconForHref()` si el destino viene de datos), a la izquierda; en la navegación genérica («ver más», «ver ficha»), en cualquier variante, la flecha a la derecha. Nunca `lucide-react` (su base es `"use client"`): docs/08 §5.
 - **Cada acción del usuario tiene respuesta amigable** (toast, diálogo o estado inline) según la matriz de `docs/08-styleguide.md#matriz-de-feedback`. Textos en `src/content/feedback.ts`, nunca escritos sueltos en el componente.
 
 ### Datos y seguridad

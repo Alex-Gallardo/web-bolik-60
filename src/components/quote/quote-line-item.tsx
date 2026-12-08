@@ -8,6 +8,8 @@ import { QuantityStepper } from "@/components/ui/quantity-stepper";
 import { quoteDrawer as t } from "@/content/quote";
 import type { QuoteLine } from "@/features/quote/lines";
 import { PACKAGING_LABELS } from "@/lib/constants";
+import { Icon } from "@/components/icons/icon";
+import { removeIcon } from "@/components/icons/action-icons";
 
 /** Si animationend no llega (pestaña en segundo plano), la línea se quita igual. */
 const LEAVE_FALLBACK_MS = 400;
@@ -95,8 +97,9 @@ export function QuoteLineItem({ line, onQuantity, onRemove, onNavigate }: QuoteL
               aria-label={t.removeLabel(line.detail ? `${line.name} ${line.detail}` : line.name)}
               aria-disabled={leaving || undefined}
               onClick={() => setLeaving(true)}
-              className="min-h-11 min-w-11 cursor-pointer rounded-md px-2 font-bold text-blue underline underline-offset-4 hover:bg-soft"
+              className="inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-1.5 rounded-md px-2 font-bold text-blue underline underline-offset-4 hover:bg-soft"
             >
+              <Icon node={removeIcon} className="size-4" />
               {t.remove}
             </button>
           </div>

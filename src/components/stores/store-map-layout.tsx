@@ -8,6 +8,8 @@ import { storesPage } from "@/content/stores";
 import type { StoreMapProps } from "./store-map";
 import type { StoreMapSheetProps } from "./store-map-sheet";
 import { StoreMapSlot } from "./store-map-slot";
+import { Icon } from "@/components/icons/icon";
+import { mapIcon } from "@/components/icons/action-icons";
 
 /** La hoja del mapa en móvil (Radix Dialog y el mapa): se descarga al tocar «Ver mapa». */
 const loadSheet = () => import("./store-map-sheet").then((m) => m.default);
@@ -50,6 +52,7 @@ export function useStoreMapSheet(mapProps: StoreMapProps, buttonClassName?: stri
         aria-busy={loading || undefined}
         className={buttonVariants({ variant: "outline", className: buttonClassName })}
       >
+        <Icon node={mapIcon} />
         {storesPage.map.open}
       </button>
     ),

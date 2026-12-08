@@ -21,6 +21,8 @@ import {
 } from "@/features/stores/directory";
 import { STORES_LIST_ID, storesPrepaintScript } from "@/features/stores/prepaint-script";
 import { listDepartments, listStores } from "@/server/data/stores";
+import { Icon } from "@/components/icons/icon";
+import { moreIcon, storeIcon, whereToBuyIcon } from "@/components/icons/action-icons";
 
 export const metadata = buildMetadata({
   title: storesPage.metaTitle,
@@ -78,6 +80,7 @@ export default async function WhereToBuyPage() {
                   data-event="retailer_click"
                   data-retailer={store.slug}
                 >
+                  <Icon node={storeIcon} />
                   {storesPage.buyAt(store.name)}
                   <span className="sr-only">{` ${ui.cards.newTab}`}</span>
                 </a>
@@ -154,6 +157,7 @@ export default async function WhereToBuyPage() {
                 prefetch={false}
                 className={buttonVariants({ variant: "outline", size: "sm" })}
               >
+                <Icon node={whereToBuyIcon} />
                 {department.name}
               </Link>
             </li>
@@ -166,6 +170,7 @@ export default async function WhereToBuyPage() {
             className={buttonVariants({ variant: "link", block: true })}
           >
             {storesPage.distributorCta.label}
+            <Icon node={moreIcon} />
           </Link>
         </p>
       </Section>

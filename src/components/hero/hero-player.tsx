@@ -15,6 +15,8 @@ import {
 import { buttonVariants } from "@/components/ui/button-variants";
 import { hero } from "@/content/home";
 import type { HeroChapterView } from "@/server/data/types";
+import type { IconNode } from "lucide";
+import { Icon } from "@/components/icons/icon";
 import {
   canPlayVideo,
   HERO_MOBILE_QUERY,
@@ -33,10 +35,18 @@ export type PosterProps = {
   decoding?: "async" | "auto" | "sync";
 };
 
+/** Trazos del ícono del CTA principal y del secundario (null si el capítulo no tiene). */
+export type CtaIcons = { primary: IconNode; secondary: IconNode | null };
+
 type HeroPlayerProps = {
   chapters: HeroChapterView[];
   /** Un póster por capítulo, en el mismo orden (null si el capítulo no tiene). */
   posters: (PosterProps | null)[];
+  /**
+   * Íconos de los CTA de cada capítulo (BD-029), en el mismo orden: los elige el servidor por el
+   * destino (iconForHref) y llegan como datos, sin el mapa de rutas en el JS del navegador.
+   */
+  ctaIcons: CtaIcons[];
   /** El h2 de la sección: lo arma el servidor (VideoHero) y no cambia con el capítulo. */
   children: ReactNode;
 };
@@ -80,7 +90,7 @@ const IN_VIEW_MARGIN = "0px";
  * - La barra de progreso (A-13) se mueve escribiendo el transform directo: timeupdate no
  *   vuelve a renderizar el hero.
  */
-export function HeroPlayer({ chapters, posters, children }: HeroPlayerProps) {
+export function HeroPlayer({ chapters, posters, ctaIcons, children }: HeroPlayerProps) {
   const id = useId();
   const panelId = (index: number) => `${id}-panel-${index}`;
   const tabId = (index: number) => `${id}-tab-${index}`;
@@ -344,6 +354,7 @@ export function HeroPlayer({ chapters, posters, children }: HeroPlayerProps) {
                     data-chapter={c.key}
                     data-cta="principal"
                   >
+                    <Icon node={ctaIcons[index]!.primary} />
                     {c.cta.label}
                   </Link>
                   {c.secondaryCta && (
@@ -355,6 +366,9 @@ export function HeroPlayer({ chapters, posters, children }: HeroPlayerProps) {
                       data-chapter={c.key}
                       data-cta="secundario"
                     >
+                      {ctaIcons[index]!.secondary ? (
+                        <Icon node={ctaIcons[index]!.secondary} />
+                      ) : null}
                       {c.secondaryCta.label}
                     </Link>
                   )}

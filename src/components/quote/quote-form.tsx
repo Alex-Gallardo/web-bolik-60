@@ -32,6 +32,8 @@ import {
   type QuoteContactField,
 } from "@/features/quote/form-fields";
 import { useQuote } from "@/features/quote/store";
+import { Icon } from "@/components/icons/icon";
+import { sendIcon } from "@/components/icons/action-icons";
 
 const t = quotePage.form;
 
@@ -243,11 +245,12 @@ export function QuoteForm({ departments, lines, whatsappUrl }: QuoteFormProps) {
       return;
     }
     if (result?.error === "rateLimited") {
-      const { title, body, bodyNoWhatsapp, primary, secondary } = feedback.forms.rateLimited;
+      const { title, body, bodyNoWhatsapp, primary, secondary, primaryIcon, secondaryIcon } =
+        feedback.forms.rateLimited;
       openDialog(
         whatsappUrl
-          ? { title, body, primary, secondary }
-          : { title, body: bodyNoWhatsapp, primary: secondary },
+          ? { title, body, primary, secondary, primaryIcon, secondaryIcon }
+          : { title, body: bodyNoWhatsapp, primary: secondary, primaryIcon: secondaryIcon },
         {
           kind: "error",
           onPrimary: whatsappUrl ? openWhatsApp : undefined,
@@ -438,6 +441,7 @@ export function QuoteForm({ departments, lines, whatsappUrl }: QuoteFormProps) {
       </fieldset>
       <div className="flex flex-col gap-3">
         <Button
+          startIcon={<Icon node={sendIcon} />}
           type="submit"
           block
           size="lg"

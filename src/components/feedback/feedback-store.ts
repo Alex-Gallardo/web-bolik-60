@@ -1,4 +1,4 @@
-import type { ToastTone } from "@/content/feedback";
+import type { DialogIcon, ToastTone } from "@/content/feedback";
 
 /**
  * Estado del feedback global (docs/08 §4, BD-024): un solo diálogo a la vez, el pedido de montar
@@ -36,6 +36,9 @@ export type DialogMessage = {
   readonly body: string;
   readonly primary?: string;
   readonly secondary?: string;
+  /** Íconos de los botones (BD-029); sin ellos, ✓ (o el bote si es destructivo) y ×. */
+  readonly primaryIcon?: DialogIcon;
+  readonly secondaryIcon?: DialogIcon;
 };
 
 export type DialogKind = "success" | "error" | "confirm";

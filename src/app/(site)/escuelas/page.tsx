@@ -24,6 +24,8 @@ import {
   listSiteStats,
 } from "@/server/data/content";
 import { listDepartments } from "@/server/data/stores";
+import { Icon } from "@/components/icons/icon";
+import { schoolIcon } from "@/components/icons/action-icons";
 
 const PATH = "/escuelas";
 /** Ancla del formulario: el botón del hero baja aquí. */
@@ -79,6 +81,7 @@ export default async function SchoolsPage() {
           <p className="text-[length:var(--fs-lead)]">{schoolsPage.intro}</p>
           <p>
             <a href={`#${FORM_ID}`} className={buttonVariants({ variant: "dark", block: true })}>
+              <Icon node={schoolIcon} />
               {schoolsPage.formCta}
             </a>
           </p>

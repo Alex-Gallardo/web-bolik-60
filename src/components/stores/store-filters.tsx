@@ -18,6 +18,8 @@ import {
 import type { MapDepartment, MapStore } from "@/features/stores/nearby";
 import type { LatLng } from "@/lib/geo";
 import { StoreMapLayout, useStoreMapSheet } from "./store-map-layout";
+import { Icon } from "@/components/icons/icon";
+import { clearIcon, locateIcon, searchIcon } from "@/components/icons/action-icons";
 
 /**
  * Lo que solo hace falta al usarlo (docs/12: la página está a ~1 KB de su tope): la cercanía
@@ -363,6 +365,7 @@ export function StoreFilters({
           type="submit"
           className={buttonVariants({ variant: "primary", className: "no-js-only" })}
         >
+          <Icon node={searchIcon} />
           {storesPage.filters.submit}
         </button>
       </form>
@@ -375,6 +378,7 @@ export function StoreFilters({
           aria-busy={locating || undefined}
           className={buttonVariants({ variant: "outline" })}
         >
+          <Icon node={locateIcon} />
           {storesPage.locate}
         </button>
         {mapSheet.button}
@@ -399,6 +403,7 @@ export function StoreFilters({
               onClick={clear}
               className={buttonVariants({ variant: "primary" })}
             >
+              <Icon node={clearIcon} />
               {empty.action}
             </button>
           </div>

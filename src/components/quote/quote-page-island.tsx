@@ -13,6 +13,8 @@ import { PACKAGING_LABELS } from "@/lib/constants";
 import { whatsappMessage, whatsappUrl, type WhatsAppItem } from "@/lib/whatsapp";
 import { QuoteForm } from "./quote-form";
 import { QuoteLineItem } from "./quote-line-item";
+import { Icon } from "@/components/icons/icon";
+import { catalogIcon, kitsIcon } from "@/components/icons/action-icons";
 
 type QuotePageIslandProps = {
   departments: { slug: string; name: string }[];
@@ -99,6 +101,7 @@ export function QuotePageIsland({ departments, whatsappPhone, kitsEnabled }: Quo
             prefetch={false}
             className={buttonVariants()}
           >
+            <Icon node={catalogIcon} />
             {quotePage.empty.catalog.label}
           </Link>
           {kitsEnabled ? (
@@ -107,6 +110,7 @@ export function QuotePageIsland({ departments, whatsappPhone, kitsEnabled }: Quo
               prefetch={false}
               className={buttonVariants({ variant: "outline" })}
             >
+              <Icon node={kitsIcon} />
               {quotePage.empty.kits.label}
             </Link>
           ) : null}

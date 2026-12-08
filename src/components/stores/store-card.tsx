@@ -3,6 +3,8 @@ import { Chip } from "@/components/ui/chip";
 import { ui } from "@/content/ui";
 import { formatPhone, toInternationalPhone } from "@/lib/format";
 import type { StoreView } from "@/server/data/types";
+import { Icon } from "@/components/icons/icon";
+import { directionsIcon, phoneIcon, storeIcon } from "@/components/icons/action-icons";
 
 /**
  * Enlace a Google Maps para llegar (docs/06 §3.7). Con datos verificados por Ventas: coordenadas
@@ -71,7 +73,7 @@ export function StoreCard({ store, headingLevel = 3 }: StoreCardProps) {
       {store.phone ? <p className="text-sm">{formatPhone(store.phone)}</p> : null}
       {store.isVerified ? null : <p className="text-xs text-muted">{ui.cards.unverified}</p>}
       <div className="mt-auto flex flex-wrap gap-x-5 pt-1">
-        <Button asChild variant="link" size="sm">
+        <Button startIcon={<Icon node={directionsIcon} />} asChild variant="link" size="sm">
           <a
             href={directionsUrl(store)}
             target="_blank"
@@ -85,14 +87,14 @@ export function StoreCard({ store, headingLevel = 3 }: StoreCardProps) {
           </a>
         </Button>
         {phone ? (
-          <Button asChild variant="link" size="sm">
+          <Button startIcon={<Icon node={phoneIcon} />} asChild variant="link" size="sm">
             <a href={`tel:+${phone}`}>
               {ui.cards.call} <span className="sr-only">{ui.cards.toStore(store.name)}</span>
             </a>
           </Button>
         ) : null}
         {shop ? (
-          <Button asChild variant="link" size="sm">
+          <Button startIcon={<Icon node={storeIcon} />} asChild variant="link" size="sm">
             <a
               href={shop}
               target="_blank"

@@ -5,6 +5,8 @@ import { Section } from "@/components/layout/section";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { history } from "@/content/home";
 import type { MilestoneView } from "@/server/data/types";
+import { Icon } from "@/components/icons/icon";
+import { historyIcon } from "@/components/icons/action-icons";
 
 /**
  * Historia (docs/06 §3.1 sección 11, BD-053): solo los hitos verificados (listMilestones ya
@@ -27,6 +29,7 @@ export function HistorySection({ milestones }: { milestones: MilestoneView[] }) 
           prefetch={false}
           className={buttonVariants({ variant: "outline", block: true })}
         >
+          <Icon node={historyIcon} />
           {history.cta.label}
         </Link>
       </div>

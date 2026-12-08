@@ -7,6 +7,8 @@ import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { ui } from "@/content/ui";
 import { whatsappEventData } from "@/lib/whatsapp-event";
 import type { NavGroup } from "./products-menu";
+import { Icon } from "@/components/icons/icon";
+import { quoteIcon, whatsappIcon } from "@/components/icons/action-icons";
 
 export type MobileMenuSheetProps = {
   open: boolean;
@@ -45,13 +47,25 @@ export default function MobileMenuSheet({
         }}
         footer={
           <div className="flex flex-col gap-3">
-            <Button asChild block size="lg" className="w-full">
+            <Button
+              asChild
+              block
+              size="lg"
+              className="w-full"
+              startIcon={<Icon node={quoteIcon} />}
+            >
               <Link href={ui.header.cta.href as Route} prefetch={false} onClick={close}>
                 {ui.header.cta.label}
               </Link>
             </Button>
             {whatsappUrl ? (
-              <Button asChild variant="whatsapp" size="lg" className="w-full">
+              <Button
+                asChild
+                variant="whatsapp"
+                size="lg"
+                className="w-full"
+                startIcon={<Icon node={whatsappIcon} />}
+              >
                 <a
                   href={whatsappUrl}
                   target="_blank"

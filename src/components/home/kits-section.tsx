@@ -6,6 +6,8 @@ import { Section } from "@/components/layout/section";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { kits as text } from "@/content/home";
 import type { KitView } from "@/server/data/types";
+import { Icon } from "@/components/icons/icon";
+import { kitsIcon } from "@/components/icons/action-icons";
 
 /**
  * Kits escolares (docs/06 §3.1 sección 10, BD-054): solo con los kits activos en los ajustes
@@ -89,6 +91,7 @@ export function KitsSection({
           prefetch={false}
           className={buttonVariants({ variant: "primary", block: true })}
         >
+          <Icon node={kitsIcon} />
           {text.cta.label}
         </Link>
       </div>

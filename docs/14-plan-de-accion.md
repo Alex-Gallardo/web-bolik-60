@@ -39,7 +39,7 @@ Plan para construir el MVP en **tickets pequeños**, cada uno con pasos, criteri
 
 ## 2. Equipo y capacidad
 
-La suma de todos los tickets es **89.75 días-persona** (Must 80 · Should 8.5 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
+La suma de todos los tickets es **98 días-persona** (Must 85.25 · Should 11.5 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
 
 | Escenario | Viable para el 11 de enero | Cómo |
 |---|---|---|
@@ -55,7 +55,7 @@ Si solo hay una persona, la decisión (de Gerencia, no del desarrollador) es: su
 | **S0** | mié 28 oct – vie 6 nov 2026 | Fundaciones, CI y staging | 9.75 (4.25 / 5.5) |
 | **S1** | lun 9 nov – vie 20 nov | Sistema de diseño, datos, estructura global | 16.25 (9.25 / 7) |
 | **S2** | lun 23 nov – vie 4 dic | Home, catálogo, ficha, cotización, SEO base | 23 (13 / 10) |
-| **S3** | lun 7 dic – vie 18 dic | Dónde comprar, páginas por público, admin, IA · **congelamiento de funcionalidades** | 25.5 (13 / 12.5) |
+| **S3** | lun 7 dic – vie 18 dic | Dónde comprar, páginas por público, admin, IA · **congelamiento de funcionalidades** | 26.75 (14.25 / 12.5) |
 | **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 19.25 (7.5 / 11.75) |
 | **S5** | lun 11 ene – vie 22 ene 2027 | **Lanzamiento** e hipercuidado | 3 (1 / 2) |
 
@@ -129,11 +129,11 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | Épica | Nombre | Tickets | Días |
 |---|---|---|---|
 | E0 | Fundaciones del repositorio | 18 | 9.5 |
-| E1 | Sistema de diseño y /styleguide | 8 | 6 |
+| E1 | Sistema de diseño y /styleguide | 10 | 7.25 |
 | E2 | Datos, medios e integración base | 10 | 11 |
 | E3 | Estructura global, splash y movimiento | 9 | 5 |
-| E4 | Inicio | 7 | 5.5 |
-| E5 | Catálogo, fichas y búsqueda | 8 | 7.5 |
+| E4 | Inicio | 9 | 7.5 |
+| E5 | Catálogo, fichas y búsqueda | 9 | 8.5 |
 | E6 | Cotización y formularios | 8 | 7 |
 | E7 | Dónde comprar | 4 | 3 |
 | E8 | SEO técnico | 8 | 4.25 |
@@ -144,7 +144,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E13 | Calidad y pruebas | 6 | 6.5 |
 | E14 | Despliegue y operación | 6 | 4 |
 | E15 | Lanzamiento e hipercuidado | 5 | 4.25 |
-| | **Total** | **126** | **94** |
+| | **Total** | **130** | **98** |
 
 ## 6. Tickets
 
@@ -637,6 +637,35 @@ El sitio usa todavía el favicon por defecto de Next.js (la «N»).
 
 - Mercadeo entregó el ícono cuadrado: el wordmark BOLIK® en blanco sobre negro (200 px). `src/app/favicon.ico` (1.3 KB) lleva cuadros PNG RGBA de 32 y 16 px (sin el de 48: BD-055 lo quitó por peso) y `src/app/apple-icon.png` es de 180 px. El styleguide los muestra en «Marca».
 - Pendiente: `icon.svg` espera la versión vectorial del ícono.
+
+#### BD-029 · Ícono representativo en todos los botones
+
+**Sprint** S3 · **Días** 1 · **Prioridad** Must · **Pista** A · **Depende de** BD-021 · **Docs** 08 §2 y §5 · *Ticket nuevo (7 dic 2026, pedido del usuario)*
+
+Todo botón del sitio y del admin lleva un ícono que representa su acción, con el set de Lucide de docs/08 §5.
+
+**Pasos**
+
+1. `Icon` (`src/components/icons/icon.tsx`): dibuja los trazos del paquete `lucide` sin JS de cliente.
+2. Un ícono por acción (`action-icons.ts`) e `iconForHref()` (`route-icon.ts`) para los botones cuyo destino viene de datos.
+3. Aplicarlo en cada `Button` y en cada enlace o `<button>` con `buttonVariants`; también la pantalla de error y la 404.
+4. `/styleguide`: botones con ícono y la lista de íconos por acción.
+
+**Criterios de aceptación**
+
+- [x] Todo lo que se ve como botón lleva ícono a la izquierda («ver más» y «ver ficha», la flecha a la derecha); el nombre accesible sigue siendo el texto (ícono `aria-hidden`).
+- [x] La misma acción usa el mismo ícono en todo el sitio.
+- [x] Sin JS nuevo en los Server Components; el presupuesto de cada página se mantiene.
+- [x] Prueba E2E que recorre cada página del sitemap, las de utilidad, la 404 y el admin.
+
+**Implementado (BD-029)**
+
+- **Íconos:** `lucide` (solo los trazos) y no `lucide-react`: su componente base es `"use client"`, y en un Server Component llevaría su JS a todas las páginas. `Icon` es un SVG de 20 px, trazo 2, `aria-hidden`; el botón lo ajusta (16 px en `sm`).
+- **Mapa por acción** (docs/08 §5): reexportaciones de `lucide` (con `export const`, Turbopack juntaba todos los íconos en los chunks compartidos), para que un componente cliente se lleve solo los trazos que usa. WhatsApp usa el trazo propio del botón flotante, que ahora comparten los flotantes, el menú móvil y la ficha.
+- **Posición:** al inicio el de la acción (`startIcon` o primer hijo del enlace); en la navegación genérica («ver más», «ver ficha»), en cualquier variante, la flecha al final. Teléfono, cómo llegar y comprar en una tienda (variante `link` de la tarjeta de tienda) llevan el suyo al inicio.
+- **Hero de video:** el servidor (`VideoHero`) elige el ícono de cada CTA por su destino y lo pasa como dato: el mapa de rutas no llega al navegador.
+- **Fuera del alcance:** controles que ya son un ícono o no son botones de acción (cerrar ×, menú, lupa y contador del header, `+`/`−` de cantidad, chips de filtro, pestañas, cantidades sugeridas).
+- **Marca `btn`:** clase sin estilo en la base de `buttonVariants` (y en los botones propios de la pantalla de error y la 404) para que la prueba encuentre todo lo que se ve como botón.
 
 ### E2 · Datos, medios e integración base
 

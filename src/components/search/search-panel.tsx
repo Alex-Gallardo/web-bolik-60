@@ -9,6 +9,8 @@ import { searchSynonyms, searchText as t } from "@/content/search";
 import type { SearchEntry, SearchResult } from "@/lib/search";
 import { MAX_QUERY_LENGTH } from "@/lib/search-query";
 import { SearchResults } from "./search-results";
+import { Icon } from "@/components/icons/icon";
+import { searchIcon } from "@/components/icons/action-icons";
 
 /**
  * El motor (Fuse.js) y el índice (/api/search-index) se descargan al usar el buscador, no al cargar
@@ -179,6 +181,7 @@ export function SearchPanel({
           className="sm:flex-1"
         />
         <button type="submit" className={buttonVariants({ variant: "primary", block: true })}>
+          <Icon node={searchIcon} />
           {t.button}
         </button>
       </form>

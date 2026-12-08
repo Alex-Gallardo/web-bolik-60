@@ -3,6 +3,8 @@ import { Input } from "@/components/ui/input";
 import { featuredCatalog } from "@/content/home";
 import { cn } from "@/lib/cn";
 import { MAX_QUERY_LENGTH } from "@/lib/search-query";
+import { Icon } from "@/components/icons/icon";
+import { searchIcon } from "@/components/icons/action-icons";
 
 /**
  * Buscador del catálogo (home y /productos): un formulario GET a /buscar (BD-066), sin JS, con
@@ -31,6 +33,7 @@ export function CatalogSearchForm({ id, className }: { id: string; className?: s
         className="sm:flex-1"
       />
       <button type="submit" className={buttonVariants({ variant: "primary", block: true })}>
+        <Icon node={searchIcon} />
         {featuredCatalog.searchButton}
       </button>
     </form>

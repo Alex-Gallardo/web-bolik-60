@@ -12,6 +12,8 @@ import { quoteDrawer as t } from "@/content/quote";
 import type { QuoteLine } from "@/features/quote/lines";
 import { useQuote } from "@/features/quote/store";
 import { QuoteLineItem } from "./quote-line-item";
+import { Icon } from "@/components/icons/icon";
+import { catalogIcon, sendIcon, undoIcon } from "@/components/icons/action-icons";
 
 export type QuoteDrawerProps = {
   open: boolean;
@@ -149,14 +151,18 @@ export default function QuoteDrawer({ open, onOpenChange, returnFocus }: QuoteDr
         footer={
           lines.length > 0 ? (
             <div className="flex flex-col gap-3">
-              <Button asChild size="lg" className="w-full">
+              <Button startIcon={<Icon node={sendIcon} />} asChild size="lg" className="w-full">
                 <Link href={t.send.href as Route} prefetch={false} onClick={close}>
                   {t.send.label}
                 </Link>
               </Button>
               <p className="text-center text-sm text-muted">{t.note}</p>
               <SheetClose asChild>
-                <Button variant="outline" className="w-full">
+                <Button
+                  startIcon={<Icon node={catalogIcon} />}
+                  variant="outline"
+                  className="w-full"
+                >
                   {t.keepBrowsing}
                 </Button>
               </SheetClose>
@@ -180,8 +186,9 @@ export default function QuoteDrawer({ open, onOpenChange, returnFocus }: QuoteDr
               <button
                 type="button"
                 onClick={undo}
-                className="min-h-11 min-w-11 cursor-pointer rounded-md px-2 font-bold text-blue underline underline-offset-4 hover:bg-paper"
+                className="inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-1.5 rounded-md px-2 font-bold text-blue underline underline-offset-4 hover:bg-paper"
               >
+                <Icon node={undoIcon} className="size-4" />
                 {removedMessage.action}
               </button>
             </div>
@@ -203,7 +210,7 @@ export default function QuoteDrawer({ open, onOpenChange, returnFocus }: QuoteDr
           <div className="flex flex-col items-start gap-3 py-4">
             <p className="text-lg font-bold">{feedback.quote.empty.title}</p>
             <p className="text-muted">{feedback.quote.empty.body}</p>
-            <Button asChild variant="outline">
+            <Button startIcon={<Icon node={catalogIcon} />} asChild variant="outline">
               <Link ref={empty} href={t.catalog.href as Route} prefetch={false} onClick={close}>
                 {t.catalog.label}
               </Link>

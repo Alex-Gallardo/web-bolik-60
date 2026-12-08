@@ -10,6 +10,8 @@ import { featuredCatalog } from "@/content/home";
 import { ui } from "@/content/ui";
 import { LINE_GROUPS } from "@/lib/constants";
 import type { CategoryView } from "@/server/data/types";
+import { Icon } from "@/components/icons/icon";
+import { iconForHref } from "@/components/icons/route-icon";
 
 type CatalogSectionProps = {
   categories: CategoryView[];
@@ -82,6 +84,7 @@ export function CatalogSection({ categories, productCount }: CatalogSectionProps
           prefetch={false}
           className={buttonVariants({ variant: "outline", block: true })}
         >
+          <Icon node={iconForHref(featuredCatalog.cta.href)} />
           {featuredCatalog.cta.label}
         </Link>
       </div>

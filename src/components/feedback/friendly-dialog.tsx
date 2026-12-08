@@ -4,6 +4,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { Illustration } from "@/components/brand/illustration";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import type { DialogIcon } from "@/content/feedback";
 import { ui } from "@/content/ui";
 import {
   announce,
@@ -14,6 +15,17 @@ import {
   type DialogKind,
   type DialogRequest,
 } from "./feedback-store";
+import type { IconNode } from "lucide";
+import { Icon } from "@/components/icons/icon";
+import {
+  cancelIcon,
+  catalogIcon,
+  confirmIcon,
+  quoteIcon,
+  removeIcon,
+  retryIcon,
+  whatsappIcon,
+} from "@/components/icons/action-icons";
 
 /** Éxito (A-60): círculo verde con rebote y un check que se dibuja. Estático con movimiento reducido. */
 function SuccessIcon() {
@@ -68,6 +80,17 @@ function Confetti() {
     </span>
   );
 }
+
+/** Los íconos que un mensaje puede pedir para sus botones (DialogIcon, content/feedback.ts). */
+const DIALOG_ICONS: Record<DialogIcon, IconNode> = {
+  confirm: confirmIcon,
+  cancel: cancelIcon,
+  retry: retryIcon,
+  whatsapp: whatsappIcon,
+  quote: quoteIcon,
+  catalog: catalogIcon,
+  remove: removeIcon,
+};
 
 export type FriendlyDialogProps = {
   request: DialogRequest;
@@ -136,6 +159,13 @@ export default function FriendlyDialog({ request, open, busy }: FriendlyDialogPr
         {request.note ? <p className="text-sm text-muted">{request.note}</p> : null}
         <div className="mt-2 flex w-full flex-col gap-3">
           <Button
+            startIcon={
+              <Icon
+                node={
+                  DIALOG_ICONS[request.primaryIcon ?? (request.destructive ? "remove" : "confirm")]
+                }
+              />
+            }
             ref={primaryAction}
             variant={request.destructive ? "danger" : "primary"}
             className="w-full"
@@ -146,6 +176,7 @@ export default function FriendlyDialog({ request, open, busy }: FriendlyDialogPr
           </Button>
           {request.secondary ? (
             <Button
+              startIcon={<Icon node={DIALOG_ICONS[request.secondaryIcon ?? "cancel"]} />}
               ref={safeAction}
               variant="outline"
               className="w-full"

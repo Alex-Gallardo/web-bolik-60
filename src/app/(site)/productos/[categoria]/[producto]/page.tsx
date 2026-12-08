@@ -31,6 +31,8 @@ import { getProduct, listProducts } from "@/server/data/catalog";
 import { getSiteSettings, listFaqs } from "@/server/data/content";
 import { listStores } from "@/server/data/stores";
 import type { ProductView } from "@/server/data/types";
+import { Icon } from "@/components/icons/icon";
+import { iconForHref } from "@/components/icons/route-icon";
 
 /**
  * La ficha lee sus params fuera de un Suspense, a propósito: con un Suspense, el HTML prerenderizado
@@ -308,6 +310,7 @@ export default async function ProductPage({
                   prefetch={false}
                   className={buttonVariants({ variant: "primary", className: "self-start" })}
                 >
+                  <Icon node={iconForHref(t.distributors.cta.href)} />
                   {t.distributors.cta.label}
                 </Link>
               </div>
