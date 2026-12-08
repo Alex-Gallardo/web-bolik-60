@@ -13,7 +13,7 @@ import type { QuoteLine } from "@/features/quote/lines";
 import { useQuote } from "@/features/quote/store";
 import { QuoteLineItem } from "./quote-line-item";
 import { Icon } from "@/components/icons/icon";
-import { catalogIcon, sendIcon, undoIcon } from "@/components/icons/action-icons";
+import { catalogIcon, removeIcon, sendIcon, undoIcon } from "@/components/icons/action-icons";
 
 export type QuoteDrawerProps = {
   open: boolean;
@@ -203,6 +203,7 @@ export default function QuoteDrawer({ open, onOpenChange, returnFocus }: QuoteDr
                 onQuantity={setQuantity}
                 onRemove={remove}
                 onNavigate={close}
+                removeIcon={<Icon node={removeIcon} className="size-4" />}
               />
             ))}
           </ul>

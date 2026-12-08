@@ -2,7 +2,7 @@
 
 import type { Route } from "next";
 import Link from "next/link";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { showToast } from "@/components/feedback/feedback-store";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { feedback } from "@/content/feedback";
@@ -13,14 +13,24 @@ import { PACKAGING_LABELS } from "@/lib/constants";
 import { whatsappMessage, whatsappUrl, type WhatsAppItem } from "@/lib/whatsapp";
 import { QuoteForm } from "./quote-form";
 import { QuoteLineItem } from "./quote-line-item";
-import { Icon } from "@/components/icons/icon";
-import { catalogIcon, kitsIcon } from "@/components/icons/action-icons";
 
 type QuotePageIslandProps = {
   departments: { slug: string; name: string }[];
   /** Número de WhatsApp de los ajustes; null sin número válido. */
   whatsappPhone: string | null;
   kitsEnabled: boolean;
+  /**
+   * Íconos de los botones, dibujados en el servidor (BD-029): sus trazos van en el HTML y no en el
+   * JS de la página, que tiene su propio tope (docs/12 §2, BD-072).
+   */
+  icons: QuoteIcons;
+};
+
+export type QuoteIcons = {
+  catalog: ReactNode;
+  kits: ReactNode;
+  send: ReactNode;
+  remove: ReactNode;
 };
 
 const noop = () => () => {};
@@ -43,7 +53,12 @@ function toWhatsAppItem(line: QuoteLine): WhatsAppItem {
  * luego la lista con su formulario o el estado vacío. Cada línea: cantidad y «Quitar» con toast
  * «Deshacer» (6 s; aquí no hay modal que lo deje inerte, a diferencia del drawer).
  */
-export function QuotePageIsland({ departments, whatsappPhone, kitsEnabled }: QuotePageIslandProps) {
+export function QuotePageIsland({
+  departments,
+  whatsappPhone,
+  kitsEnabled,
+  icons,
+}: QuotePageIslandProps) {
   const hydrated = useSyncExternalStore(
     noop,
     () => true,
@@ -101,7 +116,7 @@ export function QuotePageIsland({ departments, whatsappPhone, kitsEnabled }: Quo
             prefetch={false}
             className={buttonVariants()}
           >
-            <Icon node={catalogIcon} />
+            {icons.catalog}
             {quotePage.empty.catalog.label}
           </Link>
           {kitsEnabled ? (
@@ -110,7 +125,7 @@ export function QuotePageIsland({ departments, whatsappPhone, kitsEnabled }: Quo
               prefetch={false}
               className={buttonVariants({ variant: "outline" })}
             >
-              <Icon node={kitsIcon} />
+              {icons.kits}
               {quotePage.empty.kits.label}
             </Link>
           ) : null}
@@ -141,6 +156,7 @@ export function QuotePageIsland({ departments, whatsappPhone, kitsEnabled }: Quo
               onQuantity={setQuantity}
               onRemove={remove}
               onNavigate={() => {}}
+              removeIcon={icons.remove}
             />
           ))}
         </ul>
@@ -152,7 +168,12 @@ export function QuotePageIsland({ departments, whatsappPhone, kitsEnabled }: Quo
         <h2 id="cotizacion-datos" className="mb-5 text-[length:var(--fs-h3)]">
           {quotePage.formTitle}
         </h2>
-        <QuoteForm departments={departments} lines={lines} whatsappUrl={whatsapp} />
+        <QuoteForm
+          departments={departments}
+          lines={lines}
+          whatsappUrl={whatsapp}
+          submitIcon={icons.send}
+        />
       </section>
     </div>
   );

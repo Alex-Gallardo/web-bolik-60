@@ -2,7 +2,7 @@
 
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
-import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   closeDialog,
   openDialog,
@@ -32,8 +32,6 @@ import {
   type QuoteContactField,
 } from "@/features/quote/form-fields";
 import { useQuote } from "@/features/quote/store";
-import { Icon } from "@/components/icons/icon";
-import { sendIcon } from "@/components/icons/action-icons";
 
 const t = quotePage.form;
 
@@ -78,6 +76,8 @@ type QuoteFormProps = {
   lines: QuoteLine[];
   /** Enlace de WhatsApp con la cotización sin enviar; null sin número en los ajustes. */
   whatsappUrl: string | null;
+  /** Ícono de «Enviar», dibujado en el servidor (BD-029): no suma JS a la página. */
+  submitIcon: ReactNode;
 };
 
 /** Lo escrito en el formulario, como textos (FormData). */
@@ -100,7 +100,7 @@ function readValues(form: HTMLFormElement): QuoteDraft {
  * sessionStorage; `?tipo=libreria|empresa` (los CTA del hero) elige el tipo, también sobre el
  * borrador. Mientras se envía, los campos quedan bloqueados.
  */
-export function QuoteForm({ departments, lines, whatsappUrl }: QuoteFormProps) {
+export function QuoteForm({ departments, lines, whatsappUrl, submitIcon }: QuoteFormProps) {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Errors>({});
@@ -441,7 +441,7 @@ export function QuoteForm({ departments, lines, whatsappUrl }: QuoteFormProps) {
       </fieldset>
       <div className="flex flex-col gap-3">
         <Button
-          startIcon={<Icon node={sendIcon} />}
+          startIcon={submitIcon}
           type="submit"
           block
           size="lg"
