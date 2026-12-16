@@ -111,6 +111,16 @@ describe("mapa del sitio Joomla (BD-094, docs/10 §6)", () => {
     expect(
       targets("/index.php?option=com_virtuemart&view=productdetails&virtuemart_product_id=18"),
     ).toEqual(ultraFino);
+    // El marcador de pizarra Bolik tiene su ficha; el recargable, aún no (BD-069).
+    expect(targets("/component/virtuemart/bolik-pizarra")).toEqual([
+      "/productos/marcadores/marcador-de-pizarra-bolik",
+      "/productos/marcadores",
+      "/productos",
+    ]);
+    expect(targets("/component/virtuemart/bolik-pizarra-recargable")).toEqual([
+      "/productos/marcadores",
+      "/productos",
+    ]);
     // De colores, no el de grafito (BD-068: el tubo de 12 triangulares).
     expect(
       targets("/index.php?option=com_virtuemart&view=productdetails&virtuemart_product_id=24"),

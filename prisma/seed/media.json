@@ -490,5 +490,109 @@
     "height": 2200,
     "bytes": 143904,
     "alt": "Marcador permanente Bolik de punta redonda verde, con la tapa separada."
+  },
+  {
+    "key": "products/crayon-de-cera-jumbo-principal-b3a1a496",
+    "originalName": "Crayon_Cera_triangular/crayon cera Jumbo triangular 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 370113,
+    "alt": "Crayón de cera Bolik Jumbo triangular, color amarillo sol."
+  },
+  {
+    "key": "products/crayon-de-cera-jumbo-caja-12-9f13915e",
+    "originalName": "Crayon_Cera_triangular/caja crayon cera Jumbo triangular.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 921489,
+    "alt": "Caja negra con 12 crayones de cera Bolik Jumbo triangulares."
+  },
+  {
+    "key": "products/marcador-de-pizarra-bolik-negro-principal-c8fbb81d",
+    "originalName": "Cajas_Marcador_Pizarra/caja negra pizarra 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 544785,
+    "alt": "Caja de 12 marcadores para pizarra Bolik, color negro: caja negra y blanca con detalles naranjas."
+  },
+  {
+    "key": "products/marcador-de-pizarra-bolik-azul-principal-1cc6625f",
+    "originalName": "Cajas_Marcador_Pizarra/caja pizarra azul.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 700928,
+    "alt": "Caja de 12 marcadores para pizarra Bolik, color azul: caja negra y blanca con tapa azul."
+  },
+  {
+    "key": "products/marcador-de-pizarra-bolik-rojo-principal-ef270db1",
+    "originalName": "Cajas_Marcador_Pizarra/caja roja pizarra 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 664425,
+    "alt": "Caja de 12 marcadores para pizarra Bolik, color rojo: caja negra y blanca con tapa roja."
+  },
+  {
+    "key": "products/marcador-de-pizarra-bolik-verde-principal-16e1d185",
+    "originalName": "Cajas_Marcador_Pizarra/caja pizarra verde 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 694417,
+    "alt": "Caja de 12 marcadores para pizarra Bolik, color verde: caja negra y blanca con tapa verde."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-biselada-negro-caja-12-b381247b",
+    "originalName": "Fotos_cajas_Marcadores_Permanentes_Biselados/caja negra marcador biselado 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 1010239,
+    "alt": "Caja de 12 marcadores permanentes Bolik de punta biselada, color negro: caja negra y blanca con detalles naranjas."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-biselada-azul-caja-12-2b03d277",
+    "originalName": "Fotos_cajas_Marcadores_Permanentes_Biselados/caja azul permanente biselado 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 923028,
+    "alt": "Caja de 12 marcadores permanentes Bolik de punta biselada, color azul: caja negra y blanca con tapa azul."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-biselada-rojo-caja-12-090ae304",
+    "originalName": "Fotos_cajas_Marcadores_Permanentes_Biselados/caja roja marcador permanente biselado 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 1043474,
+    "alt": "Caja de 12 marcadores permanentes Bolik de punta biselada, color rojo: caja negra y blanca con tapa roja."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-biselada-verde-caja-12-e23ea303",
+    "originalName": "Fotos_cajas_Marcadores_Permanentes_Biselados/caja verde marcador biselado permanente 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 997870,
+    "alt": "Caja de 12 marcadores permanentes Bolik de punta biselada, color verde: caja gris con tapa verde."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-redonda-negro-caja-12-8a9a49af",
+    "originalName": "Caja_Marcadores_Permanentes_punta_redonda/caja marcador permanente punta redonda negro 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 787008,
+    "alt": "Caja de 12 marcadores permanentes Bolik de punta redonda, color negro: caja blanca con costado negro."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-redonda-azul-caja-12-5ab70c2b",
+    "originalName": "Caja_Marcadores_Permanentes_punta_redonda/marcador permanente azul punta redonda 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 917937,
+    "alt": "Caja de 12 marcadores permanentes Bolik de punta redonda, color azul: caja blanca con costado azul."
+  },
+  {
+    "key": "products/marcador-permanente-bolik-punta-redonda-rojo-caja-12-2d9e5466",
+    "originalName": "Caja_Marcadores_Permanentes_punta_redonda/caja roja marcador permanente rojo punta redonda 2000.jpg",
+    "width": 2000,
+    "height": 2200,
+    "bytes": 884677,
+    "alt": "Caja de 12 marcadores permanentes Bolik de punta redonda, color rojo: caja negra con costado rojo."
   }
 ]

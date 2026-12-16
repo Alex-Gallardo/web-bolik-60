@@ -275,6 +275,11 @@ BD-068,E5,"Catálogo, fichas y búsqueda",Fotos reales del catálogo y productos
 5. Redirecciones de Joomla, ajustes de /mayoreo y pruebas.","- Cada foto está en la ficha de su producto, por color y toma, con alt descriptivo.
 - Los productos con foto existen en el sitio; 12 y 24 como productos distintos.
 - Sin códigos SAP inventados.",Sí
+BD-069,E5,"Catálogo, fichas y búsqueda",Cajas de marcadores y crayones Jumbo,S3,0.5,Must,B,BD-068,"03 §7, 05 §6",Ticket nuevo (pedido del usuario): sumar las fotos que Mercadeo agregó a imgs_bolik (4 carpetas).,"1. Agrupar las fotos por producto y color, y cruzarlas con las fichas del catálogo (F14 y F30).
+2. `media.json` y `products.json`: las fotos en su ficha, el marcador de pizarra Bolik como producto nuevo y los datos del crayón Jumbo.
+3. Redirección de Joomla, relacionados y pruebas.","- Cada foto está en la ficha de su producto y color, con alt descriptivo.
+- El marcador de pizarra Bolik existe en el sitio y el crayón Jumbo tiene fotos, código de barras y presentaciones.
+- Sin códigos SAP inventados.",Sí
 BD-070,E6,Cotización y formularios,Estado de la cotización,S2,0.5,Must,A,BD-024,07 §2.3,Lista de productos a cotizar que se guarda en el navegador.,"1. Copiar `starter/src/features/quote/store.ts`.
 2. Acciones: agregar, quitar, cambiar cantidad, vaciar; badge en el header: `useQuoteCount` (`features/quote/quote-count.ts`) pasa de leer `localStorage` a un selector del store, sin tocar el header (BD-041).","- Recargar la página conserva la lista.
 - Pruebas unitarias del doc 13 §3.",Sí

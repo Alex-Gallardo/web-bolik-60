@@ -311,7 +311,7 @@ test.describe("ficha: zoom adaptado y scripts previos al pintado", () => {
   }
 });
 
-test.describe("fichas con las fotos reales del catálogo (BD-068)", () => {
+test.describe("fichas con las fotos reales del catálogo (BD-068, BD-069)", () => {
   test("Hot Color: cinco colores, cada uno con sus tres fotos y su código de barras; pasa axe", async ({
     page,
   }) => {
@@ -361,6 +361,12 @@ test.describe("fichas con las fotos reales del catálogo (BD-068)", () => {
       /Crayón de cera Bolik triangular/,
       /Estuche triangular negro con 12 crayones/,
     ],
+    [
+      "crayones-de-cera/crayon-de-cera-jumbo",
+      "Crayones de cera Bolik Jumbo x12",
+      /Crayón de cera Bolik Jumbo triangular/,
+      /Caja negra con 12 crayones de cera Bolik Jumbo/,
+    ],
   ] as const) {
     test(`${name}: la foto del producto y la de su empaque; pasa axe`, async ({ page }) => {
       const errors = collectConsoleErrors(page);
@@ -377,15 +383,22 @@ test.describe("fichas con las fotos reales del catálogo (BD-068)", () => {
     });
   }
 
-  test("los marcadores permanentes Bolik: una foto por color, en biselada y en redonda", async ({
+  test("los marcadores permanentes Bolik: el marcador y su caja por color, en biselada y en redonda", async ({
     page,
   }) => {
     for (const tip of ["biselada", "redonda"]) {
       await page.goto(`/productos/marcadores/marcador-permanente-bolik-punta-${tip}`);
-      for (const color of ["negro", "azul", "rojo", "verde"])
+      for (const color of ["negro", "azul", "rojo", "verde"]) {
+        const set = page.locator(`.gallery-set[data-color-variant='${color}']`);
+        // Falta la foto de la caja verde de punta redonda (BD-069).
+        const hasBox = !(tip === "redonda" && color === "verde");
+        await expect(set.locator(".gallery-slide")).toHaveCount(hasBox ? 2 : 1);
         await expect(
-          page.locator(`.gallery-set[data-color-variant='${color}'] .gallery-slide`),
-        ).toHaveCount(1);
+          set.locator(
+            `.gallery-slide img[alt^="Caja de 12 marcadores permanentes Bolik de punta ${tip}, color ${color}"]`,
+          ),
+        ).toHaveCount(hasBox ? 1 : 0);
+      }
       const black = page.getByRole("img", {
         name: `Marcador permanente Bolik de punta ${tip} negro, con la tapa separada.`,
       });
@@ -394,5 +407,41 @@ test.describe("fichas con las fotos reales del catálogo (BD-068)", () => {
         .poll(() => black.evaluate((img: HTMLImageElement) => img.naturalWidth))
         .toBeGreaterThan(0);
     }
+  });
+
+  test("Marcador de pizarra Bolik: la caja de cada color y su código de barras; pasa axe", async ({
+    page,
+  }) => {
+    const errors = collectConsoleErrors(page);
+    await page.goto("/productos/marcadores/marcador-de-pizarra-bolik");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Marcador de pizarra Bolik");
+    const group = (await jsonLd(page)).find((b) => b["@type"] === "ProductGroup")!;
+    expect((group.hasVariant as Record<string, string>[]).map((v) => [v.gtin12, v.color])).toEqual([
+      ["759364662231", "Negro"],
+      ["759364664488", "Azul"],
+      ["759364664495", "Rojo"],
+      ["759364664501", "Verde"],
+    ]);
+    await page.waitForLoadState("networkidle");
+    for (const [key, label] of [
+      ["negro", null],
+      ["azul", /Azul/],
+      ["rojo", /Rojo/],
+      ["verde", /Verde/],
+    ] as const) {
+      if (label) {
+        await page.getByRole("radio", { name: label }).check({ force: true });
+        await expect(page).toHaveURL(new RegExp(`\\?color=${key}$`));
+      }
+      const box = page.getByRole("img", {
+        name: new RegExp(`Caja de 12 marcadores para pizarra Bolik, color ${key}`),
+      });
+      await expect(box).toBeVisible();
+      await expect
+        .poll(() => box.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+    await expectNoA11yViolations(page);
+    expect(errors, "errores en la consola").toEqual([]);
   });
 });

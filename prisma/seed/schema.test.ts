@@ -35,11 +35,13 @@ describe("fotos del seed (BD-097, docs/10 §8)", () => {
   });
 });
 
-describe("fotos reales del catálogo (BD-068)", () => {
+describe("fotos reales del catálogo (BD-068, BD-069)", () => {
   type Product = {
     slug: string;
     sample?: boolean;
-    variants: { colorKey: string; barcode: string | null }[];
+    safetyWarning?: string;
+    variants: { sku: string; colorKey: string; barcode: string | null }[];
+    packagings?: { code: string; unitsPerPack: number }[];
     images?: { mediaKey: string; kind: string; colorKey?: string }[];
   };
   const products = rawSeedData.products as Product[];
@@ -47,7 +49,7 @@ describe("fotos reales del catálogo (BD-068)", () => {
   const photos = media.filter((m) => m.key.startsWith("products/"));
 
   it("las fotos de producto son las reales de Mercadeo y cada una la usa un solo producto", () => {
-    expect(photos).toHaveLength(57);
+    expect(photos).toHaveLength(70);
     expect(photos.every((m) => !m.sample)).toBe(true);
     const used = products.flatMap((p) => (p.images ?? []).map((image) => image.mediaKey));
     expect(used.toSorted()).toEqual(photos.map((m) => m.key).toSorted());
@@ -68,6 +70,7 @@ describe("fotos reales del catálogo (BD-068)", () => {
       "bolik-ultra-hot-color",
       "marcador-permanente-bolik-punta-biselada",
       "marcador-permanente-bolik-punta-redonda",
+      "marcador-de-pizarra-bolik",
     ]) {
       const product = products.find((p) => p.slug === slug)!;
       for (const { colorKey } of product.variants) {
@@ -75,6 +78,66 @@ describe("fotos reales del catálogo (BD-068)", () => {
         expect(kinds, `${slug} ${colorKey}`).toContain("main");
       }
     }
+  });
+
+  it("con varios colores, la clave de cada foto dice el suyo", () => {
+    for (const { slug, variants, images = [] } of products) {
+      if (variants.length < 2) continue;
+      for (const { mediaKey, colorKey } of images)
+        expect(mediaKey.startsWith(`products/${slug}-${colorKey}-`), mediaKey).toBe(true);
+    }
+  });
+
+  it("el crayón Jumbo y el marcador de pizarra llevan los datos de su ficha del catálogo (BD-069)", () => {
+    const data = (slug: string) => {
+      const { variants, packagings } = products.find((p) => p.slug === slug)!;
+      return {
+        barcodes: variants.map((v) => [v.colorKey, v.barcode]),
+        packs: packagings!.map((p) => [p.code, p.unitsPerPack]),
+      };
+    };
+    expect(data("crayon-de-cera-jumbo")).toEqual({
+      barcodes: [["surtido", "759364663832"]],
+      packs: [
+        ["caja", 1],
+        ["fardo", 72],
+      ],
+    });
+    expect(data("marcador-de-pizarra-bolik")).toEqual({
+      barcodes: [
+        ["negro", "759364662231"],
+        ["azul", "759364664488"],
+        ["rojo", "759364664495"],
+        ["verde", "759364664501"],
+      ],
+      packs: [
+        ["cajilla12", 12],
+        ["fardo", 576],
+      ],
+    });
+  });
+
+  it("los marcadores Bolik llevan la advertencia de su caja", () => {
+    const markers = products.filter((p) => /^marcador-(permanente|de-pizarra)-bolik/.test(p.slug));
+    expect(markers).toHaveLength(3);
+    for (const p of markers)
+      expect(p.safetyWarning, p.slug).toMatch(/fuera del alcance de los niños/);
+  });
+
+  it("los marcadores permanentes traen la caja de cada color, salvo la verde de punta redonda (BD-069)", () => {
+    const boxes = (slug: string) =>
+      products
+        .find((p) => p.slug === slug)!
+        .images!.filter((i) => i.kind === "pack")
+        .map((i) => i.colorKey);
+    expect(boxes("marcador-permanente-bolik-punta-biselada")).toEqual([
+      "negro",
+      "azul",
+      "rojo",
+      "verde",
+    ]);
+    // Mercadeo mandó la caja verde biselada en la carpeta de punta redonda: falta la suya.
+    expect(boxes("marcador-permanente-bolik-punta-redonda")).toEqual(["negro", "azul", "rojo"]);
   });
 
   it("los productos nuevos son de ejemplo (sin código SAP) con los códigos de barras del catálogo", () => {
@@ -90,8 +153,11 @@ describe("fotos reales del catálogo (BD-068)", () => {
       "crayones-de-cera-triangulares-12",
       "marcador-permanente-bolik-punta-biselada",
       "marcador-permanente-bolik-punta-redonda",
+      "crayon-de-cera-jumbo",
+      "marcador-de-pizarra-bolik",
     ].map((slug) => products.find((p) => p.slug === slug)!);
     expect(added.every((p) => p.sample)).toBe(true);
+    expect(added.flatMap((p) => p.variants).every((v) => v.sku.startsWith("EJ-"))).toBe(true);
     expect(added.flatMap((p) => p.variants).every((v) => v.barcode?.startsWith("759364"))).toBe(
       true,
     );
