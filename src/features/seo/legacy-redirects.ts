@@ -132,7 +132,7 @@ export const LEGACY_PRODUCTS: Readonly<Record<string, Targets>> = {
   "bolik-permanente-38": category(MARKERS),
   "bolik-permanente-38-94": category(MARKERS),
   "bolik-permanente-recargable": category(MARKERS),
-  "bolik-pizarra": category(MARKERS),
+  "bolik-pizarra": product(MARKERS, "marcador-de-pizarra-bolik"),
   "bolik-pizarra-recargable": category(MARKERS),
   "bote-de-tinta": product(MARKERS, "tinta-para-recargar"),
   "tinta-permanente-para-recargar": product(MARKERS, "tinta-para-recargar"),

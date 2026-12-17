@@ -1054,20 +1054,81 @@
   },
   {
     "slug": "crayon-de-cera-jumbo",
-    "name": "Crayón de cera Jumbo",
+    "name": "Crayones de cera Bolik Jumbo x12",
     "categorySlug": "crayones-de-cera",
     "sample": true,
-    "shortDescription": "Crayones gruesos, fáciles de tomar para manos pequeñas.",
+    "tagline": "12 crayones de cera gruesos y triangulares.",
+    "shortDescription": "Caja de 12 crayones de cera Bolik Jumbo: gruesos y triangulares, de colores vibrantes y fáciles de tomar para manos pequeñas.",
+    "description": "Con 1.3 cm de grosor, son para las primeras manos que colorean: se sostienen con toda la mano y su cuerpo triangular no rueda sobre la mesa.",
+    "keyFacts": [
+      "12 crayones de cera Jumbo de cuerpo triangular.",
+      "Grosor de 1.3 cm.",
+      "No tóxicos.",
+      "Fardo de 72 cajas."
+    ],
     "published": true,
     "uses": ["escolar", "arte-y-manualidades"],
+    "related": [
+      "crayones-de-cera-triangulares-12",
+      "crayones-x24",
+      "lapices-de-colores-triangulares-12"
+    ],
     "variants": [
       {
         "sku": "EJ-0007",
-        "barcode": null,
+        "barcode": "759364663832",
         "colorKey": "surtido",
         "colorName": "Surtido",
         "colorHex": "#FFC72C",
         "isDefault": true
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Colores",
+        "value": "12"
+      },
+      {
+        "groupName": "General",
+        "label": "Forma",
+        "value": "Triangular"
+      },
+      {
+        "groupName": "General",
+        "label": "Grosor",
+        "value": "1.3 cm"
+      },
+      {
+        "groupName": "General",
+        "label": "Material",
+        "value": "Cera"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "caja",
+        "name": "Caja de 12 colores",
+        "unitsPerPack": 1
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (72 cajas)",
+        "unitsPerPack": 72,
+        "innerPacks": 72,
+        "isWholesale": true
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/crayon-de-cera-jumbo-principal-b3a1a496",
+        "kind": "main",
+        "colorKey": "surtido"
+      },
+      {
+        "mediaKey": "products/crayon-de-cera-jumbo-caja-12-9f13915e",
+        "kind": "pack",
+        "colorKey": "surtido"
       }
     ]
   },
@@ -1086,11 +1147,7 @@
     ],
     "published": true,
     "uses": ["escolar", "arte-y-manualidades"],
-    "related": [
-      "crayones-x24",
-      "lapices-de-colores-triangulares-12",
-      "lapices-de-colores-cortos-12"
-    ],
+    "related": ["crayon-de-cera-jumbo", "crayones-x24", "lapices-de-colores-triangulares-12"],
     "variants": [
       {
         "sku": "EJ-0050",
@@ -1177,7 +1234,7 @@
         "isDefault": true
       }
     ],
-    "related": ["crayones-de-cera-triangulares-12"]
+    "related": ["crayones-de-cera-triangulares-12", "crayon-de-cera-jumbo"]
   },
   {
     "slug": "fabik-pizarra",
@@ -1217,7 +1274,8 @@
         "colorName": "Verde",
         "colorHex": "#0E7C52"
       }
-    ]
+    ],
+    "related": ["marcador-de-pizarra-bolik"]
   },
   {
     "slug": "fabik-permanente",
@@ -1253,6 +1311,120 @@
     ]
   },
   {
+    "slug": "marcador-de-pizarra-bolik",
+    "name": "Marcador de pizarra Bolik",
+    "categorySlug": "marcadores",
+    "sample": true,
+    "tagline": "Marcador para pizarra blanca, de punta redonda.",
+    "shortDescription": "Marcador Bolik para pizarra blanca en negro, azul, rojo y verde: punta redonda y tinta de poco olor que se borra fácil.",
+    "description": "Para la pizarra del aula, la sala de reuniones o la casa: también escribe sobre vidrio y otras superficies no porosas. Guárdalo en posición horizontal y tápalo después de usarlo.",
+    "keyFacts": [
+      "Marcador para pizarra blanca de punta redonda.",
+      "Se borra fácil, también sobre vidrio y superficies no porosas.",
+      "Colores: negro, azul, rojo y verde.",
+      "No tóxico, hecho en Guatemala.",
+      "Se vende en caja de 12; fardo de 48 cajas."
+    ],
+    "safetyWarning": "Mantenlo fuera del alcance de los niños. Ciérralo después de usarlo.",
+    "published": true,
+    "uses": ["escolar", "oficina"],
+    "related": [
+      "marcador-permanente-bolik-punta-redonda",
+      "marcador-permanente-bolik-punta-biselada",
+      "marcador-recargable"
+    ],
+    "variants": [
+      {
+        "sku": "EJ-0059",
+        "barcode": "759364662231",
+        "colorKey": "negro",
+        "colorName": "Negro",
+        "colorHex": "#111318",
+        "isDefault": true
+      },
+      {
+        "sku": "EJ-0060",
+        "barcode": "759364664488",
+        "colorKey": "azul",
+        "colorName": "Azul",
+        "colorHex": "#1D3FCE"
+      },
+      {
+        "sku": "EJ-0061",
+        "barcode": "759364664495",
+        "colorKey": "rojo",
+        "colorName": "Rojo",
+        "colorHex": "#D42A22"
+      },
+      {
+        "sku": "EJ-0062",
+        "barcode": "759364664501",
+        "colorKey": "verde",
+        "colorName": "Verde",
+        "colorHex": "#0E7C52"
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Tipo de punta",
+        "value": "Redonda"
+      },
+      {
+        "groupName": "General",
+        "label": "Superficies",
+        "value": "Pizarra blanca, vidrio y otras no porosas"
+      },
+      {
+        "groupName": "General",
+        "label": "Cómo guardarlo",
+        "value": "En posición horizontal"
+      },
+      {
+        "groupName": "Tinta",
+        "label": "Tipo",
+        "value": "Para pizarra, se borra fácil"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "cajilla12",
+        "name": "Caja de 12",
+        "unitsPerPack": 12,
+        "isWholesale": true
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (48 cajas)",
+        "unitsPerPack": 576,
+        "innerPacks": 48,
+        "isWholesale": true
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-negro-principal-c8fbb81d",
+        "kind": "main",
+        "colorKey": "negro"
+      },
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-azul-principal-1cc6625f",
+        "kind": "main",
+        "colorKey": "azul"
+      },
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-rojo-principal-ef270db1",
+        "kind": "main",
+        "colorKey": "rojo"
+      },
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-verde-principal-16e1d185",
+        "kind": "main",
+        "colorKey": "verde"
+      }
+    ]
+  },
+  {
     "slug": "marcador-permanente-bolik-punta-biselada",
     "name": "Marcador permanente Bolik punta biselada",
     "categorySlug": "marcadores",
@@ -1265,9 +1437,14 @@
       "Colores: negro, azul, rojo y verde.",
       "Se vende en caja de 12; fardo de 48 cajas."
     ],
+    "safetyWarning": "Mantenlo fuera del alcance de los niños. Ciérralo después de usarlo.",
     "published": true,
     "uses": ["oficina", "escolar"],
-    "related": ["marcador-permanente-bolik-punta-redonda", "fabik-permanente"],
+    "related": [
+      "marcador-permanente-bolik-punta-redonda",
+      "marcador-de-pizarra-bolik",
+      "fabik-permanente"
+    ],
     "variants": [
       {
         "sku": "EJ-0051",
@@ -1333,8 +1510,18 @@
         "colorKey": "negro"
       },
       {
+        "mediaKey": "products/marcador-permanente-bolik-punta-biselada-negro-caja-12-b381247b",
+        "kind": "pack",
+        "colorKey": "negro"
+      },
+      {
         "mediaKey": "products/marcador-permanente-bolik-punta-biselada-azul-principal-2630ad93",
         "kind": "main",
+        "colorKey": "azul"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-biselada-azul-caja-12-2b03d277",
+        "kind": "pack",
         "colorKey": "azul"
       },
       {
@@ -1343,8 +1530,18 @@
         "colorKey": "rojo"
       },
       {
+        "mediaKey": "products/marcador-permanente-bolik-punta-biselada-rojo-caja-12-090ae304",
+        "kind": "pack",
+        "colorKey": "rojo"
+      },
+      {
         "mediaKey": "products/marcador-permanente-bolik-punta-biselada-verde-principal-587c9aa0",
         "kind": "main",
+        "colorKey": "verde"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-biselada-verde-caja-12-e23ea303",
+        "kind": "pack",
         "colorKey": "verde"
       }
     ]
@@ -1362,9 +1559,14 @@
       "Colores: negro, azul, rojo y verde.",
       "Se vende en caja de 12; fardo de 48 cajas."
     ],
+    "safetyWarning": "Mantenlo fuera del alcance de los niños. Ciérralo después de usarlo.",
     "published": true,
     "uses": ["oficina", "escolar"],
-    "related": ["marcador-permanente-bolik-punta-biselada", "fabik-permanente"],
+    "related": [
+      "marcador-permanente-bolik-punta-biselada",
+      "marcador-de-pizarra-bolik",
+      "fabik-permanente"
+    ],
     "variants": [
       {
         "sku": "EJ-0055",
@@ -1430,13 +1632,28 @@
         "colorKey": "negro"
       },
       {
+        "mediaKey": "products/marcador-permanente-bolik-punta-redonda-negro-caja-12-8a9a49af",
+        "kind": "pack",
+        "colorKey": "negro"
+      },
+      {
         "mediaKey": "products/marcador-permanente-bolik-punta-redonda-azul-principal-08401e4b",
         "kind": "main",
         "colorKey": "azul"
       },
       {
+        "mediaKey": "products/marcador-permanente-bolik-punta-redonda-azul-caja-12-5ab70c2b",
+        "kind": "pack",
+        "colorKey": "azul"
+      },
+      {
         "mediaKey": "products/marcador-permanente-bolik-punta-redonda-rojo-principal-71e0dde4",
         "kind": "main",
+        "colorKey": "rojo"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-redonda-rojo-caja-12-2d9e5466",
+        "kind": "pack",
         "colorKey": "rojo"
       },
       {
