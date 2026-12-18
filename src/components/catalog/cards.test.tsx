@@ -64,7 +64,7 @@ describe("ProductCard", () => {
     render(<ProductCard product={product} />);
     const link = screen.getByRole("link");
     expect(link.textContent?.startsWith("Bolik Ultra")).toBe(true);
-    // El chip se ve arriba solo por CSS.
+    // La línea se ve arriba solo por CSS.
     expect(within(link).getByText("Bolígrafos").closest(".order-first")).not.toBeNull();
   });
 
@@ -81,6 +81,29 @@ describe("ProductCard", () => {
     expect(screen.queryByText(/^Colores?:/)).toBeNull();
   });
 
+  it("se ve el resumen de los colores y el lector de pantalla oye la lista (BD-019)", () => {
+    const { unmount } = render(<ProductCard product={product} />);
+    expect(screen.getByText("2 colores").getAttribute("aria-hidden")).toBe("true");
+    expect(screen.getByText("Colores: azul y negro").className).toBe("sr-only");
+    unmount();
+    render(<ProductCard product={{ ...product, colors: [product.colors[0]!] }} />);
+    expect(screen.getByText("Azul").getAttribute("aria-hidden")).toBe("true");
+    expect(screen.getByText("Color: azul").className).toBe("sr-only");
+    expect(ui.cards.colorCount(1)).toBe("1 color");
+  });
+
+  it("en la página de su línea no la repite, y el efecto lleva el color de la línea (BD-019)", () => {
+    render(<ProductCard product={product} showCategory={false} />);
+    const link = screen.getByRole("link");
+    expect(within(link).queryByText("Bolígrafos")).toBeNull();
+    expect(link.dataset.line).toBe("escritura");
+    // La capa de tinta es decorativa.
+    expect(link.querySelector(".product-card__ink")!.getAttribute("aria-hidden")).toBe("true");
+    const css = readFileSync("src/styles/motion.css", "utf8");
+    for (const line of ["escolar", "arte", "oficina"])
+      expect(css).toContain(`.product-card[data-line="${line}"]`);
+  });
+
   it("muestra la marca del grupo solo cuando no es Bolik (BD-038)", () => {
     const { unmount } = render(<ProductCard product={product} />);
     expect(screen.queryByText("Fabik")).toBeNull();
@@ -88,6 +111,8 @@ describe("ProductCard", () => {
     render(<ProductCard product={{ ...product, brand: "fabik" }} />);
     const link = screen.getByRole("link");
     expect(within(link).getByText("Fabik")).toBeTruthy();
+    // Se ve sobre la foto, pero se lee justo después del nombre (BD-019).
+    expect(link.textContent?.startsWith("Bolik UltraMarca: Fabik")).toBe(true);
     expect(within(link).getByText("Bolígrafos")).toBeTruthy();
   });
 
@@ -117,12 +142,8 @@ describe("ProductCard", () => {
     const root = container.firstElementChild!;
     expect(root.getAttribute("aria-hidden")).toBe("true");
     expect(root.querySelector(".aspect-square.skeleton")).not.toBeNull();
-    // Mismas alturas que la tarjeta: chip 24 px, título text-lg leading-tight, colores text-sm.
-    const bars = [...root.querySelectorAll(".p-4 .skeleton")].map((el) => el.className);
-    expect(bars[0]).toContain("h-6");
-    expect(bars[1]).toContain("h-[2.8125rem]");
-    expect(bars[2]).toContain("h-5");
-    expect(root.querySelector(".mt-auto.pt-2 > .skeleton")).not.toBeNull();
+    // Línea, título, colores, «Ver producto» y la flecha. Que midan igual lo comprueba el E2E.
+    expect(root.querySelectorAll(".p-3 .skeleton")).toHaveLength(5);
   });
 });
 

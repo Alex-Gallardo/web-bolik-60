@@ -70,6 +70,12 @@ BD-017,E0,Fundaciones del repositorio,Base de datos local de desarrollo (SQL Ser
 BD-018,E0,Fundaciones del repositorio,Actualizar Next.js por avisos de seguridad,S2,0.25,Must,B,,"03, 15","Ticket nuevo: next build con 16.4.3 se detenía con SecurityFatalError (avisos de 'use cache' y Cache Components, corregidos en 16.4.5).","1. Subir next, @next/env y eslint-config-next al último parche de 16.x.
 2. Revisar las notas de las versiones intermedias y probar lo que toquen.","- pnpm build pasa al primer intento, sin aviso de seguridad.
 - pnpm audit --prod sin avisos de next.",Sí
+BD-019,E1,Sistema de diseño y /styleguide,ProductCard renovada,S3,0.75,Must,A,BD-023 BD-029,"06 §3.2, 08 §2, 09 §2","Ticket nuevo (pedido del usuario, 18 dic 2026): rediseñar la tarjeta de producto y darle un efecto propio de la marca al pasar el mouse y al hacer clic.","1. `ProductCard` y su skeleton con el diseño nuevo.
+2. Efecto de hover, foco y clic solo con CSS, y su versión con movimiento reducido.
+3. Pruebas y revisión a 360, 768 y 1280 px donde se usa.","- Foto sobre blanco, línea con su punto de color, nombre, colores y «Ver producto» con la flecha; sin espacio vacío entre el nombre y los colores.
+- Efecto con los colores de la marca al pasar el mouse, enfocar y presionar; con movimiento reducido nada se desplaza.
+- Un solo enlace y Server Component, sin JS nuevo.
+- A 360 px no se corta ni se sale nada.",Sí
 BD-020,E1,Sistema de diseño y /styleguide,Componente Section con fondos configurables,S1,0.5,Must,A,BD-007,08 §3,Toda sección del sitio usa `Section` con fondo y tono elegibles.,"1. `components/layout/section.tsx` y `container.tsx` (código en doc 08).
 2. Props: `bg` (9 presets), `tone`, `spacing`, `id`, `as`.
 3. Leer la apariencia por sección desde `SectionAppearance` cuando exista `appearanceKey`.","- Los 9 fondos se ven en `/styleguide`.

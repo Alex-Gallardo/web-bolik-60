@@ -39,7 +39,7 @@ Plan para construir el MVP en **tickets pequeños**, cada uno con pasos, criteri
 
 ## 2. Equipo y capacidad
 
-La suma de todos los tickets es **98.5 días-persona** (Must 85.75 · Should 11.5 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
+La suma de todos los tickets es **99.25 días-persona** (Must 86.5 · Should 11.5 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
 
 | Escenario | Viable para el 11 de enero | Cómo |
 |---|---|---|
@@ -55,7 +55,7 @@ Si solo hay una persona, la decisión (de Gerencia, no del desarrollador) es: su
 | **S0** | mié 28 oct – vie 6 nov 2026 | Fundaciones, CI y staging | 9.75 (4.25 / 5.5) |
 | **S1** | lun 9 nov – vie 20 nov | Sistema de diseño, datos, estructura global | 16.25 (9.25 / 7) |
 | **S2** | lun 23 nov – vie 4 dic | Home, catálogo, ficha, cotización, SEO base | 23 (13 / 10) |
-| **S3** | lun 7 dic – vie 18 dic | Dónde comprar, páginas por público, admin, IA · **congelamiento de funcionalidades** | 27.25 (14.25 / 13) |
+| **S3** | lun 7 dic – vie 18 dic | Dónde comprar, páginas por público, admin, IA · **congelamiento de funcionalidades** | 28 (15 / 13) |
 | **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 19.25 (7.5 / 11.75) |
 | **S5** | lun 11 ene – vie 22 ene 2027 | **Lanzamiento** e hipercuidado | 3 (1 / 2) |
 
@@ -129,7 +129,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | Épica | Nombre | Tickets | Días |
 |---|---|---|---|
 | E0 | Fundaciones del repositorio | 18 | 9.5 |
-| E1 | Sistema de diseño y /styleguide | 10 | 7.25 |
+| E1 | Sistema de diseño y /styleguide | 11 | 8 |
 | E2 | Datos, medios e integración base | 10 | 11 |
 | E3 | Estructura global, splash y movimiento | 9 | 5 |
 | E4 | Inicio | 9 | 7.5 |
@@ -144,7 +144,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E13 | Calidad y pruebas | 6 | 6.5 |
 | E14 | Despliegue y operación | 6 | 4 |
 | E15 | Lanzamiento e hipercuidado | 5 | 4.25 |
-| | **Total** | **131** | **98.5** |
+| | **Total** | **132** | **99.25** |
 
 ## 6. Tickets
 
@@ -479,6 +479,33 @@ La conexión a la base real llega casi al final del proyecto y BD-010/BD-030 est
 - **Medido con 16.4.6** (Lighthouse CI, JS transferido / peticiones): home 162.2 KB / 17, /productos 166.9 / 21, categoría 166.9 / 24, ficha 169.1 / 26, /cotizacion 182.5 / 21, /buscar 169.0 / 20; entre 0.1 y 0.2 KB menos que con 16.4.3.
 
 ### E1 · Sistema de diseño y /styleguide
+
+#### BD-019 · ProductCard renovada
+
+**Sprint** S3 · **Días** 0.75 · **Prioridad** Must · **Pista** A · **Depende de** BD-023, BD-029 · **Docs** 06 §3.2, 08 §2, 09 §2 · *Ticket nuevo (18 dic 2026, pedido del usuario). E1 ya no tenía números libres (BD-020 a BD-029): usa el hueco anterior.*
+
+Rediseñar la tarjeta de producto y darle un efecto propio de la marca al pasar el mouse y al hacer clic.
+
+**Pasos**
+
+1. `ProductCard` y su skeleton con el diseño nuevo.
+2. Efecto de hover, foco y clic solo con CSS, y su versión con movimiento reducido.
+3. Pruebas y revisión a 360, 768 y 1280 px donde se usa: catálogo, categorías, relacionados, `/mayoreo`, `/empresas` y `/styleguide`.
+
+**Criterios de aceptación**
+
+- [x] Foto sobre blanco, línea con su punto de color, nombre, colores y «Ver producto» con la flecha; sin espacio vacío entre el nombre y los colores.
+- [x] Al pasar el mouse, al enfocar con el teclado y al presionar hay un efecto con los colores de la marca; con movimiento reducido nada se desplaza.
+- [x] Sigue siendo un solo enlace y un Server Component, sin JS nuevo.
+- [x] A 360 px no se corta ni se sale nada.
+
+**Implementado (BD-019)**
+
+- **Diseño** (elegido por el usuario entre prototipos): el chip pasa a una etiqueta con punto de color, los colores se resumen («3 colores»; a 360 px, solo los puntos) y el lector de pantalla oye la lista completa. Sin descripción. La marca del grupo, si no es Bolik, va sobre la foto.
+- **Alturas:** el nombre ya no reserva dos líneas. En una fila con nombres de distinto largo, el espacio que sobra queda encima de «Ver producto». A 360 px el nombre usa hasta 3 líneas, para que los marcadores permanentes se distingan.
+- **`showCategory={false}`** en la página de categoría: la línea ya está en el título.
+- **Efecto (A-37 y A-38):** trazo de crayón al pasar el mouse o enfocar y mancha de tinta del color de la línea al presionar, en `motion.css`.
+- **Color del borde:** lo pone `.product-card` y no `border-line`, porque la utilidad de Tailwind le ganaría al color del hover.
 
 #### BD-020 · Componente Section con fondos configurables
 

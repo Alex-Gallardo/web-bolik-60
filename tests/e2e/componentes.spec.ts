@@ -236,6 +236,82 @@ test.describe("componentes", () => {
     expect(await card.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
   });
 
+  test("tarjeta de producto: el skeleton mide lo mismo que la tarjeta (BD-019)", async ({
+    page,
+  }) => {
+    await page.goto("/styleguide");
+    const sizes = await page.evaluate(() => {
+      const measure = (card: Element) => {
+        const [media, body] = [...card.children];
+        // En el orden en que se ven: en la tarjeta, el título va primero en el DOM.
+        const rows = [...body!.children]
+          .map((el) => el.getBoundingClientRect())
+          .sort((a, b) => a.top - b.top)
+          .map((box) => box.height);
+        // La grilla de tarjetas y la de skeletons no tienen las mismas columnas: la foto se compara
+        // con el ancho de su propia tarjeta.
+        const { width } = card.getBoundingClientRect();
+        return { rows, media: width - media!.getBoundingClientRect().height };
+      };
+      const card = [...document.querySelectorAll("[data-testid='grilla-productos'] a")].find(
+        (a) => a.querySelector("h4")!.getBoundingClientRect().height < 30,
+      )!;
+      const skeleton = document.querySelector(".aspect-square.skeleton")!.parentElement!;
+      return { card: measure(card), skeleton: measure(skeleton) };
+    });
+    expect(sizes.card.rows).toHaveLength(4);
+    expect(sizes.skeleton.rows).toHaveLength(4);
+    expect(Math.abs(sizes.card.media - sizes.skeleton.media)).toBeLessThan(1);
+    sizes.card.rows.forEach((height, i) =>
+      expect(Math.abs(height - sizes.skeleton.rows[i]!), `renglón ${i + 1}`).toBeLessThan(1),
+    );
+  });
+
+  test("tarjeta de producto: al presionar sale tinta de la flecha (BD-019)", async ({ page }) => {
+    await page.goto("/styleguide");
+    const card = page.getByTestId("grilla-productos").getByRole("link").first();
+    await card.scrollIntoViewIfNeeded();
+    const ink = () =>
+      card
+        .locator(".product-card__ink")
+        .evaluate((el) => Number(getComputedStyle(el, "::before").opacity));
+    expect(await ink()).toBe(0);
+    const box = (await card.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await expect.poll(ink).toBeCloseTo(0.4);
+    // Suelta fuera de la tarjeta: no navega, y la tinta se desvanece.
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+    await expect.poll(ink).toBe(0);
+    await expect(page).toHaveURL(/\/styleguide$/);
+  });
+
+  test("tarjeta de producto: con movimiento reducido el trazo aparece y nada se mueve (BD-019)", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/styleguide");
+    const card = page.getByTestId("grilla-productos").getByRole("link").first();
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.locator(".product-card__ink")).toBeHidden();
+    test.skip(
+      !(await page.evaluate(() => matchMedia("(hover: hover)").matches)),
+      "el resto, solo con mouse",
+    );
+    await card.hover();
+    await expect
+      .poll(() =>
+        card
+          .locator(".product-card__body")
+          .evaluate((el) => getComputedStyle(el, "::before").clipPath),
+      )
+      .toBe("inset(0px)");
+    expect(
+      await card.locator(".product-card__photo").evaluate((el) => getComputedStyle(el).transform),
+    ).toBe("none");
+  });
+
   test("con movimiento reducido el spinner no gira", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/styleguide");

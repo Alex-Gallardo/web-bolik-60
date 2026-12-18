@@ -62,7 +62,7 @@ Tamaños: `sm` 40 px (solo admin y desktop), `md` **48–52 px** (por defecto), 
 | `IconButton` | 48 × 48, `aria-label` obligatorio, badge opcional (contador de cotización con A-05 "pop") |
 | `Chip` | Etiqueta redonda; variantes por línea de producto; versión seleccionable (`aria-pressed`) |
 | `Badge` | Estados en admin (nueva, en proceso, ganada…) con color semántico **y texto** |
-| `Card` / `ProductCard` / `CategoryCard` / `KitCard` / `StoreCard` | Tarjetas con imagen 1:1 o 4:3, título, meta y acción; toda la tarjeta es un enlace (un solo `<a>`) |
+| `Card` / `ProductCard` / `CategoryCard` / `KitCard` / `StoreCard` | Tarjetas con imagen 1:1 o 4:3, título, meta y acción; toda la tarjeta es un enlace (un solo `<a>`). `ProductCard` (BD-019): al pasar el mouse o enfocarla se dibuja un trazo de crayón y el borde toma el color de la línea; al presionar sale tinta de la flecha (docs/09, A-37 y A-38) |
 | `Input`, `Select`, `Textarea`, `Checkbox`, `RadioGroup` | Con `Label`, texto de ayuda y mensaje de error (`aria-describedby`, `aria-invalid`) |
 | `Stepper` | − / número / +, mínimo 1, valores sugeridos por presentación |
 | `ColorSwatches` | Selección de color con círculo, nombre y SKU; `role="radiogroup"` |

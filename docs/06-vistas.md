@@ -107,7 +107,7 @@ flowchart TB
 
 1. Encabezado: breadcrumbs, `h1` "Catálogo Bolik", bajada, buscador.
 2. Barra de filtros sticky bajo el header: **Línea** (Escritura, Escolar, Arte, Oficina), **Uso** (Escolar, Oficina, Manualidades), **Color** (cuando aplica). En móvil, botón "Filtros" que abre un sheet con contador de resultados en vivo.
-3. Resultados: grilla de `ProductCard` (imagen 1:1, chip de línea y, si no es Bolik, chip de la marca del grupo, nombre, colores disponibles como puntos, "Ver producto"). Contador "12 productos".
+3. Resultados: grilla de `ProductCard` (foto 1:1 sobre blanco, línea con su punto de color, nombre, colores disponibles como puntos con su resumen —«3 colores»—, «Ver producto» con la flecha en un círculo y, si no es Bolik, la marca del grupo sobre la foto; en la página de categoría no se repite la línea; efecto A-37 y A-38, BD-019). Contador "12 productos".
 4. Estado vacío amable: "No hay productos con esos filtros" + botón "Quitar filtros".
 5. Bloque SEO al final: texto corto sobre la marca y enlaces a cada categoría.
 
