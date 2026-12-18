@@ -20,6 +20,42 @@ test.describe("catálogo /productos (BD-060)", () => {
     expect(errors, "errores en la consola").toEqual([]);
   });
 
+  test("tarjeta: al pasar el mouse o enfocarla se dibuja el trazo y un toque abre la ficha (BD-019) @critico", async ({
+    page,
+  }) => {
+    const errors = collectConsoleErrors(page);
+    await page.goto("/productos");
+    const card = page.locator("[data-product] a").first();
+    await expect(card.getByText("Ver producto")).toBeVisible();
+    const stroke = () =>
+      card
+        .locator(".product-card__body")
+        .evaluate((el) => getComputedStyle(el, "::before").clipPath);
+    expect(await stroke()).toBe("inset(0px 100% 0px 0px)");
+    if (await page.evaluate(() => matchMedia("(hover: hover)").matches)) {
+      await card.hover();
+      await expect.poll(stroke).toBe("inset(0px)");
+      await page.mouse.move(0, 0);
+      await expect.poll(stroke).toBe("inset(0px 100% 0px 0px)");
+      // Con el teclado, lo mismo: Tab hasta la tarjeta.
+      await page.getByRole("heading", { level: 1 }).click();
+      for (let i = 0; i < 60; i++) {
+        await page.keyboard.press("Tab");
+        if (await card.evaluate((el) => el === document.activeElement)) break;
+      }
+      await expect(card).toBeFocused();
+      await expect.poll(stroke).toBe("inset(0px)");
+    }
+    // Ningún efecto se sale de la página.
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+    const href = await card.getAttribute("href");
+    await card.click();
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    expect(errors, "errores en la consola").toEqual([]);
+  });
+
   test("filtrar no pide nada al servidor y la URL se puede compartir", async ({
     page,
   }, testInfo) => {

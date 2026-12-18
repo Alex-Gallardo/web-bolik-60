@@ -294,6 +294,22 @@ export function MotionLab({ stats }: { stats: SiteStatView[] }) {
           </p>
         ),
     },
+    {
+      code: "A-37",
+      name: "Trazo de crayón",
+      demo: () => (
+        <p className="text-sm text-muted">
+          En «Tarjetas», pasa el puntero por un producto o llega a él con Tab.
+        </p>
+      ),
+    },
+    {
+      code: "A-38",
+      name: "Mancha de tinta",
+      demo: () => (
+        <p className="text-sm text-muted">En «Tarjetas», presiona un producto y suelta.</p>
+      ),
+    },
     { code: "A-40", name: "Tarjetas infantiles", ticket: "BD-105" },
     { code: "A-41", name: "Garabatos", ticket: "BD-105" },
     { code: "A-50", name: "Línea de tiempo", ticket: "BD-109" },

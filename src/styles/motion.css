@@ -1,5 +1,6 @@
 /* Bolik Digital · sistema de movimiento
-   Regla: solo transform y opacity (y stroke-dashoffset/clip-path en SVG). */
+   Regla: solo transform y opacity (y stroke-dashoffset/clip-path en SVG; el trazo de la tarjeta de
+   producto, A-37, anima clip-path en un pseudo-elemento de 16 px de alto). */
 
 :root {
   /* Duraciones */
@@ -375,6 +376,143 @@ html[data-reveal-ready] .stats-colors[data-revealed] .stats-colors__layer {
   .lift:hover::after {
     opacity: 1;
   }
+}
+/* ── Tarjeta de producto (A-37 trazo de crayón, A-38 mancha de tinta), BD-019 ──
+   Al pasar el mouse o enfocar con el teclado, un trazo con los colores de la marca se dibuja
+   (clip-path) sobre la línea que separa la foto, la foto crece, la flecha se llena de azul y el
+   borde toma el color de la línea. Al presionar, la tarjeta se hunde y la tinta de su línea sale de
+   la flecha; al soltar, se extiende y se desvanece: se ve completa aunque el toque sea breve. */
+.product-card {
+  --card-line: var(--line-escritura);
+  --card-go: 1.75rem; /* lado del círculo de la flecha (size-7; size-10 desde sm) */
+  --card-pad: 0.75rem; /* relleno del cuerpo (p-3; p-4 desde sm) */
+  /* Aquí y no con border-line: la utilidad de Tailwind le ganaría al color del hover. */
+  border-color: var(--line);
+}
+.product-card[data-line="escolar"] {
+  --card-line: var(--line-escolar);
+}
+.product-card[data-line="arte"] {
+  --card-line: var(--line-arte);
+}
+.product-card[data-line="oficina"] {
+  --card-line: var(--line-oficina);
+}
+@media (min-width: 40rem) {
+  .product-card {
+    --card-go: 2.5rem;
+    --card-pad: 1rem;
+  }
+}
+.product-card__dot {
+  background: var(--card-line);
+}
+.product-card__photo {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+/* El trazo: un degradado con los colores de la marca, recortado con la forma de un crayón. */
+.product-card__body::before {
+  content: "";
+  /* Respecto a la tarjeta, sin top: parte de donde empieza el contenido del cuerpo y sube hasta
+     quedar centrado en el borde de 2 px. El cuerpo no lleva position: la etiqueta de marca, que va
+     dentro, se coloca sobre la foto. */
+  position: absolute;
+  inset-inline: 0.5rem;
+  margin-top: calc(-0.5625rem - var(--card-pad));
+  height: 1rem;
+  background: linear-gradient(
+    90deg,
+    var(--blue) 18%,
+    var(--green) 34% 46%,
+    var(--yellow) 60% 70%,
+    var(--red) 86%
+  );
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none' fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath stroke-width='4.5' d='M4 9C34 4 58 12 92 8s58-4 88 0 70 3 116-3'/%3E%3Cpath stroke-width='2' d='M14 13c46-5 88 1 132-2s88 2 138-3M30 4.5c40-2 70 1 110-.5s70-1 120-1'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+  transition: clip-path var(--dur-slow) var(--ease-out);
+}
+.product-card__go {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.product-card__go::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--blue);
+  transform: scale(0);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.product-card:focus-visible,
+.product-card:active {
+  border-color: var(--card-line);
+}
+.product-card:focus-visible .product-card__body::before,
+.product-card:active .product-card__body::before {
+  clip-path: inset(0);
+}
+.product-card:focus-visible .product-card__go,
+.product-card:active .product-card__go {
+  color: var(--paper);
+}
+.product-card:focus-visible .product-card__go::before,
+.product-card:active .product-card__go::before {
+  transform: none;
+}
+@media (hover: hover) {
+  .product-card:hover {
+    border-color: var(--card-line);
+  }
+  .product-card:hover .product-card__photo {
+    transform: scale(1.06);
+  }
+  .product-card:hover .product-card__body::before {
+    clip-path: inset(0);
+  }
+  .product-card:hover .product-card__go {
+    color: var(--paper);
+  }
+  .product-card:hover .product-card__go::before {
+    transform: none;
+  }
+}
+.product-card:active {
+  transform: scale(0.97);
+  transition-duration: var(--dur-instant);
+}
+.product-card__ink {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 2px);
+  pointer-events: none;
+}
+/* En reposo ya está extendida y transparente; al presionar vuelve a la flecha sin transición. */
+.product-card__ink::before {
+  content: "";
+  position: absolute;
+  inset-inline-end: var(--card-pad);
+  bottom: var(--card-pad);
+  width: var(--card-go);
+  height: var(--card-go);
+  border-radius: 50%;
+  background: var(--card-line);
+  opacity: 0;
+  transform: scale(40);
+  transition:
+    transform var(--dur-slower) var(--ease-out),
+    /* in-out: la tinta se desvanece cuando ya cubrió la tarjeta, no mientras crece. */ opacity
+      var(--dur-slower) var(--ease-in-out);
+}
+.product-card:active .product-card__ink::before {
+  opacity: 0.4;
+  transform: scale(1.6);
+  transition-duration: 0ms;
 }
 .badge-pop {
   animation: pop var(--dur-slow) var(--ease-spring);
@@ -1554,6 +1692,13 @@ html[data-splash]:not([data-splash="reduced"]) .splash__ink path {
   .group:hover .nudge {
     transform: none;
   }
+  /* A-37 y A-38: el trazo y el color aparecen al instante; ni la foto crece ni corre la tinta. */
+  .product-card:hover .product-card__photo {
+    transform: none;
+  }
+  .product-card__ink {
+    display: none;
+  }
   /* Diálogo: aparece y se va solo con opacidad; el ícono queda quieto y sin confeti. */
   .dialog-content[data-state="open"] {
     animation-name: fade-in;
@@ -1678,6 +1823,12 @@ html[data-reveal-ready][data-reduced-motion] [data-reveal]:not([data-revealed]) 
 }
 [data-reduced-motion] .group:hover .nudge {
   transform: none;
+}
+[data-reduced-motion] .product-card:hover .product-card__photo {
+  transform: none;
+}
+[data-reduced-motion] .product-card__ink {
+  display: none;
 }
 [data-reduced-motion] .dialog-content[data-state="open"] {
   animation-name: fade-in;

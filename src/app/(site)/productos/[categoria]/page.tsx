@@ -91,7 +91,12 @@ export default async function CategoryPage({ params }: PageProps<"/productos/[ca
               {products.map((product) => (
                 <li key={product.slug}>
                   {/* Sin precarga: el JS de la ficha contaría en el de la categoría (docs/12 §2). */}
-                  <ProductCard product={product} headingLevel={2} prefetch={false} />
+                  <ProductCard
+                    product={product}
+                    headingLevel={2}
+                    prefetch={false}
+                    showCategory={false}
+                  />
                 </li>
               ))}
             </ul>

@@ -42,7 +42,9 @@ export const ui = {
     products: (n: number) => `${n.toLocaleString("es-GT")} ${n === 1 ? "producto" : "productos"}`,
     colors: (names: string[]) =>
       `${names.length === 1 ? "Color" : "Colores"}: ${LIST.format(names.map((n) => n.toLowerCase()))}`,
-    /** Antes del chip de marca, solo para lector de pantalla: «Marca: Fabik» (BD-038). */
+    /** Resumen visible de los colores de la tarjeta: «3 colores» (BD-019). */
+    colorCount: (n: number) => `${n} ${n === 1 ? "color" : "colores"}`,
+    /** Antes de la etiqueta de marca, solo para lector de pantalla: «Marca: Fabik» (BD-038). */
     brand: "Marca:",
     /** Puntos de color que no caben en la tarjeta: «+3». */
     moreColors: (n: number) => `+${n}`,
