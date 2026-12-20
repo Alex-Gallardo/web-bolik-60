@@ -70,6 +70,10 @@ export {
   LogOut as logoutIcon,
   /** Ver más o seguir a otra página (va al final del texto). */
   ArrowRight as moreIcon,
+  /** Hecho por manos guatemaltecas (franja de marca, BD-059; no es un botón). */
+  HandHeart as handmadeIcon,
+  /** De generación en generación (franja de marca, BD-059; no es un botón). */
+  Users as generationsIcon,
 } from "lucide";
 
 /** WhatsApp: Lucide no trae logos de marcas (whatsapp-icon.ts). */

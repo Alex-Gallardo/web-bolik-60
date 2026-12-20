@@ -1,68 +1,83 @@
+import { cx } from "class-variance-authority";
+import type { ReactNode } from "react";
+import { generationsIcon, handmadeIcon } from "@/components/icons/action-icons";
+import { Icon } from "@/components/icons/icon";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
-import { CountUp } from "@/components/motion/count-up";
-import { stats as text } from "@/content/home";
-import type { SiteStatView } from "@/server/data/types";
+import { statsBand } from "@/content/home";
+import { SixtyMark } from "./sixty-mark";
 
-/** Capas del fondo en bucle (A-23), encima del azul de la sección: el color y sus cambios, en motion.css. */
-const COLOR_LAYERS = ["red", "green", "navy"] as const;
+type ItemKey = (typeof statsBand.items)[number]["key"];
+
+/** Cada ícono con un color de la marca; sobre un fondo oscuro, todos en el color de acento. */
+const ICONS: Record<ItemKey, { icon: ReactNode; color: string }> = {
+  manos: { icon: <Icon node={handmadeIcon} className="size-7" />, color: "text-green" },
+  anios: { icon: <SixtyMark className="h-6 w-9" />, color: "text-red" },
+  generaciones: { icon: <Icon node={generationsIcon} className="size-7" />, color: "text-blue" },
+};
 
 /**
- * Franja de cifras (docs/06 §3.1 sección 2, BD-052) sobre el azul de marca. Solo llegan las
- * cifras publicadas: SiteStat.published es su validación (las «(validar)» de docs/17 están en
- * false). Con menos de 4 quedan centradas; sin ninguna, no hay franja. CountUp (A-20) trae el
- * número final en el HTML: lo leen el buscador y el lector de pantalla, y sin JS se ve igual.
+ * Franja de marca (docs/06 §3.1 sección 2, BD-059): tres textos cortos con su ícono entre dos trazos
+ * de crayón. Va debajo del hero de la home y en /nuestra-historia. Los textos son fijos
+ * (content/home.ts): las cifras de SiteStat ya no salen aquí.
  *
- * Fondo de colores en bucle (A-23, BD-058): azul, rojo, verde y navy con cambios bruscos; cada
- * ciclo empieza rápido y se va frenando. Solo sobre el fondo de marca y sin movimiento reducido
- * (motion.css). Las etiquetas van en --heading (blanco sobre los cuatro colores; --on-dark no
- * llega a AA sobre rojo ni verde).
+ * Apilada en móvil, con los íconos alineados; en fila con divisores desde md (tres columnas iguales,
+ * el texto puede usar dos líneas) y en una sola línea desde lg.
+ *
+ * Los trazos (A-39, motion.css) se dibujan al entrar en pantalla, solo con CSS: data-reveal avisa
+ * cuándo (RevealObserver); si ya están a la vista al cargar, el atributo llega antes de hidratar.
  */
 export function StatsBand({
-  items,
   appearanceKey = "home.stats",
 }: {
-  items: SiteStatView[];
-  /** Fondo guardado en SectionAppearance (la home); "" para usar el de marca (BD-109). */
+  /** Fondo guardado en SectionAppearance (la home); "" para usar siempre el blanco (BD-109). */
   appearanceKey?: string;
 }) {
-  if (items.length === 0) return null;
-  const titleId = "cifras-titulo";
+  const titleId = "franja-marca-titulo";
   return (
     <Section
       appearanceKey={appearanceKey}
-      background="brand"
-      spacing="sm"
+      background="paper"
+      spacing="none"
       contained={false}
-      className="stats-band"
+      className="group/band"
       aria-labelledby={titleId}
     >
-      {/* data-reveal solo avisa cuándo entra en pantalla (RevealObserver); si ya está a la vista al
-          cargar, el atributo llega antes de hidratar. */}
-      <span aria-hidden="true" className="stats-colors" data-reveal suppressHydrationWarning>
-        {COLOR_LAYERS.map((color) => (
-          <span key={color} className={`stats-colors__layer stats-colors__layer--${color}`} />
-        ))}
-      </span>
-      <Container>
+      <span
+        aria-hidden="true"
+        className="crayon-edge crayon-edge--top"
+        data-reveal
+        suppressHydrationWarning
+      />
+      <Container className="py-8 lg:py-9">
         <h2 id={titleId} className="sr-only">
-          {text.title}
+          {statsBand.title}
         </h2>
-        <ul className="flex flex-wrap justify-center gap-y-8 text-center">
-          {items.map((stat) => (
-            <li key={stat.key} className="flex w-1/2 flex-col items-center gap-1 px-2 lg:w-1/4">
-              <CountUp
-                value={stat.value}
-                prefix={stat.prefix ?? ""}
-                suffix={stat.suffix ?? ""}
-                // Sin color fijo: lo pone el tono de la sección (el admin puede cambiar el fondo).
-                className="font-display text-[length:var(--fs-h1)] leading-none font-extrabold"
-              />
-              <span className="text-heading">{stat.label}</span>
+        <ul className="mx-auto flex w-fit flex-col gap-4 md:grid md:w-full md:grid-cols-3 md:gap-0 md:divide-x-2 md:divide-line lg:flex lg:flex-row lg:justify-center">
+          {statsBand.items.map(({ key, text }) => (
+            <li
+              key={key}
+              className="flex items-center gap-3 font-bold text-heading md:justify-center md:px-4 md:text-sm lg:px-5 lg:whitespace-nowrap xl:px-10 xl:text-base"
+            >
+              <span
+                className={cx(
+                  "flex w-9 shrink-0 justify-center group-data-[tone=dark]/band:text-accent-text",
+                  ICONS[key].color,
+                )}
+              >
+                {ICONS[key].icon}
+              </span>
+              <span className="leading-snug text-balance">{text}</span>
             </li>
           ))}
         </ul>
       </Container>
+      <span
+        aria-hidden="true"
+        className="crayon-edge crayon-edge--bottom"
+        data-reveal
+        suppressHydrationWarning
+      />
     </Section>
   );
 }

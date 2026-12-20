@@ -1,6 +1,6 @@
 /* Bolik Digital · sistema de movimiento
-   Regla: solo transform y opacity (y stroke-dashoffset/clip-path en SVG; el trazo de la tarjeta de
-   producto, A-37, anima clip-path en un pseudo-elemento de 16 px de alto). */
+   Regla: solo transform y opacity (y stroke-dashoffset/clip-path en SVG; el trazo de
+   crayón, A-37 y A-39, anima clip-path en un pseudo-elemento de 16 px de alto). */
 
 :root {
   /* Duraciones */
@@ -19,7 +19,6 @@
   --dur-scribble: 6000ms; /* garabato que se escribe y se borra (A-16, bucle) */
   --dur-drift: 9000ms; /* deriva lenta de las decoraciones (A-16, bucle) */
   --dur-orbit: 24000ms; /* una vuelta de la órbita alrededor del logo (A-16, bucle) */
-  --dur-colors-cycle: 14589ms; /* ciclo de colores de la franja de cifras: 16 cambios que se frenan (A-23, bucle); no se cambia sin recalcular sus keyframes */
 
   /* Curvas */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* entradas: rápido al inicio, suave al final */
@@ -205,129 +204,78 @@ html[data-reveal-ready] [data-reveal][data-revealed="instant"] {
   justify-self: end;
 }
 
-/* ── Fondo de colores de la franja de cifras A-23, BD-058 (stats-band.tsx) ──
-   Azul (el de la sección), rojo, verde y navy con cambios bruscos, sin fundido: el bucle empieza
-   rápido y se va volviendo lento. 16 tramos (cuatro vueltas de colores), cada uno 18 % más largo
-   que el anterior: de 200 ms a 2.4 s (--dur-colors-cycle, ~14.6 s); al terminar el azul de 2.4 s,
-   vuelve a empezar rápido. Destellos (WCAG 2.3.1): el segundo más rápido tiene 4 cambios (0, 200,
-   436 y 714 ms) y solo la oscilación entre navy y rojo o verde supera el 10 % de luminancia
-   (ΔL ≈ 0.15), una vez por vuelta: como mucho 1 destello por segundo (el límite es 3). Nunca un
-   tramo de menos de 200 ms. No se anima background-color: tres capas de color encima del azul cuya
-   opacity salta de 0 a 1 (step-end); en cada tramo se ve una sola, o ninguna (el azul).
-   Con JS (.js, desde el script de <head>) quietas hasta entrar en pantalla (data-revealed de
-   RevealObserver): el ciclo arranca rápido cuando la franja ya se ve. Sin JS, desde la carga.
-   Solo sobre el fondo de marca: si el admin elige otro fondo para la sección, no hay capas. La
-   sección ya es relative e isolate ([data-bg]).
-   Keyframes: tramo k (0 a 15) = round(200 × 1.18^k) ms; cortes acumulados en ms: 0, 200, 436,
-   714, 1043, 1431, 1889, 2429, 3066, 3818, 4705, 5752, 6987, 8445, 10165, 12194 y 14589 (el
-   total, --dur-colors-cycle); cada porcentaje es el corte entre el total. Colores por tramo:
-   rojo, verde, navy, azul, cuatro veces. step-end es la excepción a las curvas de docs/09 §1. */
-.stats-colors {
+/* ── Trazo de crayón (A-37 en ProductCard, A-39 en StatsBand), BD-019 y BD-059 ──
+   Un degradado con los colores de la marca, recortado (mask) con la forma de un crayón. Compartido:
+   cada uso pone su lugar, su forma (--crayon-shape) y cuándo se dibuja (clip-path). */
+.product-card__body::before,
+.crayon-edge::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  height: 1rem;
+  background: linear-gradient(
+    90deg,
+    var(--crayon-from, var(--blue)) 18%,
+    var(--green) 34% 46%,
+    var(--yellow) 60% 70%,
+    var(--red) 86%
+  );
+  mask: var(--crayon-shape) center / 100% 100% no-repeat;
   pointer-events: none;
 }
-.stats-band:not([data-bg="brand"]) .stats-colors {
-  display: none;
+
+/* ── Bordes de crayón de la franja de marca A-39, BD-059 (stats-band.tsx) ──
+   De lado a lado, arriba y abajo. La forma sigue fuera del viewBox: el trazo llega a los dos
+   extremos. Dos formas, para que las ondas no se vean apretadas en móvil ni estiradas en pantallas
+   anchas. .crayon-edge es un [data-reveal] solo para saber cuándo entra en pantalla: no se oculta
+   ni sube; su trazo se dibuja una vez, de izquierda a derecha. Sin JS, siempre completo. */
+.crayon-edge {
+  --crayon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none' fill='none' stroke='black'%3E%3Cpath stroke-width='4' d='M-9 9C40 4 80 11 130 8s80-3 130 0 90 2 149-2'/%3E%3Cpath stroke-width='1.6' d='M-9 12.5c70-4 120 1 190-1.5s130 1.5 228-2M60 4.5c60-2 110 1 170 0s100-1 179 0'/%3E%3C/svg%3E");
+  position: absolute;
+  inset-inline: 0;
+  height: 1rem;
+  pointer-events: none;
 }
-/* Es un [data-reveal] solo para saber cuándo entra en pantalla: no se oculta ni sube. */
-html[data-reveal-ready] .stats-colors[data-reveal] {
+.crayon-edge--top {
+  top: 0;
+}
+.crayon-edge--bottom {
+  bottom: 0;
+}
+.crayon-edge::before {
+  inset-inline: 0;
+  print-color-adjust: exact; /* es un fondo: sin esto no se imprime */
+}
+@media (min-width: 48rem) {
+  .crayon-edge {
+    --crayon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 16' preserveAspectRatio='none' fill='none' stroke='black'%3E%3Cpath stroke-width='4' d='M-9 9C60 4 120 11 200 8s120-3 200 0 130 3 210-1 140-2 210 1 130 3 210 0 130-3 200 0 110 2 179-1'/%3E%3Cpath stroke-width='1.6' d='M-9 12.5c110-4 200 1 310-1.5s210 2 330 0 200-2 320 .5 260 1 458-2M90 4.5c90-2 170 1 260 0s190 1 290-.5 200 1.5 320 0 240-1 449 .5'/%3E%3C/svg%3E");
+  }
+}
+/* Sobre un fondo oscuro (el admin lo puede elegir), el azul no se vería: empieza en blanco. */
+[data-tone="dark"] > .crayon-edge {
+  --crayon-from: var(--paper);
+}
+html[data-reveal-ready] .crayon-edge[data-reveal] {
   opacity: 1;
   transform: none;
   transition: none;
 }
-.stats-colors__layer {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  animation: var(--lap) var(--dur-colors-cycle) step-end infinite;
+html[data-reveal-ready] .crayon-edge:not([data-revealed])::before {
+  clip-path: inset(0 100% 0 0);
 }
-.stats-colors__layer--red {
-  --lap: stats-red;
-  background-color: var(--red);
+html[data-reveal-ready] .crayon-edge[data-revealed=""]::before {
+  animation: crayon-draw var(--dur-slower) var(--ease-out);
 }
-.stats-colors__layer--green {
-  --lap: stats-green;
-  background-color: var(--green);
-}
-.stats-colors__layer--navy {
-  --lap: stats-navy;
-  background-color: var(--navy);
-}
-.js .stats-colors__layer {
-  animation: none;
-}
-html[data-reveal-ready] .stats-colors[data-revealed] .stats-colors__layer {
-  animation: var(--lap) var(--dur-colors-cycle) step-end infinite;
-}
-@keyframes stats-red {
-  0%,
-  7.15%,
-  21.02%,
-  47.89% {
-    opacity: 1;
+@keyframes crayon-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
-  1.37%,
-  2.99%,
-  4.89%,
-  9.81%,
-  12.95%,
-  16.65%,
-  26.17%,
-  32.25%,
-  39.43%,
-  57.89%,
-  69.68%,
-  83.58%,
-  100% {
-    opacity: 0;
+  to {
+    clip-path: inset(0);
   }
 }
-@keyframes stats-green {
-  1.37%,
-  9.81%,
-  26.17%,
-  57.89% {
-    opacity: 1;
-  }
-  0%,
-  2.99%,
-  4.89%,
-  7.15%,
-  12.95%,
-  16.65%,
-  21.02%,
-  32.25%,
-  39.43%,
-  47.89%,
-  69.68%,
-  83.58%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes stats-navy {
-  2.99%,
-  12.95%,
-  32.25%,
-  69.68% {
-    opacity: 1;
-  }
-  0%,
-  1.37%,
-  4.89%,
-  7.15%,
-  9.81%,
-  16.65%,
-  21.02%,
-  26.17%,
-  39.43%,
-  47.89%,
-  57.89%,
-  83.58%,
-  100% {
-    opacity: 0;
+@media print {
+  html[data-reveal-ready] .crayon-edge:not([data-revealed])::before {
+    clip-path: none;
   }
 }
 
@@ -410,27 +358,15 @@ html[data-reveal-ready] .stats-colors[data-revealed] .stats-colors__layer {
 .product-card__photo {
   transition: transform var(--dur-base) var(--ease-out);
 }
-/* El trazo: un degradado con los colores de la marca, recortado con la forma de un crayón. */
+/* El trazo (A-37): pintura y máscara, en «Trazo de crayón», arriba. */
 .product-card__body::before {
-  content: "";
+  --crayon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none' fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath stroke-width='4.5' d='M4 9C34 4 58 12 92 8s58-4 88 0 70 3 116-3'/%3E%3Cpath stroke-width='2' d='M14 13c46-5 88 1 132-2s88 2 138-3M30 4.5c40-2 70 1 110-.5s70-1 120-1'/%3E%3C/svg%3E");
   /* Respecto a la tarjeta, sin top: parte de donde empieza el contenido del cuerpo y sube hasta
      quedar centrado en el borde de 2 px. El cuerpo no lleva position: la etiqueta de marca, que va
      dentro, se coloca sobre la foto. */
-  position: absolute;
   inset-inline: 0.5rem;
   margin-top: calc(-0.5625rem - var(--card-pad));
-  height: 1rem;
-  background: linear-gradient(
-    90deg,
-    var(--blue) 18%,
-    var(--green) 34% 46%,
-    var(--yellow) 60% 70%,
-    var(--red) 86%
-  );
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none' fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath stroke-width='4.5' d='M4 9C34 4 58 12 92 8s58-4 88 0 70 3 116-3'/%3E%3Cpath stroke-width='2' d='M14 13c46-5 88 1 132-2s88 2 138-3M30 4.5c40-2 70 1 110-.5s70-1 120-1'/%3E%3C/svg%3E")
-    center / 100% 100% no-repeat;
   clip-path: inset(0 100% 0 0);
-  pointer-events: none;
   transition: clip-path var(--dur-slow) var(--ease-out);
 }
 .product-card__go {
@@ -1773,9 +1709,9 @@ html[data-splash]:not([data-splash="reduced"]) .splash__ink path {
   .quote-line-leave {
     animation-name: fade-out;
   }
-  /* A-23: la franja de cifras queda en su azul. */
-  .stats-colors {
-    display: none;
+  /* A-39: los trazos de la franja, completos desde el inicio. */
+  html[data-reveal-ready] .crayon-edge:not([data-revealed])::before {
+    clip-path: none;
   }
 }
 
@@ -1894,6 +1830,6 @@ html[data-splash][data-reduced-motion] .welcome-mark {
 [data-reduced-motion] .quote-line-leave {
   animation-name: fade-out;
 }
-[data-reduced-motion] .stats-colors {
-  display: none;
+html[data-reveal-ready][data-reduced-motion] .crayon-edge:not([data-revealed])::before {
+  clip-path: none;
 }

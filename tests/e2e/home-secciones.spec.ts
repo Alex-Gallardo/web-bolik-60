@@ -1,3 +1,4 @@
+import type { Locator } from "@playwright/test";
 import { collectConsoleErrors, expect, expectNoA11yViolations, skipSplash, test } from "./helpers";
 
 // Secciones de la home (BD-051): «Un Bolik para cada etapa» y el catálogo destacado.
@@ -113,19 +114,24 @@ test.describe("home sin JavaScript (BD-051)", () => {
   });
 });
 
-// Cifras y producto estrella (BD-052).
-test.describe("home: cifras y Bolik Ultra (BD-052)", () => {
-  test("cifras publicadas con el número final y el Ultra con sus CTA, pasa axe", async ({
-    page,
-  }) => {
+const BAND_TEXTS = [
+  "Hecho por manos guatemaltecas",
+  "60 años escribiendo con Guatemala",
+  "De generación en generación",
+];
+/** El recorte del trazo de crayón (pseudo-elemento) de cada borde de la franja. */
+const edgeClips = (band: Locator) =>
+  band
+    .locator(".crayon-edge")
+    .evaluateAll((edges) => edges.map((edge) => getComputedStyle(edge, "::before").clipPath));
+
+// Franja de marca (BD-059) y producto estrella (BD-052).
+test.describe("home: franja de marca y Bolik Ultra (BD-059, BD-052)", () => {
+  test("los tres textos de la franja y el Ultra con sus CTA, pasa axe", async ({ page }) => {
     const errors = collectConsoleErrors(page);
     await page.goto("/");
-    const stats = page.getByRole("region", { name: "Bolik en cifras" });
-    // Solo «60 años» está publicada en prisma/seed/content.json; las «(validar)» de docs/17 no
-    // salen. Si Mercadeo publica otra cifra, este número cambia.
-    await expect(stats.getByRole("listitem")).toHaveCount(1);
-    await expect(stats).toContainText("años escribiendo con Guatemala");
-    await expect(stats).not.toContainText("puntos de venta");
+    const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
+    await expect(band.getByRole("listitem")).toHaveText(BAND_TEXTS);
 
     const ultra = page.getByRole("region", { name: "Bolik Ultra" });
     await ultra.scrollIntoViewIfNeeded();
@@ -145,106 +151,107 @@ test.describe("home: cifras y Bolik Ultra (BD-052)", () => {
   });
 });
 
-test.describe("fondo de colores de las cifras (BD-058)", () => {
-  test("espera fuera de pantalla; al entrar, cambios bruscos que se frenan; con movimiento reducido, azul fijo", async ({
+test.describe("franja de marca (BD-059)", () => {
+  test("los trazos se dibujan al entrar en pantalla, una sola vez, y quedan completos", async ({
     page,
   }) => {
     await page.goto("/");
-    const stats = page.getByRole("region", { name: "Bolik en cifras" });
-    const colors = stats.locator(".stats-colors");
-    const red = stats.locator(".stats-colors__layer--red");
-    // Debajo del hero: todavía no corre (el ciclo empieza rápido cuando se ve).
+    const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
+    const edges = band.locator(".crayon-edge");
+    await expect(edges).toHaveCount(2);
+    // Debajo del hero: sin dibujar todavía; los textos se leen igual.
     await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
-    await expect(colors).not.toHaveAttribute("data-revealed");
-    await expect(red).toHaveCSS("animation-name", "none");
-    await stats.scrollIntoViewIfNeeded();
-    await expect(colors).toHaveAttribute("data-revealed", "");
-    await expect(red).toHaveCSS("animation-name", "stats-red");
-    await expect(red).toHaveCSS("animation-iteration-count", "infinite");
-    // Se recorre el ciclo con la animación en pausa (cada 5 ms): en cada momento se ve una sola
-    // capa o ninguna (el azul), la opacidad nunca queda a medias (cambio brusco) y cada tramo dura
-    // más que el anterior.
-    const cycle = await colors.evaluate((el) => {
-      const layers = [...el.querySelectorAll<HTMLElement>(".stats-colors__layer")];
-      const animations = layers.map((layer) => {
-        const animation = layer
-          .getAnimations()
-          .find((a) => a instanceof CSSAnimation && a.animationName.startsWith("stats-"));
-        if (!animation) throw new Error("sin la animación de colores");
-        return animation;
+    await expect(edges.first()).not.toHaveAttribute("data-revealed");
+    expect(await edgeClips(band)).toEqual(Array(2).fill("inset(0px 100% 0px 0px)"));
+    await band.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    for (const edge of await edges.all()) {
+      await expect(edge).toHaveAttribute("data-revealed", "");
+      const { name, count } = await edge.evaluate((el) => {
+        const style = getComputedStyle(el, "::before");
+        return { name: style.animationName, count: style.animationIterationCount };
       });
-      const duration = Number(animations[0]!.effect!.getTiming().duration);
-      animations.forEach((animation) => animation.pause());
-      const names = ["rojo", "verde", "navy"];
-      const segments: { color: string; ms: number }[] = [];
-      let halfway = 0;
-      let both = 0;
-      for (let t = 0; t <= duration; t += 5) {
-        animations.forEach((animation) => (animation.currentTime = t));
-        const opacities = layers.map((layer) => Number(getComputedStyle(layer).opacity));
-        if (opacities.some((o) => o > 0 && o < 1)) halfway++;
-        if (opacities.filter((o) => o === 1).length > 1) both++;
-        const on = opacities.findIndex((o) => o === 1);
-        const color = on < 0 ? "azul" : names[on]!;
-        const last = segments.at(-1);
-        if (last?.color === color) last.ms += 5;
-        else segments.push({ color, ms: 5 });
-      }
-      // Al terminar vuelve a empezar rápido: otra vez el rojo.
-      const restart = [duration + 5, duration + 100].map((t) => {
-        animations.forEach((animation) => (animation.currentTime = t));
-        return Number(getComputedStyle(layers[0]!).opacity);
-      });
-      animations.forEach((animation) => animation.play());
-      return { duration, halfway, both, segments, restart };
-    });
-    expect(cycle.halfway, "opacidades a medias").toBe(0);
-    expect(cycle.both, "dos colores a la vez").toBe(0);
-    expect(cycle.segments.map((segment) => segment.color)).toEqual(
-      Array.from({ length: 4 }, () => ["rojo", "verde", "navy", "azul"]).flat(),
-    );
-    const lengths = cycle.segments.map((segment) => segment.ms);
-    // El ciclo está atado a sus keyframes; nunca un tramo de menos de 200 ms (WCAG 2.3.1).
-    expect(cycle.duration).toBeGreaterThanOrEqual(14_500);
-    expect(cycle.duration).toBeLessThanOrEqual(14_700);
-    expect(lengths[0]).toBeGreaterThanOrEqual(190);
-    expect(lengths[0]).toBeLessThanOrEqual(210);
-    expect(cycle.restart, "vuelve a empezar en rojo").toEqual([1, 1]);
-    expect(lengths.at(-1)).toBeGreaterThan(2_000);
-    for (let i = 1; i < lengths.length; i++) {
-      expect(lengths[i], `tramo ${i + 1}`).toBeGreaterThan(lengths[i - 1]!);
+      expect({ name, count }).toEqual({ name: "crayon-draw", count: "1" });
     }
-    // Las etiquetas en blanco: AA sobre azul, rojo, verde y navy.
-    await expect(stats.getByText("años escribiendo con Guatemala")).toHaveCSS(
-      "color",
-      "rgb(255, 255, 255)",
-    );
+    await expect.poll(() => edgeClips(band)).toEqual(["none", "none"]);
+  });
 
-    // Si el admin elige otro fondo para la sección (SectionAppearance), no hay capas.
-    await stats.evaluate((el) => el.setAttribute("data-bg", "paper"));
-    await expect(colors).toBeHidden();
-
+  test("con movimiento reducido los trazos están completos desde el inicio", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.reload();
-    await expect(
-      page.getByRole("region", { name: "Bolik en cifras" }).locator(".stats-colors"),
-    ).toBeHidden();
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
+    const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
+    await expect(band.locator(".crayon-edge").first()).not.toHaveAttribute("data-revealed");
+    expect(await edgeClips(band)).toEqual(["none", "none"]);
+  });
+
+  test("apilada en móvil, en fila desde 768 px y en una línea desde 1024; nada se sale", async ({
+    page,
+  }) => {
+    await page.goto("/nuestra-historia");
+    const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
+    for (const width of [320, 360, 768, 1024, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      const layout = await band.evaluate((el) => {
+        const boxes = [...el.querySelectorAll("li")].map((li) => li.getBoundingClientRect());
+        // La lista ocupa el contenedor sin sus márgenes: ni las tarjetas ni el texto pasan de ahí.
+        const list = el.querySelector("ul")!.getBoundingClientRect();
+        return {
+          rows: new Set(boxes.map((box) => Math.round(box.top))).size,
+          inside: boxes.every((box) => box.left >= list.left - 1 && box.right <= list.right + 1),
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          edges: [...el.querySelectorAll(".crayon-edge")].map(
+            (edge) => edge.getBoundingClientRect().width === el.getBoundingClientRect().width,
+          ),
+          lines: Math.max(
+            ...[...el.querySelectorAll("li > span:last-child")].map((text) =>
+              Math.round(
+                text.getBoundingClientRect().height / parseFloat(getComputedStyle(text).lineHeight),
+              ),
+            ),
+          ),
+        };
+      });
+      expect(layout, `${width} px`).toMatchObject({
+        rows: width < 768 ? 3 : 1,
+        inside: true,
+        overflow: 0,
+        edges: [true, true],
+      });
+      expect(layout.lines, `líneas a ${width} px`).toBeLessThanOrEqual(width < 1024 ? 2 : 1);
+    }
   });
 });
 
-test.describe("cifras sin JavaScript (BD-052)", () => {
+test("franja de marca sobre fondo oscuro: íconos en el color de acento y trazo desde blanco (BD-059)", async ({
+  page,
+}) => {
+  await page.goto("/nuestra-historia");
+  const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
+  const colors = () =>
+    band.evaluate((el) => ({
+      icons: [...el.querySelectorAll("li > span:first-child")].map(
+        (i) => getComputedStyle(i).color,
+      ),
+      edge: getComputedStyle(el.querySelector(".crayon-edge")!, "::before").backgroundImage,
+    }));
+  expect(new Set((await colors()).icons).size, "un color por ícono").toBe(3);
+  await band.evaluate((el) => {
+    el.setAttribute("data-bg", "navy");
+    el.setAttribute("data-tone", "dark");
+  });
+  const dark = await colors();
+  expect(new Set(dark.icons)).toEqual(new Set(["rgb(255, 199, 44)"]));
+  expect(dark.edge).toContain("rgb(255, 255, 255) 18%");
+});
+
+test.describe("franja de marca sin JavaScript (BD-059)", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("el número final se ve sin JS", async ({ page }) => {
+  test("los textos y los trazos completos se ven sin JS", async ({ page }) => {
     await page.goto("/");
-    const stats = page.getByRole("region", { name: "Bolik en cifras" });
-    await expect(stats.locator(".sr-only", { hasText: /^60$/ })).toHaveCount(1);
-    await expect(stats.getByText("años escribiendo con Guatemala")).toBeVisible();
-    // Sin JS, el ciclo de colores corre desde la carga (BD-058).
-    const red = stats.locator(".stats-colors__layer--red");
-    await expect(red).toHaveCSS("animation-name", "stats-red");
-    await expect(red).toHaveCSS("animation-duration", "14.589s");
-    await expect(red).toHaveCSS("animation-iteration-count", "infinite");
+    const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
+    for (const text of BAND_TEXTS) await expect(band.getByText(text)).toBeVisible();
+    expect(await edgeClips(band)).toEqual(["none", "none"]);
     await expect(
       page
         .getByRole("region", { name: "Bolik Ultra" })

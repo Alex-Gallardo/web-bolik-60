@@ -22,10 +22,18 @@ export const hero = {
   quoteHref: (type: string) => `/cotizacion?tipo=${encodeURIComponent(type)}`,
 } as const;
 
-/** Franja de cifras (docs/17 §2 «Cifras», docs/06 §3.1 sección 2, BD-052). */
-export const stats = {
+/**
+ * Franja de marca bajo el hero y en /nuestra-historia (docs/17 §2 «Franja de marca», docs/06 §3.1
+ * sección 2, BD-059). El ícono de cada texto lo pone StatsBand según su `key`.
+ */
+export const statsBand = {
   /** Título para lector de pantalla: la franja se lee como su propia sección. */
-  title: "Bolik en cifras",
+  title: "Bolik en pocas palabras",
+  items: [
+    { key: "manos", text: "Hecho por manos guatemaltecas" },
+    { key: "anios", text: "60 años escribiendo con Guatemala" },
+    { key: "generaciones", text: "De generación en generación" },
+  ],
 } as const;
 
 /** Producto estrella (docs/17 §2 «Bolik Ultra», docs/06 §3.1 sección 6, BD-052). */

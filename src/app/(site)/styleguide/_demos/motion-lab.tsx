@@ -310,6 +310,15 @@ export function MotionLab({ stats }: { stats: SiteStatView[] }) {
         <p className="text-sm text-muted">En «Tarjetas», presiona un producto y suelta.</p>
       ),
     },
+    {
+      code: "A-39",
+      name: "Bordes de crayón",
+      demo: () => (
+        <p className="text-sm text-muted">
+          En la franja de marca de la portada: los dos trazos se dibujan al entrar en pantalla.
+        </p>
+      ),
+    },
     { code: "A-40", name: "Tarjetas infantiles", ticket: "BD-105" },
     { code: "A-41", name: "Garabatos", ticket: "BD-105" },
     { code: "A-50", name: "Línea de tiempo", ticket: "BD-109" },

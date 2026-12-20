@@ -63,7 +63,7 @@ export const BACKGROUND_PRESETS = [
 ] as const;
 /**
  * Cifras de /escuelas (BD-105, docs/06 §3.9): SiteStat con estas claves. Las publica Mercadeo desde
- * el admin cuando estén validadas; no van en la franja de cifras de la home.
+ * el admin cuando estén validadas; no van en la home.
  */
 export const SCHOOL_STAT_KEYS = [
   "escuelas_visitadas",

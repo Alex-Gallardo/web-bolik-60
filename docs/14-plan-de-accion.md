@@ -39,7 +39,7 @@ Plan para construir el MVP en **tickets pequeños**, cada uno con pasos, criteri
 
 ## 2. Equipo y capacidad
 
-La suma de todos los tickets es **99.25 días-persona** (Must 86.5 · Should 11.5 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
+La suma de todos los tickets es **99.75 días-persona** (Must 86.5 · Should 12 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
 
 | Escenario | Viable para el 11 de enero | Cómo |
 |---|---|---|
@@ -56,7 +56,7 @@ Si solo hay una persona, la decisión (de Gerencia, no del desarrollador) es: su
 | **S1** | lun 9 nov – vie 20 nov | Sistema de diseño, datos, estructura global | 16.25 (9.25 / 7) |
 | **S2** | lun 23 nov – vie 4 dic | Home, catálogo, ficha, cotización, SEO base | 23 (13 / 10) |
 | **S3** | lun 7 dic – vie 18 dic | Dónde comprar, páginas por público, admin, IA · **congelamiento de funcionalidades** | 28 (15 / 13) |
-| **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 19.25 (7.5 / 11.75) |
+| **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 19.75 (8 / 11.75) |
 | **S5** | lun 11 ene – vie 22 ene 2027 | **Lanzamiento** e hipercuidado | 3 (1 / 2) |
 
 ### Hitos
@@ -132,7 +132,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E1 | Sistema de diseño y /styleguide | 11 | 8 |
 | E2 | Datos, medios e integración base | 10 | 11 |
 | E3 | Estructura global, splash y movimiento | 9 | 5 |
-| E4 | Inicio | 9 | 7.5 |
+| E4 | Inicio | 10 | 8 |
 | E5 | Catálogo, fichas y búsqueda | 10 | 9 |
 | E6 | Cotización y formularios | 8 | 7 |
 | E7 | Dónde comprar | 4 | 3 |
@@ -144,7 +144,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E13 | Calidad y pruebas | 6 | 6.5 |
 | E14 | Despliegue y operación | 6 | 4 |
 | E15 | Lanzamiento e hipercuidado | 5 | 4.25 |
-| | **Total** | **132** | **99.25** |
+| | **Total** | **133** | **99.75** |
 
 ## 6. Tickets
 
@@ -1423,6 +1423,8 @@ Un hero nuevo, limpio, minimalista e impactante, que sea la continuación del sp
 
 #### BD-058 · Fondo de colores en bucle en la franja de cifras
 
+> **Reemplazado por BD-059 (20 dic 2026):** el bucle de colores y el conteo salieron de la franja.
+
 **Sprint** S3 · **Días** 0.5 · **Prioridad** Should · **Pista** A · **Depende de** BD-052, BD-044 · **Docs** 06 §3.1, 09 · *Ticket nuevo (2 dic 2026, pedido del usuario; rehecho el 4 dic)*
 
 La franja de cifras (`StatsBand`) cambia de color de fondo en bucle con los colores de marca del styleguide, con cambios bruscos (sin fundidos ni degradados): el bucle empieza rápido y se va volviendo más lento.
@@ -1449,6 +1451,34 @@ La franja de cifras (`StatsBand`) cambia de color de fondo en bucle con los colo
 - **`stats-band.tsx`:** la sección va sin contenedor (`contained={false}`, clase `stats-band`) para que las capas cubran todo el ancho; el contenido, en su `Container`. Las capas (`.stats-colors`, `aria-hidden`) llevan `data-reveal` solo para saber cuándo entran en pantalla: `motion.css` anula el ocultar y subir del reveal para ellas. Las etiquetas pasan de `text-text` (`--on-dark`, 3.97:1 sobre rojo y 4.09:1 sobre verde) a `text-heading` (blanco: 5.06:1 y 5.22:1; 7.91:1 sobre azul y 18.07:1 sobre navy). Sin fundidos no hay mezclas intermedias.
 - **A-23 (`motion.css`):** 16 tramos (rojo, verde, navy y azul, cuatro veces), cada uno 18 % más largo que el anterior: 0.20, 0.24, 0.28, 0.33 · 0.39, 0.46, 0.54, 0.64 · 0.75, 0.89, 1.05, 1.24 · 1.46, 1.72, 2.03 y 2.40 s; el ciclo, `--dur-colors-cycle` (14 589 ms), se repite. `stats-red`, `stats-green` y `stats-navy` ponen su capa en 1 en sus tramos y en 0 en los demás, con `step-end`: la opacidad salta, nunca queda a medias, y en cada tramo se ve una sola capa o ninguna (el azul). Los porcentajes salen de esos tramos (comentario en `motion.css`). Con JS (`.js`), quietas hasta entrar en pantalla, así el ciclo arranca rápido cuando la franja ya se ve; sin JS, desde la carga. **Destellos (WCAG 2.3.1):** El segundo más rápido tiene 4 cambios (0, 200, 436 y 714 ms); solo la oscilación entre navy y rojo o verde supera el 10 % de luminancia (ΔL ≈ 0.15), una vez por vuelta: como mucho 1 destello por segundo (WCAG 2.3.1 pide ≤ 3; la franja, a todo el ancho, supera el área mínima, así que la frecuencia es lo que la protege). El rojo de marca no es «rojo saturado» (R/(R+G+B) = 0.74 < 0.8). La E2E exige que el primer tramo dure 190–210 ms y el ciclo 14.5–14.7 s: bajar `--dur-colors-cycle` sin recalcular haría tramos de menos de 200 ms. El bucle no se pausa fuera de pantalla: son 16 cambios de `opacity` cada 14.6 s; con movimiento reducido no hay bucle. Con otro fondo que el de marca (`SectionAppearance`) o con movimiento reducido (y su espejo `[data-reduced-motion]`), sin capas.
 - **Medido (Lighthouse móvil local):** la home sigue en 154.3 KB de JS y 17 peticiones (sin JS nuevo), LCP 2.89–2.91 s, TBT 39–77 ms, rendimiento 0.90–0.95, CLS 0; `/nuestra-historia`, 156.0 KB, LCP 2.94–2.97 s, CLS 0 (5 corridas, 4 dic 2026).
+
+#### BD-059 · Franja de marca con trazos de crayón
+
+**Sprint** S4 · **Días** 0.5 · **Prioridad** Should · **Pista** A · **Depende de** BD-019, BD-058 · **Docs** 06 §3.1, 09 · *Ticket nuevo (20 dic 2026, pedido del usuario)*
+
+Rediseñar `StatsBand` por completo: tres textos cortos con ícono sobre blanco, entre dos bordes de colores como el trazo de `ProductCard`.
+
+**Pasos**
+
+1. Trazo de crayón compartido en `motion.css` (`ProductCard` y `StatsBand`) y retirar el bucle de colores (A-23).
+2. `stats-band.tsx` nuevo, con los textos de `content/home.ts`, en la home y en `/nuestra-historia`.
+3. Pruebas y docs 05, 06, 08, 09, 12, 13, 14 y 17.
+
+**Criterios de aceptación**
+
+- [x] Tres textos con su ícono y un trazo de colores arriba y otro abajo, de lado a lado.
+- [x] Se ve bien de 320 a 1920 px: apilada, en fila desde 768 px y en una línea desde 1024.
+- [x] Los trazos se dibujan al entrar en pantalla, solo con CSS; completos sin JS y con movimiento reducido.
+- [x] `ProductCard` conserva su trazo; axe sin errores.
+
+*Decisiones del usuario (20 dic 2026):* los tres textos (doc 17), sin el bucle de colores ni el conteo, y textos fijos: las cifras de `SiteStat` ya no salen en la franja, tampoco cuando se publiquen.
+
+**Implementado (BD-059)**
+
+- **`stats-band.tsx`:** Server Component sin datos de cifras; solo lee el fondo de `home.stats` (en `/nuestra-historia`, siempre blanco). Sobre un fondo oscuro, los íconos van en el color de acento y el trazo empieza en blanco. El «60» (`sixty-mark.tsx`) es un SVG decorativo.
+- **Trazo compartido:** la pintura y la máscara son una sola regla; cada uso pone `--crayon-shape`. La franja tiene dos formas (móvil y desde 768 px) para que las ondas no se aprieten ni se estiren.
+- **A-39:** `data-reveal` solo avisa cuándo entra cada borde; la animación corre una vez y nada cambia de tamaño (CLS 0).
+- **Medido (Lighthouse móvil local, 20 dic 2026):** home, 155.0 KB de JS y 17 peticiones; `/nuestra-historia`, 155.0 KB y 20; CLS 0 en las dos. La máquina estaba cargada (el TBT subió también en `/productos`, que no usa la franja): los tiempos que cuentan son los de la CI del PR.
 
 ### E5 · Catálogo, fichas y búsqueda
 

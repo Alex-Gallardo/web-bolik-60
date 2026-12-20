@@ -13,7 +13,7 @@ const BACKGROUND_USES: Record<BackgroundPreset, string> = {
   grid: "Cuaderno cuadriculado: datos técnicos.",
   lines: "Cuaderno de renglones: historia y textos largos.",
   ink: "Trazo de tinta en la esquina: llamados a la acción.",
-  brand: "Bloque azul de marca: cifras.",
+  brand: "Bloque azul de marca: cierre de la home.",
   navy: "Bloque oscuro: hero y pie.",
   sun: "Amarillo infantil: escuelas.",
 };

@@ -13,7 +13,6 @@ import { WhereToBuySection } from "@/components/home/where-to-buy-section";
 import { WholesaleSection } from "@/components/home/wholesale-section";
 import { JsonLd, webSiteJsonLd } from "@/features/seo/jsonld";
 import { SITE, buildMetadata } from "@/features/seo/metadata";
-import { isSchoolStatKey } from "@/lib/constants";
 import { whatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 import { getFeaturedProduct, listCategories } from "@/server/data/catalog";
 import {
@@ -36,7 +35,7 @@ export const metadata = buildMetadata({
 
 /**
  * Home (docs/06 §3.1), en el orden del doc: hero de bienvenida con el h1, la continuación del
- * splash (BD-057), cifras (BD-052),
+ * splash (BD-057), franja de marca (BD-059),
  * video por capítulos (BD-050), soluciones por público y catálogo destacado (BD-051), producto
  * estrella (BD-052), escuelas, mayoreo y empresas, dónde comprar (BD-053), kits, historia,
  * preguntas frecuentes y el cierre (BD-054). Cada sección lee su fondo de SectionAppearance.
@@ -78,8 +77,7 @@ export default async function HomePage() {
   return (
     <>
       <WelcomeHero />
-      {/* Las cifras de /escuelas (BD-105) no van en la franja de la home. */}
-      <StatsBand items={stats.filter((stat) => !isSchoolStatKey(stat.key))} />
+      <StatsBand />
       <VideoHero chapters={chapters} />
       <SolutionsSection />
       <CatalogSection categories={categories} productCount={productCount} />
