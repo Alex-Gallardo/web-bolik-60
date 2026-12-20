@@ -1467,6 +1467,7 @@ Rediseñar `StatsBand` por completo: tres textos cortos con ícono sobre blanco,
 **Criterios de aceptación**
 
 - [x] Tres textos con su ícono y un trazo de colores arriba y otro abajo, de lado a lado.
+- [x] No se nota un corte recto entre la franja y las secciones vecinas.
 - [x] Se ve bien de 320 a 1920 px: apilada, en fila desde 768 px y en una línea desde 1024.
 - [x] Los trazos se dibujan al entrar en pantalla, solo con CSS; completos sin JS y con movimiento reducido.
 - [x] `ProductCard` conserva su trazo; axe sin errores.
@@ -1476,8 +1477,9 @@ Rediseñar `StatsBand` por completo: tres textos cortos con ícono sobre blanco,
 **Implementado (BD-059)**
 
 - **`stats-band.tsx`:** Server Component sin datos de cifras; solo lee el fondo de `home.stats` (en `/nuestra-historia`, siempre blanco). Sobre un fondo oscuro, los íconos van en el color de acento y el trazo empieza en blanco. El «60» (`sixty-mark.tsx`) es un SVG decorativo.
-- **Trazo compartido:** la pintura y la máscara son una sola regla; cada uso pone `--crayon-shape`. La franja tiene dos formas (móvil y desde 768 px) para que las ondas no se aprieten ni se estiren.
-- **A-39:** `data-reveal` solo avisa cuándo entra cada borde; la animación corre una vez y nada cambia de tamaño (CLS 0).
+- **Trazo compartido:** la pintura y la máscara son una sola regla; cada uso pone `--crayon-shape`. La de la franja mide al menos 60 rem de ancho: en móvil se ve solo una parte, para que las ondas no se aprieten.
+- **Sin corte recto** (observación del usuario en el PR, 20 dic 2026): la franja se monta 24 px sobre cada vecina y su borde es una onda (`mask` de la sección, así sirve con cualquier fondo del admin) con el trazo encima de la unión. Onda y trazo salen de las mismas curvas. El indicador de bajar del hero y el botón de pausa del video se separan del borde.
+- **A-39:** `data-reveal` solo avisa cuándo entra la franja; la animación corre una vez y nada cambia de tamaño (CLS 0).
 - **Medido (Lighthouse móvil local, 20 dic 2026):** home, 155.0 KB de JS y 17 peticiones; `/nuestra-historia`, 155.0 KB y 20; CLS 0 en las dos. La máquina estaba cargada (el TBT subió también en `/productos`, que no usa la franja): los tiempos que cuentan son los de la CI del PR.
 
 ### E5 · Catálogo, fichas y búsqueda

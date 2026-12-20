@@ -24,8 +24,10 @@ const ICONS: Record<ItemKey, { icon: ReactNode; color: string }> = {
  * Apilada en móvil, con los íconos alineados; en fila con divisores desde md (tres columnas iguales,
  * el texto puede usar dos líneas) y en una sola línea desde lg.
  *
- * Los trazos (A-39, motion.css) se dibujan al entrar en pantalla, solo con CSS: data-reveal avisa
- * cuándo (RevealObserver); si ya están a la vista al cargar, el atributo llega antes de hidratar.
+ * Se monta un poco sobre las secciones vecinas con un borde ondulado y el trazo encima de la unión:
+ * no hay corte recto (motion.css). Los trazos (A-39) se dibujan al entrar en pantalla, solo con CSS:
+ * data-reveal avisa cuándo (RevealObserver); si ya están a la vista al cargar, el atributo llega
+ * antes de hidratar.
  */
 export function StatsBand({
   appearanceKey = "home.stats",
@@ -40,16 +42,10 @@ export function StatsBand({
       background="paper"
       spacing="none"
       contained={false}
-      className="group/band"
+      className="stats-band group/band"
       aria-labelledby={titleId}
     >
-      <span
-        aria-hidden="true"
-        className="crayon-edge crayon-edge--top"
-        data-reveal
-        suppressHydrationWarning
-      />
-      <Container className="py-8 lg:py-9">
+      <Container className="py-11 lg:py-12">
         <h2 id={titleId} className="sr-only">
           {statsBand.title}
         </h2>
@@ -72,12 +68,10 @@ export function StatsBand({
           ))}
         </ul>
       </Container>
-      <span
-        aria-hidden="true"
-        className="crayon-edge crayon-edge--bottom"
-        data-reveal
-        suppressHydrationWarning
-      />
+      <span aria-hidden="true" className="crayon-edges" data-reveal suppressHydrationWarning>
+        <span className="crayon-edge crayon-edge--top" />
+        <span className="crayon-edge crayon-edge--bottom" />
+      </span>
     </Section>
   );
 }

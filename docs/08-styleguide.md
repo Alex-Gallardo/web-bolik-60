@@ -79,7 +79,7 @@ Tamaños: `sm` 40 px (solo admin y desktop), `md` **48–52 px** (por defecto), 
 | `Skeleton` | Bloques con brillo (A-70) para contenido que carga en cliente |
 | `InlineAlert` | Mensajes dentro de formularios (info, éxito, advertencia, error) |
 | `StatCounter` | Cifra con conteo animado al entrar en pantalla (A-20) |
-| `StatsBand` | Franja de marca: tres textos cortos con ícono entre dos trazos de crayón (A-39). El trazo es el de `ProductCard`: regla compartida «Trazo de crayón» de `motion.css`; cada uso pone su forma (`--crayon-shape`) y su lugar (BD-059) |
+| `StatsBand` | Franja de marca: tres textos cortos con ícono con bordes ondulados y un trazo de crayón sobre cada unión (A-39). El trazo es el de `ProductCard`: regla compartida «Trazo de crayón» de `motion.css`; cada uso pone su forma (`--crayon-shape`) y su lugar (BD-059) |
 | `VideoHero`, `ChapterTabs` | Hero con capítulos (doc 09) |
 | `DimensionDiagram` | SVG con cotas interactivas + tabla accesible |
 | `Timeline` | Hitos con línea que se dibuja (A-50) |

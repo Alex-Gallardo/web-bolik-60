@@ -119,11 +119,11 @@ const BAND_TEXTS = [
   "60 años escribiendo con Guatemala",
   "De generación en generación",
 ];
-/** El recorte del trazo de crayón (pseudo-elemento) de cada borde de la franja. */
+/** El recorte del trazo de crayón de cada borde de la franja. */
 const edgeClips = (band: Locator) =>
   band
     .locator(".crayon-edge")
-    .evaluateAll((edges) => edges.map((edge) => getComputedStyle(edge, "::before").clipPath));
+    .evaluateAll((edges) => edges.map((edge) => getComputedStyle(edge).clipPath));
 
 // Franja de marca (BD-059) y producto estrella (BD-052).
 test.describe("home: franja de marca y Bolik Ultra (BD-059, BD-052)", () => {
@@ -157,17 +157,16 @@ test.describe("franja de marca (BD-059)", () => {
   }) => {
     await page.goto("/");
     const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
-    const edges = band.locator(".crayon-edge");
-    await expect(edges).toHaveCount(2);
+    const edges = band.locator(".crayon-edges");
     // Debajo del hero: sin dibujar todavía; los textos se leen igual.
     await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
-    await expect(edges.first()).not.toHaveAttribute("data-revealed");
+    await expect(edges).not.toHaveAttribute("data-revealed");
     expect(await edgeClips(band)).toEqual(Array(2).fill("inset(0px 100% 0px 0px)"));
     await band.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
-    for (const edge of await edges.all()) {
-      await expect(edge).toHaveAttribute("data-revealed", "");
+    await expect(edges).toHaveAttribute("data-revealed", "");
+    for (const edge of await band.locator(".crayon-edge").all()) {
       const { name, count } = await edge.evaluate((el) => {
-        const style = getComputedStyle(el, "::before");
+        const style = getComputedStyle(el);
         return { name: style.animationName, count: style.animationIterationCount };
       });
       expect({ name, count }).toEqual({ name: "crayon-draw", count: "1" });
@@ -180,8 +179,40 @@ test.describe("franja de marca (BD-059)", () => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
     const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
-    await expect(band.locator(".crayon-edge").first()).not.toHaveAttribute("data-revealed");
+    await expect(band.locator(".crayon-edges")).not.toHaveAttribute("data-revealed");
     expect(await edgeClips(band)).toEqual(["none", "none"]);
+  });
+
+  test("sin corte recto: se monta sobre las secciones vecinas y no tapa sus controles", async ({
+    page,
+  }) => {
+    // Sin la entrada del hero (sus botones suben 16 px): se miden las posiciones finales.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    // Pantalla baja: el caso más apretado para el indicador de bajar del hero.
+    await page.setViewportSize({ width: 1280, height: 540 });
+    const layout = await page
+      .getByRole("region", { name: "Bolik en pocas palabras" })
+      .evaluate((el) => {
+        const box = (node: Element) => node.getBoundingClientRect();
+        const band = box(el);
+        const hero = el.previousElementSibling!;
+        const actions = [...hero.querySelectorAll("a")].map((a) => box(a).bottom);
+        const cue = box(hero.querySelector(".welcome-cue")!);
+        return {
+          above: box(hero).bottom - band.top,
+          below: band.bottom - box(el.nextElementSibling!).top,
+          cueToBand: band.top - cue.bottom,
+          actionsToCue: cue.top - Math.max(...actions),
+          masked: getComputedStyle(el).maskImage.includes("svg"),
+        };
+      });
+    // Las ondas bajan hasta 24 px: con menos solape, en los valles se vería un corte recto.
+    expect(layout.above).toBeCloseTo(24, 0);
+    expect(layout.below).toBeCloseTo(24, 0);
+    expect(layout.masked).toBe(true);
+    expect(layout.cueToBand, "indicador de bajar libre del borde").toBeGreaterThan(0);
+    expect(layout.actionsToCue, "indicador de bajar libre de los botones").toBeGreaterThan(0);
   });
 
   test("apilada en móvil, en fila desde 768 px y en una línea desde 1024; nada se sale", async ({
@@ -232,7 +263,7 @@ test("franja de marca sobre fondo oscuro: íconos en el color de acento y trazo 
       icons: [...el.querySelectorAll("li > span:first-child")].map(
         (i) => getComputedStyle(i).color,
       ),
-      edge: getComputedStyle(el.querySelector(".crayon-edge")!, "::before").backgroundImage,
+      edge: getComputedStyle(el.querySelector(".crayon-edge")!).backgroundImage,
     }));
   expect(new Set((await colors()).icons).size, "un color por ícono").toBe(3);
   await band.evaluate((el) => {

@@ -79,13 +79,12 @@ describe("StatsBand (BD-059)", () => {
       "crayon-edge crayon-edge--top",
       "crayon-edge crayon-edge--bottom",
     ]);
-    for (const edge of edges) {
-      expect(edge.getAttribute("aria-hidden")).toBe("true");
-      // RevealObserver le pone data-revealed al entrar en pantalla: así se dibuja.
-      expect(edge.hasAttribute("data-reveal")).toBe(true);
-      // Fuera del contenedor de 1280 px.
-      expect(edge.parentElement).toBe(section);
-    }
+    const wrapper = edges[0]!.parentElement!;
+    expect(wrapper.getAttribute("aria-hidden")).toBe("true");
+    // RevealObserver le pone data-revealed al entrar en pantalla: así se dibujan los dos.
+    expect(wrapper.hasAttribute("data-reveal")).toBe(true);
+    // Fuera del contenedor de 1280 px.
+    expect(wrapper.parentElement).toBe(section);
   });
 
   it("el fondo que elija el admin gana en la home; con appearanceKey vacío no se consulta", async () => {
