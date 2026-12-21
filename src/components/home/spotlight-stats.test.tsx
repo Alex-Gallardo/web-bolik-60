@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { ProductView, SiteStatView } from "@/server/data/types";
+import type { ProductView } from "@/server/data/types";
 import { ProductSpotlight } from "./product-spotlight";
 import { StatsBand } from "./stats-band";
 
@@ -16,15 +16,11 @@ beforeEach(() => {
 
 /** La sección devuelve <Section> (async) como raíz: se resuelve antes de renderizar. */
 async function renderAsync(element: ReactElement) {
-  const tree = element.type as (props: unknown) => ReactElement | null;
+  const tree = element.type as (props: unknown) => ReactElement;
   const resolved = tree(element.props);
-  if (!resolved) return render(<></>);
   const section = resolved.type as (props: unknown) => Promise<ReactElement>;
   return render(await section(resolved.props));
 }
-
-const stat = (key: string, value: number, label: string, suffix: string | null = null) =>
-  ({ key, value, prefix: null, suffix, label }) as SiteStatView;
 
 const ultra = {
   slug: "bolik-ultra",
@@ -57,50 +53,51 @@ const ultra = {
   ],
 } as unknown as ProductView;
 
-describe("StatsBand (BD-052)", () => {
-  it("el número final está en el HTML (SEO y lector de pantalla), con su etiqueta", async () => {
-    await renderAsync(
-      <StatsBand
-        items={[
-          stat("anios", 60, "años escribiendo con Guatemala"),
-          stat("pv", 1800, "puntos de venta", "+"),
-        ]}
-      />,
-    );
-    const section = screen.getByRole("region", { name: "Bolik en cifras" });
-    expect(section.dataset.bg).toBe("brand");
+describe("StatsBand (BD-059)", () => {
+  it("los tres textos en orden, cada uno con su ícono decorativo", async () => {
+    await renderAsync(<StatsBand />);
+    const section = screen.getByRole("region", { name: "Bolik en pocas palabras" });
+    expect(section.dataset.bg).toBe("paper");
+    expect(getSectionAppearance).toHaveBeenCalledWith("home.stats");
     const items = within(section).getAllByRole("listitem");
-    expect(items).toHaveLength(2);
-    // El final exacto en el texto para lector de pantalla (CountUp también pinta copias visuales).
-    expect(within(items[0]!).getByText("60", { selector: ".sr-only" })).toBeTruthy();
-    expect(within(items[0]!).getByText("años escribiendo con Guatemala")).toBeTruthy();
-    expect(within(items[1]!).getByText("1,800+", { selector: ".sr-only" })).toBeTruthy();
+    // Solo el texto: el «60» dibujado no se lee dos veces.
+    expect(items.map((li) => li.textContent)).toEqual([
+      "Hecho por manos guatemaltecas",
+      "60 años escribiendo con Guatemala",
+      "De generación en generación",
+    ]);
+    for (const li of items) {
+      expect(li.querySelectorAll("svg[aria-hidden='true']")).toHaveLength(1);
+    }
   });
 
-  it("fondo de colores en bucle (BD-058): tres capas decorativas que avisan al entrar; etiquetas en --heading", async () => {
-    await renderAsync(<StatsBand items={[stat("anios", 60, "años escribiendo con Guatemala")]} />);
-    const section = screen.getByRole("region", { name: "Bolik en cifras" });
-    expect(section.classList.contains("stats-band")).toBe(true);
-    const colors = section.querySelector(".stats-colors")!;
-    expect(colors.getAttribute("aria-hidden")).toBe("true");
-    // RevealObserver le pone data-revealed al entrar en pantalla: así arranca el ciclo.
-    expect(colors.hasAttribute("data-reveal")).toBe(true);
-    const layers = [...colors.querySelectorAll(".stats-colors__layer")];
-    expect(
-      layers.map((layer, i) =>
-        layer.classList.contains(`stats-colors__layer--${["red", "green", "navy"][i]}`),
-      ),
-    ).toEqual([true, true, true]);
-    // Las capas van a todo el ancho: fuera del contenedor de 1280 px.
-    expect(colors.parentElement).toBe(section);
-    expect(
-      screen.getByText("años escribiendo con Guatemala").classList.contains("text-heading"),
-    ).toBe(true);
+  it("un trazo de crayón arriba y otro abajo, decorativos y a todo el ancho; avisan al entrar (A-39)", async () => {
+    await renderAsync(<StatsBand />);
+    const section = screen.getByRole("region", { name: "Bolik en pocas palabras" });
+    const edges = [...section.querySelectorAll(".crayon-edge")];
+    expect(edges.map((edge) => edge.className)).toEqual([
+      "crayon-edge crayon-edge--top",
+      "crayon-edge crayon-edge--bottom",
+    ]);
+    const wrapper = edges[0]!.parentElement!;
+    expect(wrapper.getAttribute("aria-hidden")).toBe("true");
+    // RevealObserver le pone data-revealed al entrar en pantalla: así se dibujan los dos.
+    expect(wrapper.hasAttribute("data-reveal")).toBe(true);
+    // Fuera del contenedor de 1280 px.
+    expect(wrapper.parentElement).toBe(section);
   });
 
-  it("sin cifras publicadas no hay franja", async () => {
-    const { container } = await renderAsync(<StatsBand items={[]} />);
-    expect(container.innerHTML).toBe("");
+  it("el fondo que elija el admin gana en la home; con appearanceKey vacío no se consulta", async () => {
+    getSectionAppearance.mockResolvedValue({ backgroundPreset: "navy", tone: "dark" });
+    const { unmount } = await renderAsync(<StatsBand />);
+    const section = screen.getByRole("region", { name: "Bolik en pocas palabras" });
+    expect(section.dataset).toMatchObject({ bg: "navy", tone: "dark" });
+    unmount();
+
+    getSectionAppearance.mockClear();
+    await renderAsync(<StatsBand appearanceKey="" />);
+    expect(getSectionAppearance).not.toHaveBeenCalled();
+    expect(screen.getByRole("region").dataset.bg).toBe("paper");
   });
 });
 

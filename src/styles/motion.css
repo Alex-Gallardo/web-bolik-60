@@ -1,6 +1,6 @@
 /* Bolik Digital · sistema de movimiento
-   Regla: solo transform y opacity (y stroke-dashoffset/clip-path en SVG; el trazo de la tarjeta de
-   producto, A-37, anima clip-path en un pseudo-elemento de 16 px de alto). */
+   Regla: solo transform y opacity (y stroke-dashoffset/clip-path en SVG; el trazo de
+   crayón, A-37 y A-39, anima clip-path en una franja de 16 a 32 px de alto). */
 
 :root {
   /* Duraciones */
@@ -19,7 +19,6 @@
   --dur-scribble: 6000ms; /* garabato que se escribe y se borra (A-16, bucle) */
   --dur-drift: 9000ms; /* deriva lenta de las decoraciones (A-16, bucle) */
   --dur-orbit: 24000ms; /* una vuelta de la órbita alrededor del logo (A-16, bucle) */
-  --dur-colors-cycle: 14589ms; /* ciclo de colores de la franja de cifras: 16 cambios que se frenan (A-23, bucle); no se cambia sin recalcular sus keyframes */
 
   /* Curvas */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* entradas: rápido al inicio, suave al final */
@@ -205,129 +204,94 @@ html[data-reveal-ready] [data-reveal][data-revealed="instant"] {
   justify-self: end;
 }
 
-/* ── Fondo de colores de la franja de cifras A-23, BD-058 (stats-band.tsx) ──
-   Azul (el de la sección), rojo, verde y navy con cambios bruscos, sin fundido: el bucle empieza
-   rápido y se va volviendo lento. 16 tramos (cuatro vueltas de colores), cada uno 18 % más largo
-   que el anterior: de 200 ms a 2.4 s (--dur-colors-cycle, ~14.6 s); al terminar el azul de 2.4 s,
-   vuelve a empezar rápido. Destellos (WCAG 2.3.1): el segundo más rápido tiene 4 cambios (0, 200,
-   436 y 714 ms) y solo la oscilación entre navy y rojo o verde supera el 10 % de luminancia
-   (ΔL ≈ 0.15), una vez por vuelta: como mucho 1 destello por segundo (el límite es 3). Nunca un
-   tramo de menos de 200 ms. No se anima background-color: tres capas de color encima del azul cuya
-   opacity salta de 0 a 1 (step-end); en cada tramo se ve una sola, o ninguna (el azul).
-   Con JS (.js, desde el script de <head>) quietas hasta entrar en pantalla (data-revealed de
-   RevealObserver): el ciclo arranca rápido cuando la franja ya se ve. Sin JS, desde la carga.
-   Solo sobre el fondo de marca: si el admin elige otro fondo para la sección, no hay capas. La
-   sección ya es relative e isolate ([data-bg]).
-   Keyframes: tramo k (0 a 15) = round(200 × 1.18^k) ms; cortes acumulados en ms: 0, 200, 436,
-   714, 1043, 1431, 1889, 2429, 3066, 3818, 4705, 5752, 6987, 8445, 10165, 12194 y 14589 (el
-   total, --dur-colors-cycle); cada porcentaje es el corte entre el total. Colores por tramo:
-   rojo, verde, navy, azul, cuatro veces. step-end es la excepción a las curvas de docs/09 §1. */
-.stats-colors {
+/* ── Trazo de crayón (A-37 en ProductCard, A-39 en StatsBand), BD-019 y BD-059 ──
+   Un degradado con los colores de la marca, recortado (mask) con la forma de un crayón. Compartido:
+   cada uso pone su lugar, su forma (--crayon-shape) y cuándo se dibuja (clip-path). */
+.product-card__body::before,
+.crayon-edge {
+  content: "";
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  height: 1rem;
+  background: linear-gradient(
+    90deg,
+    var(--crayon-from, var(--blue)) 18%,
+    var(--green) 34% 46%,
+    var(--yellow) 60% 70%,
+    var(--red) 86%
+  );
+  mask: var(--crayon-shape) center / 100% 100% no-repeat;
   pointer-events: none;
 }
-.stats-band:not([data-bg="brand"]) .stats-colors {
-  display: none;
+
+/* ── Franja de marca con bordes de crayón A-39, BD-059 (stats-band.tsx) ──
+   Sin corte recto con las secciones vecinas: la franja se monta --band-overlap sobre cada una, su
+   borde es una onda (mask de la sección, así sirve con cualquier fondo de SectionAppearance) y el
+   trazo va justo encima de la unión. La máscara incluye las líneas del trazo: fuera de la onda se
+   ven sobre la sección vecina, sin orilla blanca. Onda y trazo salen de las mismas curvas: si
+   cambia una, cambian las dos. La forma mide al menos 60 rem de ancho: en móvil se ve solo una
+   parte, para que las ondas no queden apretadas. */
+.stats-band {
+  --band-edge: 2rem; /* alto de cada borde */
+  --band-overlap: 1.5rem; /* lo que bajan las ondas: con menos, en los valles se ve un corte recto */
+  --band-size: max(100%, 60rem) var(--band-edge);
+  z-index: 1;
+  margin-block: calc(-1 * var(--band-overlap));
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 32' preserveAspectRatio='none' fill='none' stroke='black'%3E%3Cpath stroke='none' fill='black' d='M-9 15c75 0 104-7 179-7c92 0 128 14 220 14c88 0 122-13 210-13c84 0 116 12 200 12c88 0 122-13 210-13c84 0 116 15 200 15c84 0 115-10 199-10V33H-9z'/%3E%3Cpath stroke-width='5' d='M-9 15c75 0 104-7 179-7c92 0 128 14 220 14c88 0 122-13 210-13c84 0 116 12 200 12c88 0 122-13 210-13c84 0 116 15 200 15c84 0 115-10 199-10'/%3E%3Cpath stroke-width='2' d='M-9 19c84 0 115-8 199-8c76 0 104 7 180 7c105 0 145-5 250-5c67 0 93 12 160 12c105 0 145-14 250-14c67 0 93 8 160 8c92 0 127-2 219-2M90 6c50 0 70-1 120-1c84 0 116 20 200 20c71 0 99-19 170-19c101 0 139 11 240 11c71 0 99-13 170-13c101 0 139 22 240 22c75 0 104-17 179-17'/%3E%3C/svg%3E")
+      0 0 / var(--band-size) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 32' preserveAspectRatio='none' fill='none' stroke='black'%3E%3Cpath stroke='none' fill='black' d='M-9 20c58 0 81 3 139 3c88 0 122-14 210-14c84 0 116 13 200 13c92 0 128-12 220-12c76 0 104 13 180 13c92 0 128-15 220-15c105 0 144 11 249 11V-1H-9z'/%3E%3Cpath stroke-width='5' d='M-9 20c58 0 81 3 139 3c88 0 122-14 210-14c84 0 116 13 200 13c92 0 128-12 220-12c76 0 104 13 180 13c92 0 128-15 220-15c105 0 144 11 249 11'/%3E%3Cpath stroke-width='2' d='M-9 15c67 0 92 4 159 4c71 0 99-13 170-13c101 0 139 19 240 19c76 0 104-12 180-12c92 0 128 7 220 7c76 0 104-9 180-9c113 0 156 12 269 12M60 26c25 0 35 1 60 1c101 0 139-15 240-15c67 0 93 6 160 6c109 0 151-12 260-12c59 0 81 20 140 20c109 0 151-21 260-21c96 0 133 10 229 10'/%3E%3C/svg%3E")
+      0 100% / var(--band-size) no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 50% / 100% calc(100% - 2 * var(--band-edge) + 2px)
+      no-repeat;
 }
-/* Es un [data-reveal] solo para saber cuándo entra en pantalla: no se oculta ni sube. */
-html[data-reveal-ready] .stats-colors[data-reveal] {
+/* Es un [data-reveal] solo para saber cuándo entra la franja en pantalla: no se oculta ni sube. No
+   cubre los bordes: el de arriba se asoma sobre el hero al cargar y contaría como ya visto. */
+.crayon-edges {
+  position: absolute;
+  inset: var(--band-edge) 0;
+  pointer-events: none;
+}
+.crayon-edge {
+  inset-inline: 0;
+  height: var(--band-edge);
+  mask-position: 0 0;
+  mask-size: var(--band-size);
+  print-color-adjust: exact; /* es un fondo: sin esto no se imprime */
+}
+.crayon-edge--top {
+  --crayon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 32' preserveAspectRatio='none' fill='none' stroke='black'%3E%3Cpath stroke-width='5' d='M-9 15c75 0 104-7 179-7c92 0 128 14 220 14c88 0 122-13 210-13c84 0 116 12 200 12c88 0 122-13 210-13c84 0 116 15 200 15c84 0 115-10 199-10'/%3E%3Cpath stroke-width='2' d='M-9 19c84 0 115-8 199-8c76 0 104 7 180 7c105 0 145-5 250-5c67 0 93 12 160 12c105 0 145-14 250-14c67 0 93 8 160 8c92 0 127-2 219-2M90 6c50 0 70-1 120-1c84 0 116 20 200 20c71 0 99-19 170-19c101 0 139 11 240 11c71 0 99-13 170-13c101 0 139 22 240 22c75 0 104-17 179-17'/%3E%3C/svg%3E");
+  bottom: 100%;
+}
+.crayon-edge--bottom {
+  --crayon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 32' preserveAspectRatio='none' fill='none' stroke='black'%3E%3Cpath stroke-width='5' d='M-9 20c58 0 81 3 139 3c88 0 122-14 210-14c84 0 116 13 200 13c92 0 128-12 220-12c76 0 104 13 180 13c92 0 128-15 220-15c105 0 144 11 249 11'/%3E%3Cpath stroke-width='2' d='M-9 15c67 0 92 4 159 4c71 0 99-13 170-13c101 0 139 19 240 19c76 0 104-12 180-12c92 0 128 7 220 7c76 0 104-9 180-9c113 0 156 12 269 12M60 26c25 0 35 1 60 1c101 0 139-15 240-15c67 0 93 6 160 6c109 0 151-12 260-12c59 0 81 20 140 20c109 0 151-21 260-21c96 0 133 10 229 10'/%3E%3C/svg%3E");
+  top: 100%;
+}
+/* Sobre un fondo oscuro (el admin lo puede elegir), el azul no se vería: empieza en blanco. */
+.stats-band[data-tone="dark"] {
+  --crayon-from: var(--paper);
+}
+html[data-reveal-ready] .crayon-edges[data-reveal] {
   opacity: 1;
   transform: none;
   transition: none;
 }
-.stats-colors__layer {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  animation: var(--lap) var(--dur-colors-cycle) step-end infinite;
+html[data-reveal-ready] .crayon-edges:not([data-revealed]) .crayon-edge {
+  clip-path: inset(0 100% 0 0);
 }
-.stats-colors__layer--red {
-  --lap: stats-red;
-  background-color: var(--red);
+html[data-reveal-ready] .crayon-edges[data-revealed=""] .crayon-edge {
+  animation: crayon-draw var(--dur-slower) var(--ease-out);
 }
-.stats-colors__layer--green {
-  --lap: stats-green;
-  background-color: var(--green);
-}
-.stats-colors__layer--navy {
-  --lap: stats-navy;
-  background-color: var(--navy);
-}
-.js .stats-colors__layer {
-  animation: none;
-}
-html[data-reveal-ready] .stats-colors[data-revealed] .stats-colors__layer {
-  animation: var(--lap) var(--dur-colors-cycle) step-end infinite;
-}
-@keyframes stats-red {
-  0%,
-  7.15%,
-  21.02%,
-  47.89% {
-    opacity: 1;
+@keyframes crayon-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
-  1.37%,
-  2.99%,
-  4.89%,
-  9.81%,
-  12.95%,
-  16.65%,
-  26.17%,
-  32.25%,
-  39.43%,
-  57.89%,
-  69.68%,
-  83.58%,
-  100% {
-    opacity: 0;
+  to {
+    clip-path: inset(0);
   }
 }
-@keyframes stats-green {
-  1.37%,
-  9.81%,
-  26.17%,
-  57.89% {
-    opacity: 1;
-  }
-  0%,
-  2.99%,
-  4.89%,
-  7.15%,
-  12.95%,
-  16.65%,
-  21.02%,
-  32.25%,
-  39.43%,
-  47.89%,
-  69.68%,
-  83.58%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes stats-navy {
-  2.99%,
-  12.95%,
-  32.25%,
-  69.68% {
-    opacity: 1;
-  }
-  0%,
-  1.37%,
-  4.89%,
-  7.15%,
-  9.81%,
-  16.65%,
-  21.02%,
-  26.17%,
-  39.43%,
-  47.89%,
-  57.89%,
-  83.58%,
-  100% {
-    opacity: 0;
+@media print {
+  html[data-reveal-ready] .crayon-edges:not([data-revealed]) .crayon-edge {
+    clip-path: none;
   }
 }
 
@@ -410,27 +374,15 @@ html[data-reveal-ready] .stats-colors[data-revealed] .stats-colors__layer {
 .product-card__photo {
   transition: transform var(--dur-base) var(--ease-out);
 }
-/* El trazo: un degradado con los colores de la marca, recortado con la forma de un crayón. */
+/* El trazo (A-37): pintura y máscara, en «Trazo de crayón», arriba. */
 .product-card__body::before {
-  content: "";
+  --crayon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none' fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath stroke-width='4.5' d='M4 9C34 4 58 12 92 8s58-4 88 0 70 3 116-3'/%3E%3Cpath stroke-width='2' d='M14 13c46-5 88 1 132-2s88 2 138-3M30 4.5c40-2 70 1 110-.5s70-1 120-1'/%3E%3C/svg%3E");
   /* Respecto a la tarjeta, sin top: parte de donde empieza el contenido del cuerpo y sube hasta
      quedar centrado en el borde de 2 px. El cuerpo no lleva position: la etiqueta de marca, que va
      dentro, se coloca sobre la foto. */
-  position: absolute;
   inset-inline: 0.5rem;
   margin-top: calc(-0.5625rem - var(--card-pad));
-  height: 1rem;
-  background: linear-gradient(
-    90deg,
-    var(--blue) 18%,
-    var(--green) 34% 46%,
-    var(--yellow) 60% 70%,
-    var(--red) 86%
-  );
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none' fill='none' stroke='black' stroke-linecap='round'%3E%3Cpath stroke-width='4.5' d='M4 9C34 4 58 12 92 8s58-4 88 0 70 3 116-3'/%3E%3Cpath stroke-width='2' d='M14 13c46-5 88 1 132-2s88 2 138-3M30 4.5c40-2 70 1 110-.5s70-1 120-1'/%3E%3C/svg%3E")
-    center / 100% 100% no-repeat;
   clip-path: inset(0 100% 0 0);
-  pointer-events: none;
   transition: clip-path var(--dur-slow) var(--ease-out);
 }
 .product-card__go {
@@ -789,7 +741,7 @@ html[data-splash] :is(.welcome-enter, .welcome-deco, .welcome-orbit, .welcome-cu
 /* Indicador de bajar: el punto baja y se desvanece, en bucle. Desde md. */
 .welcome-cue {
   position: absolute;
-  bottom: var(--space-6);
+  bottom: var(--space-10); /* libre del borde de la franja de marca (.stats-band) */
   left: 50%;
   z-index: 2;
   display: none;
@@ -801,6 +753,10 @@ html[data-splash] :is(.welcome-enter, .welcome-deco, .welcome-orbit, .welcome-cu
 @media (min-width: 48rem) {
   .welcome-cue {
     display: block;
+  }
+  /* En pantallas bajas el contenido llega al pie del hero: sitio para el indicador. */
+  .welcome-hero__content {
+    padding-bottom: calc(var(--space-16) + var(--space-6));
   }
 }
 .welcome-cue__dot {
@@ -1773,9 +1729,9 @@ html[data-splash]:not([data-splash="reduced"]) .splash__ink path {
   .quote-line-leave {
     animation-name: fade-out;
   }
-  /* A-23: la franja de cifras queda en su azul. */
-  .stats-colors {
-    display: none;
+  /* A-39: los trazos de la franja, completos desde el inicio. */
+  html[data-reveal-ready] .crayon-edges:not([data-revealed]) .crayon-edge {
+    clip-path: none;
   }
 }
 
@@ -1894,6 +1850,6 @@ html[data-splash][data-reduced-motion] .welcome-mark {
 [data-reduced-motion] .quote-line-leave {
   animation-name: fade-out;
 }
-[data-reduced-motion] .stats-colors {
-  display: none;
+html[data-reveal-ready][data-reduced-motion] .crayon-edges:not([data-revealed]) .crayon-edge {
+  clip-path: none;
 }

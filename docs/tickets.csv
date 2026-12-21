@@ -245,6 +245,12 @@ BD-058,E4,Inicio,Fondo de colores en bucle en la franja de cifras,S3,0.5,Should,
 - Texto con contraste AA sobre cada color; axe sin errores.
 - Con movimiento reducido, el azul fijo; sin JS, las cifras se ven y el bucle corre.
 - Sin JS nuevo en la home ni CLS.",No
+BD-059,E4,Inicio,Franja de marca con trazos de crayón,S4,0.5,Should,A,BD-019 BD-058,"06 §3.1, 09","Ticket nuevo (pedido del usuario): rediseño de StatsBand con tres textos cortos con ícono sobre blanco, entre dos bordes de colores como el trazo de ProductCard.","1. Trazo de crayón compartido en motion.css y retirar el bucle de colores (A-23).
+2. stats-band.tsx nuevo, con los textos de content/home.ts, en la home y en /nuestra-historia.
+3. Pruebas y docs 05, 06, 08, 09, 12, 13, 14 y 17.","- Tres textos con su ícono y un trazo de colores arriba y otro abajo, de lado a lado.
+- Se ve bien de 320 a 1920 px: apilada, en fila desde 768 px y en una línea desde 1024.
+- Los trazos se dibujan al entrar en pantalla, solo con CSS; completos sin JS y con movimiento reducido.
+- ProductCard conserva su trazo; axe sin errores.",No
 BD-060,E5,"Catálogo, fichas y búsqueda",Catálogo /productos,S2,1,Must,A,BD-023 BD-037,06 §3.2,Todos los productos con filtros por uso.,"1. Server Component con la grilla completa.
 2. Isla cliente para filtros (uso, línea, color) que actualiza la URL (`?uso=oficina`) sin recargar.
 3. Estado vacío amigable.","- Filtrar no hace peticiones al servidor.

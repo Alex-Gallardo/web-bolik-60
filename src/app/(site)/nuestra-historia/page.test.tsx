@@ -14,7 +14,6 @@ vi.mock("@/server/data/content", () => ({
     { key: "nace-k66", year: 1966, title: "Nace la Fábrica de Bolígrafos K-66", description: "." },
   ],
   listHeroChapters: async () => state.chapters,
-  listSiteStats: async () => [],
   getSiteSettings: async () => ({ processSteps: state.steps }),
 }));
 

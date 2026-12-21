@@ -305,8 +305,9 @@ export function HeroPlayer({ chapters, posters, ctaIcons, children }: HeroPlayer
       </div>
 
       {currentVideo && (
-        // Absoluto: aparece cuando llega el video y no debe mover nada (CLS).
-        <div className="absolute inset-x-0 top-4 z-10 container-site flex justify-end">
+        // Absoluto: aparece cuando llega el video y no debe mover nada (CLS). top-10: el borde de la
+        // franja de marca baja unos 20 px sobre la sección (.stats-band).
+        <div className="absolute inset-x-0 top-10 z-10 container-site flex justify-end">
           <button
             type="button"
             onClick={() => setPaused((value) => !value)}

@@ -45,7 +45,15 @@ El logo, las decoraciones y el indicador de bajar no llevan texto (decorativos).
 | 3 | Oficina | Bolígrafos que escriben parejo, firma tras firma, en la oficina y en el campo. | Ver bolígrafos | Personalizados con tu logo |
 | 4 | Librería | ¿Vendes útiles? Compra directo de fábrica, por cajilla o por fardo. | Cotizar por mayor | Ser distribuidor |
 
+### Franja de marca (bajo el hero y en `/nuestra-historia`, BD-059)
+
+Hecho por manos guatemaltecas · 60 años escribiendo con Guatemala · De generación en generación
+
+*Textos aprobados por el usuario (20 dic 2026). Título solo para el lector de pantalla: Bolik en pocas palabras.*
+
 ### Cifras (`SiteStat`)
+
+*Desde BD-059 no salen en la franja de la home. «productos», al publicarse, completa el texto del catálogo destacado.*
 
 | Cifra | Etiqueta | Estado |
 |---|---|---|

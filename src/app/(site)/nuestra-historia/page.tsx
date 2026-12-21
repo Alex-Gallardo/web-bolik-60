@@ -10,13 +10,7 @@ import { breadcrumbsText } from "@/content/breadcrumbs";
 import { historyPage as t } from "@/content/history";
 import { JsonLd, aboutPageJsonLd } from "@/features/seo/jsonld";
 import { buildMetadata } from "@/features/seo/metadata";
-import { isSchoolStatKey } from "@/lib/constants";
-import {
-  getSiteSettings,
-  listHeroChapters,
-  listMilestones,
-  listSiteStats,
-} from "@/server/data/content";
+import { getSiteSettings, listHeroChapters, listMilestones } from "@/server/data/content";
 import { Icon } from "@/components/icons/icon";
 import { iconForHref } from "@/components/icons/route-icon";
 
@@ -36,14 +30,13 @@ const h2 = "font-display text-[length:var(--fs-h2)] font-extrabold";
  * 1. Hero: migas, h1 e intro (doc 17). 2. Línea de tiempo: solo los hitos verificados
  * (listMilestones ya filtra), cada uno revelado por separado sin CLS (Timeline). 3. «Hecho en
  * Guatemala»: el texto del capítulo Planta con su póster (si hay) y los pasos de fabricación
- * (ajuste process_steps; sin él, solo el texto). 4. Cifras de la planta (las publicadas que no son
- * de escuelas). 5. «Ver productos». JSON-LD: BreadcrumbList y AboutPage hacia la organización.
+ * (ajuste process_steps; sin él, solo el texto). 4. Franja de marca, la de la home (BD-059).
+ * 5. «Ver productos». JSON-LD: BreadcrumbList y AboutPage hacia la organización.
  */
 export default async function HistoryPage() {
-  const [milestones, chapters, stats, settings] = await Promise.all([
+  const [milestones, chapters, settings] = await Promise.all([
     listMilestones(),
     listHeroChapters(),
-    listSiteStats(),
     getSiteSettings(),
   ]);
   const planta = chapters.find((chapter) => chapter.key === "planta") ?? null;
@@ -127,8 +120,8 @@ export default async function HistoryPage() {
         </Section>
       ) : null}
 
-      {/* Sin appearanceKey: el fondo que el admin elija para las cifras de la home no cambia aquí. */}
-      <StatsBand items={stats.filter((stat) => !isSchoolStatKey(stat.key))} appearanceKey="" />
+      {/* Sin appearanceKey: el fondo que el admin elija para la franja de la home no cambia aquí. */}
+      <StatsBand appearanceKey="" />
 
       <Section background="paper" spacing="sm">
         <div className="sm:max-w-xs">

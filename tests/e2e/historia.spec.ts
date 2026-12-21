@@ -2,12 +2,12 @@ import { collectConsoleErrors, expect, expectNoA11yViolations, test } from "./he
 
 // Nuestra historia (BD-109, docs/06 §3.13). Con DATA_SOURCE=fixtures: los 2 hitos verificados
 // (1966 y 2026; los otros 3 esperan validación), los 4 pasos de fabricación de ejemplo
-// (sample_process_steps) y las cifras publicadas que no son de escuelas.
+// (sample_process_steps) y la franja de marca (BD-059).
 
 const PATH = "/nuestra-historia";
 
 test.describe("Nuestra historia (BD-109)", () => {
-  test("un h1, migas, hitos verificados, «Hecho en Guatemala» con sus pasos, cifras, CTA, AboutPage y sin errores de axe @critico", async ({
+  test("un h1, migas, hitos verificados, «Hecho en Guatemala» con sus pasos, franja de marca, CTA, AboutPage y sin errores de axe @critico", async ({
     page,
   }) => {
     const errors = collectConsoleErrors(page);
@@ -32,9 +32,9 @@ test.describe("Nuestra historia (BD-109)", () => {
     await expect(
       made.getByRole("list", { name: "Cómo se fabrica un Bolik" }).getByRole("listitem"),
     ).toHaveCount(4);
-    await expect(page.getByRole("region", { name: "Bolik en cifras" })).toContainText(
-      "años escribiendo con Guatemala",
-    );
+    await expect(
+      page.getByRole("region", { name: "Bolik en pocas palabras" }).getByRole("listitem"),
+    ).toHaveCount(3);
     await expect(page.getByRole("link", { name: "Ver productos" })).toHaveAttribute(
       "href",
       "/productos",
