@@ -99,6 +99,19 @@ describe("RevealObserver (A-21, BD-044)", () => {
     expect(FakeIO.instances[0]!.observed.has(below)).toBe(false);
   });
 
+  it("al terminar lo último de una secuencia, su reveal queda completo: no se repite al volver", () => {
+    document.body.innerHTML =
+      '<p data-reveal data-revealed=""><i></i><b data-reveal-last></b></p><p data-reveal data-revealed=""><i></i></p>';
+    render(<RevealObserver />);
+    const [sequence, other] = [...document.querySelectorAll("[data-reveal]")];
+    const end = (el: Element) => el.dispatchEvent(new Event("animationend", { bubbles: true }));
+    document.querySelectorAll("i").forEach(end);
+    expect(sequence!.getAttribute("data-revealed")).toBe("");
+    end(document.querySelector("b")!);
+    expect(sequence!.getAttribute("data-revealed")).toBe("instant");
+    expect(other!.getAttribute("data-revealed")).toBe("");
+  });
+
   it("al desmontarse quita «ready»: nada queda oculto", () => {
     markup();
     const { unmount } = render(<RevealObserver />);

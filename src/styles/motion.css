@@ -9,6 +9,7 @@
   --dur-base: 240ms; /* entrada de página, tooltips, tabs */
   --dur-slow: 420ms; /* drawer, modales, reveal de sección */
   --dur-slower: 700ms; /* crossfade del hero, trazos */
+  --dur-draw: 1000ms; /* el crayón cruza la franja de marca (A-24) */
   --dur-splash: 2000ms; /* splash completo */
   --dur-shake: 360ms; /* error de campo */
   --dur-cota: 320ms; /* cota del diagrama de medidas (A-33, docs/09) */
@@ -224,18 +225,15 @@ html[data-reveal-ready] [data-reveal][data-revealed="instant"] {
 }
 
 /* ── Franja de marca con bordes de crayón A-39, BD-059 (stats-band.tsx) ──
-   Sin corte recto con las secciones vecinas: la franja se monta --band-overlap sobre cada una, su
-   borde es una onda (mask de la sección, así sirve con cualquier fondo de SectionAppearance) y el
-   trazo va justo encima de la unión. La máscara incluye las líneas del trazo: fuera de la onda se
-   ven sobre la sección vecina, sin orilla blanca. Onda y trazo salen de las mismas curvas: si
-   cambia una, cambian las dos. La forma mide al menos 60 rem de ancho: en móvil se ve solo una
-   parte, para que las ondas no queden apretadas. */
+   Sin corte recto con las secciones vecinas: la franja se monta --band-overlap sobre cada una (el
+   margen va en .stats-band-frame), su borde es una onda (mask de la sección, así sirve con
+   cualquier fondo de SectionAppearance) y el trazo va justo encima de la unión. La máscara incluye
+   las líneas del trazo: fuera de la onda se ven sobre la sección vecina, sin orilla blanca. Onda y
+   trazo salen de las mismas curvas: si cambia una, cambian las dos. La forma mide al menos 60 rem
+   de ancho: en móvil se ve solo una parte, para que las ondas no queden apretadas. */
 .stats-band {
   --band-edge: 2rem; /* alto de cada borde */
-  --band-overlap: 1.5rem; /* lo que bajan las ondas: con menos, en los valles se ve un corte recto */
   --band-size: max(100%, 60rem) var(--band-edge);
-  z-index: 1;
-  margin-block: calc(-1 * var(--band-overlap));
   mask:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 32' preserveAspectRatio='none' fill='none' stroke='black'%3E%3Cpath stroke='none' fill='black' d='M-9 15c75 0 104-7 179-7c92 0 128 14 220 14c88 0 122-13 210-13c84 0 116 12 200 12c88 0 122-13 210-13c84 0 116 15 200 15c84 0 115-10 199-10V33H-9z'/%3E%3Cpath stroke-width='5' d='M-9 15c75 0 104-7 179-7c92 0 128 14 220 14c88 0 122-13 210-13c84 0 116 12 200 12c88 0 122-13 210-13c84 0 116 15 200 15c84 0 115-10 199-10'/%3E%3Cpath stroke-width='2' d='M-9 19c84 0 115-8 199-8c76 0 104 7 180 7c105 0 145-5 250-5c67 0 93 12 160 12c105 0 145-14 250-14c67 0 93 8 160 8c92 0 127-2 219-2M90 6c50 0 70-1 120-1c84 0 116 20 200 20c71 0 99-19 170-19c101 0 139 11 240 11c71 0 99-13 170-13c101 0 139 22 240 22c75 0 104-17 179-17'/%3E%3C/svg%3E")
       0 0 / var(--band-size) no-repeat,
@@ -278,8 +276,12 @@ html[data-reveal-ready] .crayon-edges[data-reveal] {
 html[data-reveal-ready] .crayon-edges:not([data-revealed]) .crayon-edge {
   clip-path: inset(0 100% 0 0);
 }
-html[data-reveal-ready] .crayon-edges[data-revealed=""] .crayon-edge {
-  animation: crayon-draw var(--dur-slower) var(--ease-out);
+/* A-24 (BD-049): el de arriba, a la par del crayón; el de abajo, cuando termina. */
+html[data-reveal-ready] .crayon-edges[data-revealed=""] .crayon-edge--top {
+  animation: crayon-lap var(--band-lap) linear;
+}
+html[data-reveal-ready] .crayon-edges[data-revealed=""] .crayon-edge--bottom {
+  animation: crayon-draw var(--dur-slower) var(--ease-out) var(--dur-draw) backwards;
 }
 @keyframes crayon-draw {
   from {
@@ -289,9 +291,228 @@ html[data-reveal-ready] .crayon-edges[data-revealed=""] .crayon-edge {
     clip-path: inset(0);
   }
 }
+/* Hasta donde llega el crayón: el ancho de la forma del trazo, no el de la pantalla. */
+@keyframes crayon-lap {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 calc(100% - max(100%, 60rem)) 0 0);
+  }
+}
+
+/* ── La franja de marca se escribe sola A-24, BD-049 (stats-band.tsx, band-crayon.tsx) ──
+   Una vez, al entrar en pantalla (data-revealed de .crayon-edges): el crayón cruza el borde de
+   arriba y deja el trazo, los íconos se dibujan línea por línea, cada texto aparece con el suyo y
+   el trazo de abajo cierra. Menos de 2 s. Sin JS, si ya estaba a la vista o sin :has(), todo se ve
+   completo: solo se oculta con data-reveal-ready y sin data-revealed. Al terminar el trazo de
+   abajo, RevealObserver pasa data-revealed a "instant" (data-reveal-last): al volver con «Atrás»
+   no se repite.
+   El crayón recorre el ancho de la forma del trazo (--band-size, al menos 60 rem). Donde la forma
+   es más ancha que la pantalla, la vuelta dura más, para que lo que se ve tarde casi lo mismo. */
+.stats-band-frame {
+  --band-lap: calc(var(--dur-draw) * 2.2);
+  --band-overlap: 1.5rem; /* lo que bajan las ondas: con menos, en los valles se ve un corte recto */
+  position: relative;
+  z-index: 1;
+  margin-block: calc(-1 * var(--band-overlap));
+}
+@media (min-width: 40rem) {
+  .stats-band-frame {
+    --band-lap: calc(var(--dur-draw) * 1.3);
+  }
+}
+@media (min-width: 60rem) {
+  .stats-band-frame {
+    --band-lap: var(--dur-draw);
+  }
+}
+.band-crayon {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow-x: clip;
+  pointer-events: none;
+}
+.band-crayon__run {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max(100%, 60rem);
+  opacity: 0;
+}
+.band-crayon__tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.band-crayon__body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0.75rem;
+  max-width: none;
+  height: 2.625rem;
+  translate: -50% 0;
+}
+/* Gira sobre la punta: el origen de __tip es un punto. */
+@media (min-width: 48rem) {
+  .band-crayon__body {
+    width: 1rem;
+    height: 3.5rem;
+  }
+}
+.stats-band:has(.crayon-edges[data-revealed=""]) + .band-crayon .band-crayon__run {
+  animation: band-crayon-run var(--band-lap) linear;
+}
+.stats-band:has(.crayon-edges[data-revealed=""]) + .band-crayon .band-crayon__tip {
+  animation: band-crayon-tip var(--band-lap) ease-in-out;
+}
+@keyframes band-crayon-run {
+  from {
+    opacity: 0;
+    transform: none;
+  }
+  4%,
+  96% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+/* Los puntos de la onda de arriba (x / 1400, y / 16 rem). Sus tramos son curvas 0.42, 0, 0.58, 1:
+   lo mismo que ease-in-out, así que la punta va sobre el trazo. Si cambia la onda, cambian estos. */
+@keyframes band-crayon-tip {
+  0% {
+    transform: translateY(0.9375rem) rotate(34deg);
+  }
+  12.14% {
+    transform: translateY(0.5rem) rotate(40deg);
+  }
+  27.86% {
+    transform: translateY(1.375rem) rotate(30deg);
+  }
+  42.86% {
+    transform: translateY(0.5625rem) rotate(40deg);
+  }
+  57.14% {
+    transform: translateY(1.3125rem) rotate(31deg);
+  }
+  72.14% {
+    transform: translateY(0.5rem) rotate(40deg);
+  }
+  86.43% {
+    transform: translateY(1.4375rem) rotate(30deg);
+  }
+  100% {
+    transform: translateY(0.8125rem) rotate(36deg);
+  }
+}
+/* Cada línea mide 1 (pathLength); el hueco de más evita el punto que deja la punta redonda. Dos
+   animaciones en lista: la reacción (A-25) se suma sin reiniciar la entrada. */
+.band-icon svg > * {
+  stroke-dasharray: 1 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: var(--band-draw, none), var(--band-react, none);
+}
+/* El salto de las personas sale 1 px del dibujo. */
+.band-icon svg {
+  overflow: visible;
+}
+.band-text {
+  animation: var(--band-fade, none);
+}
+html[data-reveal-ready] .stats-band:has(.crayon-edges:not([data-revealed])) .band-icon svg > * {
+  stroke-dashoffset: 1.1;
+}
+html[data-reveal-ready] .stats-band:has(.crayon-edges:not([data-revealed])) .band-text {
+  opacity: 0;
+}
+.stats-band .band-item {
+  --band-at: calc(var(--dur-base) * (var(--i) + 1));
+}
+.stats-band:has(.crayon-edges[data-revealed=""]) .band-icon svg > * {
+  --band-draw: band-ink var(--dur-slow) var(--ease-out)
+    calc(var(--band-at) + var(--stroke-i, 0) * var(--stagger)) backwards;
+}
+.stats-band:has(.crayon-edges[data-revealed=""]) .band-text {
+  --band-fade: fade-in var(--dur-slow) var(--ease-out) calc(var(--band-at) + var(--dur-fast))
+    backwards;
+}
+.band-icon svg > :nth-child(2) {
+  --stroke-i: 1;
+}
+.band-icon svg > :nth-child(3) {
+  --stroke-i: 2;
+}
+.band-icon svg > :nth-child(4) {
+  --stroke-i: 3;
+}
+@keyframes band-ink {
+  from {
+    stroke-dashoffset: 1.1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── Los íconos de la franja reaccionan al mouse A-25, BD-049 ──
+   Una vez por pasada: el corazón late, el «60» se vuelve a trazar y las personas saltan. Sin cambio
+   de cursor ni de color: no son enlaces. */
+@media (hover: hover) {
+  .band-item[data-item="manos"]:hover .band-icon svg > :nth-child(2) {
+    --band-react: band-beat var(--dur-slower) var(--ease-in-out);
+  }
+  .band-item[data-item="anios"]:hover .band-icon svg > * {
+    --band-react: band-redraw var(--dur-slow) var(--ease-in-out)
+      calc(var(--stroke-i, 0) * var(--dur-base)) backwards;
+  }
+  .band-item[data-item="generaciones"]:hover .band-icon svg > * {
+    --band-react: band-hop var(--dur-slow) var(--ease-out);
+  }
+  /* La segunda persona salta un poco después. */
+  .band-item[data-item="generaciones"]:hover .band-icon svg > :nth-child(2),
+  .band-item[data-item="generaciones"]:hover .band-icon svg > :nth-child(3) {
+    --band-react: band-hop var(--dur-slow) var(--ease-out) var(--dur-instant);
+  }
+}
+/* Igual que band-ink, con otro nombre: con el mismo, al sumarse la reacción el navegador la toma por
+   la entrada ya terminada y repite la entrada (Safari). */
+@keyframes band-redraw {
+  from {
+    stroke-dashoffset: 1.1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes band-beat {
+  30%,
+  70% {
+    transform: scale(1.18);
+  }
+  50% {
+    transform: scale(0.98);
+  }
+}
+@keyframes band-hop {
+  40% {
+    transform: translateY(-3px);
+  }
+}
 @media print {
   html[data-reveal-ready] .crayon-edges:not([data-revealed]) .crayon-edge {
     clip-path: none;
+  }
+  html[data-reveal-ready] .stats-band:has(.crayon-edges:not([data-revealed])) .band-icon svg > * {
+    stroke-dashoffset: 0;
+  }
+  html[data-reveal-ready] .stats-band:has(.crayon-edges:not([data-revealed])) .band-text {
+    opacity: 1;
   }
 }
 
@@ -1733,6 +1954,26 @@ html[data-splash]:not([data-splash="reduced"]) .splash__ink path {
   html[data-reveal-ready] .crayon-edges:not([data-revealed]) .crayon-edge {
     clip-path: none;
   }
+  /* Y al revelarse no se redibujan: el retraso del de abajo seguiría contando y lo ocultaría 1 s. */
+  html[data-reveal-ready] .crayon-edges[data-revealed=""] .crayon-edge {
+    animation: none;
+  }
+  /* A-24 y A-25: sin crayón, íconos y textos completos desde el inicio, sin reacción al mouse. */
+  .band-crayon {
+    display: none;
+  }
+  .band-icon svg > * {
+    animation: none;
+  }
+  .band-text {
+    animation: none;
+  }
+  html[data-reveal-ready] .stats-band:has(.crayon-edges:not([data-revealed])) .band-icon svg > * {
+    stroke-dashoffset: 0;
+  }
+  html[data-reveal-ready] .stats-band:has(.crayon-edges:not([data-revealed])) .band-text {
+    opacity: 1;
+  }
 }
 
 /* ── Movimiento reducido simulado (BD-026) ──
@@ -1852,4 +2093,24 @@ html[data-splash][data-reduced-motion] .welcome-mark {
 }
 html[data-reveal-ready][data-reduced-motion] .crayon-edges:not([data-revealed]) .crayon-edge {
   clip-path: none;
+}
+html[data-reveal-ready][data-reduced-motion] .crayon-edges[data-revealed=""] .crayon-edge {
+  animation: none;
+}
+[data-reduced-motion] .band-crayon {
+  display: none;
+}
+[data-reduced-motion] .band-icon svg > * {
+  animation: none;
+}
+[data-reduced-motion] .band-text {
+  animation: none;
+}
+/* prettier-ignore */
+html[data-reveal-ready][data-reduced-motion] .stats-band:has(.crayon-edges:not([data-revealed])) .band-icon svg > * {
+  stroke-dashoffset: 0;
+}
+/* prettier-ignore */
+html[data-reveal-ready][data-reduced-motion] .stats-band:has(.crayon-edges:not([data-revealed])) .band-text {
+  opacity: 1;
 }
