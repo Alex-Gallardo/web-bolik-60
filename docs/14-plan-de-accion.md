@@ -39,7 +39,7 @@ Plan para construir el MVP en **tickets pequeños**, cada uno con pasos, criteri
 
 ## 2. Equipo y capacidad
 
-La suma de todos los tickets es **99.75 días-persona** (Must 86.5 · Should 12 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
+La suma de todos los tickets es **100.25 días-persona** (Must 86.5 · Should 12.5 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
 
 | Escenario | Viable para el 11 de enero | Cómo |
 |---|---|---|
@@ -56,7 +56,7 @@ Si solo hay una persona, la decisión (de Gerencia, no del desarrollador) es: su
 | **S1** | lun 9 nov – vie 20 nov | Sistema de diseño, datos, estructura global | 16.25 (9.25 / 7) |
 | **S2** | lun 23 nov – vie 4 dic | Home, catálogo, ficha, cotización, SEO base | 23 (13 / 10) |
 | **S3** | lun 7 dic – vie 18 dic | Dónde comprar, páginas por público, admin, IA · **congelamiento de funcionalidades** | 28 (15 / 13) |
-| **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 19.75 (8 / 11.75) |
+| **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 20.25 (8.5 / 11.75) |
 | **S5** | lun 11 ene – vie 22 ene 2027 | **Lanzamiento** e hipercuidado | 3 (1 / 2) |
 
 ### Hitos
@@ -131,7 +131,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E0 | Fundaciones del repositorio | 18 | 9.5 |
 | E1 | Sistema de diseño y /styleguide | 11 | 8 |
 | E2 | Datos, medios e integración base | 10 | 11 |
-| E3 | Estructura global, splash y movimiento | 9 | 5 |
+| E3 | Estructura global, splash y movimiento | 10 | 5.5 |
 | E4 | Inicio | 10 | 8 |
 | E5 | Catálogo, fichas y búsqueda | 10 | 9 |
 | E6 | Cotización y formularios | 8 | 7 |
@@ -144,7 +144,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E13 | Calidad y pruebas | 6 | 6.5 |
 | E14 | Despliegue y operación | 6 | 4 |
 | E15 | Lanzamiento e hipercuidado | 5 | 4.25 |
-| | **Total** | **133** | **99.75** |
+| | **Total** | **134** | **100.25** |
 
 ## 6. Tickets
 
@@ -1110,6 +1110,32 @@ Con barra de desplazamiento, a 1024 px el header salía de la página: 11 px con
 
 - [x] A 1024 px con barra de desplazamiento, nada desborda: el contenido del header ocupa 954 px y cabe en 1024 − 17 − 48 = 959 (E2E en `header.spec.ts`).
 - [x] Sin cambios desde 1280 px ni en móvil; «Cotizar» sigue ≥ 44 px de alto.
+
+#### BD-049 · La franja de marca se escribe sola
+
+**Sprint** S4 · **Días** 0.5 · **Prioridad** Should · **Pista** A · **Depende de** BD-059, BD-044 · **Docs** 06 §3.1, 09 · *Ticket nuevo (21 dic 2026, pedido del usuario). E4 ya no tenía números libres.*
+
+Al llegar a la franja de marca, un crayón dibuja el trazo de arriba y la franja se escribe sola; con mouse, cada ícono reacciona.
+
+**Pasos**
+
+1. Entrada A-24 solo con CSS: crayón, íconos línea por línea, textos y trazo de abajo.
+2. Reacción A-25 al pasar el mouse: corazón, «60» y personas.
+3. Pruebas y docs 06, 09, 13 y 14.
+
+**Criterios de aceptación**
+
+- [x] La secuencia corre una vez, en orden y en menos de 2 s; la punta del crayón va sobre el trazo de 360 a 1920 px.
+- [x] Todo se ve completo sin JS, con movimiento reducido y si la franja ya estaba a la vista al cargar.
+- [x] Con mouse, cada ícono reacciona sin parecer un enlace y sin repetir la entrada.
+- [x] Sin componentes de cliente nuevos, sin CLS y sin desborde horizontal.
+
+**Implementado (BD-049)**
+
+- **Marco:** `StatsBand` envuelve la sección en `.stats-band-frame`, que lleva el solape con las vecinas; el crayón (`band-crayon.tsx`) es hermano de la sección porque su máscara ondulada lo recortaría.
+- **Sincronía:** crayón y trazo avanzan lineales sobre el ancho de la forma (al menos 60 rem). Los tramos de la onda son curvas iguales a `ease-in-out`, así que `translateY` con sus mismos puntos la sigue exacta. Donde la forma es más ancha que la pantalla, la vuelta dura más y el crayón sale por la derecha.
+- **Sin repetir la entrada:** entrada y reacción son dos animaciones en la misma lista (variables `--band-draw` y `--band-react`): quitar el mouse no reinicia la primera. Llevan keyframes con nombres distintos: con el mismo, Safari repite la entrada.
+- **Una sola vez:** Next guarda ocultas las páginas visitadas y al volver sus animaciones CSS arrancan otra vez. `RevealObserver` marca la franja como completa al terminar (`data-reveal-last`, un oyente de `animationend`).
 
 ### E4 · Inicio
 

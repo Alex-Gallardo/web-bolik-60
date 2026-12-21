@@ -45,3 +45,14 @@ describe("movimiento reducido simulado (BD-026)", () => {
     expect(Object.fromEntries(simulated())).toEqual(Object.fromEntries(real));
   });
 });
+
+describe("la franja se escribe sola (A-24, A-25, BD-049)", () => {
+  it("entrada y reacción usan keyframes distintos: con el mismo nombre, Safari repite la entrada", () => {
+    const names = (variable: string) =>
+      [...css.matchAll(new RegExp(`${variable}:\\s*([\\w-]+)`, "g"))].map(([, name]) => name);
+    const entry = names("--band-draw");
+    const reaction = names("--band-react");
+    expect(entry).toEqual(["band-ink"]);
+    expect(new Set(reaction)).toEqual(new Set(["band-beat", "band-redraw", "band-hop"]));
+  });
+});

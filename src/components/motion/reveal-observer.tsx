@@ -23,6 +23,9 @@ function pendingIn(node: Node): Element[] {
  * - Lo que llega después (otra página, una grilla filtrada) lo toma un MutationObserver antes de
  *   pintarse, con la misma regla.
  * - Lo que recibe el foco (Tab) se revela en el acto: un enlace enfocado nunca queda invisible.
+ * - Una secuencia CSS que debe correr una sola vez marca con `data-reveal-last` lo último que se
+ *   anima: al terminar, su `[data-reveal]` pasa a "instant". Next conserva las páginas visitadas
+ *   ocultas (`display: none`) y, sin esto, la animación se repetiría al volver (A-24, BD-049).
  * - Sin IntersectionObserver no se oculta nada.
  * - Este efecto puede correr antes de que React hidrate una parte de la página (llega por
  *   streaming): si un `[data-reveal]` de esa parte ya está a la vista, recibe `data-revealed` antes
@@ -66,11 +69,17 @@ export function RevealObserver() {
       io.unobserve(hidden);
     };
     document.addEventListener("focusin", onFocus);
+    const onAnimationEnd = ({ target }: AnimationEvent) => {
+      if (target instanceof Element && target.matches("[data-reveal-last]"))
+        target.closest("[data-reveal]")?.setAttribute("data-revealed", "instant");
+    };
+    document.addEventListener("animationend", onAnimationEnd);
     root.setAttribute("data-reveal-ready", "");
     return () => {
       mo.disconnect();
       io.disconnect();
       document.removeEventListener("focusin", onFocus);
+      document.removeEventListener("animationend", onAnimationEnd);
       root.removeAttribute("data-reveal-ready");
     };
   }, []);

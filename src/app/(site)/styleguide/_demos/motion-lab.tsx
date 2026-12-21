@@ -311,6 +311,22 @@ export function MotionLab({ stats }: { stats: SiteStatView[] }) {
       ),
     },
     {
+      code: "A-24",
+      name: "La franja se escribe sola",
+      demo: () => (
+        <p className="text-sm text-muted">
+          En la franja de marca de la portada, la primera vez que llegas a ella (A-39 incluida).
+        </p>
+      ),
+    },
+    {
+      code: "A-25",
+      name: "Reacción de los íconos",
+      demo: () => (
+        <p className="text-sm text-muted">En la misma franja, pasa el mouse por cada texto.</p>
+      ),
+    },
+    {
       code: "A-39",
       name: "Bordes de crayón",
       demo: () => (

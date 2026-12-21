@@ -197,6 +197,12 @@ BD-047,E3,"Estructura global, splash y movimiento",Aligerar el JS común del lay
 BD-048,E3,"Estructura global, splash y movimiento",Header sin desborde entre 1024 y 1280 px,S2,0.25,Must,A,BD-041,06 §2,"Ticket nuevo (14 nov 2026, de BD-061): con barra de desplazamiento, a 1024 px el header salía de la página (11 px con una barra de 17 px).","1. Medir el contenido del header contra el ancho útil con barra de desplazamiento.
 2. Compactar solo entre lg y xl: logo sin margen extra, separaciones de 4 px y «Cotizar» con 16 px de padding.","- A 1024 px con barra de desplazamiento, nada desborda (E2E).
 - Sin cambios desde 1280 px ni en móvil; «Cotizar» sigue ≥ 44 px de alto.",Sí
+BD-049,E3,"Estructura global, splash y movimiento",La franja de marca se escribe sola,S4,0.5,Should,A,BD-059 BD-044,"06 §3.1, 09","Ticket nuevo (pedido del usuario): al llegar a la franja de marca, un crayón dibuja el trazo de arriba y la franja se escribe sola; con mouse, cada ícono reacciona.","1. Entrada A-24 solo con CSS: crayón, íconos línea por línea, textos y trazo de abajo.
+2. Reacción A-25 al pasar el mouse: corazón, «60» y personas.
+3. Pruebas y docs 06, 09, 13 y 14.","- La secuencia corre una vez, en orden y en menos de 2 s; la punta del crayón va sobre el trazo de 360 a 1920 px.
+- Todo se ve completo sin JS, con movimiento reducido y si la franja ya estaba a la vista al cargar.
+- Con mouse, cada ícono reacciona sin parecer un enlace y sin repetir la entrada.
+- Sin componentes de cliente nuevos, sin CLS y sin desborde horizontal.",No
 BD-050,E4,Inicio,Hero con video por capítulos,S2,1.5,Must,A,BD-037 BD-034 BD-044,"06 §3.1, 09","El hero de la demo, llevado a producción.","1. Copiar `starter/src/components/hero/video-hero.tsx`.
 2. Datos desde `HeroChapter` (título, texto, CTA, póster, video).
 3. Póster del capítulo 1 con `priority` (es el LCP).

@@ -1,5 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
-import type { ReactElement } from "react";
+import { cloneElement, type ReactElement, type ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ProductView } from "@/server/data/types";
 import { ProductSpotlight } from "./product-spotlight";
@@ -53,9 +53,17 @@ const ultra = {
   ],
 } as unknown as ProductView;
 
-describe("StatsBand (BD-059)", () => {
+/** StatsBand envuelve su <Section> (async): se resuelve la sección dentro de su marco. */
+async function renderBand(element: ReactElement<Parameters<typeof StatsBand>[0]>) {
+  const frame = StatsBand(element.props) as ReactElement<{ children: ReactNode[] }>;
+  const [section, ...rest] = frame.props.children as ReactElement[];
+  const resolve = section!.type as (props: unknown) => Promise<ReactElement>;
+  return render(cloneElement(frame, {}, await resolve(section!.props), ...rest));
+}
+
+describe("StatsBand (BD-059, BD-049)", () => {
   it("los tres textos en orden, cada uno con su ícono decorativo", async () => {
-    await renderAsync(<StatsBand />);
+    await renderBand(<StatsBand />);
     const section = screen.getByRole("region", { name: "Bolik en pocas palabras" });
     expect(section.dataset.bg).toBe("paper");
     expect(getSectionAppearance).toHaveBeenCalledWith("home.stats");
@@ -72,7 +80,7 @@ describe("StatsBand (BD-059)", () => {
   });
 
   it("un trazo de crayón arriba y otro abajo, decorativos y a todo el ancho; avisan al entrar (A-39)", async () => {
-    await renderAsync(<StatsBand />);
+    await renderBand(<StatsBand />);
     const section = screen.getByRole("region", { name: "Bolik en pocas palabras" });
     const edges = [...section.querySelectorAll(".crayon-edge")];
     expect(edges.map((edge) => edge.className)).toEqual([
@@ -87,15 +95,28 @@ describe("StatsBand (BD-059)", () => {
     expect(wrapper.parentElement).toBe(section);
   });
 
+  it("cada línea de los íconos se puede dibujar y el crayón va fuera de la sección, decorativo (A-24)", async () => {
+    const { container } = await renderBand(<StatsBand />);
+    const section = screen.getByRole("region", { name: "Bolik en pocas palabras" });
+    const lines = [...section.querySelectorAll(".band-icon svg > *")];
+    expect(lines.length).toBeGreaterThan(6);
+    for (const line of lines) expect(line.getAttribute("pathLength")).toBe("1");
+    // Hermano siguiente de la sección: el CSS lo encuentra así y la máscara no lo recorta.
+    const crayon = section.nextElementSibling!;
+    expect(crayon.classList.contains("band-crayon")).toBe(true);
+    expect(crayon.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector(".stats-band-frame")!.children).toHaveLength(2);
+  });
+
   it("el fondo que elija el admin gana en la home; con appearanceKey vacío no se consulta", async () => {
     getSectionAppearance.mockResolvedValue({ backgroundPreset: "navy", tone: "dark" });
-    const { unmount } = await renderAsync(<StatsBand />);
+    const { unmount } = await renderBand(<StatsBand />);
     const section = screen.getByRole("region", { name: "Bolik en pocas palabras" });
     expect(section.dataset).toMatchObject({ bg: "navy", tone: "dark" });
     unmount();
 
     getSectionAppearance.mockClear();
-    await renderAsync(<StatsBand appearanceKey="" />);
+    await renderBand(<StatsBand appearanceKey="" />);
     expect(getSectionAppearance).not.toHaveBeenCalled();
     expect(screen.getByRole("region").dataset.bg).toBe("paper");
   });

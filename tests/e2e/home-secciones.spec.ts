@@ -1,4 +1,4 @@
-import type { Locator } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { collectConsoleErrors, expect, expectNoA11yViolations, skipSplash, test } from "./helpers";
 
 // Secciones de la home (BD-051): «Un Bolik para cada etapa» y el catálogo destacado.
@@ -151,6 +151,198 @@ test.describe("home: franja de marca y Bolik Ultra (BD-059, BD-052)", () => {
   });
 });
 
+/** Lo que se ve de la franja: líneas de los íconos sin dibujar, textos ocultos y crayón. */
+const bandState = (band: Locator) =>
+  band.evaluate((el) => {
+    const style = (node: Element) => getComputedStyle(node);
+    return {
+      linesPending: [...el.querySelectorAll(".band-icon svg > *")].filter(
+        (line) => parseFloat(style(line).strokeDashoffset) > 0,
+      ).length,
+      texts: [...el.querySelectorAll(".band-text")].map((text) => Number(style(text).opacity)),
+      crayon: Number(style(el.nextElementSibling!.querySelector(".band-crayon__run")!).opacity),
+    };
+  });
+const BAND_DONE = { linesPending: 0, texts: [1, 1, 1], crayon: 0 };
+
+test.describe("la franja de marca se escribe sola (BD-049)", () => {
+  /** Baja hasta la franja y deja su secuencia en pausa: se recorre a mano, sin depender del reloj. */
+  async function pauseSequence(page: Page) {
+    const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
+    await band.evaluate((el) => {
+      el.scrollIntoView({ block: "center", behavior: "instant" });
+      return new Promise<void>((resolve) => {
+        const wait = () => {
+          const running = el.parentElement!.getAnimations({ subtree: true });
+          if (running.length === 0) return requestAnimationFrame(wait);
+          running.forEach((animation) => animation.pause());
+          (window as unknown as { __band: Animation[] }).__band = running;
+          resolve();
+        };
+        wait();
+      });
+    });
+    const at = (ms: number) =>
+      page.evaluate((time) => {
+        const { __band } = window as unknown as { __band: Animation[] };
+        __band.forEach((animation) => (animation.currentTime = time));
+      }, ms);
+    return { band, at };
+  }
+
+  test("en orden: crayón y trazo, cada ícono con su texto y el trazo de abajo; menos de 2 s, una vez", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
+    const waiting = await bandState(page.getByRole("region", { name: "Bolik en pocas palabras" }));
+    expect(waiting).toEqual({ linesPending: 10, texts: [0, 0, 0], crayon: 0 });
+
+    const { band, at } = await pauseSequence(page);
+    await at(150);
+    expect(await bandState(band)).toEqual({ linesPending: 10, texts: [0, 0, 0], crayon: 1 });
+    await at(600);
+    const middle = await bandState(band);
+    expect(middle.texts[0]).toBeGreaterThan(0);
+    expect(middle.texts[2]).toBe(0);
+    await at(990);
+    expect((await edgeClips(band))[1], "el de abajo espera").toBe("inset(0px 100% 0px 0px)");
+
+    // Lo que se ve dura menos de 2 s: en móvil solo sigue la parte del trazo fuera de la pantalla.
+    await at(1_950);
+    expect(await bandState(band)).toMatchObject({ linesPending: 0, texts: [1, 1, 1] });
+    const iterations = await page.evaluate(() =>
+      (window as unknown as { __band: Animation[] }).__band.map(
+        (animation) => animation.effect!.getTiming().iterations,
+      ),
+    );
+    expect(new Set(iterations)).toEqual(new Set([1]));
+
+    await page.evaluate(() =>
+      (window as unknown as { __band: Animation[] }).__band.forEach((a) => a.finish()),
+    );
+    expect(await bandState(band)).toEqual(BAND_DONE);
+    expect(await edgeClips(band)).toEqual(["none", "none"]);
+  });
+
+  test("la punta del crayón va sobre el final del trazo y no hay desborde", async ({ page }) => {
+    await page.goto("/");
+    const { band, at } = await pauseSequence(page);
+    for (const ms of [200, 500, 800]) {
+      await at(ms);
+      const { tip, ink, height, overflow } = await band.evaluate((el) => {
+        const frame = el.parentElement!.getBoundingClientRect();
+        const tipBox = el.nextElementSibling!.querySelector(".band-crayon__tip")!;
+        const box = tipBox.getBoundingClientRect();
+        // Lo que falta por dibujar, desde la derecha: trae calc() y max(), así que lo resuelve el
+        // navegador como posición de un elemento de prueba.
+        const clip = getComputedStyle(el.querySelector(".crayon-edge--top")!).clipPath;
+        const probe = document.createElement("span");
+        probe.style.position = "absolute";
+        probe.style.left = /^inset\(0px (.+) 0px 0px\)$/.exec(clip)![1]!;
+        el.parentElement!.append(probe);
+        const pending = probe.getBoundingClientRect().left - frame.left;
+        probe.remove();
+        return {
+          tip: box.left - frame.left,
+          height: box.top - frame.top,
+          ink: frame.width - pending,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(Math.abs(tip - ink), `punta y trazo a los ${ms} ms`).toBeLessThan(3);
+      // La onda de arriba va de 8 a 23 px bajo el borde de la franja.
+      expect(height).toBeGreaterThanOrEqual(7);
+      expect(height).toBeLessThanOrEqual(24);
+      expect(overflow).toBe(0);
+    }
+  });
+
+  test("con movimiento reducido todo está completo desde el inicio, sin crayón", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
+    const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
+    expect(await bandState(band)).toEqual(BAND_DONE);
+    await expect(page.locator(".band-crayon")).toBeHidden();
+    // Al revelarse tampoco se borra nada, ni un momento: se mira cada cuadro durante 1.2 s.
+    const seen = await band.evaluate(async (el) => {
+      const edges = el.querySelector(".crayon-edges")!;
+      el.scrollIntoView({ block: "center", behavior: "instant" });
+      const clips = new Set<string>();
+      let since = 0;
+      while (!since || performance.now() - since < 1_200) {
+        await new Promise(requestAnimationFrame);
+        if (!since && edges.hasAttribute("data-revealed")) since = performance.now();
+        for (const edge of edges.children) clips.add(getComputedStyle(edge).clipPath);
+      }
+      return [...clips];
+    });
+    expect(seen).toEqual(["none"]);
+    expect(await bandState(band)).toEqual(BAND_DONE);
+    await band.getByRole("listitem").first().hover();
+    const names = await band
+      .locator(".band-icon svg > *")
+      .evaluateAll((lines) => lines.map((line) => getComputedStyle(line).animationName));
+    expect(new Set(names)).toEqual(new Set(["none"]));
+  });
+
+  test("con mouse, cada ícono reacciona sin repetir la entrada (A-25)", async ({ page }) => {
+    await page.goto("/");
+    test.skip(
+      !(await page.evaluate(() => matchMedia("(hover: hover)").matches)),
+      "la reacción es solo con mouse",
+    );
+    const { band, at } = await pauseSequence(page);
+    await at(3_000);
+    await expect(band.locator(".crayon-edges")).toHaveAttribute("data-revealed", "instant");
+    // El nombre declarado, no lo que está corriendo: no depende del reloj.
+    const running = () =>
+      band
+        .locator(".band-icon svg > *")
+        .evaluateAll((lines) => [
+          ...new Set(
+            lines
+              .flatMap((line) => getComputedStyle(line).animationName.split(", "))
+              .filter((name) => name !== "none"),
+          ),
+        ]);
+    for (const [index, name] of ["band-beat", "band-redraw", "band-hop"].entries()) {
+      const item = band.getByRole("listitem").nth(index);
+      await item.hover();
+      expect(await running(), BAND_TEXTS[index]).toEqual([name]);
+      await expect(item).toHaveCSS("cursor", "auto");
+      // Al salir no vuelve a correr la entrada: nada se borra.
+      await page.mouse.move(0, 0);
+      expect(await running()).toEqual([]);
+      expect(await bandState(band)).toEqual(BAND_DONE);
+    }
+  });
+
+  test("al volver con «Atrás» la franja sigue completa: no se escribe otra vez", async ({
+    page,
+  }) => {
+    await page.goto("/nuestra-historia");
+    await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
+    const { band, at } = await pauseSequence(page);
+    await at(3_000);
+    await expect(band.locator(".crayon-edges")).toHaveAttribute("data-revealed", "instant");
+    // Navegación en el cliente: Next guarda la página oculta y la vuelve a mostrar.
+    await page
+      .locator('footer a[href="/productos"]')
+      .first()
+      .evaluate((link: HTMLElement) => link.click());
+    await expect(page).toHaveURL(/\/productos$/);
+    await expect(band).toBeHidden();
+    await page.goBack();
+    await expect(band).toBeVisible();
+    expect(await bandState(band)).toEqual(BAND_DONE);
+    expect(await edgeClips(band)).toEqual(["none", "none"]);
+  });
+});
+
 test.describe("franja de marca (BD-059)", () => {
   test("los trazos se dibujan al entrar en pantalla, una sola vez, y quedan completos", async ({
     page,
@@ -162,15 +354,21 @@ test.describe("franja de marca (BD-059)", () => {
     await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
     await expect(edges).not.toHaveAttribute("data-revealed");
     expect(await edgeClips(band)).toEqual(Array(2).fill("inset(0px 100% 0px 0px)"));
-    await band.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
-    await expect(edges).toHaveAttribute("data-revealed", "");
-    for (const edge of await band.locator(".crayon-edge").all()) {
-      const { name, count } = await edge.evaluate((el) => {
-        const style = getComputedStyle(el);
-        return { name: style.animationName, count: style.animationIterationCount };
+    // Se anota al empezar, dentro de la página: al terminar, data-revealed pasa a "instant".
+    const animations = await band.evaluate(async (el) => {
+      const wrapper = el.querySelector(".crayon-edges")!;
+      el.scrollIntoView({ block: "center", behavior: "instant" });
+      while (wrapper.getAttribute("data-revealed") !== "") await new Promise(requestAnimationFrame);
+      return [...wrapper.children].map((edge) => {
+        const { animationName, animationIterationCount } = getComputedStyle(edge);
+        return [animationName, animationIterationCount];
       });
-      expect({ name, count }).toEqual({ name: "crayon-draw", count: "1" });
-    }
+    });
+    expect(animations).toEqual([
+      ["crayon-lap", "1"],
+      ["crayon-draw", "1"],
+    ]);
+    await expect(edges).toHaveAttribute("data-revealed", "instant");
     await expect.poll(() => edgeClips(band)).toEqual(["none", "none"]);
   });
 
@@ -196,12 +394,13 @@ test.describe("franja de marca (BD-059)", () => {
       .evaluate((el) => {
         const box = (node: Element) => node.getBoundingClientRect();
         const band = box(el);
-        const hero = el.previousElementSibling!;
+        const frame = el.parentElement!;
+        const hero = frame.previousElementSibling!;
         const actions = [...hero.querySelectorAll("a")].map((a) => box(a).bottom);
         const cue = box(hero.querySelector(".welcome-cue")!);
         return {
           above: box(hero).bottom - band.top,
-          below: band.bottom - box(el.nextElementSibling!).top,
+          below: band.bottom - box(frame.nextElementSibling!).top,
           cueToBand: band.top - cue.bottom,
           actionsToCue: cue.top - Math.max(...actions),
           masked: getComputedStyle(el).maskImage.includes("svg"),
@@ -283,6 +482,7 @@ test.describe("franja de marca sin JavaScript (BD-059)", () => {
     const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
     for (const text of BAND_TEXTS) await expect(band.getByText(text)).toBeVisible();
     expect(await edgeClips(band)).toEqual(["none", "none"]);
+    expect(await bandState(band)).toEqual(BAND_DONE);
     await expect(
       page
         .getByRole("region", { name: "Bolik Ultra" })
