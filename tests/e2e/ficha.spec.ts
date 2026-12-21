@@ -409,6 +409,56 @@ test.describe("fichas con las fotos reales del catálogo (BD-068, BD-069)", () =
     }
   });
 
+  for (const [slug, name, tip, kind] of [
+    [
+      "marcador-de-pizarra-bolik-recargable",
+      "Marcador de pizarra recargable Bolik",
+      "redonda",
+      "de pizarra",
+    ],
+    [
+      "marcador-permanente-bolik-recargable-punta-biselada",
+      "Marcador permanente recargable Bolik",
+      "biselada",
+      "permanente",
+    ],
+  ] as const) {
+    test(`${name}: marcador, punta y caja por color; pasa axe (BD-078)`, async ({ page }) => {
+      const errors = collectConsoleErrors(page);
+      await page.goto(`/productos/marcadores/${slug}`);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+      for (const color of ["negro", "azul", "rojo", "verde"]) {
+        // Falta la foto de la caja azul del permanente.
+        const hasBox = !(kind === "permanente" && color === "azul");
+        await expect(
+          page.locator(`.gallery-set[data-color-variant='${color}'] .gallery-slide`),
+        ).toHaveCount(hasBox ? 3 : 2);
+        await expect(
+          page.locator(
+            `.gallery-set[data-color-variant='${color}'] img[alt^="Caja de 12 marcadores"][alt*="recargables Bolik, color ${color}"]`,
+          ),
+        ).toHaveCount(hasBox ? 1 : 0);
+      }
+      // Sin código de barras hasta BD-039: el JSON-LD no lo inventa.
+      const group = (await jsonLd(page)).find((b) => b["@type"] === "ProductGroup")!;
+      const variants = group.hasVariant as Record<string, string>[];
+      expect(variants.map((v) => v.color)).toEqual(["Negro", "Azul", "Rojo", "Verde"]);
+      expect(variants.every((v) => !("gtin12" in v))).toBe(true);
+      await page.waitForLoadState("networkidle");
+      await page.getByRole("radio", { name: /Azul/ }).check({ force: true });
+      await expect(page).toHaveURL(/\?color=azul$/);
+      const main = page.getByRole("img", {
+        name: `Marcador ${kind} recargable Bolik azul, con la tapa y la punta ${tip} separadas del cuerpo.`,
+      });
+      await expect(main).toBeVisible();
+      await expect
+        .poll(() => main.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+      await expectNoA11yViolations(page);
+      expect(errors, "errores en la consola").toEqual([]);
+    });
+  }
+
   test("Marcador de pizarra Bolik: la caja de cada color y su código de barras; pasa axe", async ({
     page,
   }) => {

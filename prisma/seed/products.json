@@ -1331,7 +1331,7 @@
     "related": [
       "marcador-permanente-bolik-punta-redonda",
       "marcador-permanente-bolik-punta-biselada",
-      "marcador-recargable"
+      "marcador-de-pizarra-bolik-recargable"
     ],
     "variants": [
       {
@@ -1442,7 +1442,7 @@
     "uses": ["oficina", "escolar"],
     "related": [
       "marcador-permanente-bolik-punta-redonda",
-      "marcador-de-pizarra-bolik",
+      "marcador-permanente-bolik-recargable-punta-biselada",
       "fabik-permanente"
     ],
     "variants": [
@@ -1690,16 +1690,30 @@
     ]
   },
   {
-    "slug": "marcador-recargable",
-    "name": "Marcador recargable",
+    "slug": "marcador-de-pizarra-bolik-recargable",
+    "name": "Marcador de pizarra recargable Bolik",
     "categorySlug": "marcadores",
     "sample": true,
-    "shortDescription": "Marcador que se recarga con tinta, para usarlo más tiempo.",
+    "tagline": "Marcador recargable para pizarra blanca, de punta redonda.",
+    "shortDescription": "Marcador recargable Bolik para pizarra blanca en negro, azul, rojo y verde: cuando se acaba la tinta, lo recargas y sigues escribiendo.",
+    "description": "Para la pizarra del aula, la sala de reuniones o la casa. La punta se desenrosca del cuerpo para recargarlo con tinta para pizarra.",
+    "keyFacts": [
+      "Marcador para pizarra blanca de punta redonda.",
+      "Recargable: la punta se separa del cuerpo para ponerle tinta.",
+      "Colores: negro, azul, rojo y verde.",
+      "Se vende en caja de 12; fardo de 60 cajas."
+    ],
+    "safetyWarning": "Mantenlo fuera del alcance de los niños. Ciérralo después de usarlo.",
     "published": true,
-    "uses": ["oficina"],
+    "uses": ["escolar", "oficina"],
+    "related": [
+      "marcador-de-pizarra-bolik",
+      "tinta-para-recargar",
+      "marcador-permanente-bolik-recargable-punta-biselada"
+    ],
     "variants": [
       {
-        "sku": "EJ-0019",
+        "sku": "EJ-0063",
         "barcode": null,
         "colorKey": "negro",
         "colorName": "Negro",
@@ -1707,11 +1721,268 @@
         "isDefault": true
       },
       {
-        "sku": "EJ-0020",
+        "sku": "EJ-0064",
         "barcode": null,
         "colorKey": "azul",
         "colorName": "Azul",
         "colorHex": "#1D3FCE"
+      },
+      {
+        "sku": "EJ-0065",
+        "barcode": null,
+        "colorKey": "rojo",
+        "colorName": "Rojo",
+        "colorHex": "#D42A22"
+      },
+      {
+        "sku": "EJ-0066",
+        "barcode": null,
+        "colorKey": "verde",
+        "colorName": "Verde",
+        "colorHex": "#0E7C52"
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Tipo de punta",
+        "value": "Redonda"
+      },
+      {
+        "groupName": "General",
+        "label": "Superficies",
+        "value": "Pizarra blanca"
+      },
+      {
+        "groupName": "Tinta",
+        "label": "Tipo",
+        "value": "Para pizarra"
+      },
+      {
+        "groupName": "Tinta",
+        "label": "Recargable",
+        "value": "Sí"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "cajilla12",
+        "name": "Caja de 12",
+        "unitsPerPack": 12,
+        "isWholesale": true
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (60 cajas)",
+        "unitsPerPack": 720,
+        "innerPacks": 60,
+        "isWholesale": true
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-recargable-negro-principal-fd06e58f",
+        "kind": "main",
+        "colorKey": "negro"
+      },
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-recargable-negro-punta-a0efef15",
+        "kind": "detail",
+        "colorKey": "negro"
+      },
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-recargable-negro-caja-12-82b9d55f",
+        "kind": "pack",
+        "colorKey": "negro"
+      },
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-recargable-azul-principal-992b9d8c",
+        "kind": "main",
+        "colorKey": "azul"
+      },
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-recargable-azul-punta-192e5085",
+        "kind": "detail",
+        "colorKey": "azul"
+      },
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-recargable-azul-caja-12-b0ea1892",
+        "kind": "pack",
+        "colorKey": "azul"
+      },
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-recargable-rojo-principal-cf4a37d7",
+        "kind": "main",
+        "colorKey": "rojo"
+      },
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-recargable-rojo-punta-e410d44e",
+        "kind": "detail",
+        "colorKey": "rojo"
+      },
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-recargable-rojo-caja-12-61d3cbfc",
+        "kind": "pack",
+        "colorKey": "rojo"
+      },
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-recargable-verde-principal-76b02c86",
+        "kind": "main",
+        "colorKey": "verde"
+      },
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-recargable-verde-punta-52190490",
+        "kind": "detail",
+        "colorKey": "verde"
+      },
+      {
+        "mediaKey": "products/marcador-de-pizarra-bolik-recargable-verde-caja-12-fbc1322c",
+        "kind": "pack",
+        "colorKey": "verde"
+      }
+    ]
+  },
+  {
+    "slug": "marcador-permanente-bolik-recargable-punta-biselada",
+    "name": "Marcador permanente recargable Bolik",
+    "categorySlug": "marcadores",
+    "sample": true,
+    "tagline": "Marcador permanente recargable, de punta biselada.",
+    "shortDescription": "Marcador permanente recargable Bolik de punta biselada en negro, azul, rojo y verde: trazo grueso o delgado, y se recarga cuando se acaba la tinta.",
+    "description": "Tinta permanente para rotular cajas, carteles y materiales del aula o la oficina. La punta se desenrosca del cuerpo para recargarlo con tinta permanente.",
+    "keyFacts": [
+      "Marcador permanente de punta biselada.",
+      "Recargable: la punta se separa del cuerpo para ponerle tinta.",
+      "Secado rápido, no tóxico.",
+      "Colores: negro, azul, rojo y verde.",
+      "Se vende en caja de 12; fardo de 60 cajas."
+    ],
+    "safetyWarning": "Mantenlo fuera del alcance de los niños. Ciérralo después de usarlo.",
+    "published": true,
+    "uses": ["oficina", "escolar"],
+    "related": [
+      "marcador-permanente-bolik-punta-biselada",
+      "marcador-de-pizarra-bolik-recargable",
+      "marcador-permanente-bolik-punta-redonda"
+    ],
+    "variants": [
+      {
+        "sku": "EJ-0067",
+        "barcode": null,
+        "colorKey": "negro",
+        "colorName": "Negro",
+        "colorHex": "#111318",
+        "isDefault": true
+      },
+      {
+        "sku": "EJ-0068",
+        "barcode": null,
+        "colorKey": "azul",
+        "colorName": "Azul",
+        "colorHex": "#1D3FCE"
+      },
+      {
+        "sku": "EJ-0069",
+        "barcode": null,
+        "colorKey": "rojo",
+        "colorName": "Rojo",
+        "colorHex": "#D42A22"
+      },
+      {
+        "sku": "EJ-0070",
+        "barcode": null,
+        "colorKey": "verde",
+        "colorName": "Verde",
+        "colorHex": "#0E7C52"
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Tipo de punta",
+        "value": "Biselada"
+      },
+      {
+        "groupName": "Tinta",
+        "label": "Tipo",
+        "value": "Permanente"
+      },
+      {
+        "groupName": "Tinta",
+        "label": "Recargable",
+        "value": "Sí"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "cajilla12",
+        "name": "Caja de 12",
+        "unitsPerPack": 12,
+        "isWholesale": true
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (60 cajas)",
+        "unitsPerPack": 720,
+        "innerPacks": 60,
+        "isWholesale": true
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/marcador-permanente-bolik-recargable-punta-biselada-negro-principal-d38dfadb",
+        "kind": "main",
+        "colorKey": "negro"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-recargable-punta-biselada-negro-punta-324214e5",
+        "kind": "detail",
+        "colorKey": "negro"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-recargable-punta-biselada-negro-caja-12-4858e19c",
+        "kind": "pack",
+        "colorKey": "negro"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-recargable-punta-biselada-azul-principal-b63fb9e3",
+        "kind": "main",
+        "colorKey": "azul"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-recargable-punta-biselada-azul-punta-eb00cd40",
+        "kind": "detail",
+        "colorKey": "azul"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-recargable-punta-biselada-rojo-principal-238b9ae8",
+        "kind": "main",
+        "colorKey": "rojo"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-recargable-punta-biselada-rojo-punta-92cdcfce",
+        "kind": "detail",
+        "colorKey": "rojo"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-recargable-punta-biselada-rojo-caja-12-3a826f2e",
+        "kind": "pack",
+        "colorKey": "rojo"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-recargable-punta-biselada-verde-principal-c28ab7ac",
+        "kind": "main",
+        "colorKey": "verde"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-recargable-punta-biselada-verde-punta-a8d2258d",
+        "kind": "detail",
+        "colorKey": "verde"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-recargable-punta-biselada-verde-caja-12-0a90e758",
+        "kind": "pack",
+        "colorKey": "verde"
       }
     ]
   },
