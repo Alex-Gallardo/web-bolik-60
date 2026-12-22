@@ -298,6 +298,11 @@ BD-069,E5,"Catálogo, fichas y búsqueda",Cajas de marcadores y crayones Jumbo,S
 3. Redirección de Joomla, relacionados y pruebas.","- Cada foto está en la ficha de su producto y color, con alt descriptivo.
 - El marcador de pizarra Bolik existe en el sitio y el crayón Jumbo tiene fotos, código de barras y presentaciones.
 - Sin códigos SAP inventados.",Sí
+BD-078,E5,"Catálogo, fichas y búsqueda",Marcadores recargables,S4,0.5,Must,B,BD-069,"03 §7, 05 §6, 12 §2",Ticket nuevo (pedido del usuario): sumar las fotos de los marcadores recargables que Mercadeo agregó a imgs_bolik (2 carpetas).,"1. Agrupar las fotos por producto, color y toma según lo que se ve, y cruzarlas con las fichas del catálogo (F15 y F16).
+2. `media.json` y `products.json`: dos productos nuevos en lugar del ejemplo «Marcador recargable», con sus fotos y presentaciones.
+3. Redirecciones de Joomla, relacionados, pruebas y peticiones de `/productos` en Lighthouse.","- Cada foto está en la ficha de su producto y color, con un texto alternativo que describe lo que se ve.
+- Los marcadores recargables de pizarra y permanente existen en el sitio, con cuatro colores cada uno.
+- Sin códigos SAP ni de barras inventados: de ejemplo (`EJ-`) hasta BD-039.",Sí
 BD-070,E6,Cotización y formularios,Estado de la cotización,S2,0.5,Must,A,BD-024,07 §2.3,Lista de productos a cotizar que se guarda en el navegador.,"1. Copiar `starter/src/features/quote/store.ts`.
 2. Acciones: agregar, quitar, cambiar cantidad, vaciar; badge en el header: `useQuoteCount` (`features/quote/quote-count.ts`) pasa de leer `localStorage` a un selector del store, sin tocar el header (BD-041).","- Recargar la página conserva la lista.
 - Pruebas unitarias del doc 13 §3.",Sí

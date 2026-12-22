@@ -188,10 +188,11 @@ module.exports = {
         },
         {
           // El índice del catálogo (BD-068, decisión del usuario del 5 dic 2026): como el resto, pero
-          // 34 peticiones. Con las fotos reales, cada tarjeta trae la suya (WebP de 480 px, ~5 KB;
-          // ~80 KB las 13): 32 medidas en las 6 corridas; con 15 fotos (BD-069), 34,
-          // sin margen. Son lazy: con más productos (BD-039), Chrome solo descarga las que están a
-          // ~1250 px del viewport, así que el número se estabiliza.
+          // 35 peticiones (34 hasta BD-078; decisión del usuario del 21 dic 2026). Con las fotos
+          // reales, cada tarjeta trae la suya (WebP de 480 px, ~5 KB): 32 medidas con 13 fotos, 34
+          // con 15 (BD-069) y 35 con 17 (BD-078), sin margen. Son lazy: con más productos (BD-039),
+          // Chrome solo descarga las que están a ~1250 px del viewport, así que el número se
+          // estabiliza.
           matchingUrlPattern: "^https?://[^/]+/productos$",
           assertions: {
             ...common,
@@ -199,7 +200,7 @@ module.exports = {
             "largest-contentful-paint": ["error", { maxNumericValue: 3200 }],
             "total-blocking-time": ["error", { maxNumericValue: 150 }],
             "resource-summary:script:size": ["error", { maxNumericValue: 165 * KB }],
-            "resource-summary:total:count": ["error", { maxNumericValue: 34 }],
+            "resource-summary:total:count": ["error", { maxNumericValue: 35 }],
           },
         },
         {

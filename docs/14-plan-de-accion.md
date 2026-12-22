@@ -39,7 +39,7 @@ Plan para construir el MVP en **tickets pequeños**, cada uno con pasos, criteri
 
 ## 2. Equipo y capacidad
 
-La suma de todos los tickets es **100.25 días-persona** (Must 86.5 · Should 12.5 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
+La suma de todos los tickets es **100.75 días-persona** (Must 87 · Should 12.5 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
 
 | Escenario | Viable para el 11 de enero | Cómo |
 |---|---|---|
@@ -56,7 +56,7 @@ Si solo hay una persona, la decisión (de Gerencia, no del desarrollador) es: su
 | **S1** | lun 9 nov – vie 20 nov | Sistema de diseño, datos, estructura global | 16.25 (9.25 / 7) |
 | **S2** | lun 23 nov – vie 4 dic | Home, catálogo, ficha, cotización, SEO base | 23 (13 / 10) |
 | **S3** | lun 7 dic – vie 18 dic | Dónde comprar, páginas por público, admin, IA · **congelamiento de funcionalidades** | 28 (15 / 13) |
-| **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 20.25 (8.5 / 11.75) |
+| **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 20.75 (8.5 / 12.25) |
 | **S5** | lun 11 ene – vie 22 ene 2027 | **Lanzamiento** e hipercuidado | 3 (1 / 2) |
 
 ### Hitos
@@ -133,7 +133,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E2 | Datos, medios e integración base | 10 | 11 |
 | E3 | Estructura global, splash y movimiento | 10 | 5.5 |
 | E4 | Inicio | 10 | 8 |
-| E5 | Catálogo, fichas y búsqueda | 10 | 9 |
+| E5 | Catálogo, fichas y búsqueda | 11 | 9.5 |
 | E6 | Cotización y formularios | 8 | 7 |
 | E7 | Dónde comprar | 4 | 3 |
 | E8 | SEO técnico | 8 | 4.25 |
@@ -144,7 +144,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E13 | Calidad y pruebas | 6 | 6.5 |
 | E14 | Despliegue y operación | 6 | 4 |
 | E15 | Lanzamiento e hipercuidado | 5 | 4.25 |
-| | **Total** | **134** | **100.25** |
+| | **Total** | **135** | **100.75** |
 
 ## 6. Tickets
 
@@ -934,7 +934,7 @@ Cargar como reales los productos del catálogo 2026-2027 cuando haya códigos SA
 8. El `shortText` de `tablas-y-estuches` no viene de doc 17: validarlo con Mercadeo (BD-150) antes de publicarla.
 9. *Nota de BD-094:* `features/seo/legacy-redirects.ts` manda los productos del sitio Joomla a fichas del catálogo de ejemplo (`bolik-ultra`, `goma-escolar`…). Con los slugs reales, ajustar esas fichas y sumar las que ahora solo van a su categoría; correr `pnpm check:redirects` y la E2E `redirecciones.spec.ts`. Las tablas de Joomla van a `tablas-y-estuches` (paso 4), aunque el ejemplo tiene «Tabla para escritura» en `tijeras-reglas-y-geometria`: al cargar el catálogo real, que coincidan.
 
-10. *Nota de BD-068 y BD-069:* 13 productos del catálogo ya están como ejemplo (`EJ-0038` a `EJ-0062` y el crayón Jumbo, `EJ-0007`) con sus códigos de barras, presentaciones y fotos reales, igual que el Ultra Fino: al tener los códigos SAP, cambiar el `sku` y quitar `sample`. En los juegos de lápices de colores y en los crayones, la unidad de venta es la caja, el estuche o el tubo (el fardo de 144 son 144 cajas): confirmarlo con el maestro de SAP. Falta modelar el blíster de 5 del Hot Color (uno por color), que hoy no es una presentación del producto.
+10. *Nota de BD-068 y BD-069:* 13 productos del catálogo ya están como ejemplo (`EJ-0038` a `EJ-0062` y el crayón Jumbo, `EJ-0007`) con sus códigos de barras, presentaciones y fotos reales, igual que el Ultra Fino: al tener los códigos SAP, cambiar el `sku` y quitar `sample`. En los juegos de lápices de colores y en los crayones, la unidad de venta es la caja, el estuche o el tubo (el fardo de 144 son 144 cajas): confirmarlo con el maestro de SAP. Falta modelar el blíster de 5 del Hot Color (uno por color), que hoy no es una presentación del producto. *BD-078:* los dos marcadores recargables (`EJ-0063` a `EJ-0070`) están igual, pero les faltan los códigos de barras.
 
 **Criterios de aceptación**
 
@@ -1802,10 +1802,39 @@ Sumar al catálogo las fotos que Mercadeo agregó a «imgs_bolik» (4 carpetas, 
 - **`marcador-de-pizarra-bolik` (`EJ-0059` a `EJ-0062`):** ficha F14, con sus códigos de barras, caja de 12 y fardo de 48 cajas. Su foto principal es la caja, porque no hay foto del marcador solo: cuando llegue, la caja pasa a `pack`. `fabik-pizarra` es otro producto del catálogo (F45) y se queda.
 - **`crayon-de-cera-jumbo` (`EJ-0007`):** ficha F30; pasa a llamarse «Crayones de cera Bolik Jumbo x12» con la misma URL, código 759364663832 y fardo de 72 cajas. La unidad de venta es la caja, como en los demás juegos de colores.
 - **Textos:** de lo que dicen las cajas y el catálogo; Mercadeo los valida en BD-150. Los tres marcadores Bolik suman la advertencia de su caja (fuera del alcance de los niños).
-- **Redirección:** `bolik-pizarra` de Joomla va a la ficha nueva; `bolik-pizarra-recargable` sigue en la categoría.
+- **Redirección:** `bolik-pizarra` de Joomla va a la ficha nueva; `bolik-pizarra-recargable` sigue en la categoría. *Actualización (BD-078):* va a su ficha.
 - **Lighthouse:** `/productos` llega a 34 peticiones, justo su tope (15 tarjetas con foto). El próximo producto con foto puede pasarlo: medirlo y decidir entonces.
 - **Para Mercadeo (BD-150):** la caja verde de punta redonda, la foto del marcador de pizarra solo y versiones cuadradas (las 13 miden 2000 × 2200 y la guía pide cuadradas de 2000 px o más).
 - **Pruebas:** seed (70 fotos, cada una en un solo producto y con su color en la clave; cajas por color, códigos, fardos y advertencias), redirección y E2E de las fichas.
+
+#### BD-078 · Marcadores recargables
+
+**Sprint** S4 · **Días** 0.5 · **Prioridad** Must · **Pista** B · **Depende de** BD-069 · **Docs** 03 §7, 05 §6, 12 §2 · *Ticket nuevo (21 dic 2026, pedido del usuario). E5 ya no tenía números libres (BD-060 a BD-069): usa el hueco siguiente.*
+
+Sumar al catálogo las fotos de los marcadores recargables que Mercadeo agregó a «imgs_bolik» (2 carpetas, 24 archivos).
+
+**Pasos**
+
+1. Agrupar las fotos por producto, color y toma según lo que se ve, y cruzarlas con las fichas del catálogo (F15 y F16).
+2. `media.json` y `products.json`: dos productos nuevos en lugar del ejemplo «Marcador recargable», con sus fotos y presentaciones.
+3. Redirecciones de Joomla, relacionados, pruebas y peticiones de `/productos` en Lighthouse.
+
+**Criterios de aceptación**
+
+- [x] Cada foto está en la ficha de su producto y color, con un texto alternativo que describe lo que se ve.
+- [x] Los marcadores recargables de pizarra y permanente existen en el sitio, con cuatro colores cada uno.
+- [x] Sin códigos SAP ni de barras inventados: de ejemplo (`EJ-`) hasta BD-039.
+
+**Implementado (BD-078)**
+
+- **Fotos:** 23 nuevas (93 en total): marcador, punta y caja de 12 por color. `caja Recargable Permanente Negra[1].jpg` es una copia idéntica y no se usa. Asignadas por lo que se ve: «marcador permanente recargable negro» es la punta negra y «punta recargable permanente», la roja.
+- **`marcador-de-pizarra-bolik-recargable` (`EJ-0063` a `EJ-0066`, ficha F16) y `marcador-permanente-bolik-recargable-punta-biselada` (`EJ-0067` a `EJ-0070`, ficha F15):** caja de 12 y fardo de 60 cajas (los no recargables, 48), según las filas F15 y F16 de la hoja «Productos» del Excel del catálogo 2026-2027, leídas en BD-068. «Recargable» va antes de «Bolik» en el nombre para que no se corte en la tarjeta. Reemplazan al ejemplo «Marcador recargable» (los seeds `dev` y `e2e` lo despublican).
+- **Códigos de barras vacíos:** están en otra hoja del Excel («Códigos»), que ya no está disponible, y no se ven en las fotos; se completan en BD-039.
+- **Textos:** de lo que muestran las fotos, las cajas y el catálogo; Mercadeo los valida en BD-150. «Secado rápido, no tóxico» y la advertencia del permanente se leen en su caja; el costado de la de pizarra no se lee: lleva la misma advertencia que el marcador de pizarra no recargable.
+- **Foto que falta:** la caja azul del permanente (BD-150); ese color queda con el marcador y la punta.
+- **Redirecciones:** `bolik-pizarra-recargable` y `bolik-permanente-recargable` de Joomla van a su ficha; el menú `marcadores-recargables` sigue en la categoría, porque ahora son dos.
+- **Lighthouse:** `/productos` mide 35 peticiones en las 3 corridas (17 tarjetas con foto): el tope sube de 34 a 35 (decisión del usuario, 21 dic 2026: lo medido, hasta 36). Las fichas nuevas dan 28, una sobre su tope de 27, igual que las que ya existían con 4 o 5 colores (permanente biselado, Hot Color): cada color suma la precarga de su foto principal. La CI solo mide la del Bolik Ultra (3 colores, 26).
+- **Pruebas:** seed (93 fotos; colores, tomas, empaques y la caja que falta), redirecciones y E2E de las dos fichas.
 
 ### E6 · Cotización y formularios
 
@@ -3317,6 +3346,8 @@ Cargar textos, fotos y tiendas entregados por las otras áreas.
 *Nota de BD-097:* `pnpm import:media` omite las fotos con nombre de cámara o genérico (`IMG_4521.jpg`, «WhatsApp Image…», `foto1.jpg`) y pide la convención de docs/02: `producto_color_vista.jpg` (por ejemplo `bolik-ultra_azul_punta.jpg`). Pedírsela a Mercadeo con la entrega; `--permitir-nombres` las importa igual.
 
 *Nota de BD-069:* faltan la foto de la caja verde del marcador permanente de punta redonda y la del marcador de pizarra Bolik solo (hoy su foto principal es la caja).
+
+*Nota de BD-078:* falta la foto de la caja azul del marcador permanente recargable. El costado de la caja del marcador de pizarra recargable dice «REFILABLES» (con una L) y el frente, «Refillables»: confirmar si el empaque impreso lo trae así. Confirmar también la advertencia de esa caja (en la foto no se lee) y qué tintas de recarga se venden: «Tinta para recargar» es solo para pizarra, en negro y azul.
 
 #### BD-151 · Ensayo general del corte
 

@@ -49,7 +49,7 @@ describe("fotos reales del catálogo (BD-068, BD-069)", () => {
   const photos = media.filter((m) => m.key.startsWith("products/"));
 
   it("las fotos de producto son las reales de Mercadeo y cada una la usa un solo producto", () => {
-    expect(photos).toHaveLength(70);
+    expect(photos).toHaveLength(93);
     expect(photos.every((m) => !m.sample)).toBe(true);
     const used = products.flatMap((p) => (p.images ?? []).map((image) => image.mediaKey));
     expect(used.toSorted()).toEqual(photos.map((m) => m.key).toSorted());
@@ -71,6 +71,8 @@ describe("fotos reales del catálogo (BD-068, BD-069)", () => {
       "marcador-permanente-bolik-punta-biselada",
       "marcador-permanente-bolik-punta-redonda",
       "marcador-de-pizarra-bolik",
+      "marcador-de-pizarra-bolik-recargable",
+      "marcador-permanente-bolik-recargable-punta-biselada",
     ]) {
       const product = products.find((p) => p.slug === slug)!;
       for (const { colorKey } of product.variants) {
@@ -117,9 +119,9 @@ describe("fotos reales del catálogo (BD-068, BD-069)", () => {
     });
   });
 
-  it("los marcadores Bolik llevan la advertencia de su caja", () => {
+  it("los marcadores Bolik llevan la advertencia de seguridad", () => {
     const markers = products.filter((p) => /^marcador-(permanente|de-pizarra)-bolik/.test(p.slug));
-    expect(markers).toHaveLength(3);
+    expect(markers).toHaveLength(5);
     for (const p of markers)
       expect(p.safetyWarning, p.slug).toMatch(/fuera del alcance de los niños/);
   });
@@ -138,6 +140,34 @@ describe("fotos reales del catálogo (BD-068, BD-069)", () => {
     ]);
     // Mercadeo mandó la caja verde biselada en la carpeta de punta redonda: falta la suya.
     expect(boxes("marcador-permanente-bolik-punta-redonda")).toEqual(["negro", "azul", "rojo"]);
+  });
+
+  it("los marcadores recargables: cuatro colores con marcador, punta y caja; de ejemplo y sin código de barras (BD-078)", () => {
+    expect(products.some((p) => p.slug === "marcador-recargable")).toBe(false);
+    for (const slug of [
+      "marcador-de-pizarra-bolik-recargable",
+      "marcador-permanente-bolik-recargable-punta-biselada",
+    ]) {
+      const product = products.find((p) => p.slug === slug)!;
+      expect(product.sample, slug).toBe(true);
+      expect(product.variants.map((v) => v.colorKey)).toEqual(["negro", "azul", "rojo", "verde"]);
+      // Las fichas F15 y F16 no traen los códigos y no se inventan: llegan con BD-039.
+      expect(product.variants.every((v) => v.sku.startsWith("EJ-") && !v.barcode)).toBe(true);
+      expect(product.packagings!.map((p) => [p.code, p.unitsPerPack])).toEqual([
+        ["cajilla12", 12],
+        ["fardo", 720],
+      ]);
+      for (const { colorKey } of product.variants) {
+        const kinds = product.images!.filter((i) => i.colorKey === colorKey).map((i) => i.kind);
+        // Mercadeo no mandó la caja azul del permanente.
+        const hasBox = !(slug.includes("permanente") && colorKey === "azul");
+        expect(kinds, `${slug} ${colorKey}`).toEqual([
+          "main",
+          "detail",
+          ...(hasBox ? ["pack"] : []),
+        ]);
+      }
+    }
   });
 
   it("los productos nuevos son de ejemplo (sin código SAP) con los códigos de barras del catálogo", () => {
