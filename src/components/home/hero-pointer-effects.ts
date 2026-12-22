@@ -14,7 +14,7 @@
  * y las medidas se leen al empezar, al cambiar de tamaño o al desplazarse, nunca en cada cuadro.
  */
 
-import { approach } from "./pointer-ease";
+import { approach, livePoints, readDuration } from "./pointer-math";
 
 type Point = { x: number; y: number; t: number };
 
@@ -25,14 +25,6 @@ export const MAGNET_MAX = 6;
 const MIN_STEP = 3;
 /** Densidad de píxeles del canvas, con tope: más no se nota y cuesta memoria. */
 const MAX_DPR = 2;
-
-/** Una duración de motion.css (`700ms` o `0.7s`) en ms; `fallback` si no se puede leer. */
-export function readDuration(value: string, fallback: number): number {
-  const match = /^\s*([\d.]+)\s*(ms|s)\s*$/.exec(value);
-  if (!match) return fallback;
-  const amount = Number(match[1]);
-  return match[2] === "s" ? amount * 1000 : amount;
-}
 
 /** Posición del puntero respecto del centro del rectángulo, de -1 a 1 en cada eje. */
 export function normalizedOffset(
@@ -61,11 +53,6 @@ export function magnetPull(
   if (distance === 0 || distance > MAGNET_RADIUS) return { x: 0, y: 0 };
   const strength = (1 - distance / MAGNET_RADIUS) * MAGNET_MAX;
   return { x: (dx / distance) * strength, y: (dy / distance) * strength };
-}
-
-/** Los puntos del rastro que siguen vivos (más nuevos que `life` ms). */
-export function livePoints(points: Point[], now: number, life: number): Point[] {
-  return points.filter((point) => now - point.t < life);
 }
 
 export function startHeroPointer(hero: HTMLElement, first?: PointerEvent): () => void {

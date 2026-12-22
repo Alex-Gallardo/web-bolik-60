@@ -43,8 +43,8 @@ const ICONS: Record<ItemKey, { icon: ReactNode; color: string }> = {
  * todo queda completo.
  *
  * Después, los colores siguen corriendo por los dos trazos (A-26, BD-079). Con mouse, el crayón
- * sigue al cursor y los colores se aceleran (BandFrame), y cada ícono reacciona (A-25 y A-27): no
- * son enlaces. El espacio de arriba y abajo incluye los 2 rem del trazo.
+ * es el cursor y deja una línea que se difumina, los colores se aceleran (BandFrame) y cada ícono
+ * reacciona (A-25 y A-27): no son enlaces. El espacio de arriba y abajo incluye los 2 rem del trazo.
  */
 export function StatsBand({
   appearanceKey = "home.stats",

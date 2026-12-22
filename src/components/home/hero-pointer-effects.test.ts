@@ -1,14 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
-  livePoints,
   MAGNET_MAX,
   MAGNET_RADIUS,
   magnetPull,
   normalizedOffset,
-  readDuration,
   startHeroPointer,
 } from "./hero-pointer-effects";
-import { approach, EASE_FACTOR } from "./pointer-ease";
+import { approach, EASE_FACTOR, livePoints, readDuration } from "./pointer-math";
 
 describe("cuentas de los efectos del puntero (BD-057)", () => {
   it("lee las duraciones de motion.css en ms", () => {

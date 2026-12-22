@@ -1518,14 +1518,14 @@ Los colores de los bordes no dejan de moverse, la franja respira más y responde
 
 1. Bucle de los colores por los dos trazos (A-26), solo con `transform`.
 2. Más espacio arriba y abajo de los textos.
-3. Efectos de mouse (A-27): el crayón sigue al cursor, los colores se aceleran y cada ícono crece sobre un garabato.
+3. Efectos de mouse (A-27): el crayón es el cursor y deja una línea que se difumina, los colores se aceleran y cada ícono crece sobre un garabato.
 4. Pruebas y docs 06, 08, 09, 12, 13 y 14.
 
 **Criterios de aceptación**
 
 - [x] Después de la entrada, los colores corren sin parar y sin que se note dónde vuelve a empezar el ciclo.
 - [x] Quedan 4 em libres entre cada trazo y los textos desde 768 px; en móvil, 4 em contando el trazo.
-- [x] Con mouse, la punta del crayón va sobre la onda; las frases siguen sin parecer un enlace.
+- [x] Con mouse, la punta del crayón va donde apunta el mouse en toda la franja y su línea se difumina detrás de los textos; las frases siguen sin parecer un enlace.
 - [x] Con movimiento reducido todo está quieto; sin JS se ve completa; en táctil no se descargan los efectos.
 - [x] Sin CLS ni desborde de 360 a 1280 px y dentro del presupuesto de JS.
 
@@ -1533,7 +1533,8 @@ Los colores de los bordes no dejan de moverse, la franja respira más y responde
 
 - **Bucle:** la forma del trazo (`mask`) se queda quieta y la pintura pasó a `::before`, con dos vueltas iguales del degradado que empieza y termina en el mismo color. `crayon-flow` avanza una vuelta y repite. El `clip-path` de la entrada sigue en `.crayon-edge`: no cambió. `ProductCard` conserva su trazo quieto.
 - **Espacio:** 96 px arriba y abajo desde 768 px (32 son del trazo) y 64 px en móvil, donde los textos van apilados. El usuario pidió «tipo 4em» y aprobó esta medida.
-- **Mouse:** `BandFrame` es la única isla de cliente y espera el primer movimiento para cargar `band-pointer-effects.ts`, como el hero (BD-057). El JS solo escribe `--crayon-at` y la velocidad del bucle; la punta usa los keyframes de la entrada en pausa, así va siempre sobre la onda. Espera a que la franja termine de escribirse.
+- **Mouse:** `BandFrame` es la única isla de cliente y espera el primer movimiento para cargar `band-pointer-effects.ts`, como el hero (BD-057). Espera a que la franja termine de escribirse.
+- **El crayón es el cursor** (observación del usuario, 22 dic 2026; antes seguía al mouse solo por la onda de arriba): la punta va donde apunta el mouse, sin retraso, y el cursor del sistema se oculta en la franja. La línea va en un `<canvas>` dentro de la sección, con `z-index: -1`: queda detrás de los textos y la máscara la recorta con la onda. Tres hebras con los colores de los trazos y un grano que les quita puntos para que parezca cera. Las cuentas compartidas con el hero están en `pointer-math.ts`.
 - **Sin botón de pausa:** el movimiento es decorativo, lento y no lleva información; se detiene con movimiento reducido. El usuario lo aprobó en el plan.
 - **Medido (Lighthouse móvil local, 22 dic 2026):** home, 155.3 KB de JS y 17 peticiones (Rendimiento 0.93–0.94); `/nuestra-historia`, 156.5 KB y 21 (0.94–0.97); CLS 0 en las dos.
 
