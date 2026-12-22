@@ -7,6 +7,7 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { statsBand } from "@/content/home";
 import { BandCrayon } from "./band-crayon";
+import { BandFrame } from "./band-frame";
 import { SixtyMark } from "./sixty-mark";
 
 type ItemKey = (typeof statsBand.items)[number]["key"];
@@ -39,7 +40,11 @@ const ICONS: Record<ItemKey, { icon: ReactNode; color: string }> = {
  * Al entrar en pantalla se escribe sola, una vez y solo con CSS (A-24, BD-049): BandCrayon dibuja el
  * trazo de arriba, los íconos se dibujan con sus textos y el trazo de abajo cierra. data-reveal avisa
  * cuándo (RevealObserver); si ya está a la vista al cargar, el atributo llega antes de hidratar y
- * todo queda completo. Con mouse, cada ícono reacciona (A-25): no son enlaces.
+ * todo queda completo.
+ *
+ * Después, los colores siguen corriendo por los dos trazos (A-26, BD-079). Con mouse, el crayón
+ * sigue al cursor y los colores se aceleran (BandFrame), y cada ícono reacciona (A-25 y A-27): no
+ * son enlaces. El espacio de arriba y abajo incluye los 2 rem del trazo.
  */
 export function StatsBand({
   appearanceKey = "home.stats",
@@ -49,7 +54,7 @@ export function StatsBand({
 }) {
   const titleId = "franja-marca-titulo";
   return (
-    <div className="stats-band-frame">
+    <BandFrame>
       <Section
         appearanceKey={appearanceKey}
         background="paper"
@@ -58,7 +63,7 @@ export function StatsBand({
         className="stats-band group/band"
         aria-labelledby={titleId}
       >
-        <Container className="py-11 lg:py-12">
+        <Container className="py-16 md:py-24">
           <h2 id={titleId} className="sr-only">
             {statsBand.title}
           </h2>
@@ -89,6 +94,6 @@ export function StatsBand({
         </span>
       </Section>
       <BandCrayon />
-    </div>
+    </BandFrame>
   );
 }

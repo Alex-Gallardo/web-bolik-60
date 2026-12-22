@@ -303,6 +303,14 @@ BD-078,E5,"Catálogo, fichas y búsqueda",Marcadores recargables,S4,0.5,Must,B,B
 3. Redirecciones de Joomla, relacionados, pruebas y peticiones de `/productos` en Lighthouse.","- Cada foto está en la ficha de su producto y color, con un texto alternativo que describe lo que se ve.
 - Los marcadores recargables de pizarra y permanente existen en el sitio, con cuatro colores cada uno.
 - Sin códigos SAP ni de barras inventados: de ejemplo (`EJ-`) hasta BD-039.",Sí
+BD-079,E4,Inicio,Franja de marca en movimiento,S4,0.5,Should,A,BD-059 BD-049 BD-057,"06 §3.1, 09","Ticket nuevo (observaciones del usuario): los colores de los bordes no dejan de moverse, la franja respira más y responde al mouse.","1. Bucle de los colores por los dos trazos (A-26), solo con transform.
+2. Más espacio arriba y abajo de los textos.
+3. Efectos de mouse (A-27): el crayón sigue al cursor, los colores se aceleran y cada ícono crece sobre un garabato.
+4. Pruebas y docs 06, 08, 09, 12, 13 y 14.","- Después de la entrada, los colores corren sin parar y sin que se note dónde vuelve a empezar el ciclo.
+- Quedan 4 em libres entre cada trazo y los textos desde 768 px; en móvil, 4 em contando el trazo.
+- Con mouse, la punta del crayón va sobre la onda; las frases siguen sin parecer un enlace.
+- Con movimiento reducido todo está quieto; sin JS se ve completa; en táctil no se descargan los efectos.
+- Sin CLS ni desborde de 360 a 1280 px y dentro del presupuesto de JS.",No
 BD-070,E6,Cotización y formularios,Estado de la cotización,S2,0.5,Must,A,BD-024,07 §2.3,Lista de productos a cotizar que se guarda en el navegador.,"1. Copiar `starter/src/features/quote/store.ts`.
 2. Acciones: agregar, quitar, cambiar cantidad, vaciar; badge en el header: `useQuoteCount` (`features/quote/quote-count.ts`) pasa de leer `localStorage` a un selector del store, sin tocar el header (BD-041).","- Recargar la página conserva la lista.
 - Pruebas unitarias del doc 13 §3.",Sí

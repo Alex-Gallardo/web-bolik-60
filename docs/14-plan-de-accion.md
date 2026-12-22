@@ -39,7 +39,7 @@ Plan para construir el MVP en **tickets pequeños**, cada uno con pasos, criteri
 
 ## 2. Equipo y capacidad
 
-La suma de todos los tickets es **100.75 días-persona** (Must 87 · Should 12.5 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
+La suma de todos los tickets es **101.25 días-persona** (Must 87 · Should 13 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
 
 | Escenario | Viable para el 11 de enero | Cómo |
 |---|---|---|
@@ -56,7 +56,7 @@ Si solo hay una persona, la decisión (de Gerencia, no del desarrollador) es: su
 | **S1** | lun 9 nov – vie 20 nov | Sistema de diseño, datos, estructura global | 16.25 (9.25 / 7) |
 | **S2** | lun 23 nov – vie 4 dic | Home, catálogo, ficha, cotización, SEO base | 23 (13 / 10) |
 | **S3** | lun 7 dic – vie 18 dic | Dónde comprar, páginas por público, admin, IA · **congelamiento de funcionalidades** | 28 (15 / 13) |
-| **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 20.75 (8.5 / 12.25) |
+| **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 21.25 (9 / 12.25) |
 | **S5** | lun 11 ene – vie 22 ene 2027 | **Lanzamiento** e hipercuidado | 3 (1 / 2) |
 
 ### Hitos
@@ -132,7 +132,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E1 | Sistema de diseño y /styleguide | 11 | 8 |
 | E2 | Datos, medios e integración base | 10 | 11 |
 | E3 | Estructura global, splash y movimiento | 10 | 5.5 |
-| E4 | Inicio | 10 | 8 |
+| E4 | Inicio | 11 | 8.5 |
 | E5 | Catálogo, fichas y búsqueda | 11 | 9.5 |
 | E6 | Cotización y formularios | 8 | 7 |
 | E7 | Dónde comprar | 4 | 3 |
@@ -144,7 +144,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E13 | Calidad y pruebas | 6 | 6.5 |
 | E14 | Despliegue y operación | 6 | 4 |
 | E15 | Lanzamiento e hipercuidado | 5 | 4.25 |
-| | **Total** | **135** | **100.75** |
+| | **Total** | **136** | **101.25** |
 
 ## 6. Tickets
 
@@ -1507,6 +1507,35 @@ Rediseñar `StatsBand` por completo: tres textos cortos con ícono sobre blanco,
 - **Sin corte recto** (observación del usuario en el PR, 20 dic 2026): la franja se monta 24 px sobre cada vecina y su borde es una onda (`mask` de la sección, así sirve con cualquier fondo del admin) con el trazo encima de la unión. Onda y trazo salen de las mismas curvas. El indicador de bajar del hero y el botón de pausa del video se separan del borde.
 - **A-39:** `data-reveal` solo avisa cuándo entra la franja; la animación corre una vez y nada cambia de tamaño (CLS 0).
 - **Medido (Lighthouse móvil local, 20 dic 2026):** home, 155.0 KB de JS y 17 peticiones; `/nuestra-historia`, 155.0 KB y 20; CLS 0 en las dos. La máquina estaba cargada (el TBT subió también en `/productos`, que no usa la franja): los tiempos que cuentan son los de la CI del PR.
+
+#### BD-079 · Franja de marca en movimiento
+
+**Sprint** S4 · **Días** 0.5 · **Prioridad** Should · **Pista** A · **Depende de** BD-059, BD-049, BD-057 · **Docs** 06 §3.1, 09 · *Ticket nuevo (22 dic 2026, observaciones del usuario a la franja). E3 y E4 ya no tenían números libres.*
+
+Los colores de los bordes no dejan de moverse, la franja respira más y responde al mouse.
+
+**Pasos**
+
+1. Bucle de los colores por los dos trazos (A-26), solo con `transform`.
+2. Más espacio arriba y abajo de los textos.
+3. Efectos de mouse (A-27): el crayón sigue al cursor, los colores se aceleran y cada ícono crece sobre un garabato.
+4. Pruebas y docs 06, 08, 09, 12, 13 y 14.
+
+**Criterios de aceptación**
+
+- [x] Después de la entrada, los colores corren sin parar y sin que se note dónde vuelve a empezar el ciclo.
+- [x] Quedan 4 em libres entre cada trazo y los textos desde 768 px; en móvil, 4 em contando el trazo.
+- [x] Con mouse, la punta del crayón va sobre la onda; las frases siguen sin parecer un enlace.
+- [x] Con movimiento reducido todo está quieto; sin JS se ve completa; en táctil no se descargan los efectos.
+- [x] Sin CLS ni desborde de 360 a 1280 px y dentro del presupuesto de JS.
+
+**Implementado (BD-079)**
+
+- **Bucle:** la forma del trazo (`mask`) se queda quieta y la pintura pasó a `::before`, con dos vueltas iguales del degradado que empieza y termina en el mismo color. `crayon-flow` avanza una vuelta y repite. El `clip-path` de la entrada sigue en `.crayon-edge`: no cambió. `ProductCard` conserva su trazo quieto.
+- **Espacio:** 96 px arriba y abajo desde 768 px (32 son del trazo) y 64 px en móvil, donde los textos van apilados. El usuario pidió «tipo 4em» y aprobó esta medida.
+- **Mouse:** `BandFrame` es la única isla de cliente y espera el primer movimiento para cargar `band-pointer-effects.ts`, como el hero (BD-057). El JS solo escribe `--crayon-at` y la velocidad del bucle; la punta usa los keyframes de la entrada en pausa, así va siempre sobre la onda. Espera a que la franja termine de escribirse.
+- **Sin botón de pausa:** el movimiento es decorativo, lento y no lleva información; se detiene con movimiento reducido. El usuario lo aprobó en el plan.
+- **Medido (Lighthouse móvil local, 22 dic 2026):** home, 155.3 KB de JS y 17 peticiones (Rendimiento 0.93–0.94); `/nuestra-historia`, 156.5 KB y 21 (0.94–0.97); CLS 0 en las dos.
 
 ### E5 · Catálogo, fichas y búsqueda
 

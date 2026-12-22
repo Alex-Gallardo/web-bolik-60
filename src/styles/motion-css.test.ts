@@ -56,3 +56,18 @@ describe("la franja se escribe sola (A-24, A-25, BD-049)", () => {
     expect(new Set(reaction)).toEqual(new Set(["band-beat", "band-redraw", "band-hop"]));
   });
 });
+
+describe("los colores corren por los trazos de la franja (A-26, BD-079)", () => {
+  it("dos vueltas iguales que empiezan y terminan en el mismo color: el bucle no salta", () => {
+    // Antes del bloque de movimiento reducido, que repite el selector.
+    const base = css.slice(0, css.indexOf("@media (prefers-reduced-motion: reduce)"));
+    const paint = rules(base).get(".crayon-edge::before")!;
+    expect(paint).toContain("width: 200%");
+    expect(paint).toContain("/ 50% 100%");
+    expect(paint).toContain("crayon-flow var(--dur-flow) linear infinite");
+    const stops = /linear-gradient\( ?90deg, (.+?) ?\) 0 0/.exec(paint)![1]!;
+    const start = "var(--crayon-from, var(--blue))";
+    expect(stops.startsWith(`${start} 0 `)).toBe(true);
+    expect(stops.endsWith(`${start} 100%`)).toBe(true);
+  });
+});

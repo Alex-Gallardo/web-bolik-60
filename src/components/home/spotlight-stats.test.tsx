@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { cloneElement, type ReactElement, type ReactNode } from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ProductView } from "@/server/data/types";
 import { ProductSpotlight } from "./product-spotlight";
 import { StatsBand } from "./stats-band";
@@ -12,6 +12,11 @@ vi.mock("@/server/data/content", () => ({ getSectionAppearance }));
 beforeEach(() => {
   getSectionAppearance.mockReset();
   getSectionAppearance.mockResolvedValue(null);
+  // jsdom no lo trae y BandFrame lo consulta: sin mouse.
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
 });
 
 /** La sección devuelve <Section> (async) como raíz: se resuelve antes de renderizar. */

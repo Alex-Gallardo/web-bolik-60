@@ -173,7 +173,10 @@ test.describe("la franja de marca se escribe sola (BD-049)", () => {
       el.scrollIntoView({ block: "center", behavior: "instant" });
       return new Promise<void>((resolve) => {
         const wait = () => {
-          const running = el.parentElement!.getAnimations({ subtree: true });
+          // Sin el bucle de los colores (A-26): no termina nunca y no es parte de la entrada.
+          const running = el
+            .parentElement!.getAnimations({ subtree: true })
+            .filter((animation) => (animation as CSSAnimation).animationName !== "crayon-flow");
           if (running.length === 0) return requestAnimationFrame(wait);
           running.forEach((animation) => animation.pause());
           (window as unknown as { __band: Animation[] }).__band = running;
@@ -317,7 +320,10 @@ test.describe("la franja de marca se escribe sola (BD-049)", () => {
       // Al salir no vuelve a correr la entrada: nada se borra.
       await page.mouse.move(0, 0);
       expect(await running()).toEqual([]);
-      expect(await bandState(band)).toEqual(BAND_DONE);
+      const { linesPending, texts } = await bandState(band);
+      expect({ linesPending, texts }).toEqual({ linesPending: 0, texts: [1, 1, 1] });
+      // El crayón que sigue al mouse (A-27) se desvanece.
+      await expect.poll(() => bandState(band)).toEqual(BAND_DONE);
     }
   });
 
@@ -452,6 +458,162 @@ test.describe("franja de marca (BD-059)", () => {
   });
 });
 
+test.describe("franja de marca en movimiento (BD-079)", () => {
+  /** El bucle de los colores de cada trazo (A-26) y el crayón que sigue al mouse (A-27). */
+  const motion = (band: Locator) =>
+    band.evaluate((el) => {
+      const crayon = el.nextElementSibling as HTMLElement;
+      const loops = el
+        .querySelector(".crayon-edges")!
+        .getAnimations({ subtree: true })
+        .filter((animation) => (animation as CSSAnimation).animationName === "crayon-flow");
+      return {
+        rates: loops.map((loop) => loop.playbackRate),
+        endless: loops.every((loop) => loop.effect!.getTiming().iterations === Infinity),
+        directions: loops.map((loop) => loop.effect!.getTiming().direction),
+        follow: crayon.dataset.follow ?? null,
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+  /** Baja hasta la franja y espera a que termine de escribirse. */
+  async function openBand(page: Page) {
+    await page.goto("/nuestra-historia");
+    await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
+    const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
+    await band.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(band.locator(".crayon-edges")).toHaveAttribute("data-revealed", "instant");
+    return band;
+  }
+
+  test("los colores siguen corriendo en sentidos opuestos después de la entrada, sin desborde", async ({
+    page,
+  }) => {
+    const band = await openBand(page);
+    expect(await motion(band)).toEqual({
+      rates: [1, 1],
+      endless: true,
+      directions: ["normal", "reverse"],
+      follow: null,
+      overflow: 0,
+    });
+    const offset = () =>
+      band
+        .locator(".crayon-edge--top")
+        .evaluate((el) => new DOMMatrix(getComputedStyle(el, "::before").transform).m41);
+    const before = await offset();
+    await expect.poll(offset).not.toBe(before);
+  });
+
+  test("con mouse: el crayón sigue al cursor sobre la onda, los colores se aceleran y la frase responde", async ({
+    page,
+  }) => {
+    const band = await openBand(page);
+    test.skip(
+      !(await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches)),
+      "los efectos son solo con mouse",
+    );
+    const tip = () =>
+      band.evaluate((el) => {
+        const { left, top } = el
+          .nextElementSibling!.querySelector(".band-crayon__tip")!
+          .getBoundingClientRect();
+        return { left, height: top - el.getBoundingClientRect().top };
+      });
+    for (const index of [0, 2]) {
+      const item = band.getByRole("listitem").nth(index);
+      await item.hover();
+      await expect.poll(() => motion(band)).toMatchObject({ rates: [3, 3], follow: "on" });
+      const itemBox = (await item.boundingBox())!;
+      await expect
+        .poll(async () => Math.abs((await tip()).left - (itemBox.x + itemBox.width / 2)))
+        .toBeLessThan(3);
+      await expect
+        .poll(() =>
+          item
+            .locator(".band-icon")
+            .evaluate((icon) => [
+              getComputedStyle(icon, "::before").clipPath,
+              getComputedStyle(icon.querySelector("svg")!).transform,
+            ]),
+        )
+        .toEqual(["inset(0px)", "matrix(1.15, 0, 0, 1.15, 0, 0)"]);
+      expect((await motion(band)).overflow).toBe(0);
+    }
+    // Una cresta y un valle de la onda (los puntos de band-crayon-tip): la punta sube y baja con ella.
+    const box = (await band.boundingBox())!;
+    for (const [at, height] of [
+      [0.1214, 8],
+      [0.2786, 22],
+    ] as const) {
+      await page.mouse.move(box.x + box.width * at, box.y + box.height / 2);
+      await expect
+        .poll(async () => Math.abs((await tip()).height - height), { message: `punta al ${at}` })
+        .toBeLessThan(1);
+    }
+    await page.mouse.move(0, 0);
+    await expect.poll(() => motion(band)).toMatchObject({ rates: [1, 1], follow: "off" });
+    await expect.poll(() => bandState(band)).toEqual(BAND_DONE);
+  });
+
+  test("los efectos no se descargan al abrir ni en táctil; con el mouse, sí", async ({
+    page,
+  }, testInfo) => {
+    const scripts: string[] = [];
+    page.on("request", (request) => {
+      if (request.resourceType() === "script") scripts.push(request.url());
+    });
+    const band = await openBand(page);
+    await page.waitForLoadState("networkidle");
+    const atLoad = scripts.length;
+    await band.getByRole("listitem").first().hover();
+    if (testInfo.project.name === "escritorio") {
+      await expect.poll(() => scripts.length).toBeGreaterThan(atLoad);
+    } else {
+      await page.waitForTimeout(500);
+      expect(scripts).toHaveLength(atLoad);
+      expect(await motion(band)).toMatchObject({ rates: [1, 1], follow: null });
+    }
+  });
+
+  test("con movimiento reducido los colores están quietos y el mouse no hace nada", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/nuestra-historia");
+    await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
+    const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
+    const item = band.getByRole("listitem").first();
+    await item.hover();
+    // Tiempo de sobra para que una carga indebida de los efectos se note.
+    await page.waitForTimeout(500);
+    expect(await motion(band)).toMatchObject({ rates: [], follow: null });
+    await expect(item.locator("svg")).toHaveCSS("transform", "none");
+    expect(
+      await item.locator(".band-icon").evaluate((el) => getComputedStyle(el, "::before").display),
+    ).toBe("none");
+  });
+
+  test("4 em libres entre cada trazo y los textos desde 768 px; en móvil, 4 em en total", async ({
+    page,
+  }) => {
+    await page.goto("/nuestra-historia");
+    const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
+    for (const [width, space] of [
+      [360, 64],
+      [768, 96],
+      [1280, 96],
+    ] as const) {
+      await page.setViewportSize({ width, height: 800 });
+      const gaps = await band.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const list = el.querySelector("ul")!.getBoundingClientRect();
+        return [list.top - box.top, box.bottom - list.bottom].map(Math.round);
+      });
+      expect(gaps, `${width} px`).toEqual([space, space]);
+    }
+  });
+});
+
 test("franja de marca sobre fondo oscuro: íconos en el color de acento y trazo desde blanco (BD-059)", async ({
   page,
 }) => {
@@ -462,7 +624,7 @@ test("franja de marca sobre fondo oscuro: íconos en el color de acento y trazo 
       icons: [...el.querySelectorAll("li > span:first-child")].map(
         (i) => getComputedStyle(i).color,
       ),
-      edge: getComputedStyle(el.querySelector(".crayon-edge")!).backgroundImage,
+      edge: getComputedStyle(el.querySelector(".crayon-edge")!, "::before").backgroundImage,
     }));
   expect(new Set((await colors()).icons).size, "un color por ícono").toBe(3);
   await band.evaluate((el) => {
@@ -471,7 +633,8 @@ test("franja de marca sobre fondo oscuro: íconos en el color de acento y trazo 
   });
   const dark = await colors();
   expect(new Set(dark.icons)).toEqual(new Set(["rgb(255, 199, 44)"]));
-  expect(dark.edge).toContain("rgb(255, 255, 255) 18%");
+  expect(dark.edge).toContain("rgb(255, 255, 255) 0px, rgb(255, 255, 255) 8%");
+  expect(dark.edge).toContain("rgb(255, 255, 255) 100%");
 });
 
 test.describe("franja de marca sin JavaScript (BD-059)", () => {
