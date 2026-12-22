@@ -337,11 +337,11 @@ export function MotionLab({ stats }: { stats: SiteStatView[] }) {
     },
     {
       code: "A-27",
-      name: "El crayón sigue al mouse",
+      name: "El crayón es el cursor",
       demo: () => (
         <p className="text-sm text-muted">
-          En la misma franja, pasa el mouse: el crayón te sigue, los colores se aceleran y cada
-          ícono crece sobre un garabato.
+          En la misma franja, pasa el mouse: el crayón toma el lugar del cursor y deja una línea que
+          se difumina, los colores se aceleran y cada ícono crece sobre un garabato.
         </p>
       ),
     },

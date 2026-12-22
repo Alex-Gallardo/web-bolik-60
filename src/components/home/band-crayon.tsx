@@ -1,7 +1,8 @@
 /**
- * El crayón que dibuja el trazo de arriba de la franja de marca (A-24, BD-049). Solo se ve mientras
- * corre la entrada (motion.css). Va fuera de la sección, como su hermano siguiente: la máscara
- * ondulada de .stats-band lo recortaría. __run avanza de lado a lado y __tip sigue la onda.
+ * El crayón que dibuja el trazo de arriba de la franja de marca (A-24, BD-049). Se ve mientras corre
+ * la entrada y, con mouse, como cursor de la franja (A-27, BD-079); los dos en motion.css. Va fuera
+ * de la sección, como su hermano siguiente: la máscara ondulada de .stats-band lo recortaría. En la
+ * entrada, __run avanza de lado a lado y __tip sigue la onda.
  */
 export function BandCrayon() {
   return (

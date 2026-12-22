@@ -316,7 +316,8 @@ test.describe("la franja de marca se escribe sola (BD-049)", () => {
       const item = band.getByRole("listitem").nth(index);
       await item.hover();
       expect(await running(), BAND_TEXTS[index]).toEqual([name]);
-      await expect(item).toHaveCSS("cursor", "auto");
+      // Sin la mano de los enlaces: el del sistema o, al cargar los efectos, el crayón (A-27).
+      await expect(item).not.toHaveCSS("cursor", "pointer");
       // Al salir no vuelve a correr la entrada: nada se borra.
       await page.mouse.move(0, 0);
       expect(await running()).toEqual([]);
@@ -462,7 +463,6 @@ test.describe("franja de marca en movimiento (BD-079)", () => {
   /** El bucle de los colores de cada trazo (A-26) y el crayón que sigue al mouse (A-27). */
   const motion = (band: Locator) =>
     band.evaluate((el) => {
-      const crayon = el.nextElementSibling as HTMLElement;
       const loops = el
         .querySelector(".crayon-edges")!
         .getAnimations({ subtree: true })
@@ -471,7 +471,7 @@ test.describe("franja de marca en movimiento (BD-079)", () => {
         rates: loops.map((loop) => loop.playbackRate),
         endless: loops.every((loop) => loop.effect!.getTiming().iterations === Infinity),
         directions: loops.map((loop) => loop.effect!.getTiming().direction),
-        follow: crayon.dataset.follow ?? null,
+        follow: el.parentElement!.dataset.follow ?? null,
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       };
     });
@@ -504,7 +504,7 @@ test.describe("franja de marca en movimiento (BD-079)", () => {
     await expect.poll(offset).not.toBe(before);
   });
 
-  test("con mouse: el crayón sigue al cursor sobre la onda, los colores se aceleran y la frase responde", async ({
+  test("con mouse: el crayón es el cursor en toda la franja, los colores se aceleran y la frase responde", async ({
     page,
   }) => {
     const band = await openBand(page);
@@ -517,16 +517,13 @@ test.describe("franja de marca en movimiento (BD-079)", () => {
         const { left, top } = el
           .nextElementSibling!.querySelector(".band-crayon__tip")!
           .getBoundingClientRect();
-        return { left, height: top - el.getBoundingClientRect().top };
+        return { left, top };
       });
     for (const index of [0, 2]) {
       const item = band.getByRole("listitem").nth(index);
       await item.hover();
       await expect.poll(() => motion(band)).toMatchObject({ rates: [3, 3], follow: "on" });
-      const itemBox = (await item.boundingBox())!;
-      await expect
-        .poll(async () => Math.abs((await tip()).left - (itemBox.x + itemBox.width / 2)))
-        .toBeLessThan(3);
+      await expect(item).toHaveCSS("cursor", "none");
       await expect
         .poll(() =>
           item
@@ -539,20 +536,61 @@ test.describe("franja de marca en movimiento (BD-079)", () => {
         .toEqual(["inset(0px)", "matrix(1.15, 0, 0, 1.15, 0, 0)"]);
       expect((await motion(band)).overflow).toBe(0);
     }
-    // Una cresta y un valle de la onda (los puntos de band-crayon-tip): la punta sube y baja con ella.
+    // La punta va justo donde está el mouse: arriba, en medio y abajo.
     const box = (await band.boundingBox())!;
-    for (const [at, height] of [
-      [0.1214, 8],
-      [0.2786, 22],
+    for (const [across, down] of [
+      [0.1, 0.2],
+      [0.5, 0.5],
+      [0.9, 0.85],
     ] as const) {
-      await page.mouse.move(box.x + box.width * at, box.y + box.height / 2);
+      const mouse = { x: box.x + box.width * across, y: box.y + box.height * down };
+      await page.mouse.move(mouse.x, mouse.y);
       await expect
-        .poll(async () => Math.abs((await tip()).height - height), { message: `punta al ${at}` })
+        .poll(async () => {
+          const { left, top } = await tip();
+          return Math.hypot(left - mouse.x, top - mouse.y);
+        })
         .toBeLessThan(1);
     }
+    expect((await motion(band)).overflow).toBe(0);
     await page.mouse.move(0, 0);
     await expect.poll(() => motion(band)).toMatchObject({ rates: [1, 1], follow: "off" });
+    await expect(band, "vuelve el cursor del sistema").toHaveCSS("cursor", "auto");
     await expect.poll(() => bandState(band)).toEqual(BAND_DONE);
+  });
+
+  test("con mouse: el crayón deja una línea detrás de los textos que se difumina", async ({
+    page,
+  }) => {
+    const band = await openBand(page);
+    test.skip(
+      !(await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches)),
+      "los efectos son solo con mouse",
+    );
+    const box = (await band.boundingBox())!;
+    await page.mouse.move(box.x + 100, box.y + 60);
+    const wax = band.locator("canvas.band-wax");
+    await expect(wax).toHaveCount(1);
+    await expect.poll(() => motion(band)).toMatchObject({ follow: "on" });
+    /** Píxeles pintados del canvas. */
+    const painted = () =>
+      wax.evaluate((canvas: HTMLCanvasElement) => {
+        const { data } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height);
+        let count = 0;
+        for (let i = 3; i < data.length; i += 4) if (data[i]! > 0) count++;
+        return count;
+      });
+    // Se mira dentro del mismo sondeo que mueve el mouse: la línea dura 1.6 s.
+    let y = 60;
+    await expect
+      .poll(async () => {
+        y = y === 60 ? 160 : 60;
+        await page.mouse.move(box.x + 400, box.y + y, { steps: 6 });
+        return painted();
+      })
+      .toBeGreaterThan(300);
+    expect(await wax.evaluate((canvas) => getComputedStyle(canvas).zIndex)).toBe("-1");
+    await expect.poll(painted).toBe(0);
   });
 
   test("los efectos no se descargan al abrir ni en táctil; con el mouse, sí", async ({

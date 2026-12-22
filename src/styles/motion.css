@@ -10,6 +10,7 @@
   --dur-slow: 420ms; /* drawer, modales, reveal de sección */
   --dur-slower: 700ms; /* crossfade del hero, trazos */
   --dur-draw: 1000ms; /* el crayón cruza la franja de marca (A-24) */
+  --dur-wax: 1600ms; /* la línea de crayón del mouse se difumina en la franja (A-27) */
   --dur-splash: 2000ms; /* splash completo */
   --dur-shake: 360ms; /* error de campo */
   --dur-cota: 320ms; /* cota del diagrama de medidas (A-33, docs/09) */
@@ -541,7 +542,7 @@ html[data-reveal-ready] .stats-band:has(.crayon-edges:not([data-revealed])) .ban
 }
 /* ── La franja responde al mouse A-27, BD-079 ──
    El ícono crece y detrás se dibuja un garabato de crayón de su color. Sigue sin parecer un enlace:
-   ni el texto ni el cursor cambian. */
+   el texto no cambia y el cursor es un crayón, no la mano. */
 .band-icon {
   position: relative;
   isolation: isolate;
@@ -576,22 +577,48 @@ html[data-reveal-ready] .stats-band:has(.crayon-edges:not([data-revealed])) .ban
     transform: scale(1.15);
   }
 }
-/* El crayón de A-24 vuelve y sigue al mouse (band-pointer-effects.ts): --crayon-at es su lugar a lo
-   ancho, de 0 a 1. La punta usa los mismos keyframes de la entrada, en pausa y adelantados hasta ese
-   punto: así va siempre sobre la onda. */
-.band-crayon[data-follow] .band-crayon__run {
-  transform: translateX(calc(var(--crayon-at, 0) * 100%));
-  transition: opacity var(--dur-base) var(--ease-out);
+/* El crayón de A-24 vuelve y es el cursor en toda la franja (band-pointer-effects.ts): su punta va en
+   --crayon-x y --crayon-y, sin retraso, y el cursor del sistema se oculta. */
+.stats-band-frame[data-follow="on"] {
+  cursor: none;
 }
-.band-crayon[data-follow="on"] .band-crayon__run {
+.stats-band-frame[data-follow] .band-crayon__run {
+  transform: translate(var(--crayon-x, 0), var(--crayon-y, 0));
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.stats-band-frame[data-follow="on"] .band-crayon__run {
   opacity: 1;
 }
-.band-crayon[data-follow] .band-crayon__tip {
-  animation: band-crayon-tip var(--band-lap) ease-in-out
-    calc(var(--crayon-at, 0) * -1 * var(--band-lap)) both paused;
+.stats-band-frame[data-follow] .band-crayon__tip {
+  transform: rotate(36deg);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.band-crayon[data-flip] .band-crayon__tip {
+  transform: rotate(-36deg);
+}
+/* Contorno de tinta: como cursor, la punta se tiene que ver sobre cualquier fondo. */
+.stats-band-frame[data-follow] .band-crayon__body {
+  overflow: visible;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+/* La línea que deja: sobre el fondo de la sección y detrás de los textos, que se leen encima. */
+.stats-band[data-tone="dark"] .band-wax {
+  opacity: 0.5;
+}
+.band-wax {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.75;
+  pointer-events: none;
 }
 @media print {
-  .band-crayon {
+  .band-crayon,
+  .band-wax {
     display: none;
   }
   html[data-reveal-ready] .crayon-edges:not([data-revealed]) .crayon-edge {
@@ -2052,8 +2079,12 @@ html[data-splash]:not([data-splash="reduced"]) .splash__ink path {
     animation: none;
   }
   /* A-24, A-25 y A-27: sin crayón, íconos y textos completos desde el inicio, sin reacción al mouse. */
-  .band-crayon {
+  .band-crayon,
+  .band-wax {
     display: none;
+  }
+  .stats-band-frame[data-follow="on"] {
+    cursor: auto;
   }
   .band-icon svg > * {
     animation: none;
@@ -2199,8 +2230,12 @@ html[data-reveal-ready][data-reduced-motion] .crayon-edges[data-revealed=""] .cr
 [data-reduced-motion] .crayon-edge::before {
   animation: none;
 }
-[data-reduced-motion] .band-crayon {
+[data-reduced-motion] .band-crayon,
+[data-reduced-motion] .band-wax {
   display: none;
+}
+[data-reduced-motion] .stats-band-frame[data-follow="on"] {
+  cursor: auto;
 }
 [data-reduced-motion] .band-icon svg > * {
   animation: none;
