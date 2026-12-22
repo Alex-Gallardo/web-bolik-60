@@ -327,6 +327,25 @@ export function MotionLab({ stats }: { stats: SiteStatView[] }) {
       ),
     },
     {
+      code: "A-26",
+      name: "Colores en movimiento",
+      demo: () => (
+        <p className="text-sm text-muted">
+          En la misma franja: los colores corren sin parar por los dos trazos.
+        </p>
+      ),
+    },
+    {
+      code: "A-27",
+      name: "El crayón sigue al mouse",
+      demo: () => (
+        <p className="text-sm text-muted">
+          En la misma franja, pasa el mouse: el crayón te sigue, los colores se aceleran y cada
+          ícono crece sobre un garabato.
+        </p>
+      ),
+    },
+    {
       code: "A-39",
       name: "Bordes de crayón",
       demo: () => (

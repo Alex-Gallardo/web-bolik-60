@@ -14,10 +14,10 @@
  * y las medidas se leen al empezar, al cambiar de tamaño o al desplazarse, nunca en cada cuadro.
  */
 
+import { approach } from "./pointer-ease";
+
 type Point = { x: number; y: number; t: number };
 
-/** Suavizado de la luz y la profundidad: fracción del camino que se avanza en cada cuadro. */
-export const EASE_FACTOR = 0.14;
 /** Distancia (px) a la que un botón empieza a atraer, y cuánto se mueve como máximo. */
 export const MAGNET_RADIUS = 120;
 export const MAGNET_MAX = 6;
@@ -32,11 +32,6 @@ export function readDuration(value: string, fallback: number): number {
   if (!match) return fallback;
   const amount = Number(match[1]);
   return match[2] === "s" ? amount * 1000 : amount;
-}
-
-/** Acerca `current` a `target` una fracción del camino. */
-export function approach(current: number, target: number, factor = EASE_FACTOR): number {
-  return current + (target - current) * factor;
 }
 
 /** Posición del puntero respecto del centro del rectángulo, de -1 a 1 en cada eje. */

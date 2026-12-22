@@ -1,6 +1,6 @@
 /* Bolik Digital · sistema de movimiento
    Regla: solo transform y opacity (y stroke-dashoffset/clip-path en SVG; el trazo de
-   crayón, A-37 y A-39, anima clip-path en una franja de 16 a 32 px de alto). */
+   crayón, A-37, A-39 y A-27, anima clip-path en una zona de 16 a 44 px de alto). */
 
 :root {
   /* Duraciones */
@@ -19,6 +19,7 @@
   --dur-twinkle: 2400ms; /* destellos del hero de bienvenida (A-16, bucle) */
   --dur-scribble: 6000ms; /* garabato que se escribe y se borra (A-16, bucle) */
   --dur-drift: 9000ms; /* deriva lenta de las decoraciones (A-16, bucle) */
+  --dur-flow: 14000ms; /* los colores dan una vuelta por los trazos de la franja (A-26, bucle) */
   --dur-orbit: 24000ms; /* una vuelta de la órbita alrededor del logo (A-16, bucle) */
 
   /* Curvas */
@@ -252,9 +253,43 @@ html[data-reveal-ready] [data-reveal][data-revealed="instant"] {
 .crayon-edge {
   inset-inline: 0;
   height: var(--band-edge);
+  overflow: hidden;
+  background: none; /* la pintura va en ::before, que se mueve */
   mask-position: 0 0;
   mask-size: var(--band-size);
+}
+/* ── Los colores corren por los trazos A-26, BD-079 ──
+   La forma (mask) queda quieta y la pintura pasa por detrás: dos vueltas iguales del degradado, que
+   empieza y termina en el mismo color, avanzan una y vuelven a empezar sin que se note. Arriba hacia
+   la derecha y abajo hacia la izquierda. Solo transform. */
+.crayon-edge::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 200%;
+  background: linear-gradient(
+      90deg,
+      var(--crayon-from, var(--blue)) 0 8%,
+      var(--green) 26% 34%,
+      var(--yellow) 50% 58%,
+      var(--red) 74% 84%,
+      var(--crayon-from, var(--blue)) 100%
+    )
+    0 0 / 50% 100%;
   print-color-adjust: exact; /* es un fondo: sin esto no se imprime */
+  animation: crayon-flow var(--dur-flow) linear infinite;
+}
+.crayon-edge--bottom::before {
+  animation-direction: reverse;
+}
+@keyframes crayon-flow {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: none;
+  }
 }
 .crayon-edge--top {
   --crayon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 32' preserveAspectRatio='none' fill='none' stroke='black'%3E%3Cpath stroke-width='5' d='M-9 15c75 0 104-7 179-7c92 0 128 14 220 14c88 0 122-13 210-13c84 0 116 12 200 12c88 0 122-13 210-13c84 0 116 15 200 15c84 0 115-10 199-10'/%3E%3Cpath stroke-width='2' d='M-9 19c84 0 115-8 199-8c76 0 104 7 180 7c105 0 145-5 250-5c67 0 93 12 160 12c105 0 145-14 250-14c67 0 93 8 160 8c92 0 127-2 219-2M90 6c50 0 70-1 120-1c84 0 116 20 200 20c71 0 99-19 170-19c101 0 139 11 240 11c71 0 99-13 170-13c101 0 139 22 240 22c75 0 104-17 179-17'/%3E%3C/svg%3E");
@@ -504,7 +539,61 @@ html[data-reveal-ready] .stats-band:has(.crayon-edges:not([data-revealed])) .ban
     transform: translateY(-3px);
   }
 }
+/* ── La franja responde al mouse A-27, BD-079 ──
+   El ícono crece y detrás se dibuja un garabato de crayón de su color. Sigue sin parecer un enlace:
+   ni el texto ni el cursor cambian. */
+.band-icon {
+  position: relative;
+  isolation: isolate;
+}
+.band-icon::before {
+  --scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 44' fill='none' stroke='black' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15 19 5 8 28 34 4 15 37 47 7 27 40 52 18 41 38'/%3E%3C/svg%3E");
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 3.5rem;
+  height: 2.75rem;
+  translate: -50% -50%;
+  background: currentColor;
+  mask: var(--scribble) center / 100% 100% no-repeat;
+  opacity: 0.2;
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+}
+.band-icon svg {
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+@media (hover: hover) {
+  .band-icon::before {
+    transition: clip-path var(--dur-slow) var(--ease-out);
+  }
+  .band-item:hover .band-icon::before {
+    clip-path: inset(0);
+  }
+  .band-item:hover .band-icon svg {
+    transform: scale(1.15);
+  }
+}
+/* El crayón de A-24 vuelve y sigue al mouse (band-pointer-effects.ts): --crayon-at es su lugar a lo
+   ancho, de 0 a 1. La punta usa los mismos keyframes de la entrada, en pausa y adelantados hasta ese
+   punto: así va siempre sobre la onda. */
+.band-crayon[data-follow] .band-crayon__run {
+  transform: translateX(calc(var(--crayon-at, 0) * 100%));
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.band-crayon[data-follow="on"] .band-crayon__run {
+  opacity: 1;
+}
+.band-crayon[data-follow] .band-crayon__tip {
+  animation: band-crayon-tip var(--band-lap) ease-in-out
+    calc(var(--crayon-at, 0) * -1 * var(--band-lap)) both paused;
+}
 @media print {
+  .band-crayon {
+    display: none;
+  }
   html[data-reveal-ready] .crayon-edges:not([data-revealed]) .crayon-edge {
     clip-path: none;
   }
@@ -1958,12 +2047,22 @@ html[data-splash]:not([data-splash="reduced"]) .splash__ink path {
   html[data-reveal-ready] .crayon-edges[data-revealed=""] .crayon-edge {
     animation: none;
   }
-  /* A-24 y A-25: sin crayón, íconos y textos completos desde el inicio, sin reacción al mouse. */
+  /* A-26: los colores, quietos. */
+  .crayon-edge::before {
+    animation: none;
+  }
+  /* A-24, A-25 y A-27: sin crayón, íconos y textos completos desde el inicio, sin reacción al mouse. */
   .band-crayon {
     display: none;
   }
   .band-icon svg > * {
     animation: none;
+  }
+  .band-icon::before {
+    display: none;
+  }
+  .band-item:hover .band-icon svg {
+    transform: none;
   }
   .band-text {
     animation: none;
@@ -2097,11 +2196,20 @@ html[data-reveal-ready][data-reduced-motion] .crayon-edges:not([data-revealed]) 
 html[data-reveal-ready][data-reduced-motion] .crayon-edges[data-revealed=""] .crayon-edge {
   animation: none;
 }
+[data-reduced-motion] .crayon-edge::before {
+  animation: none;
+}
 [data-reduced-motion] .band-crayon {
   display: none;
 }
 [data-reduced-motion] .band-icon svg > * {
   animation: none;
+}
+[data-reduced-motion] .band-icon::before {
+  display: none;
+}
+[data-reduced-motion] .band-item:hover .band-icon svg {
+  transform: none;
 }
 [data-reduced-motion] .band-text {
   animation: none;
