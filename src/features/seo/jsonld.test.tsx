@@ -135,6 +135,14 @@ describe("JSON-LD de la ficha (BD-062)", () => {
     expect(JSON.stringify(data)).not.toMatch(/price|offers|review|rating/i);
   });
 
+  it("un código de barras de ejemplo no se declara como gtin12 (BD-085)", () => {
+    const data = productGroupJsonLd({
+      ...ultra,
+      variants: [{ ...ultra.variants[0]!, barcode: "400000000756" }],
+    });
+    expect((data.hasVariant as object[])[0]).not.toHaveProperty("gtin12");
+  });
+
   it("con un solo color no lleva variesBy y la variante usa la URL sin color", () => {
     const data = productGroupJsonLd({
       ...ultra,

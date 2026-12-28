@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { QUOTE_LIMITS } from "@/lib/constants";
+import { isInternalUpc } from "@/lib/gtin";
 import { rawSeedData } from "./data";
 import { seedDataSchema } from "./schema";
 
@@ -49,7 +50,7 @@ describe("fotos reales del catálogo (BD-068, BD-069)", () => {
   const photos = media.filter((m) => m.key.startsWith("products/"));
 
   it("las fotos de producto son las reales de Mercadeo y cada una la usa un solo producto", () => {
-    expect(photos).toHaveLength(93);
+    expect(photos).toHaveLength(117);
     expect(photos.every((m) => !m.sample)).toBe(true);
     const used = products.flatMap((p) => (p.images ?? []).map((image) => image.mediaKey));
     expect(used.toSorted()).toEqual(photos.map((m) => m.key).toSorted());
@@ -73,6 +74,8 @@ describe("fotos reales del catálogo (BD-068, BD-069)", () => {
       "marcador-de-pizarra-bolik",
       "marcador-de-pizarra-bolik-recargable",
       "marcador-permanente-bolik-recargable-punta-biselada",
+      "marcador-permanente-bolik-punta-fina",
+      "marcador-metalizado-bolik",
     ]) {
       const product = products.find((p) => p.slug === slug)!;
       for (const { colorKey } of product.variants) {
@@ -120,10 +123,16 @@ describe("fotos reales del catálogo (BD-068, BD-069)", () => {
   });
 
   it("los marcadores Bolik llevan la advertencia de seguridad", () => {
-    const markers = products.filter((p) => /^marcador-(permanente|de-pizarra)-bolik/.test(p.slug));
-    expect(markers).toHaveLength(5);
+    const markers = products.filter((p) =>
+      /^marcador-(permanente|de-pizarra|metalizado)-bolik/.test(p.slug),
+    );
+    expect(markers).toHaveLength(7);
     for (const p of markers)
       expect(p.safetyWarning, p.slug).toMatch(/fuera del alcance de los niños/);
+    // Los lavables son para niños: su estuche pide supervisión, no alejarlos (BD-085).
+    const washable = products.filter((p) => p.slug.startsWith("marcadores-lavables-bolik"));
+    expect(washable).toHaveLength(2);
+    for (const p of washable) expect(p.safetyWarning, p.slug).toMatch(/supervisión de un adulto/);
   });
 
   it("los marcadores permanentes traen la caja de cada color, salvo la verde de punta redonda (BD-069)", () => {
@@ -168,6 +177,58 @@ describe("fotos reales del catálogo (BD-068, BD-069)", () => {
         ]);
       }
     }
+  });
+
+  it("punta fina, metalizado y lavables: tomas, empaques y códigos de barras (BD-085)", () => {
+    const data = (slug: string) => {
+      const p = products.find((product) => product.slug === slug)!;
+      expect(p.sample, slug).toBe(true);
+      expect(
+        p.variants.every((v) => v.sku.startsWith("EJ-")),
+        slug,
+      ).toBe(true);
+      for (const { colorKey } of p.variants)
+        expect(
+          p.images!.filter((i) => i.colorKey === colorKey).map((i) => i.kind),
+          `${slug} ${colorKey}`,
+        ).toEqual(["main", "detail", "pack"]);
+      return {
+        barcodes: p.variants.map((v) => [v.colorKey, v.barcode]),
+        packs: p.packagings!.map((k) => [k.code, k.unitsPerPack]),
+      };
+    };
+    expect(data("marcador-permanente-bolik-punta-fina")).toEqual({
+      barcodes: [
+        ["negro", "759364663191"],
+        ["azul", "759364664136"],
+        ["rojo", "759364664143"],
+        ["verde", "759364664150"],
+      ],
+      packs: [
+        ["cajilla12", 12],
+        ["fardo", 864],
+      ],
+    });
+    const metallic = data("marcador-metalizado-bolik");
+    // De ejemplo (decisión del usuario): UPC de uso interno, nunca con el prefijo de Bolik.
+    expect(metallic.barcodes.map(([color]) => color)).toEqual(["dorado", "plateado"]);
+    expect(metallic.barcodes.every(([, code]) => isInternalUpc(code!))).toBe(true);
+    expect(metallic.packs).toEqual([
+      ["cajilla12", 12],
+      ["fardo", 480],
+    ]);
+    const packs = [
+      ["estuche", 1],
+      ["fardo", 144],
+    ];
+    expect(data("marcadores-lavables-bolik-punta-fina-12")).toEqual({
+      barcodes: [["surtido", "759364662064"]],
+      packs,
+    });
+    expect(data("marcadores-lavables-bolik-plus-12")).toEqual({
+      barcodes: [["surtido", "759364664129"]],
+      packs,
+    });
   });
 
   it("los productos nuevos son de ejemplo (sin código SAP) con los códigos de barras del catálogo", () => {

@@ -1443,7 +1443,7 @@
     "related": [
       "marcador-permanente-bolik-punta-redonda",
       "marcador-permanente-bolik-recargable-punta-biselada",
-      "fabik-permanente"
+      "marcador-permanente-bolik-punta-fina"
     ],
     "variants": [
       {
@@ -1565,7 +1565,7 @@
     "related": [
       "marcador-permanente-bolik-punta-biselada",
       "marcador-de-pizarra-bolik",
-      "fabik-permanente"
+      "marcador-permanente-bolik-punta-fina"
     ],
     "variants": [
       {
@@ -1983,6 +1983,416 @@
         "mediaKey": "products/marcador-permanente-bolik-recargable-punta-biselada-verde-caja-12-0a90e758",
         "kind": "pack",
         "colorKey": "verde"
+      }
+    ]
+  },
+  {
+    "slug": "marcador-permanente-bolik-punta-fina",
+    "name": "Marcador permanente Bolik punta fina",
+    "categorySlug": "marcadores",
+    "sample": true,
+    "tagline": "Marcador permanente de punta fina.",
+    "shortDescription": "Marcador permanente Bolik de punta fina en negro, azul, rojo y verde: trazo delgado para rotular y escribir con detalle.",
+    "description": "Tinta permanente para rotular etiquetas, carteles y materiales del aula o la oficina donde el espacio es poco y la letra, pequeña.",
+    "keyFacts": [
+      "Marcador permanente de punta fina.",
+      "Colores: negro, azul, rojo y verde.",
+      "Se vende en caja de 12; fardo de 72 cajas."
+    ],
+    "safetyWarning": "Mantenlo fuera del alcance de los niños. Ciérralo después de usarlo.",
+    "published": true,
+    "uses": ["oficina", "escolar"],
+    "related": [
+      "marcador-permanente-bolik-punta-redonda",
+      "marcador-permanente-bolik-punta-biselada",
+      "marcador-metalizado-bolik"
+    ],
+    "variants": [
+      {
+        "sku": "EJ-0071",
+        "barcode": "759364663191",
+        "colorKey": "negro",
+        "colorName": "Negro",
+        "colorHex": "#111318",
+        "isDefault": true
+      },
+      {
+        "sku": "EJ-0072",
+        "barcode": "759364664136",
+        "colorKey": "azul",
+        "colorName": "Azul",
+        "colorHex": "#1D3FCE"
+      },
+      {
+        "sku": "EJ-0073",
+        "barcode": "759364664143",
+        "colorKey": "rojo",
+        "colorName": "Rojo",
+        "colorHex": "#D42A22"
+      },
+      {
+        "sku": "EJ-0074",
+        "barcode": "759364664150",
+        "colorKey": "verde",
+        "colorName": "Verde",
+        "colorHex": "#0E7C52"
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Tipo de punta",
+        "value": "Fina"
+      },
+      {
+        "groupName": "Tinta",
+        "label": "Tipo",
+        "value": "Permanente"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "cajilla12",
+        "name": "Caja de 12",
+        "unitsPerPack": 12,
+        "isWholesale": true
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (72 cajas)",
+        "unitsPerPack": 864,
+        "innerPacks": 72,
+        "isWholesale": true
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-fina-negro-principal-fc715da3",
+        "kind": "main",
+        "colorKey": "negro"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-fina-negro-punta-6db9c022",
+        "kind": "detail",
+        "colorKey": "negro"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-fina-negro-caja-12-00483b68",
+        "kind": "pack",
+        "colorKey": "negro"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-fina-azul-principal-ce894901",
+        "kind": "main",
+        "colorKey": "azul"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-fina-azul-punta-6daba953",
+        "kind": "detail",
+        "colorKey": "azul"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-fina-azul-caja-12-85080c68",
+        "kind": "pack",
+        "colorKey": "azul"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-fina-rojo-principal-3f2890c0",
+        "kind": "main",
+        "colorKey": "rojo"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-fina-rojo-punta-266469b8",
+        "kind": "detail",
+        "colorKey": "rojo"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-fina-rojo-caja-12-a3576c84",
+        "kind": "pack",
+        "colorKey": "rojo"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-fina-verde-principal-47ba9fe2",
+        "kind": "main",
+        "colorKey": "verde"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-fina-verde-punta-a5f64356",
+        "kind": "detail",
+        "colorKey": "verde"
+      },
+      {
+        "mediaKey": "products/marcador-permanente-bolik-punta-fina-verde-caja-12-832a67e1",
+        "kind": "pack",
+        "colorKey": "verde"
+      }
+    ]
+  },
+  {
+    "slug": "marcador-metalizado-bolik",
+    "name": "Marcador metalizado Bolik",
+    "categorySlug": "marcadores",
+    "sample": true,
+    "tagline": "Marcador permanente dorado o plateado, de punta fina.",
+    "shortDescription": "Marcador permanente metalizado Bolik de punta fina, en dorado y plateado: para tarjetas, invitaciones, manualidades y detalles que brillan.",
+    "description": "Tinta permanente con acabado metálico para decorar y escribir donde quieres que la letra se note.",
+    "keyFacts": [
+      "Marcador permanente metalizado de punta fina.",
+      "Colores: dorado y plateado.",
+      "Se vende en caja de 12 de un solo color; fardo de 40 cajas."
+    ],
+    "safetyWarning": "Mantenlo fuera del alcance de los niños. Ciérralo después de usarlo.",
+    "published": true,
+    "uses": ["arte-y-manualidades", "oficina"],
+    "related": [
+      "marcador-permanente-bolik-punta-fina",
+      "marcador-permanente-bolik-punta-redonda",
+      "marcadores-lavables-bolik-punta-fina-12"
+    ],
+    "variants": [
+      {
+        "sku": "EJ-0075",
+        "barcode": "400000000756",
+        "colorKey": "dorado",
+        "colorName": "Dorado",
+        "colorHex": "#B08D2E",
+        "isDefault": true
+      },
+      {
+        "sku": "EJ-0076",
+        "barcode": "400000000763",
+        "colorKey": "plateado",
+        "colorName": "Plateado",
+        "colorHex": "#A3A9B0"
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Tipo de punta",
+        "value": "Fina"
+      },
+      {
+        "groupName": "Tinta",
+        "label": "Tipo",
+        "value": "Permanente"
+      },
+      {
+        "groupName": "Tinta",
+        "label": "Acabado",
+        "value": "Metalizado"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "cajilla12",
+        "name": "Caja de 12",
+        "unitsPerPack": 12,
+        "isWholesale": true
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (40 cajas)",
+        "unitsPerPack": 480,
+        "innerPacks": 40,
+        "isWholesale": true
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/marcador-metalizado-bolik-dorado-principal-f0e588c4",
+        "kind": "main",
+        "colorKey": "dorado"
+      },
+      {
+        "mediaKey": "products/marcador-metalizado-bolik-dorado-punta-1e8613fb",
+        "kind": "detail",
+        "colorKey": "dorado"
+      },
+      {
+        "mediaKey": "products/marcador-metalizado-bolik-dorado-caja-12-2404487c",
+        "kind": "pack",
+        "colorKey": "dorado"
+      },
+      {
+        "mediaKey": "products/marcador-metalizado-bolik-plateado-principal-2360e7ec",
+        "kind": "main",
+        "colorKey": "plateado"
+      },
+      {
+        "mediaKey": "products/marcador-metalizado-bolik-plateado-punta-28488844",
+        "kind": "detail",
+        "colorKey": "plateado"
+      },
+      {
+        "mediaKey": "products/marcador-metalizado-bolik-plateado-caja-12-ba6d8a4c",
+        "kind": "pack",
+        "colorKey": "plateado"
+      }
+    ]
+  },
+  {
+    "slug": "marcadores-lavables-bolik-punta-fina-12",
+    "name": "Marcadores lavables Bolik punta fina x12",
+    "categorySlug": "marcadores",
+    "sample": true,
+    "tagline": "12 marcadores lavables de punta fina en estuche.",
+    "shortDescription": "Estuche de 12 marcadores lavables Bolik de punta fina: colores surtidos para dibujar, colorear y escribir con detalle.",
+    "description": "Doce colores de tinta lavable en un estuche transparente: se ven todos de un vistazo y se guardan fácil en la mochila.",
+    "keyFacts": [
+      "12 marcadores lavables de punta fina.",
+      "Estuche transparente.",
+      "Fardo de 144 estuches."
+    ],
+    "safetyWarning": "Los niños menores de 3 años deben usarlos con la supervisión de un adulto.",
+    "published": true,
+    "uses": ["escolar", "arte-y-manualidades"],
+    "related": [
+      "marcadores-lavables-bolik-plus-12",
+      "lapices-de-colores-cortos-12",
+      "crayones-de-cera-triangulares-12"
+    ],
+    "variants": [
+      {
+        "sku": "EJ-0077",
+        "barcode": "759364662064",
+        "colorKey": "surtido",
+        "colorName": "Surtido",
+        "colorHex": "#FFC72C",
+        "isDefault": true
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Colores",
+        "value": "12"
+      },
+      {
+        "groupName": "General",
+        "label": "Tipo de punta",
+        "value": "Fina"
+      },
+      {
+        "groupName": "General",
+        "label": "Material",
+        "value": "Resinas plásticas"
+      },
+      {
+        "groupName": "Tinta",
+        "label": "Tipo",
+        "value": "Lavable"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "estuche",
+        "name": "Estuche de 12 colores",
+        "unitsPerPack": 1
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (144 estuches)",
+        "unitsPerPack": 144,
+        "innerPacks": 144,
+        "isWholesale": true
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/marcadores-lavables-bolik-punta-fina-12-principal-aa7123cf",
+        "kind": "main",
+        "colorKey": "surtido"
+      },
+      {
+        "mediaKey": "products/marcadores-lavables-bolik-punta-fina-12-punta-2a8d68b7",
+        "kind": "detail",
+        "colorKey": "surtido"
+      },
+      {
+        "mediaKey": "products/marcadores-lavables-bolik-punta-fina-12-estuche-12-eb8f3631",
+        "kind": "pack",
+        "colorKey": "surtido"
+      }
+    ]
+  },
+  {
+    "slug": "marcadores-lavables-bolik-plus-12",
+    "name": "Marcadores lavables Bolik Plus x12",
+    "categorySlug": "marcadores",
+    "sample": true,
+    "tagline": "12 marcadores lavables Bolik Plus en estuche.",
+    "shortDescription": "Estuche de 12 marcadores lavables Bolik Plus: colores surtidos para tareas, dibujos y manualidades.",
+    "description": "Doce colores de tinta lavable, con el cuerpo del mismo color que la tinta para encontrar rápido el que buscas.",
+    "keyFacts": [
+      "12 marcadores lavables de colores surtidos.",
+      "Estuche transparente para colgar o guardar.",
+      "Fardo de 144 estuches."
+    ],
+    "safetyWarning": "Los niños menores de 3 años deben usarlos con la supervisión de un adulto.",
+    "published": true,
+    "uses": ["escolar", "arte-y-manualidades"],
+    "related": [
+      "marcadores-lavables-bolik-punta-fina-12",
+      "crayones-de-cera-triangulares-12",
+      "lapices-de-colores-largos-24"
+    ],
+    "variants": [
+      {
+        "sku": "EJ-0078",
+        "barcode": "759364664129",
+        "colorKey": "surtido",
+        "colorName": "Surtido",
+        "colorHex": "#FFC72C",
+        "isDefault": true
+      }
+    ],
+    "specs": [
+      {
+        "groupName": "General",
+        "label": "Colores",
+        "value": "12"
+      },
+      {
+        "groupName": "General",
+        "label": "Material",
+        "value": "Resinas plásticas"
+      },
+      {
+        "groupName": "Tinta",
+        "label": "Tipo",
+        "value": "Lavable"
+      }
+    ],
+    "packagings": [
+      {
+        "code": "estuche",
+        "name": "Estuche de 12 colores",
+        "unitsPerPack": 1
+      },
+      {
+        "code": "fardo",
+        "name": "Fardo (144 estuches)",
+        "unitsPerPack": 144,
+        "innerPacks": 144,
+        "isWholesale": true
+      }
+    ],
+    "images": [
+      {
+        "mediaKey": "products/marcadores-lavables-bolik-plus-12-principal-21c8c1b2",
+        "kind": "main",
+        "colorKey": "surtido"
+      },
+      {
+        "mediaKey": "products/marcadores-lavables-bolik-plus-12-punta-7d119c91",
+        "kind": "detail",
+        "colorKey": "surtido"
+      },
+      {
+        "mediaKey": "products/marcadores-lavables-bolik-plus-12-estuche-12-3cd0d495",
+        "kind": "pack",
+        "colorKey": "surtido"
       }
     ]
   },

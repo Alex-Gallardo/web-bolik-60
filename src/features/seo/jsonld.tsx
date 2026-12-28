@@ -7,7 +7,7 @@
  */
 
 import { toInternationalPhone } from "@/lib/format";
-import { isValidGtin } from "@/lib/gtin";
+import { isInternalUpc, isValidGtin } from "@/lib/gtin";
 import { SITE } from "./metadata";
 
 type JsonLdObject = { "@context": "https://schema.org"; "@type": string } & Record<string, unknown>;
@@ -307,7 +307,8 @@ const mediaUrl = (base: string) => absolute(`${base}-1280.webp`);
 
 /**
  * ProductGroup con sus variantes Product (docs/10 §4, BD-062): sku, color, imagen, URL con
- * ?color= y gtin12 solo si el código de barras tiene 12 dígitos y su verificador es correcto.
+ * ?color= y gtin12 solo si el código de barras tiene 12 dígitos, su verificador es correcto y no es
+ * de uso interno (isInternalUpc).
  * Marca, fabricante, país de origen (todo lo hace Industrias Bolik en Guatemala) y las
  * especificaciones como additionalProperty. Sin offers, precio ni reseñas: no se inventan.
  */
@@ -345,7 +346,10 @@ export function productGroupJsonLd(product: ProductGroupInput): JsonLdObject {
       "@type": "Product",
       name: multiColor ? `${product.name} ${variant.colorName}` : product.name,
       sku: variant.sku,
-      ...(variant.barcode && variant.barcode.length === 12 && isValidGtin(variant.barcode)
+      // Un código de ejemplo (de uso interno) se ve en la ficha, pero no se le declara a Google.
+      ...(variant.barcode?.length === 12 &&
+      isValidGtin(variant.barcode) &&
+      !isInternalUpc(variant.barcode)
         ? { gtin12: variant.barcode }
         : {}),
       color: variant.colorName,

@@ -98,7 +98,7 @@ Checklist por página pública:
 
 Reglas:
 - **No inventar:** sin `offers`, `price`, `aggregateRating` ni `review`. Google puede no mostrar fragmento enriquecido de producto sin precio; está bien: el objetivo es que Google y la IA **entiendan** el producto, su código y su fabricante.
-- `gtin12` solo si el código de barras tiene 12 dígitos y pasó la validación del dígito verificador (`lib/barcode.ts`).
+- `gtin12` solo si el código de barras tiene 12 dígitos y pasó la validación del dígito verificador (`lib/gtin.ts`). Los de uso interno (UPC que empieza con 2 o 4), como los de ejemplo del seed, no se declaran (BD-085).
 - El texto del JSON-LD debe coincidir con lo visible en la página.
 - Validar con la Prueba de resultados enriquecidos de Google y con validator.schema.org (ticket BD-091).
 
@@ -162,7 +162,8 @@ Mapa (BD-094, rastreo del 1 dic 2026: 170 páginas y 260 imágenes y archivos, e
 | `/index.php/boligrafos` | `/productos/boligrafos` |
 | `/index.php/lapices`, `lapices-de-colores` | `/productos/lapices-y-lapices-de-colores` |
 | `/index.php/crayones` | `/productos/crayones-de-cera` |
-| `/index.php/marcadores-*` (seis menús) y `tintas-para-recargar` | `/productos/marcadores` |
+| `/index.php/marcadores-*` (cinco menús) y `tintas-para-recargar` | `/productos/marcadores` |
+| `/index.php/marcadores-metalizados` | `/productos/marcadores/marcador-metalizado-bolik` (BD-085) |
 | `/index.php/goma-blanca`, `goma-en-barra`, `silicon` | `/productos/pegamentos-y-silicon` |
 | `/index.php/borradores`, `sacapuntas` | `/productos/borradores-y-sacapuntas` |
 | `/index.php/reglas`, `tijera-escolar` | `/productos/tijeras-reglas-y-geometria` |
