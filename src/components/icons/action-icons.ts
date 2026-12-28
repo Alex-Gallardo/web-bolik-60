@@ -74,6 +74,10 @@ export {
   HandHeart as handmadeIcon,
   /** De generación en generación (franja de marca, BD-059; no es un botón). */
   Users as generationsIcon,
+  /** Universidades (nota de público de la home, BD-086). */
+  GraduationCap as universityIcon,
+  /** Distribuidores (nota de público de la home, BD-086). */
+  Truck as distributorIcon,
 } from "lucide";
 
 /** WhatsApp: Lucide no trae logos de marcas (whatsapp-icon.ts). */

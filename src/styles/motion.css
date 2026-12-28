@@ -678,6 +678,173 @@ html[data-reveal-ready] .stats-band:has(.crayon-edges:not([data-revealed])) .ban
     opacity: 1;
   }
 }
+/* ── Nota adhesiva (A-42 se pega, A-43 se despega con el mouse), BD-086 (audience-card.tsx) ──
+   El enlace no se mueve; se mueve la hoja, colgada de su borde de arriba (el del pegamento). La
+   sombra es una capa aparte que se queda en la pared: al levantarse la hoja, se aleja y se aclara.
+   El color sale de --note y el papel solo se oscurece, así el texto conserva su contraste. */
+.postit {
+  --note-fold: 1.75rem; /* lado de la esquina doblada */
+  --note-shape: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--note-fold)),
+    calc(100% - var(--note-fold)) 100%,
+    0 100%
+  );
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
+/* Cuadrada como mínimo: ::before reserva tanto alto como ancho; con más texto, la nota crece. */
+.postit::before {
+  content: "";
+  grid-area: 1 / 1;
+  padding-top: 100%;
+}
+.postit__sheet,
+.postit__shadow {
+  transform: rotate(var(--note-tilt, 0deg));
+  transform-origin: 50% 0;
+  transition: transform var(--dur-slow) var(--ease-spring);
+}
+.postit__sheet {
+  position: relative;
+  grid-area: 1 / 1;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-5) var(--space-5);
+}
+/* El papel: franja del pegamento arriba y un degradado leve, como hoja que se despega abajo. */
+.postit__paper {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 0 0) 0 0 / 100% 1.375rem
+      no-repeat,
+    linear-gradient(170deg, transparent 55%, color-mix(in srgb, var(--ink) 14%, transparent)),
+    var(--note);
+  clip-path: var(--note-shape);
+  print-color-adjust: exact; /* es un fondo: sin esto el texto claro se imprime sobre blanco */
+}
+/* La esquina doblada: el reverso de la hoja, sobre el corte. */
+.postit__sheet::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--note-fold);
+  height: var(--note-fold);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--note) 72%, var(--paper)) 20%,
+    color-mix(in srgb, var(--note) 88%, var(--paper)) 50%
+  );
+  border-top-left-radius: 0.375rem;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+/* Sombra: la forma de la hoja, desenfocada. El desenfoque es fijo; se animan transform y opacity. */
+.postit__shadow {
+  position: absolute;
+  inset: 0.5rem 0.125rem -0.375rem;
+  opacity: 0.32;
+  filter: blur(6px);
+  pointer-events: none;
+  transition:
+    transform var(--dur-slow) var(--ease-spring),
+    opacity var(--dur-base) var(--ease-out);
+}
+.postit__shadow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  clip-path: var(--note-shape);
+}
+.postit__doodle {
+  transform-origin: 50% 90%;
+  transition: transform var(--dur-slow) var(--ease-spring);
+}
+.postit__stroke {
+  width: min(100%, 7rem);
+  height: 0.5rem;
+  overflow: visible;
+}
+.postit__stroke path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+/* El anillo de foco sigue a la hoja, no a la caja del enlace. */
+.postit:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.postit:focus-visible .postit__sheet {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+/* A-42: al entrar en pantalla, la nota llega levantada y se pega; después se raya el título. Con
+   `backwards` y sin `forwards`: al terminar, la posición vuelve a ser la de la hoja y el hover manda. */
+html[data-reveal-ready] [data-reveal][data-revealed=""] .postit__sheet {
+  animation: postit-stick var(--dur-slower) var(--ease-spring) backwards;
+  animation-delay: calc(min(var(--i, 0), 7) * var(--stagger));
+}
+html[data-reveal-ready] [data-reveal][data-revealed=""] .postit__stroke path {
+  animation: postit-stroke var(--dur-slower) var(--ease-out) backwards;
+  animation-delay: calc(min(var(--i, 0), 7) * var(--stagger) + var(--dur-slow));
+}
+@keyframes postit-stick {
+  from {
+    transform: perspective(40rem) translateY(calc(-1 * var(--rise-md))) rotateX(38deg)
+      rotate(calc(var(--note-tilt, 0deg) * -2));
+  }
+}
+@keyframes postit-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* A-43: con mouse o con el foco del teclado, la hoja se endereza, se despega por abajo y pasa por
+   encima de las vecinas. */
+.postit:hover,
+.postit:focus-visible {
+  z-index: 1;
+}
+@media (hover: hover) {
+  .postit:hover .postit__sheet {
+    transform: perspective(40rem) rotateX(16deg) rotate(0deg);
+  }
+  .postit:hover .postit__shadow {
+    transform: translateY(1.75rem) scale(1.04) rotate(0deg);
+    opacity: 0.26;
+  }
+  .postit:hover .postit__doodle {
+    transform: rotate(-8deg) scale(1.12);
+  }
+}
+.postit:focus-visible .postit__sheet {
+  transform: perspective(40rem) rotateX(16deg) rotate(0deg);
+}
+.postit:focus-visible .postit__shadow {
+  transform: translateY(1.75rem) scale(1.04) rotate(0deg);
+  opacity: 0.26;
+}
+/* Al presionar (también en táctil), se vuelve a pegar. */
+.postit:active .postit__sheet {
+  transform: rotate(0deg) scale(0.97);
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+
 /* ── Tarjeta de producto (A-37 trazo de crayón, A-38 mancha de tinta), BD-019 ──
    Al pasar el mouse o enfocar con el teclado, un trazo con los colores de la marca se dibuja
    (clip-path) sobre la línea que separa la foto, la foto crece, la flecha se llena de azul y el
@@ -1985,6 +2152,21 @@ html[data-splash]:not([data-splash="reduced"]) .splash__ink path {
   .group:hover .nudge {
     transform: none;
   }
+  /* A-42 y A-43: la nota queda derecha y quieta; con el mouse o el foco solo cambia la sombra. */
+  .postit .postit__sheet,
+  .postit .postit__shadow,
+  .postit:hover .postit__sheet,
+  .postit:focus-visible .postit__sheet,
+  .postit:active .postit__sheet,
+  .postit:hover .postit__shadow,
+  .postit:focus-visible .postit__shadow,
+  .postit:hover .postit__doodle {
+    transform: none;
+  }
+  html[data-reveal-ready] [data-reveal][data-revealed=""] .postit__sheet,
+  html[data-reveal-ready] [data-reveal][data-revealed=""] .postit__stroke path {
+    animation: none;
+  }
   /* A-37 y A-38: el trazo y el color aparecen al instante; ni la foto crece ni corre la tinta. */
   .product-card:hover .product-card__photo {
     transform: none;
@@ -2150,6 +2332,20 @@ html[data-reveal-ready][data-reduced-motion] [data-reveal]:not([data-revealed]) 
 }
 [data-reduced-motion] .group:hover .nudge {
   transform: none;
+}
+[data-reduced-motion] .postit .postit__sheet,
+[data-reduced-motion] .postit .postit__shadow,
+[data-reduced-motion] .postit:hover .postit__sheet,
+[data-reduced-motion] .postit:focus-visible .postit__sheet,
+[data-reduced-motion] .postit:active .postit__sheet,
+[data-reduced-motion] .postit:hover .postit__shadow,
+[data-reduced-motion] .postit:focus-visible .postit__shadow,
+[data-reduced-motion] .postit:hover .postit__doodle {
+  transform: none;
+}
+html[data-reveal-ready][data-reduced-motion] [data-reveal][data-revealed=""] .postit__sheet,
+html[data-reveal-ready][data-reduced-motion] [data-reveal][data-revealed=""] .postit__stroke path {
+  animation: none;
 }
 [data-reduced-motion] .product-card:hover .product-card__photo {
   transform: none;

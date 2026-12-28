@@ -1,5 +1,12 @@
 import type { Locator, Page } from "@playwright/test";
-import { collectConsoleErrors, expect, expectNoA11yViolations, skipSplash, test } from "./helpers";
+import {
+  collectConsoleErrors,
+  expect,
+  expectNoA11yViolations,
+  skipSplash,
+  test,
+  waitForEntranceAnimations,
+} from "./helpers";
 
 // Secciones de la home (BD-051): «Un Bolik para cada etapa» y el catálogo destacado.
 test.beforeEach(async ({ page }) => {
@@ -64,6 +71,32 @@ test.describe("home: soluciones y catálogo (BD-051)", () => {
         );
       expect(clipped, `títulos cortados a ${width} px`).toEqual([]);
     }
+  });
+
+  test("las notas se despegan con el mouse y el enlace no se mueve; con movimiento reducido, quietas (BD-086)", async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== "escritorio", "el hover es de mouse");
+    const note = page
+      .getByRole("region", { name: "Un Bolik para cada etapa" })
+      .getByRole("link", { name: /Universidades/ });
+    const sheet = note.locator(".postit__sheet");
+    const transform = () => sheet.evaluate((el) => getComputedStyle(el).transform);
+
+    await page.goto("/");
+    await note.scrollIntoViewIfNeeded();
+    await waitForEntranceAnimations(page);
+    // En reposo, torcida en el plano; con el mouse, inclinada hacia adelante (matriz 3D).
+    await expect.poll(transform).toMatch(/^matrix\(0\.99/);
+    const before = await note.boundingBox();
+    await note.hover();
+    await expect.poll(transform).toMatch(/^matrix3d\(/);
+    expect(await note.boundingBox()).toEqual(before);
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    await note.hover();
+    await expect.poll(transform).toBe("none");
   });
 
   test("el buscador manda a /buscar con la consulta", async ({ page }) => {

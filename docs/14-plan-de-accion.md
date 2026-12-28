@@ -132,7 +132,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E1 | Sistema de diseño y /styleguide | 11 | 8 |
 | E2 | Datos, medios e integración base | 10 | 11 |
 | E3 | Estructura global, splash y movimiento | 10 | 5.5 |
-| E4 | Inicio | 11 | 8.5 |
+| E4 | Inicio | 13 | 12 |
 | E5 | Catálogo, fichas y búsqueda | 11 | 9.5 |
 | E6 | Cotización y formularios | 8 | 7 |
 | E7 | Dónde comprar | 4 | 3 |
@@ -144,7 +144,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E13 | Calidad y pruebas | 6 | 6.5 |
 | E14 | Despliegue y operación | 6 | 4 |
 | E15 | Lanzamiento e hipercuidado | 5 | 4.25 |
-| | **Total** | **136** | **101.25** |
+| | **Total** | **138** | **104.75** |
 
 ## 6. Tickets
 
@@ -1562,6 +1562,25 @@ El capítulo «Planta» de `VideoHero` muestra en 3D cómo se fabrica un lapicer
 **Implementado:** una toma continua de 36 s a 30 cps (bodega, tubo neumático, mezcla, inyección, decorado, tinta y punta, ensamble, empaque y primer trazo), generada con Blender desde `scripts/blender/`. 1920×1080 de 5.7 MB y 1080×1350 de 2.8 MB, H.264 sin audio; el póster es el último cuadro (54 KB a 1920 px) y también se ve en `/nuestra-historia`. En móvil, la capa oscura del hero se hizo más densa a la altura del texto y más clara arriba: con la anterior, el rótulo amarillo bajaba a 3.6:1 sobre la mezcladora; ahora el mínimo medido es 6.6:1 (de 360 a 1280 px, un cuadro cada 1.2 s). Los medios siguen como `sampleMedia`, así que el perfil `prod` no los publica: para usarlos en producción hay que copiarlos a `MEDIA_DIR` del servidor y cargarlos en el capítulo.
 
 **Ajustes tras la primera entrega (28 dic 2026, observaciones del usuario):** el título cambia con el capítulo: cada panel lleva su `h2` con el texto corto de su pestaña (`hint`), y el rótulo amarillo dice el lugar («En el aula»). Los textos están en docs/17 §2. En móvil la capa oscura sube hasta el 78 % de la altura, porque el rótulo va ahora encima del título: el mínimo medido es 6.1:1 sobre fondo blanco, de 320 a 1280 px. Sin cambios de esquema. En una base ya sembrada, `pnpm db:seed` actualiza los textos con los perfiles `dev` y `e2e`; el perfil `prod` solo crea lo que falta, así que ahí hay que cambiar a mano `hint` y `eyebrow` de los cuatro capítulos.
+
+#### BD-086 · Notas adhesivas por público
+
+**Sprint** S4 · **Días** 0.5 · **Prioridad** Should · **Pista** A · **Depende de** BD-023, BD-051 · **Docs** 06 §3.1, 08, 09 · *Ticket nuevo (28 dic 2026, pedido del usuario). E1 y E4 ya no tenían números libres.*
+
+Las tarjetas de «Un Bolik para cada etapa» pasan a ser notas adhesivas, con los mismos colores.
+
+**Pasos**
+
+1. Hoja cuadrada con el color de cada público, algo torcida, con franja de pegamento, esquina doblada y sombra de papel; dibujo y raya a mano.
+2. Entrada (A-42), hover, foco y presionar (A-43), solo con `transform`, `opacity` y `stroke-dashoffset`.
+3. Pruebas, `/styleguide` y docs 06, 08, 09 y 14.
+
+**Criterios de aceptación**
+
+- [x] Las cinco notas conservan su color, su texto y su enlace, con contraste AA.
+- [x] Toda la nota es un solo enlace; el foco se ve y el área del clic no se mueve con el efecto.
+- [x] Con movimiento reducido quedan quietas; sin JS se ven completas; en táctil responden al presionar.
+- [x] Sin CLS ni desborde de 360 a 1920 px y sin JS nuevo.
 
 ### E5 · Catálogo, fichas y búsqueda
 
