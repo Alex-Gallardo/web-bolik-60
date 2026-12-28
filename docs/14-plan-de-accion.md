@@ -1561,6 +1561,8 @@ El capítulo «Planta» de `VideoHero` muestra en 3D cómo se fabrica un lapicer
 
 **Implementado:** una toma continua de 36 s a 30 cps (bodega, tubo neumático, mezcla, inyección, decorado, tinta y punta, ensamble, empaque y primer trazo), generada con Blender desde `scripts/blender/`. 1920×1080 de 5.7 MB y 1080×1350 de 2.8 MB, H.264 sin audio; el póster es el último cuadro (54 KB a 1920 px) y también se ve en `/nuestra-historia`. En móvil, la capa oscura del hero se hizo más densa a la altura del texto y más clara arriba: con la anterior, el rótulo amarillo bajaba a 3.6:1 sobre la mezcladora; ahora el mínimo medido es 6.6:1 (de 360 a 1280 px, un cuadro cada 1.2 s). Los medios siguen como `sampleMedia`, así que el perfil `prod` no los publica: para usarlos en producción hay que copiarlos a `MEDIA_DIR` del servidor y cargarlos en el capítulo.
 
+**Ajustes tras la primera entrega (28 dic 2026, observaciones del usuario):** el título cambia con el capítulo: cada panel lleva su `h2` con el texto corto de su pestaña (`hint`), y el rótulo amarillo dice el lugar («En el aula»). Sin cambios de esquema; en una base ya sembrada hace falta `pnpm db:seed`.
+
 ### E5 · Catálogo, fichas y búsqueda
 
 #### BD-060 · Catálogo /productos

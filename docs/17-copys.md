@@ -36,14 +36,14 @@ El logo, las decoraciones y el indicador de bajar no llevan texto (decorativos).
 
 ### Video por capítulos (sección 3)
 
-`h2`: **Así nace un Bolik**
+Cada capítulo tiene su propio `h2`, el mismo texto corto de su pestaña (BD-084). Nombre de la sección, solo para el lector de pantalla: Así nace un Bolik.
 
-| Capítulo | Pestaña | Texto | CTA principal | CTA secundario |
-|---|---|---|---|---|
-| 1 | Planta | En Villa Nueva fabricamos cada bolígrafo, crayón y marcador que llega a tus manos. Desde 1966. | Ver productos | Nuestra historia |
-| 2 | Aula | Útiles que aguantan todo el ciclo escolar: desde el primer garabato hasta el último examen. | Kits escolares | Bolik en tu escuela |
-| 3 | Oficina | Bolígrafos que escriben parejo, firma tras firma, en la oficina y en el campo. | Ver bolígrafos | Personalizados con tu logo |
-| 4 | Librería | ¿Vendes útiles? Compra directo de fábrica, por cajilla o por fardo. | Cotizar por mayor | Ser distribuidor |
+| Capítulo | Pestaña | Rótulo | Título (`h2`) | Texto | CTA principal | CTA secundario |
+|---|---|---|---|---|---|---|
+| 1 | Planta | En la planta | **Así nace un Bolik** | En Villa Nueva fabricamos cada bolígrafo, crayón y marcador que llega a tus manos. Desde 1966. | Ver productos | Nuestra historia |
+| 2 | Aula | En el aula | **Primeros trazos** | Útiles que aguantan todo el ciclo escolar: desde el primer garabato hasta el último examen. | Kits escolares | Bolik en tu escuela |
+| 3 | Oficina | En la oficina | **Firmas que cuentan** | Bolígrafos que escriben parejo, firma tras firma, en la oficina y en el campo. | Ver bolígrafos | Personalizados con tu logo |
+| 4 | Librería | En la librería | **De fábrica a tu mostrador** | ¿Vendes útiles? Compra directo de fábrica, por cajilla o por fardo. | Cotizar por mayor | Ser distribuidor |
 
 ### Franja de marca (bajo el hero y en `/nuestra-historia`, BD-059)
 

@@ -217,10 +217,20 @@ test.describe("video por capítulos, sección 3 (BD-050 y BD-056)", () => {
     expect(errors, "errores en la consola").toEqual([]);
   });
 
-  test("un h2, cuatro pestañas y el CTA del capítulo", async ({ page }) => {
+  test("un h2 por capítulo, cuatro pestañas y el CTA del capítulo", async ({ page }) => {
     await page.goto("/");
     const section = page.getByRole("region", { name: "Así nace un Bolik" });
     await expect(section.getByRole("heading", { level: 2 })).toHaveText("Así nace un Bolik");
+    // El título cambia con el capítulo; solo se ve el del activo.
+    for (const [tab, title] of [
+      ["Aula", "Primeros trazos"],
+      ["Oficina", "Firmas que cuentan"],
+      ["Librería", "De fábrica a tu mostrador"],
+      ["Planta", "Así nace un Bolik"],
+    ] as const) {
+      await section.getByRole("tab", { name: new RegExp(tab) }).click();
+      await expect(section.getByRole("heading", { level: 2 })).toHaveText(title);
+    }
     await expect(section.getByRole("tab")).toHaveCount(4);
     await expect(section.getByRole("tabpanel")).toContainText("En Villa Nueva");
     await expect(
@@ -347,6 +357,7 @@ test.describe("hero y video sin JavaScript (BD-056, BD-057)", () => {
     ).toBeVisible();
     const section = page.getByRole("region", { name: "Así nace un Bolik" });
     await expect(section.getByRole("tabpanel")).toHaveCount(4);
+    await expect(section.getByRole("heading", { level: 2 })).toHaveCount(4);
     await expect(section.locator("img")).toHaveCount(0);
     for (const name of ["Ver productos", "Kits escolares", "Ver bolígrafos", "Cotizar por mayor"]) {
       await expect(section.getByRole("tabpanel").getByRole("link", { name })).toBeVisible();

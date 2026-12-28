@@ -107,7 +107,7 @@ Decisiones:
 
 ## 5. Hero con video (A-10 a A-13)
 
-> **Desde BD-056** el video por capítulos es la sección 3 de la home («Así nace un Bolik», con `h2`) y un hero con el `h1` abre la página (desde BD-057, el hero de bienvenida, `WelcomeHero`). El póster ya no es el LCP: ningún póster se precarga ni se pide con prioridad alta, y póster y video se montan después de `load` y solo cuando la sección entra en pantalla (`IntersectionObserver` sin margen: la sección empieza justo debajo del pliegue y con margen se pediría al abrir). Sin JS, la sección queda sobre navy, sin póster. El diagrama y la lista de abajo describen BD-050; lo del LCP del póster ya no aplica.
+> **Desde BD-056** el video por capítulos es la sección 3 de la home («Así nace un Bolik», con un `h2` por capítulo desde BD-084) y un hero con el `h1` abre la página (desde BD-057, el hero de bienvenida, `WelcomeHero`). El póster ya no es el LCP: ningún póster se precarga ni se pide con prioridad alta, y póster y video se montan después de `load` y solo cuando la sección entra en pantalla (`IntersectionObserver` sin margen: la sección empieza justo debajo del pliegue y con margen se pediría al abrir). Sin JS, la sección queda sobre navy, sin póster. El diagrama y la lista de abajo describen BD-050; lo del LCP del póster ya no aplica.
 >
 > En la primera visita a `/` el splash tapa la página unos 2 s. Desde BD-057 la entrada del hero no corre debajo: espera en la pose del splash y arranca cuando el splash se quita (A-15, el relevo de §3).
 

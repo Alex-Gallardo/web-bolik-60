@@ -25,7 +25,7 @@ const chapters: HeroChapterView[] = [
     key: "planta",
     label: "Planta",
     hint: "Así nace un Bolik",
-    eyebrow: "Planta · Así nace un Bolik",
+    eyebrow: "En la planta",
     line: "En Villa Nueva fabricamos.",
     cta: { kind: "link", label: "Ver productos", href: "/productos" },
     secondaryCta: { label: "Nuestra historia", href: "/nuestra-historia" },
@@ -37,7 +37,7 @@ const chapters: HeroChapterView[] = [
     key: "aula",
     label: "Aula",
     hint: "Primeros trazos",
-    eyebrow: "Aula · Primeros trazos",
+    eyebrow: "En el aula",
     line: "Útiles que aguantan.",
     cta: { kind: "link", label: "Kits escolares", href: "/kits-escolares" },
     secondaryCta: null,
@@ -48,8 +48,8 @@ const chapters: HeroChapterView[] = [
   {
     key: "libreria",
     label: "Librería",
-    hint: "Para tu mostrador",
-    eyebrow: "Librería · Para tu mostrador",
+    hint: "De fábrica a tu mostrador",
+    eyebrow: "En la librería",
     line: "Compra directo de fábrica.",
     cta: { kind: "quote", label: "Cotizar por mayor", quoteType: "libreria" },
     secondaryCta: { label: "Ser distribuidor", href: "/mayoreo#distribuidor" },
@@ -139,11 +139,7 @@ const ctaIcons: CtaIcons[] = chapters.map((c) => ({
 
 /** Monta el reproductor y, salvo { near: false }, acerca la sección a la pantalla. */
 const renderPlayer = ({ near = true } = {}) => {
-  const result = render(
-    <HeroPlayer chapters={chapters} posters={posters} ctaIcons={ctaIcons}>
-      <h2>Título</h2>
-    </HeroPlayer>,
-  );
+  const result = render(<HeroPlayer chapters={chapters} posters={posters} ctaIcons={ctaIcons} />);
   if (near) approach();
   return result;
 };
@@ -370,12 +366,21 @@ describe("HeroPlayer (BD-050)", () => {
 });
 
 describe("VideoHero (BD-050, sección 3 desde BD-056)", () => {
-  it("un h2 «Así nace un Bolik» (sin h1) y pósters diferidos; sin capítulos, nada", () => {
+  it("sección con nombre fijo, un h2 por capítulo (sin h1) y pósters diferidos; sin capítulos, nada", () => {
     media.reduced = true;
     const { unmount } = render(<VideoHero chapters={chapters} />);
     expect(screen.queryByRole("heading", { level: 1 })).toBeNull();
     const region = screen.getByRole("region", { name: "Así nace un Bolik" });
-    expect(region.querySelector("h2")!.textContent).toBe("Así nace un Bolik");
+    expect([...region.querySelectorAll("[role=tabpanel] h2")].map((h) => h.textContent)).toEqual([
+      "Así nace un Bolik",
+      "Primeros trazos",
+      "De fábrica a tu mostrador",
+    ]);
+    // El título visible cambia con el capítulo; el nombre de la sección, no.
+    fireEvent.click(tabs()[1]!);
+    expect(activePanel().querySelector("h2")!.textContent).toBe("Primeros trazos");
+    expect(screen.getByRole("region", { name: "Así nace un Bolik" })).toBe(region);
+    fireEvent.click(tabs()[0]!);
     // En el HTML del servidor no hay póster: llega al acercarse la sección.
     expect(document.querySelector("img")).toBeNull();
     approach();
