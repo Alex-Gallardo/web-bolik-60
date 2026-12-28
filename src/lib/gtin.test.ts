@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { isValidGtin } from "./gtin";
+import { isInternalUpc, isValidGtin } from "./gtin";
 
 describe("isValidGtin", () => {
   it("acepta los UPC del Bolik Ultra y otros GTIN válidos", () => {
@@ -33,5 +33,14 @@ describe("isValidGtin", () => {
     ]) {
       expect(isValidGtin(code), code).toBe(false);
     }
+  });
+});
+
+describe("isInternalUpc", () => {
+  it("reconoce los UPC de uso interno (2 y 4), no los de productos reales", () => {
+    expect(isInternalUpc("400000000756")).toBe(true);
+    expect(isInternalUpc("212345678901")).toBe(true);
+    expect(isInternalUpc("759364663092")).toBe(false);
+    expect(isInternalUpc("4006381333931")).toBe(false); // EAN-13 alemán, real
   });
 });

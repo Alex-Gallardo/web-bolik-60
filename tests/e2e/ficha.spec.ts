@@ -367,6 +367,18 @@ test.describe("fichas con las fotos reales del catálogo (BD-068, BD-069)", () =
       /Crayón de cera Bolik Jumbo triangular/,
       /Caja negra con 12 crayones de cera Bolik Jumbo/,
     ],
+    [
+      "marcadores/marcadores-lavables-bolik-punta-fina-12",
+      "Marcadores lavables Bolik punta fina x12",
+      /Marcador lavable Bolik de punta fina: cuerpo blanco/,
+      /Estuche transparente con 12 marcadores lavables Bolik de punta fina/,
+    ],
+    [
+      "marcadores/marcadores-lavables-bolik-plus-12",
+      "Marcadores lavables Bolik Plus x12",
+      /Marcador lavable Bolik Plus amarillo, con la tapa/,
+      /Estuche transparente con 12 marcadores lavables Bolik Plus/,
+    ],
   ] as const) {
     test(`${name}: la foto del producto y la de su empaque; pasa axe`, async ({ page }) => {
       const errors = collectConsoleErrors(page);
@@ -450,6 +462,54 @@ test.describe("fichas con las fotos reales del catálogo (BD-068, BD-069)", () =
       const main = page.getByRole("img", {
         name: `Marcador ${kind} recargable Bolik azul, con la tapa y la punta ${tip} separadas del cuerpo.`,
       });
+      await expect(main).toBeVisible();
+      await expect
+        .poll(() => main.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+      await expectNoA11yViolations(page);
+      expect(errors, "errores en la consola").toEqual([]);
+    });
+  }
+
+  for (const { slug, name, colors, gtin, pick, photo } of [
+    {
+      slug: "marcador-permanente-bolik-punta-fina",
+      name: "Marcador permanente Bolik punta fina",
+      colors: ["negro", "azul", "rojo", "verde"],
+      gtin: ["759364663191", "759364664136", "759364664143", "759364664150"],
+      pick: "rojo",
+      photo: "Marcador permanente Bolik de punta fina rojo, con la tapa separada.",
+    },
+    {
+      slug: "marcador-metalizado-bolik",
+      name: "Marcador metalizado Bolik",
+      colors: ["dorado", "plateado"],
+      // Los códigos de ejemplo no se le declaran a Google.
+      gtin: [undefined, undefined],
+      pick: "plateado",
+      photo:
+        "Marcador metalizado Bolik plateado, con la tapa separada y la sección de la punta en negro.",
+    },
+  ]) {
+    test(`${name}: marcador, punta y caja por color; pasa axe (BD-085)`, async ({ page }) => {
+      const errors = collectConsoleErrors(page);
+      await page.goto(`/productos/marcadores/${slug}`);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+      for (const color of colors) {
+        const set = page.locator(`.gallery-set[data-color-variant='${color}']`);
+        await expect(set.locator(".gallery-slide")).toHaveCount(3);
+        await expect(
+          set.locator(`img[alt^="Caja de 12 marcadores"][alt*="color ${color}"]`),
+        ).toHaveCount(1);
+      }
+      const group = (await jsonLd(page)).find((b) => b["@type"] === "ProductGroup")!;
+      const variants = group.hasVariant as Record<string, string>[];
+      expect(variants.map((v) => v.color!.toLowerCase())).toEqual(colors);
+      expect(variants.map((v) => v.gtin12)).toEqual(gtin);
+      await page.waitForLoadState("networkidle");
+      await page.getByRole("radio", { name: new RegExp(pick, "i") }).check({ force: true });
+      await expect(page).toHaveURL(new RegExp(`\\?color=${pick}$`));
+      const main = page.getByRole("img", { name: photo });
       await expect(main).toBeVisible();
       await expect
         .poll(() => main.evaluate((img: HTMLImageElement) => img.naturalWidth))

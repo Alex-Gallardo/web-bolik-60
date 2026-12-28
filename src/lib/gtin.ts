@@ -17,3 +17,12 @@ export function isValidGtin(code: string): boolean {
     .reduce((total, digit, i) => total + digit * (i % 2 === 0 ? 3 : 1), 0);
   return (10 - (sum % 10)) % 10 === check;
 }
+
+/**
+ * UPC-A de uso interno: GS1 reserva los que empiezan con 2 y con 4 para que cada empresa los use
+ * puertas adentro y nunca se los asigna a un producto. Los códigos de ejemplo del seed usan el 4
+ * (BD-085): pasan la validación, no chocan con uno real y no se publican como `gtin12`.
+ */
+export function isInternalUpc(code: string): boolean {
+  return /^[24]\d{11}$/.test(code);
+}

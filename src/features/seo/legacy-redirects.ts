@@ -83,7 +83,7 @@ export const LEGACY_MENUS: Readonly<Record<string, Targets>> = {
   "marcadores-fluorescentes": category(MARKERS),
   "marcadores-recargables": category(MARKERS),
   "marcadores-escolares": category(MARKERS),
-  "marcadores-metalizados": category(MARKERS),
+  "marcadores-metalizados": product(MARKERS, "marcador-metalizado-bolik"),
   "tintas-para-recargar": category(MARKERS),
   "goma-blanca": category(GLUES),
   "goma-en-barra": category(GLUES),
@@ -140,9 +140,9 @@ export const LEGACY_PRODUCTS: Readonly<Record<string, Targets>> = {
   "bote-de-tinta": product(MARKERS, "tinta-para-recargar"),
   "tinta-permanente-para-recargar": product(MARKERS, "tinta-para-recargar"),
   "caja-bolik-lavables-2": category(MARKERS),
-  "estuche-bolik": category(MARKERS),
-  "estuche-bolik-44": category(MARKERS),
-  "piso-de-prueba": category(MARKERS), // «Bolik Metálico Fino»
+  "estuche-bolik": product(MARKERS, "marcadores-lavables-bolik-punta-fina-12"),
+  "estuche-bolik-44": product(MARKERS, "marcadores-lavables-bolik-plus-12"),
+  "piso-de-prueba": product(MARKERS, "marcador-metalizado-bolik"), // «Bolik Metálico Fino»
   "fabik-pizarra": product(MARKERS, "fabik-pizarra"),
   "fabik-permanente": product(MARKERS, "fabik-permanente"),
   "fabik-permanente-47": category(MARKERS), // resaltador

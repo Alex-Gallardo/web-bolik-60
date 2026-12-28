@@ -39,7 +39,7 @@ Plan para construir el MVP en **tickets pequeños**, cada uno con pasos, criteri
 
 ## 2. Equipo y capacidad
 
-La suma de todos los tickets es **101.25 días-persona** (Must 87 · Should 13 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
+La suma de todos los tickets es **104.75 días-persona** (Must 87.5 · Should 16 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
 
 | Escenario | Viable para el 11 de enero | Cómo |
 |---|---|---|
@@ -56,7 +56,7 @@ Si solo hay una persona, la decisión (de Gerencia, no del desarrollador) es: su
 | **S1** | lun 9 nov – vie 20 nov | Sistema de diseño, datos, estructura global | 16.25 (9.25 / 7) |
 | **S2** | lun 23 nov – vie 4 dic | Home, catálogo, ficha, cotización, SEO base | 23 (13 / 10) |
 | **S3** | lun 7 dic – vie 18 dic | Dónde comprar, páginas por público, admin, IA · **congelamiento de funcionalidades** | 28 (15 / 13) |
-| **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 21.25 (9 / 12.25) |
+| **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 24.75 (12 / 12.75) |
 | **S5** | lun 11 ene – vie 22 ene 2027 | **Lanzamiento** e hipercuidado | 3 (1 / 2) |
 
 ### Hitos
@@ -132,8 +132,8 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E1 | Sistema de diseño y /styleguide | 11 | 8 |
 | E2 | Datos, medios e integración base | 10 | 11 |
 | E3 | Estructura global, splash y movimiento | 10 | 5.5 |
-| E4 | Inicio | 11 | 8.5 |
-| E5 | Catálogo, fichas y búsqueda | 11 | 9.5 |
+| E4 | Inicio | 12 | 11.5 |
+| E5 | Catálogo, fichas y búsqueda | 12 | 10 |
 | E6 | Cotización y formularios | 8 | 7 |
 | E7 | Dónde comprar | 4 | 3 |
 | E8 | SEO técnico | 8 | 4.25 |
@@ -144,7 +144,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E13 | Calidad y pruebas | 6 | 6.5 |
 | E14 | Despliegue y operación | 6 | 4 |
 | E15 | Lanzamiento e hipercuidado | 5 | 4.25 |
-| | **Total** | **136** | **101.25** |
+| | **Total** | **138** | **104.75** |
 
 ## 6. Tickets
 
@@ -934,7 +934,7 @@ Cargar como reales los productos del catálogo 2026-2027 cuando haya códigos SA
 8. El `shortText` de `tablas-y-estuches` no viene de doc 17: validarlo con Mercadeo (BD-150) antes de publicarla.
 9. *Nota de BD-094:* `features/seo/legacy-redirects.ts` manda los productos del sitio Joomla a fichas del catálogo de ejemplo (`bolik-ultra`, `goma-escolar`…). Con los slugs reales, ajustar esas fichas y sumar las que ahora solo van a su categoría; correr `pnpm check:redirects` y la E2E `redirecciones.spec.ts`. Las tablas de Joomla van a `tablas-y-estuches` (paso 4), aunque el ejemplo tiene «Tabla para escritura» en `tijeras-reglas-y-geometria`: al cargar el catálogo real, que coincidan.
 
-10. *Nota de BD-068 y BD-069:* 13 productos del catálogo ya están como ejemplo (`EJ-0038` a `EJ-0062` y el crayón Jumbo, `EJ-0007`) con sus códigos de barras, presentaciones y fotos reales, igual que el Ultra Fino: al tener los códigos SAP, cambiar el `sku` y quitar `sample`. En los juegos de lápices de colores y en los crayones, la unidad de venta es la caja, el estuche o el tubo (el fardo de 144 son 144 cajas): confirmarlo con el maestro de SAP. Falta modelar el blíster de 5 del Hot Color (uno por color), que hoy no es una presentación del producto. *BD-078:* los dos marcadores recargables (`EJ-0063` a `EJ-0070`) están igual, pero les faltan los códigos de barras.
+10. *Nota de BD-068 y BD-069:* 13 productos del catálogo ya están como ejemplo (`EJ-0038` a `EJ-0062` y el crayón Jumbo, `EJ-0007`) con sus códigos de barras, presentaciones y fotos reales, igual que el Ultra Fino: al tener los códigos SAP, cambiar el `sku` y quitar `sample`. En los juegos de lápices de colores y en los crayones, la unidad de venta es la caja, el estuche o el tubo (el fardo de 144 son 144 cajas): confirmarlo con el maestro de SAP. Falta modelar el blíster de 5 del Hot Color (uno por color), que hoy no es una presentación del producto. *BD-078:* los dos marcadores recargables (`EJ-0063` a `EJ-0070`) están igual, pero les faltan los códigos de barras. *BD-085:* los marcadores de punta fina, el metalizado y los dos estuches de lavables (`EJ-0071` a `EJ-0078`) también; los códigos de barras del metalizado (`4000…`) son de ejemplo: reemplazarlos. Confirmar el del estuche lavable de punta fina.
 
 **Criterios de aceptación**
 
@@ -1890,6 +1890,37 @@ Sumar al catálogo las fotos de los marcadores recargables que Mercadeo agregó 
 - **Redirecciones:** `bolik-pizarra-recargable` y `bolik-permanente-recargable` de Joomla van a su ficha; el menú `marcadores-recargables` sigue en la categoría, porque ahora son dos.
 - **Lighthouse:** `/productos` mide 35 peticiones en las 3 corridas (17 tarjetas con foto): el tope sube de 34 a 35 (decisión del usuario, 21 dic 2026: lo medido, hasta 36). Las fichas nuevas dan 28, una sobre su tope de 27, igual que las que ya existían con 4 o 5 colores (permanente biselado, Hot Color): cada color suma la precarga de su foto principal. La CI solo mide la del Bolik Ultra (3 colores, 26).
 - **Pruebas:** seed (93 fotos; colores, tomas, empaques y la caja que falta), redirecciones y E2E de las dos fichas.
+
+#### BD-085 · Marcadores de punta fina, metalizados y lavables
+
+**Sprint** S4 · **Días** 0.5 · **Prioridad** Must · **Pista** B · **Depende de** BD-078 · **Docs** 03 §7, 05 §6, 10 §6, 12 §2 · *Ticket nuevo (22 dic 2026, pedido del usuario). E5 ya no tenía números libres: usa el hueco siguiente.*
+
+Sumar al catálogo las fotos de los marcadores que Mercadeo agregó a «imgs_bolik» (3 carpetas, 24 archivos).
+
+**Pasos**
+
+1. Agrupar las fotos por producto, color y toma según lo que se ve, y cruzarlas con las filas F13, F23, F24 y F25 del catálogo.
+2. `media.json` y `products.json`: cuatro productos nuevos con sus fotos y presentaciones; con datos de ejemplo lo que falte.
+3. Redirecciones de Joomla, relacionados, pruebas y peticiones de `/productos` en Lighthouse.
+
+**Criterios de aceptación**
+
+- [x] Cada foto está en la ficha de su producto y color, con un texto alternativo que describe lo que se ve.
+- [x] El permanente de punta fina, el metalizado y los dos estuches de lavables existen en el sitio.
+- [x] Los datos de ejemplo se distinguen de los reales y no se le declaran a Google.
+
+**Implementado (BD-085)**
+
+- **Fotos:** 24 nuevas (117 en total): marcador, punta y caja o estuche. Asignadas por lo que se ve: «marcadores lavables fino BOLIK.jpg» es la caja del metalizado dorado.
+- **`marcador-permanente-bolik-punta-fina` (`EJ-0071` a `EJ-0074`, ficha F13):** cuatro colores, caja de 12 y fardo de 72 cajas, con los códigos de barras del Excel del catálogo 2026-2027.
+- **`marcador-metalizado-bolik` (`EJ-0075` y `EJ-0076`, ficha F25):** dorado y plateado, fardo de 40. El Excel dice «estuche» y la foto muestra una caja de 12: queda como caja.
+- **`marcadores-lavables-bolik-punta-fina-12` (`EJ-0077`, ficha F23) y `marcadores-lavables-bolik-plus-12` (`EJ-0078`, ficha F24):** estuche de 12 colores y fardo de 144, con el código de barras que se lee en cada estuche.
+- **Datos de ejemplo (decisión del usuario, 22 dic 2026):** los dos códigos de barras del metalizado, que no se ven en las fotos. Son UPC de uso interno (`400000000756` y `400000000763`): no pueden ser de un producto real, y `isInternalUpc` evita declararlos como `gtin12`.
+- **Foto por confirmar:** la del estuche lavable de punta fina parece retocada o generada (la letra pequeña está deformada, con un teléfono 506 y `bolik.com`). Se publica por decisión del usuario; su código de barras sale de ahí. Mide 1312 px (las demás, 2000): se amplía algo menos.
+- **Textos:** de lo que muestran las fotos, los empaques y el catálogo; Mercadeo los valida en BD-150.
+- **Redirecciones:** `piso-de-prueba` y el menú `marcadores-metalizados` van al metalizado; `estuche-bolik` y `estuche-bolik-44`, a cada estuche de lavables. `caja-bolik-lavables-2` (lavable grueso) sigue en la categoría: no hay fotos.
+- **Lighthouse:** `/productos` sigue en 35 peticiones en las 3 corridas (21 tarjetas con foto): las nuevas quedan más abajo y son `lazy`, así que el tope no cambia. Las fichas nuevas dan 28 (metalizado, 2 colores) y 29 (punta fina, 4), sobre el tope de 27 que la CI solo mide en la del Bolik Ultra, como ya pasaba con otras fichas de varios colores. Una de 8 corridas de la de punta fina dio CLS 0.291 y no se repitió, ni en 11 cargas más con CPU y red lentas; las demás, 0.
+- **Pruebas:** seed, redirecciones, `gtin12` y E2E de las cuatro fichas.
 
 ### E6 · Cotización y formularios
 
@@ -3403,6 +3434,8 @@ Cargar textos, fotos y tiendas entregados por las otras áreas.
 *Nota de BD-069:* faltan la foto de la caja verde del marcador permanente de punta redonda y la del marcador de pizarra Bolik solo (hoy su foto principal es la caja).
 
 *Nota de BD-078:* falta la foto de la caja azul del marcador permanente recargable. El costado de la caja del marcador de pizarra recargable dice «REFILABLES» (con una L) y el frente, «Refillables»: confirmar si el empaque impreso lo trae así. Confirmar también la advertencia de esa caja (en la foto no se lee) y qué tintas de recarga se venden: «Tinta para recargar» es solo para pizarra, en negro y azul.
+
+*Nota de BD-085:* pedir la foto original del estuche de marcadores lavables de punta fina (la actual parece retocada y su letra pequeña no se lee bien) y confirmar su código de barras (`759364662064`). En ella se ven 11 tonos, con el negro repetido; la ficha dice 12 colores, como la fila F23 del catálogo. Faltan los códigos de barras del metalizado dorado y del plateado, y las fotos del lavable grueso (ficha F22). Confirmar si el metalizado se vende en caja, como en la foto, o en estuche, como dice el Excel.
 
 #### BD-151 · Ensayo general del corte
 
