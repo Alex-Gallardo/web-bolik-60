@@ -127,6 +127,26 @@ describe("mapa del sitio Joomla (BD-094, docs/10 §6)", () => {
       "/productos/marcadores",
       "/productos",
     ]);
+    // El metalizado y los dos estuches de lavables (BD-085); el lavable grueso aún no tiene ficha.
+    for (const [alias, slug] of [
+      ["piso-de-prueba", "marcador-metalizado-bolik"],
+      ["estuche-bolik", "marcadores-lavables-bolik-punta-fina-12"],
+      ["estuche-bolik-44", "marcadores-lavables-bolik-plus-12"],
+    ])
+      expect(targets(`/component/virtuemart/${alias}`), alias).toEqual([
+        `/productos/marcadores/${slug}`,
+        "/productos/marcadores",
+        "/productos",
+      ]);
+    expect(targets("/index.php/marcadores-metalizados")).toEqual([
+      "/productos/marcadores/marcador-metalizado-bolik",
+      "/productos/marcadores",
+      "/productos",
+    ]);
+    expect(targets("/component/virtuemart/caja-bolik-lavables-2")).toEqual([
+      "/productos/marcadores",
+      "/productos",
+    ]);
     // De colores, no el de grafito (BD-068: el tubo de 12 triangulares).
     expect(
       targets("/index.php?option=com_virtuemart&view=productdetails&virtuemart_product_id=24"),

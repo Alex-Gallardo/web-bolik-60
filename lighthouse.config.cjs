@@ -190,9 +190,9 @@ module.exports = {
           // El índice del catálogo (BD-068, decisión del usuario del 5 dic 2026): como el resto, pero
           // 35 peticiones (34 hasta BD-078; decisión del usuario del 21 dic 2026). Con las fotos
           // reales, cada tarjeta trae la suya (WebP de 480 px, ~5 KB): 32 medidas con 13 fotos, 34
-          // con 15 (BD-069) y 35 con 17 (BD-078), sin margen. Son lazy: con más productos (BD-039),
-          // Chrome solo descarga las que están a ~1250 px del viewport, así que el número se
-          // estabiliza.
+          // con 15 (BD-069) y 35 con 17 (BD-078), sin margen. Son lazy: Chrome solo
+          // descarga las que están a ~1250 px del viewport. Con 21 (BD-085) siguen siendo 35; al
+          // llegar más productos (BD-039) el número debería mantenerse.
           matchingUrlPattern: "^https?://[^/]+/productos$",
           assertions: {
             ...common,

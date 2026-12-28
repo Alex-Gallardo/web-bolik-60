@@ -303,6 +303,11 @@ BD-078,E5,"Catálogo, fichas y búsqueda",Marcadores recargables,S4,0.5,Must,B,B
 3. Redirecciones de Joomla, relacionados, pruebas y peticiones de `/productos` en Lighthouse.","- Cada foto está en la ficha de su producto y color, con un texto alternativo que describe lo que se ve.
 - Los marcadores recargables de pizarra y permanente existen en el sitio, con cuatro colores cada uno.
 - Sin códigos SAP ni de barras inventados: de ejemplo (`EJ-`) hasta BD-039.",Sí
+BD-085,E5,"Catálogo, fichas y búsqueda","Marcadores de punta fina, metalizados y lavables",S4,0.5,Must,B,BD-078,"03 §7, 05 §6, 10 §6, 12 §2",Ticket nuevo (pedido del usuario): sumar las fotos de los marcadores que Mercadeo agregó a imgs_bolik (3 carpetas).,"1. Agrupar las fotos por producto, color y toma según lo que se ve, y cruzarlas con las filas F13, F23, F24 y F25 del catálogo.
+2. `media.json` y `products.json`: cuatro productos nuevos con sus fotos y presentaciones; con datos de ejemplo lo que falte.
+3. Redirecciones de Joomla, relacionados, pruebas y peticiones de `/productos` en Lighthouse.","- Cada foto está en la ficha de su producto y color, con un texto alternativo que describe lo que se ve.
+- El permanente de punta fina, el metalizado y los dos estuches de lavables existen en el sitio.
+- Los datos de ejemplo se distinguen de los reales y no se le declaran a Google.",Sí
 BD-079,E4,Inicio,Franja de marca en movimiento,S4,0.5,Should,A,BD-059 BD-049 BD-057,"06 §3.1, 09","Ticket nuevo (observaciones del usuario): los colores de los bordes no dejan de moverse, la franja respira más y responde al mouse.","1. Bucle de los colores por los dos trazos (A-26), solo con transform.
 2. Más espacio arriba y abajo de los textos.
 3. Efectos de mouse (A-27): el crayón es el cursor y deja una línea que se difumina, los colores se aceleran y cada ícono crece sobre un garabato.
