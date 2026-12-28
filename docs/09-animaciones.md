@@ -107,7 +107,7 @@ Decisiones:
 
 ## 5. Hero con video (A-10 a A-13)
 
-> **Desde BD-056** el video por capítulos es la sección 3 de la home («Así nace un Bolik», con `h2`) y un hero con el `h1` abre la página (desde BD-057, el hero de bienvenida, `WelcomeHero`). El póster ya no es el LCP: ningún póster se precarga ni se pide con prioridad alta, y póster y video se montan después de `load` y solo cuando la sección entra en pantalla (`IntersectionObserver` sin margen: la sección empieza justo debajo del pliegue y con margen se pediría al abrir). Sin JS, la sección queda sobre navy, sin póster. El diagrama y la lista de abajo describen BD-050; lo del LCP del póster ya no aplica.
+> **Desde BD-056** el video por capítulos es la sección 3 de la home («Así nace un Bolik», con un `h2` por capítulo desde BD-084) y un hero con el `h1` abre la página (desde BD-057, el hero de bienvenida, `WelcomeHero`). El póster ya no es el LCP: ningún póster se precarga ni se pide con prioridad alta, y póster y video se montan después de `load` y solo cuando la sección entra en pantalla (`IntersectionObserver` sin margen: la sección empieza justo debajo del pliegue y con margen se pediría al abrir). Sin JS, la sección queda sobre navy, sin póster. El diagrama y la lista de abajo describen BD-050; lo del LCP del póster ya no aplica.
 >
 > En la primera visita a `/` el splash tapa la página unos 2 s. Desde BD-057 la entrada del hero no corre debajo: espera en la pose del splash y arranca cuando el splash se quita (A-15, el relevo de §3).
 
@@ -127,16 +127,17 @@ flowchart TD
 ```
 
 Reglas del video:
-- MP4 H.264, sin audio, `muted playsInline`, 8–15 s, ≤ 6 MB (desktop) y ≤ 3 MB (móvil vertical).
+- MP4 H.264, sin audio, `muted playsInline`, 8–15 s, ≤ 6 MB (desktop) y ≤ 3 MB (móvil vertical). Excepción: el capítulo Planta dura 36 s (la fabricación completa en una toma, BD-084), con los mismos topes de peso.
 - El texto nunca va "quemado" en el video.
-- Capa oscura (`hero__shade`) que garantiza contraste AA del texto sobre cualquier cuadro.
+- Capa oscura (`hero__shade`) que garantiza contraste AA del texto sobre cualquier cuadro. En móvil es densa hasta el título y se aclara arriba, donde va la acción (BD-084).
 - Botón de pausa visible (requisito de accesibilidad para contenido en movimiento de más de 5 s).
 
 Cómo quedó (BD-050): `src/components/hero/video-hero.tsx` (servidor: chip, h1 con el subrayado A-11 y los atributos del póster con `getImageProps`) y `hero-player.tsx` (cliente: capas, video, texto y pestañas). Lo que cambió respecto del código de referencia:
 
 - **El póster 1 es el LCP:** `<link rel="preload">` con `fetchpriority="high"` en el `<head>` y `<img>` con `loading="eager"`. El `preload` de `next/image` en Next 16 no pone prioridad y Chrome lo pedía como *Low*. Los pósters salen como `<img>` con los atributos de `getImageProps` (mismo loader y srcset): el componente `Image` no viaja al navegador.
 - **Solo un `<video>`:** el del capítulo actual. Los pósters de los demás capítulos se montan al visitarlos, y el del siguiente mientras corre un video. Nada se pide en la carga inicial.
-- **Móvil sin video vertical = solo póster.** El 16:9 recortado gasta datos para verse mal. Lighthouse móvil no pide video.
+- **Móvil sin video vertical = solo póster.** El 16:9 recortado gasta datos para verse mal. Hoy solo Planta trae vertical (BD-084); Lighthouse móvil no lo pide porque la sección no está en pantalla.
+- **Video de Planta (BD-084):** se genera con Blender desde `scripts/blender/` (`factory.py`, con los insumos y los comandos en su encabezado; las piezas del lapicero, en `pen_model.py`). La acción va arriba a la derecha en 16:9 y en el tercio superior en 4:5, donde no hay texto encima. El póster es uno solo, el 16:9: en móvil, sin video, sale recortado y el lapicero queda bajo el texto.
 - **Un video que falla** (`error`) deja el póster. Si el navegador bloquea la reproducción automática, el hero queda en pausa y el botón lo dice.
 - **Los cuatro paneles van en el HTML:** sin JS se ven todos y con JS solo el activo (`.js .hero-chapter`). A-12 se dispara al volver a mostrarse. Con el foco dentro del hero, el video no avanza solo.
 - **Sin `aria-live` en el texto del capítulo:** con el avance automático anunciaría cada 10 s. Las pestañas siguen el patrón ARIA (`tablist`, `tabpanel`, flechas, Inicio y Fin).

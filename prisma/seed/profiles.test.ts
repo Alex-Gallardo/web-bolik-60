@@ -152,7 +152,7 @@ describe("perfiles del seed (BD-031)", () => {
     expect(prod.media.some((m) => m.sample)).toBe(false);
     // dev y e2e los conservan.
     expect(dataForProfile(data, "dev").content.heroChapters[0]!.posterKey).toBe(
-      "hero/planta-c6dcd764",
+      "hero/fabricacion-lapicero-2f4046d6",
     );
   });
 

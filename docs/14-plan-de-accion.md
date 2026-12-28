@@ -1538,6 +1538,31 @@ Los colores de los bordes no dejan de moverse, la franja respira más y responde
 - **Sin botón de pausa:** el movimiento es decorativo, lento y no lleva información; se detiene con movimiento reducido. El usuario lo aprobó en el plan.
 - **Medido (Lighthouse móvil local, 22 dic 2026):** home, 155.3 KB de JS y 17 peticiones (Rendimiento 0.93–0.94); `/nuestra-historia`, 156.5 KB y 21 (0.94–0.97); CLS 0 en las dos.
 
+#### BD-084 · Video 3D de la fabricación del lapicero
+
+**Sprint** S4 · **Días** 3 · **Prioridad** Should · **Pista** A · **Depende de** BD-050, BD-056 · **Docs** 06 §3.1, 09 §5 · *Ticket nuevo (22 dic 2026, pedido del usuario). E4 ya no tenía números libres.*
+
+El capítulo «Planta» de `VideoHero` muestra en 3D cómo se fabrica un lapicero Bolik, de la materia prima al producto terminado.
+
+**Pasos**
+
+1. Modelar en Blender el Bolik Ultra azul y sus piezas a partir de las fotos de producto; visto bueno del usuario.
+2. Animar la fábrica en una sola toma: bodega, mezcla, inyectado, decorado, ensamble de la mina, ensamble del lapicero y resultado; visto bueno del borrador.
+3. Render final 16:9 y vertical 4:5, con su póster.
+4. Reemplazar los medios del capítulo «Planta», ampliar `pnpm media:samples`, pruebas y docs 02, 06, 09 y 14 (el doc 17 no cambia: el texto del capítulo es el mismo).
+
+**Criterios de aceptación**
+
+- [x] El video muestra el proceso completo sin cortes, con el lapicero como protagonista.
+- [x] H.264 sin audio ni texto incrustado: ≤ 6 MB en 16:9 y ≤ 3 MB en 4:5; hasta 36 s solo en este capítulo.
+- [x] El texto y las pestañas conservan contraste AA sobre cualquier cuadro.
+- [x] Con movimiento reducido, ahorro de datos o conexión lenta queda el póster.
+- [x] Sin JS nuevo en la home, sin CLS y dentro de los presupuestos de docs/12.
+
+**Implementado:** una toma continua de 36 s a 30 cps (bodega, tubo neumático, mezcla, inyección, decorado, tinta y punta, ensamble, empaque y primer trazo), generada con Blender desde `scripts/blender/`. 1920×1080 de 5.7 MB y 1080×1350 de 2.8 MB, H.264 sin audio; el póster es el último cuadro (54 KB a 1920 px) y también se ve en `/nuestra-historia`. En móvil, la capa oscura del hero se hizo más densa a la altura del texto y más clara arriba: con la anterior, el rótulo amarillo bajaba a 3.6:1 sobre la mezcladora; ahora el mínimo medido es 6.6:1 (de 360 a 1280 px, un cuadro cada 1.2 s). Los medios siguen como `sampleMedia`, así que el perfil `prod` no los publica: para usarlos en producción hay que copiarlos a `MEDIA_DIR` del servidor y cargarlos en el capítulo.
+
+**Ajustes tras la primera entrega (28 dic 2026, observaciones del usuario):** el título cambia con el capítulo: cada panel lleva su `h2` con el texto corto de su pestaña (`hint`), y el rótulo amarillo dice el lugar («En el aula»). Los textos están en docs/17 §2. En móvil la capa oscura sube hasta el 78 % de la altura, porque el rótulo va ahora encima del título: el mínimo medido es 6.1:1 sobre fondo blanco, de 320 a 1280 px. Sin cambios de esquema. En una base ya sembrada, `pnpm db:seed` actualiza los textos con los perfiles `dev` y `e2e`; el perfil `prod` solo crea lo que falta, así que ahí hay que cambiar a mano `hint` y `eyebrow` de los cuatro capítulos.
+
 ### E5 · Catálogo, fichas y búsqueda
 
 #### BD-060 · Catálogo /productos

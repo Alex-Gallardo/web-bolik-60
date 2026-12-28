@@ -209,16 +209,28 @@ test.describe("video por capítulos, sección 3 (BD-050 y BD-056)", () => {
     await expect.poll(() => requests.posters.length).toBeGreaterThan(0);
     if (testInfo.project.name === "escritorio") {
       await expect
-        .poll(() => requests.videos.some((url) => url.endsWith("/media/video/planta-demo.mp4")))
+        .poll(() =>
+          requests.videos.some((url) => url.endsWith("/media/video/fabricacion-lapicero-demo.mp4")),
+        )
         .toBe(true);
     }
     expect(errors, "errores en la consola").toEqual([]);
   });
 
-  test("un h2, cuatro pestañas y el CTA del capítulo", async ({ page }) => {
+  test("un h2 por capítulo, cuatro pestañas y el CTA del capítulo", async ({ page }) => {
     await page.goto("/");
     const section = page.getByRole("region", { name: "Así nace un Bolik" });
     await expect(section.getByRole("heading", { level: 2 })).toHaveText("Así nace un Bolik");
+    // El título cambia con el capítulo; solo se ve el del activo.
+    for (const [tab, title] of [
+      ["Aula", "Primeros trazos"],
+      ["Oficina", "Firmas que cuentan"],
+      ["Librería", "De fábrica a tu mostrador"],
+      ["Planta", "Así nace un Bolik"],
+    ] as const) {
+      await section.getByRole("tab", { name: new RegExp(tab) }).click();
+      await expect(section.getByRole("heading", { level: 2 })).toHaveText(title);
+    }
     await expect(section.getByRole("tab")).toHaveCount(4);
     await expect(section.getByRole("tabpanel")).toContainText("En Villa Nueva");
     await expect(
@@ -247,21 +259,28 @@ test.describe("video por capítulos, sección 3 (BD-050 y BD-056)", () => {
     await expect(tabs.nth(0)).toBeFocused();
   });
 
-  test("en móvil, sin video vertical, solo el póster: ningún video se pide", async ({
+  test("en móvil, solo el video vertical; el capítulo que no lo trae se queda con el póster", async ({
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name === "escritorio", "regla de móvil");
     const { videos } = mediaRequests(page);
     await page.goto("/");
     await scrollToVideo(page);
+    // Planta trae el 4:5 (BD-084); el 16:9 nunca se pide en móvil.
+    await expect.poll(() => videos.length).toBeGreaterThan(0);
+    // Aula solo tiene 16:9: queda el póster, sin video ni botón de pausa.
+    const section = page.getByRole("region", { name: "Así nace un Bolik" });
+    await section.getByRole("tab", { name: /Aula/ }).click();
+    await expect(section.locator("video")).toHaveCount(0);
+    await expect(section.getByRole("button", { name: /video/ })).toHaveCount(0);
     await settle(page);
-    expect(videos).toEqual([]);
-    await expect(page.locator("section video")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: /video/ })).toHaveCount(0);
+    expect(
+      videos.every((url) => url.endsWith("/media/video/fabricacion-lapicero-vertical-demo.mp4")),
+      videos.join(),
+    ).toBe(true);
   });
 
-  test("con movimiento reducido no se pide video", async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== "escritorio", "en móvil nunca hay video");
+  test("con movimiento reducido no se pide video", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     const { videos } = mediaRequests(page);
     await page.goto("/");
@@ -270,8 +289,7 @@ test.describe("video por capítulos, sección 3 (BD-050 y BD-056)", () => {
     expect(videos).toEqual([]);
   });
 
-  test("con ahorro de datos o conexión lenta no se pide video", async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== "escritorio", "en móvil nunca hay video");
+  test("con ahorro de datos o conexión lenta no se pide video", async ({ page }) => {
     for (const connection of [{ saveData: true }, { effectiveType: "3g" }]) {
       await page.addInitScript((value) => {
         Object.defineProperty(navigator, "connection", { configurable: true, get: () => value });
@@ -287,7 +305,7 @@ test.describe("video por capítulos, sección 3 (BD-050 y BD-056)", () => {
   test("en escritorio el video llega después de load; si no se puede reproducir queda el póster", async ({
     page,
   }, testInfo) => {
-    test.skip(testInfo.project.name !== "escritorio", "en móvil nunca hay video");
+    test.skip(testInfo.project.name !== "escritorio", "mide el 16:9");
     const errors = collectConsoleErrors(page);
     const { videos } = mediaRequests(page);
     let loadAt = Number.POSITIVE_INFINITY;
@@ -300,7 +318,7 @@ test.describe("video por capítulos, sección 3 (BD-050 y BD-056)", () => {
     await settle(page);
     await scrollToVideo(page);
     await expect
-      .poll(() => videos.some((url) => url.endsWith("/media/video/planta-demo.mp4")))
+      .poll(() => videos.some((url) => url.endsWith("/media/video/fabricacion-lapicero-demo.mp4")))
       .toBe(true);
     // Nunca antes de load: nada compite con el LCP de la página (orden de los eventos).
     expect(firstVideoAt).toBeGreaterThanOrEqual(loadAt);
@@ -339,6 +357,7 @@ test.describe("hero y video sin JavaScript (BD-056, BD-057)", () => {
     ).toBeVisible();
     const section = page.getByRole("region", { name: "Así nace un Bolik" });
     await expect(section.getByRole("tabpanel")).toHaveCount(4);
+    await expect(section.getByRole("heading", { level: 2 })).toHaveCount(4);
     await expect(section.locator("img")).toHaveCount(0);
     for (const name of ["Ver productos", "Kits escolares", "Ver bolígrafos", "Cotizar por mayor"]) {
       await expect(section.getByRole("tabpanel").getByRole("link", { name })).toBeVisible();

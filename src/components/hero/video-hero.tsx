@@ -39,27 +39,20 @@ export function ctaIcons(chapter: HeroChapterView): CtaIcons {
 }
 
 /**
- * Video por capítulos (docs/06 §3.1 sección 3; BD-050, bajó con BD-056). El h2 se arma aquí, en el
- * servidor; el póster, el video, el texto de cada capítulo y las pestañas los maneja HeroPlayer.
+ * Video por capítulos (docs/06 §3.1 sección 3; BD-050, bajó con BD-056). El título (h2), el póster,
+ * el video y el texto de cada capítulo, y las pestañas, los maneja HeroPlayer. El nombre de la
+ * sección (`hero.title`) no cambia con el capítulo: es solo para el lector de pantalla.
  * El h1 de la home está en el hero de bienvenida (WelcomeHero, BD-057).
  */
 export function VideoHero({ chapters }: { chapters: HeroChapterView[] }) {
   if (chapters.length === 0) return null;
-  const titleId = "video-titulo";
   return (
-    <section aria-labelledby={titleId}>
+    <section aria-label={hero.title}>
       <HeroPlayer
         chapters={chapters}
         posters={chapters.map(posterProps)}
         ctaIcons={chapters.map(ctaIcons)}
-      >
-        <h2
-          id={titleId}
-          className="font-display text-[length:var(--fs-h2)] leading-[var(--lh-heading)] font-extrabold text-paper"
-        >
-          {hero.title}
-        </h2>
-      </HeroPlayer>
+      />
     </section>
   );
 }

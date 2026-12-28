@@ -23,9 +23,9 @@ describe("scripts/ci/sample-media.mjs (BD-050)", () => {
     expect(SAMPLE_WIDTHS).toEqual([...MEDIA_WIDTHS]);
   });
 
-  it("escribe los 6 WebP de cada póster y un video de relleno por capítulo de ejemplo", async () => {
+  it("escribe los 6 WebP de cada póster y un video de relleno por cada video de ejemplo", async () => {
     const written = await ensureSampleMedia(dir);
-    expect(written).toBe(media.length * MEDIA_WIDTHS.length + 4);
+    expect(written).toBe(media.length * MEDIA_WIDTHS.length + 5);
     for (const asset of media) {
       for (const width of MEDIA_WIDTHS) {
         const info = await stat(path.join(dir, `${asset.key}-${width}.webp`));
@@ -34,16 +34,17 @@ describe("scripts/ci/sample-media.mjs (BD-050)", () => {
     }
     expect((await readdir(path.join(dir, "video"))).sort()).toEqual([
       "aula-demo.mp4",
+      "fabricacion-lapicero-demo.mp4",
+      "fabricacion-lapicero-vertical-demo.mp4",
       "libreria-demo.mp4",
       "oficina-demo.mp4",
-      "planta-demo.mp4",
     ]);
     // Con las fotos de producto (BD-062) son 21 imágenes: sharp tarda más que los 5 s por defecto
     // cuando corre junto al resto de la suite.
   }, 60_000);
 
   it("nunca pisa lo que ya está (las ilustraciones reales de media:samples)", async () => {
-    const real = path.join(dir, "video", "planta-demo.mp4");
+    const real = path.join(dir, "video", "fabricacion-lapicero-demo.mp4");
     await writeFile(real, "video real");
     expect(await ensureSampleMedia(dir)).toBe(0);
     expect(await readFile(real, "utf8")).toBe("video real");
