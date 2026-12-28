@@ -147,8 +147,12 @@ export function describeDataSourceContract(name: string, getSource: () => DataSo
     });
 
     it("una imagen de la biblioteca por su clave; una que no existe, null (BD-111)", async () => {
-      const image = await source().getMediaImage("hero/planta-c6dcd764");
-      expect(image).toMatchObject({ src: "/media/hero/planta-c6dcd764", width: 1280, height: 720 });
+      const image = await source().getMediaImage("hero/fabricacion-lapicero-2f4046d6");
+      expect(image).toMatchObject({
+        src: "/media/hero/fabricacion-lapicero-2f4046d6",
+        width: 1920,
+        height: 1080,
+      });
       expect(image!.alt).toBeTruthy();
       expect(await source().getMediaImage("contacto/no-existe-00000000")).toBeNull();
     });
@@ -170,10 +174,10 @@ export function describeDataSourceContract(name: string, getSource: () => DataSo
         "/mayoreo#distribuidor",
       ]);
       expect(chapters[0]!.poster).toEqual({
-        src: "/media/hero/planta-c6dcd764",
+        src: "/media/hero/fabricacion-lapicero-2f4046d6",
         alt: expect.stringContaining("Bolik Ultra") as string,
-        width: 1280,
-        height: 720,
+        width: 1920,
+        height: 1080,
         blurDataUrl: null,
       });
       expect(chapters.every((c) => c.poster && c.videoDesktop?.startsWith("/media/video/"))).toBe(

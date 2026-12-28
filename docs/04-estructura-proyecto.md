@@ -23,6 +23,7 @@ bolik-digital/
 │  ├─ retry-erp.ts              # reintenta envíos fallidos
 │  ├─ build-search-index.ts     # índice JSON del buscador (también en runtime)
 │  ├─ check-redirects.mts       # pnpm check:redirects --base <url>: 301 en un salto y 200, o 410 (BD-094)
+│  ├─ blender/                  # escena 3D del video de Planta: modelo, fábrica y render (BD-084)
 │  ├─ data/joomla-urls.txt      # URLs rastreadas del sitio Joomla (BD-094)
 │  └─ deploy/                   # staging en IIS (BD-016, doc 15 §12)
 │     ├─ staging-preflight.ps1  # revisa el servidor (solo lectura)

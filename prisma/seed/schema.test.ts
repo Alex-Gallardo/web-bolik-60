@@ -311,9 +311,9 @@ describe("mapa de /contacto (BD-111)", () => {
     expect(problems(malformed)).not.toEqual([]);
     // Una de ejemplo no: producción no la tiene.
     const sample = copy();
-    (sample.settings as Settings).contact_map_image = "hero/planta-c6dcd764";
+    (sample.settings as Settings).contact_map_image = "hero/fabricacion-lapicero-2f4046d6";
     expect(problems(sample)).toContain(
-      "imagen hero/planta-c6dcd764 es de ejemplo: no sirve de mapa",
+      "imagen hero/fabricacion-lapicero-2f4046d6 es de ejemplo: no sirve de mapa",
     );
     const ok = copy();
     const real = {

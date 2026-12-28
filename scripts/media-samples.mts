@@ -8,6 +8,7 @@
 //   sale debe ser la del manifiesto (mismo archivo, mismo hash). La que no está en ninguna carpeta
 //   se avisa y se salta (en la CI la reemplaza scripts/ci/sample-media.mjs).
 // - Cada video del hero (/media/video/<nombre>-demo.mp4) se copia desde <carpeta>/<nombre>.mp4.
+//   Los del capítulo Planta (fabricacion-lapicero*, BD-084) salen de scripts/blender.
 // Reemplaza los archivos de relleno que deja scripts/ci/sample-media.mjs. La fila de MediaAsset la
 // crea `pnpm db:seed` (el perfil prod, solo la de las reales). En staging y producción se corre EN
 // ese servidor, con su MEDIA_DIR. Lee los .env como `next dev`.
@@ -37,8 +38,8 @@ const data = parseSeedData();
 // Se procesa en una carpeta temporal y solo se copia a MEDIA_DIR si la clave coincide: un archivo
 // equivocado no deja MEDIA_DIR sin pósters ni con archivos huérfanos.
 const scratch = await mkdtemp(path.join(os.tmpdir(), "bolik-media-samples-"));
-/** Tope de docs/09 §5 para el video de escritorio. */
-const MAX_VIDEO_BYTES = 6 * 1024 * 1024;
+/** Topes de docs/09 §5, en MB: video de escritorio y vertical de móvil. */
+const MAX_VIDEO_MB = { desktop: 6, mobile: 3 };
 
 /** El primer <carpeta>/<archivo> que existe, o null. */
 async function findSource(file: string): Promise<string | null> {
@@ -58,7 +59,7 @@ async function findSource(file: string): Promise<string | null> {
 let skipped = 0;
 for (const asset of data.media) {
   const folder = path.posix.dirname(asset.key);
-  // El nombre sale de la clave («hero/planta-c6dcd764» → planta): el archivo original puede
+  // El nombre sale de la clave («hero/oficina-67fd0e5f» → oficina): el archivo original puede
   // llamarse distinto («fotos ultra-04.jpg» → bolik-ultra-azul-principal).
   const name = path.posix.basename(asset.key).replace(/-[0-9a-f]{8}$/, "");
   const original = await findSource(asset.originalName);
@@ -85,9 +86,15 @@ for (const asset of data.media) {
 }
 
 const videos = data.content.heroChapters.flatMap((h) =>
-  h.sampleMedia ? [h.videoDesktop, h.videoMobile].filter((v): v is string => Boolean(v)) : [],
+  h.sampleMedia
+    ? [
+        { url: h.videoDesktop, maxMb: MAX_VIDEO_MB.desktop },
+        { url: h.videoMobile, maxMb: MAX_VIDEO_MB.mobile },
+      ]
+    : [],
 );
-for (const url of videos) {
+for (const { url, maxMb } of videos) {
+  if (!url) continue;
   const match = /^\/media\/video\/([a-z0-9-]+)-demo\.mp4$/.exec(url);
   if (!match) fail(`${url}: los videos de ejemplo se llaman /media/video/<nombre>-demo.mp4.`);
   const original = await findSource(`${match[1]}.mp4`);
@@ -99,8 +106,10 @@ for (const url of videos) {
   const target = path.join(mediaDir, "video", `${match[1]}-demo.mp4`);
   await mkdir(path.dirname(target), { recursive: true });
   const { size } = await stat(original);
-  if (size > MAX_VIDEO_BYTES) {
-    console.warn(`  ⚠ ${original} pesa ${(size / 1024 / 1024).toFixed(1)} MB (docs/09: ≤ 6 MB).`);
+  if (size > maxMb * 1024 * 1024) {
+    console.warn(
+      `  ⚠ ${original} pesa ${(size / 1024 / 1024).toFixed(1)} MB (docs/09: ≤ ${maxMb} MB).`,
+    );
   }
   await copyFile(original, target);
   console.log(`✔ ${url}`);
