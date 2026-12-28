@@ -299,8 +299,9 @@ export function HeroPlayer({ chapters, posters, ctaIcons, children }: HeroPlayer
           );
         })}
         {/* Capas oscuras: contraste AA del texto y de las pestañas sobre cualquier cuadro
-            (docs/09 §5). Abajo siempre navy (pestañas); en escritorio, además, a la izquierda. */}
-        <div className="absolute inset-0 bg-linear-to-t from-navy via-navy/70 to-navy/40 md:via-navy/50 md:to-navy/0" />
+            (docs/09 §5). Abajo siempre navy (pestañas); en escritorio, además, a la izquierda. En móvil
+            sube hasta el título y arriba se aclara, donde va la acción del video (BD-084). */}
+        <div className="absolute inset-0 bg-linear-to-t from-navy via-navy/80 via-70% to-navy/20 md:via-navy/50 md:via-50% md:to-navy/0" />
         <div className="absolute inset-0 hidden bg-linear-to-r from-navy/90 via-navy/50 to-navy/0 md:block" />
       </div>
 

@@ -119,7 +119,7 @@ describe("datos de prisma/seed", () => {
     expect(issuesOf(claveMala)).toContain("clave carpeta/nombre-hash8 de process-image.ts");
     const repetida = clone();
     repetida.media.push({ ...repetida.media[0]! });
-    expect(issuesOf(repetida)).toContain("hero/planta-c6dcd764 repetido");
+    expect(issuesOf(repetida)).toContain("hero/fabricacion-lapicero-2f4046d6 repetido");
   });
 
   it("rechaza una clave de ajuste desconocida", () => {

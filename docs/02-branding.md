@@ -108,7 +108,7 @@ Interlineado: títulos 1.0–1.1, texto 1.6. Ancho de lectura: máximo 65 caract
 | Categoría (tarjeta) | 4:3 | 1200 × 900 | WebP |
 | Escuelas / actividades | 4:3 o 3:2 | 1600 px de ancho | WebP |
 | Open Graph | 1200 × 630 | generado con `next/og` | PNG |
-| Video hero escritorio | 16:9 | 1920 × 1080 | MP4 H.264, ≤ 6 MB, sin audio, loop 8–15 s |
+| Video hero escritorio | 16:9 | 1920 × 1080 | MP4 H.264, ≤ 6 MB, sin audio, loop 8–15 s (el capítulo Planta dura 36 s, BD-084) |
 | Video hero móvil | 4:5 | 1080 × 1350 | MP4 H.264, ≤ 3 MB |
 | Póster de video | igual al video | — | WebP/AVIF ≤ 120 KB |
 

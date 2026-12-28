@@ -311,6 +311,14 @@ BD-079,E4,Inicio,Franja de marca en movimiento,S4,0.5,Should,A,BD-059 BD-049 BD-
 - Con mouse, la punta del crayón va donde apunta el mouse en toda la franja y su línea se difumina detrás de los textos; las frases siguen sin parecer un enlace.
 - Con movimiento reducido todo está quieto; sin JS se ve completa; en táctil no se descargan los efectos.
 - Sin CLS ni desborde de 360 a 1280 px y dentro del presupuesto de JS.",No
+BD-084,E4,Inicio,Video 3D de la fabricación del lapicero,S4,3,Should,A,BD-050 BD-056,"06 §3.1, 09 §5","Ticket nuevo (pedido del usuario): El capítulo «Planta» de VideoHero muestra en 3D cómo se fabrica un lapicero Bolik, de la materia prima al producto terminado.","1. Modelar en Blender el Bolik Ultra azul y sus piezas a partir de las fotos de producto; visto bueno del usuario.
+2. Animar la fábrica en una sola toma: bodega, mezcla, inyectado, decorado, ensamble de la mina, ensamble del lapicero y resultado; visto bueno del borrador.
+3. Render final 16:9 y vertical 4:5, con su póster.
+4. Reemplazar los medios del capítulo «Planta», ampliar pnpm media:samples, pruebas y docs 02, 06, 09 y 14.","- El video muestra el proceso completo sin cortes, con el lapicero como protagonista.
+- H.264 sin audio ni texto incrustado: ≤ 6 MB en 16:9 y ≤ 3 MB en 4:5; hasta 36 s solo en este capítulo.
+- El texto y las pestañas conservan contraste AA sobre cualquier cuadro.
+- Con movimiento reducido, ahorro de datos o conexión lenta queda el póster.
+- Sin JS nuevo en la home, sin CLS y dentro de los presupuestos de docs/12.",No
 BD-070,E6,Cotización y formularios,Estado de la cotización,S2,0.5,Must,A,BD-024,07 §2.3,Lista de productos a cotizar que se guarda en el navegador.,"1. Copiar `starter/src/features/quote/store.ts`.
 2. Acciones: agregar, quitar, cambiar cantidad, vaciar; badge en el header: `useQuoteCount` (`features/quote/quote-count.ts`) pasa de leer `localStorage` a un selector del store, sin tocar el header (BD-041).","- Recargar la página conserva la lista.
 - Pruebas unitarias del doc 13 §3.",Sí
