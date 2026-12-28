@@ -10,7 +10,6 @@ import {
   useState,
   useSyncExternalStore,
   type KeyboardEvent,
-  type ReactNode,
 } from "react";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { hero } from "@/content/home";
@@ -47,8 +46,6 @@ type HeroPlayerProps = {
    * destino (iconForHref) y llegan como datos, sin el mapa de rutas en el JS del navegador.
    */
   ctaIcons: CtaIcons[];
-  /** El h2 de la sección: lo arma el servidor (VideoHero) y no cambia con el capítulo. */
-  children: ReactNode;
 };
 
 // Las clases del botón sin <Button asChild>: Slot y los textos del botón no viajan al navegador.
@@ -74,6 +71,7 @@ const IN_VIEW_MARGIN = "0px";
  * Video por capítulos (A-10 a A-13, BD-050; docs/09 §5), sección 3 de la home desde BD-056. El
  * HTML del servidor trae el texto y los CTA de los cuatro capítulos (sin JS se ven todos; con JS,
  * solo el activo: .js .hero-chapter en motion.css) y las pestañas, sobre fondo navy.
+ * - Cada capítulo lleva su propio h2 (`hint`, el mismo texto corto de su pestaña).
  * - Nada se pide en la carga inicial: el póster y el video esperan a `load` y a que la sección
  *   entre en pantalla (IntersectionObserver sin margen, que empieza a mirar después de `load`).
  *   Sin JS queda el fondo navy.
@@ -90,7 +88,7 @@ const IN_VIEW_MARGIN = "0px";
  * - La barra de progreso (A-13) se mueve escribiendo el transform directo: timeupdate no
  *   vuelve a renderizar el hero.
  */
-export function HeroPlayer({ chapters, posters, ctaIcons, children }: HeroPlayerProps) {
+export function HeroPlayer({ chapters, posters, ctaIcons }: HeroPlayerProps) {
   const id = useId();
   const panelId = (index: number) => `${id}-panel-${index}`;
   const tabId = (index: number) => `${id}-tab-${index}`;
@@ -301,7 +299,7 @@ export function HeroPlayer({ chapters, posters, ctaIcons, children }: HeroPlayer
         {/* Capas oscuras: contraste AA del texto y de las pestañas sobre cualquier cuadro
             (docs/09 §5). Abajo siempre navy (pestañas); en escritorio, además, a la izquierda. En móvil
             sube hasta el título y arriba se aclara, donde va la acción del video (BD-084). */}
-        <div className="absolute inset-0 bg-linear-to-t from-navy via-navy/80 via-70% to-navy/20 md:via-navy/50 md:via-50% md:to-navy/0" />
+        <div className="absolute inset-0 bg-linear-to-t from-navy via-navy/80 via-78% to-navy/20 md:via-navy/50 md:via-50% md:to-navy/0" />
         <div className="absolute inset-0 hidden bg-linear-to-r from-navy/90 via-navy/50 to-navy/0 md:block" />
       </div>
 
@@ -328,7 +326,6 @@ export function HeroPlayer({ chapters, posters, ctaIcons, children }: HeroPlayer
 
       <div className="container-site flex flex-1 flex-col justify-end gap-6 pt-16 pb-8 md:pb-10">
         <div className="flex max-w-2xl flex-col gap-5">
-          {children}
           {chapters.map((c, index) => {
             const active = index === current;
             const primaryHref =
@@ -345,6 +342,9 @@ export function HeroPlayer({ chapters, posters, ctaIcons, children }: HeroPlayer
                 data-enter={(active && changed) || undefined}
               >
                 <p className="text-sm font-bold tracking-wide text-yellow uppercase">{c.eyebrow}</p>
+                <h2 className="font-display text-[length:var(--fs-h2)] leading-[var(--lh-heading)] font-extrabold text-paper">
+                  {c.hint}
+                </h2>
                 <p className="max-w-xl text-[length:var(--fs-lead)] text-on-dark">{c.line}</p>
                 <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   {/* Sin precarga: varias rutas llegan con sus tickets de S2. */}

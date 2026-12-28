@@ -514,7 +514,7 @@ model HeroChapter {
   id                Int     @id @default(autoincrement())
   key               String  @unique @db.VarChar(30) // planta | aula | oficina | libreria
   label             String  @db.NVarChar(40) // "Planta"
-  hint              String  @db.NVarChar(60) // "Así nace un Bolik"
+  hint              String  @db.NVarChar(60) // "Así nace un Bolik": título del capítulo y texto de su pestaña
   eyebrow           String  @db.NVarChar(80)
   line              String  @db.NVarChar(220)
   ctaLabel          String  @db.NVarChar(40)

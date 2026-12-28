@@ -14,6 +14,7 @@ export const mainHero = {
  * lo fijo. El texto de cada capítulo viene de HeroChapter.
  */
 export const hero = {
+  /** Nombre de la sección para el lector de pantalla; el título visible es el de cada capítulo. */
   title: "Así nace un Bolik",
   tabsLabel: "Elige tu mundo Bolik",
   pause: "Pausar video",
