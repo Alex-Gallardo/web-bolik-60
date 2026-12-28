@@ -29,7 +29,8 @@ Se diseña y prueba primero a **360 px**. Ninguna página hace scroll horizontal
 | Superficie | Fondo | Borde | Radio | Sombra |
 |---|---|---|---|---|
 | Tarjeta estándar | `--paper` | 2 px `--line` | `lg` (22) | ninguna; `md` al hover |
-| Tarjeta de color (soluciones, mayoreo) | color sólido | ninguno | `xl` (28) | ninguna |
+| Tarjeta de color (mayoreo) | color sólido | ninguno | `xl` (28) | ninguna |
+| Nota adhesiva (soluciones, BD-086) | color sólido, con franja de pegamento | ninguno | ninguno; esquina doblada | capa desenfocada detrás de la hoja |
 | Tarjeta infantil | color kids | ninguno | 28 | `--shadow-kids` + rotación ±1.5° |
 | Bloque destacado | `--soft` | ninguno | `xl` | ninguna |
 | Modal / drawer | `--paper` | ninguno | `xl` (arriba en bottom sheet) | `lg` |

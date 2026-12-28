@@ -356,6 +356,24 @@ export function MotionLab({ stats }: { stats: SiteStatView[] }) {
     },
     { code: "A-40", name: "Tarjetas infantiles", ticket: "BD-105" },
     { code: "A-41", name: "Garabatos", ticket: "BD-105" },
+    {
+      code: "A-42",
+      name: "La nota se pega",
+      demo: () => (
+        <p className="text-sm text-muted">
+          En «Un Bolik para cada etapa» de la portada, la primera vez que llegas a la sección.
+        </p>
+      ),
+    },
+    {
+      code: "A-43",
+      name: "La nota se despega",
+      demo: () => (
+        <p className="text-sm text-muted">
+          En «Tarjetas», pasa el mouse por una nota de público o llega a ella con Tab.
+        </p>
+      ),
+    },
     { code: "A-50", name: "Línea de tiempo", ticket: "BD-109" },
     {
       code: "A-60",

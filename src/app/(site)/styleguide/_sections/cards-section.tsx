@@ -43,10 +43,10 @@ export function CardsSection({ products, categories, stores }: CardsSectionProps
         ))}
       </ul>
       <h3>Soluciones por público</h3>
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {audiences.map((audience) => (
-          <li key={audience.title}>
-            <AudienceCard {...audience} headingLevel={4} prefetch={false} />
+      <ul className="grid gap-x-5 gap-y-8 py-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        {audiences.map(({ key, ...audience }) => (
+          <li key={key} className="w-full max-w-80">
+            <AudienceCard {...audience} audience={key} headingLevel={4} prefetch={false} />
           </li>
         ))}
       </ul>

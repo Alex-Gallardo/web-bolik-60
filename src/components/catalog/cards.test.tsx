@@ -168,11 +168,25 @@ describe("CategoryCard y AudienceCard", () => {
 
   it("la tarjeta de público es un solo enlace", () => {
     render(
-      <AudienceCard title="Librerías" text="Precio de fábrica." href="/mayoreo" tone="yellow" />,
+      <AudienceCard
+        title="Librerías"
+        text="Precio de fábrica."
+        href="/mayoreo"
+        tone="yellow"
+        audience="librerias"
+        data-event="solution_click"
+      />,
     );
     const link = screen.getByRole("link", { name: /Librerías/ });
     expect(link.getAttribute("href")).toBe("/mayoreo");
     expect(link.className).toContain("text-ink");
+    expect(link.getAttribute("data-event")).toBe("solution_click");
+    // El nombre es el título y el texto: el dibujo, la raya y la flecha son decorativos (BD-086).
+    expect(link.textContent).toBe("LibreríasPrecio de fábrica.");
+    link.querySelectorAll("svg").forEach((svg) => {
+      expect(svg.getAttribute("aria-hidden")).toBe("true");
+    });
+    expect(link.querySelectorAll("svg")).toHaveLength(3);
   });
 });
 

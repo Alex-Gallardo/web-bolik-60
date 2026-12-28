@@ -324,6 +324,12 @@ BD-084,E4,Inicio,Video 3D de la fabricación del lapicero,S4,3,Should,A,BD-050 B
 - El texto y las pestañas conservan contraste AA sobre cualquier cuadro.
 - Con movimiento reducido, ahorro de datos o conexión lenta queda el póster.
 - Sin JS nuevo en la home, sin CLS y dentro de los presupuestos de docs/12.",No
+BD-086,E4,Inicio,Notas adhesivas por público,S4,0.5,Should,A,BD-023 BD-051,"06 §3.1, 08, 09","Ticket nuevo (pedido del usuario): Las tarjetas de «Un Bolik para cada etapa» pasan a ser notas adhesivas, con los mismos colores.","1. Hoja cuadrada con el color de cada público, algo torcida, con franja de pegamento, esquina doblada y sombra de papel; dibujo y raya a mano.
+2. Entrada (A-42), hover, foco y presionar (A-43), solo con transform, opacity y stroke-dashoffset.
+3. Pruebas, /styleguide y docs 06, 08, 09 y 14.","- Las cinco notas conservan su color, su texto y su enlace, con contraste AA.
+- Toda la nota es un solo enlace; el foco se ve y el área del clic no se mueve con el efecto.
+- Con movimiento reducido quedan quietas; sin JS se ven completas; en táctil responden al presionar.
+- Sin CLS ni desborde de 360 a 1920 px y sin JS nuevo.",No
 BD-070,E6,Cotización y formularios,Estado de la cotización,S2,0.5,Must,A,BD-024,07 §2.3,Lista de productos a cotizar que se guarda en el navegador.,"1. Copiar `starter/src/features/quote/store.ts`.
 2. Acciones: agregar, quitar, cambiar cantidad, vaciar; badge en el header: `useQuoteCount` (`features/quote/quote-count.ts`) pasa de leer `localStorage` a un selector del store, sin tocar el header (BD-041).","- Recargar la página conserva la lista.
 - Pruebas unitarias del doc 13 §3.",Sí
