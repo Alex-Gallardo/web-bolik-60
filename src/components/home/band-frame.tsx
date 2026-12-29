@@ -1,16 +1,32 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { PlayPauseIcon } from "@/components/icons/play-pause-icon";
 import { POINTER_QUERY, REDUCED_QUERY } from "./hero-pointer";
+import { useBandRotation } from "./use-band-rotation";
 
 /**
- * Marco de la franja de marca (motion.css, .stats-band-frame) y sus efectos de mouse (A-27, BD-079).
- * El contenido viene del servidor. Como en el hero: con mouse o trackpad y sin movimiento reducido,
+ * Marco de la franja de marca (motion.css, .stats-band-frame): qué frases se ven, con su botón de
+ * pausa (A-28, BD-087), y los efectos de mouse (A-27, BD-079). El contenido viene del servidor.
+ *
+ * El botón es obligatorio: las frases cambian solas y son texto para leer (WCAG 2.2.2). Sin JS o con
+ * movimiento reducido no aparece, porque nada cambia.
+ *
+ * Los efectos de mouse, como en el hero: con mouse o trackpad y sin movimiento reducido,
  * los efectos (band-pointer-effects.ts) se cargan con el primer movimiento sobre la franja; en la
  * carga de la página no se pide nada más.
  */
-export function BandFrame({ children }: { children: ReactNode }) {
+export function BandFrame({
+  labels,
+  children,
+}: {
+  /** Nombre del botón según lo que hará. */
+  labels: { pause: string; play: string };
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+  const set = useBandRotation(ref, paused);
   useEffect(() => {
     const frame = ref.current;
     const reduced =
@@ -43,8 +59,18 @@ export function BandFrame({ children }: { children: ReactNode }) {
     };
   }, []);
   return (
-    <div ref={ref} className="stats-band-frame">
+    <div ref={ref} className="stats-band-frame" data-set={set}>
       {children}
+      <div className="band-pause container-site">
+        <button
+          type="button"
+          onClick={() => setPaused((value) => !value)}
+          aria-label={paused ? labels.play : labels.pause}
+          className="press flex size-11 items-center justify-center rounded-full border-2 border-line-control bg-paper text-blue hover:border-blue"
+        >
+          <PlayPauseIcon paused={paused} />
+        </button>
+      </div>
     </div>
   );
 }

@@ -45,11 +45,14 @@ Cada capítulo tiene su propio `h2`, el mismo texto corto de su pestaña (BD-084
 | 3 | Oficina | En la oficina | **Firmas que cuentan** | Bolígrafos que escriben parejo, firma tras firma, en la oficina y en el campo. | Ver bolígrafos | Personalizados con tu logo |
 | 4 | Librería | En la librería | **De fábrica a tu mostrador** | ¿Vendes útiles? Compra directo de fábrica, por cajilla o por fardo. | Cotizar por mayor | Ser distribuidor |
 
-### Franja de marca (bajo el hero y en `/nuestra-historia`, BD-059)
+### Franja de marca (bajo el hero y en `/nuestra-historia`, BD-059, BD-087)
 
-Hecho por manos guatemaltecas · 60 años escribiendo con Guatemala · De generación en generación
+Dos tandas que se turnan cada 4 segundos:
 
-*Textos aprobados por el usuario (20 dic 2026). Título solo para el lector de pantalla: Bolik en pocas palabras.*
+1. Hecho por manos guatemaltecas · 60 años escribiendo con Guatemala · De generación en generación
+2. Planta de reciclaje propia · Del primer trazo a la oficina · Productos 100% reciclables
+
+*Primera tanda aprobada por el usuario el 20 dic 2026; la segunda, el 29 dic 2026, con los datos de reciclaje que dio el usuario. En cada lugar, la frase de la primera tanda es la más larga: fija el ancho. Título solo para el lector de pantalla: Bolik en pocas palabras. Botón: Pausar las frases / Reanudar las frases.*
 
 ### Cifras (`SiteStat`)
 

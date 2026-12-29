@@ -346,6 +346,16 @@ export function MotionLab({ stats }: { stats: SiteStatView[] }) {
       ),
     },
     {
+      code: "A-28",
+      name: "Las frases se turnan",
+      demo: () => (
+        <p className="text-sm text-muted">
+          En la misma franja: cada frase se ve 4 segundos, su ícono se borra y se pinta el de la
+          otra.
+        </p>
+      ),
+    },
+    {
       code: "A-39",
       name: "Bordes de crayón",
       demo: () => (
