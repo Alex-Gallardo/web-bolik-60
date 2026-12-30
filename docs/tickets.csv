@@ -330,6 +330,14 @@ BD-086,E4,Inicio,Notas adhesivas por público,S4,0.5,Should,A,BD-023 BD-051,"06 
 - Toda la nota es un solo enlace; el foco se ve y el área del clic no se mueve con el efecto.
 - Con movimiento reducido quedan quietas; sin JS se ven completas; en táctil responden al presionar.
 - Sin CLS ni desborde de 360 a 1920 px y sin JS nuevo.",No
+BD-087,E4,Inicio,Las frases de la franja de marca se turnan,S4,0.5,Should,A,BD-049 BD-079,"06 §3.1, 08, 09, 17 §2","Ticket nuevo (observaciones del usuario): las frases de la franja se turnan sin fin: se ven 4 segundos, se borran y se pinta otra con su ícono. Se suman tres frases nuevas.","1. Tres frases nuevas con su ícono en content/home.ts: dos por lugar, la más larga primero.
+2. Turnos (A-28): el ícono se borra y se pinta línea por línea y el texto se desvanece, con movimientos suaves.
+3. Botón de pausa; espera con el mouse sobre una frase y fuera de pantalla.
+4. Reacción al mouse de los íconos nuevos (A-25), pruebas y docs 06, 08, 09, 13, 14 y 17.","- Cada frase se ve completa 4 segundos y el ciclo no termina; el ícono conserva su animación de pintado en cada cambio.
+- En un lugar nunca se ven dos frases a la vez y la franja no cambia de tamaño, de 320 a 1920 px.
+- Se puede detener con un botón de 44 px, con mouse, táctil o teclado (WCAG 2.2.2).
+- Sin JS, con movimiento reducido y al imprimir se ven las seis frases.
+- Sin CLS y dentro del presupuesto de JS.",No
 BD-070,E6,Cotización y formularios,Estado de la cotización,S2,0.5,Must,A,BD-024,07 §2.3,Lista de productos a cotizar que se guarda en el navegador.,"1. Copiar `starter/src/features/quote/store.ts`.
 2. Acciones: agregar, quitar, cambiar cantidad, vaciar; badge en el header: `useQuoteCount` (`features/quote/quote-count.ts`) pasa de leer `localStorage` a un selector del store, sin tocar el header (BD-041).","- Recargar la página conserva la lista.
 - Pruebas unitarias del doc 13 §3.",Sí

@@ -25,16 +25,28 @@ export const hero = {
 
 /**
  * Franja de marca bajo el hero y en /nuestra-historia (docs/17 §2 «Franja de marca», docs/06 §3.1
- * sección 2, BD-059). El ícono de cada texto lo pone StatsBand según su `key`.
+ * sección 2, BD-059). El ícono de cada texto lo pone StatsBand según su `key`. Cada lugar tiene dos
+ * frases que se turnan (BD-087): la primera es la más larga, para que la franja no cambie de tamaño.
  */
 export const statsBand = {
   /** Título para lector de pantalla: la franja se lee como su propia sección. */
   title: "Bolik en pocas palabras",
-  items: [
-    { key: "manos", text: "Hecho por manos guatemaltecas" },
-    { key: "anios", text: "60 años escribiendo con Guatemala" },
-    { key: "generaciones", text: "De generación en generación" },
+  slots: [
+    [
+      { key: "manos", text: "Hecho por manos guatemaltecas" },
+      { key: "planta", text: "Planta de reciclaje propia" },
+    ],
+    [
+      { key: "anios", text: "60 años escribiendo con Guatemala" },
+      { key: "trazo", text: "Del primer trazo a la oficina" },
+    ],
+    [
+      { key: "generaciones", text: "De generación en generación" },
+      { key: "reciclables", text: "Productos 100% reciclables" },
+    ],
   ],
+  pause: "Pausar las frases",
+  play: "Reanudar las frases",
 } as const;
 
 /** Producto estrella (docs/17 §2 «Bolik Ultra», docs/06 §3.1 sección 6, BD-052). */

@@ -39,7 +39,7 @@ Plan para construir el MVP en **tickets pequeños**, cada uno con pasos, criteri
 
 ## 2. Equipo y capacidad
 
-La suma de todos los tickets es **104.75 días-persona** (Must 87.5 · Should 16 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
+La suma de todos los tickets es **105.75 días-persona** (Must 87.5 · Should 17 · Could 1.25). Entre el 28 de octubre y el 8 de enero hay **50 días hábiles** por persona (descontando feriados de fin de año).
 
 | Escenario | Viable para el 11 de enero | Cómo |
 |---|---|---|
@@ -56,7 +56,7 @@ Si solo hay una persona, la decisión (de Gerencia, no del desarrollador) es: su
 | **S1** | lun 9 nov – vie 20 nov | Sistema de diseño, datos, estructura global | 16.25 (9.25 / 7) |
 | **S2** | lun 23 nov – vie 4 dic | Home, catálogo, ficha, cotización, SEO base | 23 (13 / 10) |
 | **S3** | lun 7 dic – vie 18 dic | Dónde comprar, páginas por público, admin, IA · **congelamiento de funcionalidades** | 28 (15 / 13) |
-| **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 24.75 (12 / 12.75) |
+| **S4** | lun 21 dic – vie 8 ene 2027 | Estabilización, pruebas, contenido, producción · feriados 24-25 dic y 31 dic-1 ene · **código congelado el 6 ene** | 25.75 (13 / 12.75) |
 | **S5** | lun 11 ene – vie 22 ene 2027 | **Lanzamiento** e hipercuidado | 3 (1 / 2) |
 
 ### Hitos
@@ -132,7 +132,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E1 | Sistema de diseño y /styleguide | 11 | 8 |
 | E2 | Datos, medios e integración base | 10 | 11 |
 | E3 | Estructura global, splash y movimiento | 10 | 5.5 |
-| E4 | Inicio | 13 | 12 |
+| E4 | Inicio | 14 | 12.5 |
 | E5 | Catálogo, fichas y búsqueda | 12 | 10 |
 | E6 | Cotización y formularios | 8 | 7 |
 | E7 | Dónde comprar | 4 | 3 |
@@ -144,7 +144,7 @@ Si algo de esta cadena se atrasa más de 2 días, se avisa el mismo día y se re
 | E13 | Calidad y pruebas | 6 | 6.5 |
 | E14 | Despliegue y operación | 6 | 4 |
 | E15 | Lanzamiento e hipercuidado | 5 | 4.25 |
-| | **Total** | **139** | **105.25** |
+| | **Total** | **140** | **105.75** |
 
 ## 6. Tickets
 
@@ -1581,6 +1581,36 @@ Las tarjetas de «Un Bolik para cada etapa» pasan a ser notas adhesivas, con lo
 - [x] Toda la nota es un solo enlace; el foco se ve y el área del clic no se mueve con el efecto.
 - [x] Con movimiento reducido quedan quietas; sin JS se ven completas; en táctil responden al presionar.
 - [x] Sin CLS ni desborde de 360 a 1920 px y sin JS nuevo.
+
+#### BD-087 · Las frases de la franja de marca se turnan
+
+**Sprint** S4 · **Días** 0.5 · **Prioridad** Should · **Pista** A · **Depende de** BD-049, BD-079 · **Docs** 06 §3.1, 08, 09, 17 §2 · *Ticket nuevo (29 dic 2026, observaciones del usuario a la franja). E3 y E4 ya no tenían números libres.*
+
+Las frases de la franja se turnan sin fin: se ven 4 segundos, se borran y se pinta otra con su ícono. Se suman tres frases nuevas.
+
+**Pasos**
+
+1. Tres frases nuevas con su ícono en `content/home.ts`: dos por lugar, la más larga primero.
+2. Turnos (A-28): el ícono se borra y se pinta línea por línea y el texto se desvanece, con movimientos suaves.
+3. Botón de pausa; espera con el mouse sobre una frase y fuera de pantalla.
+4. Reacción al mouse de los íconos nuevos (A-25), pruebas y docs 06, 08, 09, 13, 14 y 17.
+
+**Criterios de aceptación**
+
+- [x] Cada frase se ve completa 4 segundos y el ciclo no termina; el ícono conserva su animación de pintado en cada cambio.
+- [x] En un lugar nunca se ven dos frases a la vez y la franja no cambia de tamaño, de 320 a 1920 px.
+- [x] Se puede detener con un botón de 44 px, con mouse, táctil o teclado (WCAG 2.2.2).
+- [x] Sin JS, con movimiento reducido y al imprimir se ven las seis frases.
+- [x] Sin CLS y dentro del presupuesto de JS.
+
+**Implementado (BD-087)**
+
+- **Reloj en JS, movimiento en CSS:** `band-rotation.ts` solo cambia `data-set` en el marco; las transiciones salen de `--band-shown`. Así la pausa detiene el reloj y no la animación: ninguna frase queda a medio borrar. El tiempo de cambio se lee de los tokens de `motion.css`. Si el mouse o la pausa llegan durante el cambio, los 4 s se cuentan desde que la frase termina de pintarse.
+- **Firefox:** `stroke-dashoffset` con un `calc()` sin unidad se ignora y los dos íconos quedaban encimados; va en px (lo vigila `motion-css.test.ts`, porque las E2E no corren en Firefox). Revisado a mano en Firefox, Chromium y WebKit.
+- **JS de las demás páginas:** Next junta `BandFrame` y el video de la home en un archivo que llevan todas las páginas. Con el reloj ahí, `/donde-comprar` pasó su tope de 165 KB por 294 bytes en el CI; por eso el reloj se carga aparte, solo donde está la franja.
+- **Sin saltos:** las dos frases de cada lugar van en la misma celda, que mide lo que la más larga. Las seis están siempre en el HTML (buscadores y lector de pantalla).
+- **Botón de pausa:** BD-079 no lo necesitaba porque solo se movían colores; ahora cambia texto que hay que leer. En móvil la franja crece 44 px. `PlayPauseIcon` es el mismo dibujo del video de la home.
+- **Reciclaje:** «Planta de reciclaje propia» y «Productos 100% reciclables» son datos del usuario (29 dic 2026); no estaban en ningún documento.
 
 ### E5 · Catálogo, fichas y búsqueda
 

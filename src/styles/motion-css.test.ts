@@ -71,3 +71,13 @@ describe("los colores corren por los trazos de la franja (A-26, BD-079)", () => 
     expect(stops.endsWith(`${start} 100%`)).toBe(true);
   });
 });
+
+describe("las frases de la franja se turnan (A-28, BD-087)", () => {
+  it("stroke-dashoffset con calc() lleva unidad: sin ella, Firefox no borra los íconos", () => {
+    const values = [...css.matchAll(/stroke-dashoffset:\s*(calc\([^;]+)/g)].map(
+      ([, value]) => value,
+    );
+    expect(values).toHaveLength(1);
+    expect(values[0]).toMatch(/\dpx\)$/);
+  });
+});

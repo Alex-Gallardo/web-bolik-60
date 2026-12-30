@@ -3,6 +3,7 @@ import { cloneElement, type ReactElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ProductView } from "@/server/data/types";
 import { ProductSpotlight } from "./product-spotlight";
+import { statsBand } from "@/content/home";
 import { StatsBand } from "./stats-band";
 
 // Section lee la apariencia de la BD: aquí sin registro (queda el fondo del código).
@@ -66,21 +67,38 @@ async function renderBand(element: ReactElement<Parameters<typeof StatsBand>[0]>
   return render(cloneElement(frame, {}, await resolve(section!.props), ...rest));
 }
 
-describe("StatsBand (BD-059, BD-049)", () => {
-  it("los tres textos en orden, cada uno con su ícono decorativo", async () => {
+describe("StatsBand (BD-059, BD-049, BD-087)", () => {
+  it("tres lugares con dos frases cada uno, todas en el HTML y con su ícono decorativo", async () => {
     await renderBand(<StatsBand />);
     const section = screen.getByRole("region", { name: "Bolik en pocas palabras" });
     expect(section.dataset.bg).toBe("paper");
     expect(getSectionAppearance).toHaveBeenCalledWith("home.stats");
     const items = within(section).getAllByRole("listitem");
     // Solo el texto: el «60» dibujado no se lee dos veces.
-    expect(items.map((li) => li.textContent)).toEqual([
-      "Hecho por manos guatemaltecas",
-      "60 años escribiendo con Guatemala",
-      "De generación en generación",
+    const phrases = items.map((li) => [...li.querySelectorAll("p")]);
+    expect(phrases.map((slot) => slot.map((phrase) => phrase.textContent))).toEqual([
+      ["Hecho por manos guatemaltecas", "Planta de reciclaje propia"],
+      ["60 años escribiendo con Guatemala", "Del primer trazo a la oficina"],
+      ["De generación en generación", "Productos 100% reciclables"],
     ]);
-    for (const li of items) {
-      expect(li.querySelectorAll("svg[aria-hidden='true']")).toHaveLength(1);
+    for (const slot of phrases) {
+      expect(slot.map((phrase) => phrase.dataset.set)).toEqual(["0", "1"]);
+      for (const phrase of slot) {
+        expect(phrase.querySelectorAll("svg[aria-hidden='true']")).toHaveLength(1);
+      }
+    }
+    // En cada tanda, un color por ícono.
+    for (const set of [0, 1]) {
+      const colors = phrases.map(
+        (slot) => /\btext-(green|red|blue)\b/.exec(slot[set]!.innerHTML)?.[1],
+      );
+      expect(new Set(colors)).toEqual(new Set(["green", "red", "blue"]));
+    }
+  });
+
+  it("la primera frase de cada lugar es la más larga: es la que se ve al cargar y fija el ancho", () => {
+    for (const [first, second] of statsBand.slots) {
+      expect(second.text.length).toBeLessThanOrEqual(first.text.length);
     }
   });
 
@@ -110,7 +128,8 @@ describe("StatsBand (BD-059, BD-049)", () => {
     const crayon = section.nextElementSibling!;
     expect(crayon.classList.contains("band-crayon")).toBe(true);
     expect(crayon.getAttribute("aria-hidden")).toBe("true");
-    expect(container.querySelector(".stats-band-frame")!.children).toHaveLength(2);
+    // La sección, el crayón y el botón de pausa.
+    expect(container.querySelector(".stats-band-frame")!.children).toHaveLength(3);
   });
 
   it("el fondo que elija el admin gana en la home; con appearanceKey vacío no se consulta", async () => {

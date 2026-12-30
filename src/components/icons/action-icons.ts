@@ -74,6 +74,12 @@ export {
   HandHeart as handmadeIcon,
   /** De generación en generación (franja de marca, BD-059; no es un botón). */
   Users as generationsIcon,
+  /** Planta de reciclaje propia (franja de marca, BD-087; no es un botón). */
+  Factory as plantIcon,
+  /** Del primer trazo a la oficina (franja de marca, BD-087; no es un botón). */
+  Pencil as strokeIcon,
+  /** Productos 100% reciclables (franja de marca, BD-087; no es un botón). */
+  Recycle as recycleIcon,
   /** Universidades (nota de público de la home, BD-086). */
   GraduationCap as universityIcon,
   /** Distribuidores (nota de público de la home, BD-086). */

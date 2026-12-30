@@ -147,11 +147,19 @@ test.describe("home sin JavaScript (BD-051)", () => {
   });
 });
 
+/** Las dos tandas de frases de la franja (BD-087); al cargar se ve la primera. */
 const BAND_TEXTS = [
   "Hecho por manos guatemaltecas",
   "60 años escribiendo con Guatemala",
   "De generación en generación",
 ];
+const BAND_TEXTS_2 = [
+  "Planta de reciclaje propia",
+  "Del primer trazo a la oficina",
+  "Productos 100% reciclables",
+];
+/** Las frases de una tanda. */
+const phrases = (band: Locator, set: 0 | 1 = 0) => band.locator(`.band-item[data-set="${set}"]`);
 /** El recorte del trazo de crayón de cada borde de la franja. */
 const edgeClips = (band: Locator) =>
   band
@@ -160,11 +168,13 @@ const edgeClips = (band: Locator) =>
 
 // Franja de marca (BD-059) y producto estrella (BD-052).
 test.describe("home: franja de marca y Bolik Ultra (BD-059, BD-052)", () => {
-  test("los tres textos de la franja y el Ultra con sus CTA, pasa axe", async ({ page }) => {
+  test("las frases de la franja y el Ultra con sus CTA, pasa axe", async ({ page }) => {
     const errors = collectConsoleErrors(page);
     await page.goto("/");
     const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
-    await expect(band.getByRole("listitem")).toHaveText(BAND_TEXTS);
+    await expect(band.getByRole("listitem")).toHaveCount(3);
+    await expect(phrases(band, 0)).toHaveText(BAND_TEXTS);
+    await expect(phrases(band, 1)).toHaveText(BAND_TEXTS_2);
 
     const ultra = page.getByRole("region", { name: "Bolik Ultra" });
     await ultra.scrollIntoViewIfNeeded();
@@ -184,18 +194,22 @@ test.describe("home: franja de marca y Bolik Ultra (BD-059, BD-052)", () => {
   });
 });
 
-/** Lo que se ve de la franja: líneas de los íconos sin dibujar, textos ocultos y crayón. */
-const bandState = (band: Locator) =>
-  band.evaluate((el) => {
+/** Lo que se ve de una tanda: líneas de los íconos sin dibujar, textos ocultos; y el crayón. */
+const bandState = (band: Locator, set: 0 | 1 = 0) =>
+  band.evaluate((el, shown) => {
     const style = (node: Element) => getComputedStyle(node);
+    const all = (selector: string) => [
+      ...el.querySelectorAll(`.band-item[data-set="${shown}"] ${selector}`),
+    ];
     return {
-      linesPending: [...el.querySelectorAll(".band-icon svg > *")].filter(
-        (line) => parseFloat(style(line).strokeDashoffset) > 0,
+      // El valor puede venir como "1.1px" o "calc(1.1)".
+      linesPending: all(".band-icon svg > *").filter(
+        (line) => Number(/-?[\d.]+/.exec(style(line).strokeDashoffset)![0]) > 0,
       ).length,
-      texts: [...el.querySelectorAll(".band-text")].map((text) => Number(style(text).opacity)),
+      texts: all(".band-text").map((text) => Number(style(text).opacity)),
       crayon: Number(style(el.nextElementSibling!.querySelector(".band-crayon__run")!).opacity),
     };
-  });
+  }, set);
 const BAND_DONE = { linesPending: 0, texts: [1, 1, 1], crayon: 0 };
 
 test.describe("la franja de marca se escribe sola (BD-049)", () => {
@@ -346,7 +360,7 @@ test.describe("la franja de marca se escribe sola (BD-049)", () => {
           ),
         ]);
     for (const [index, name] of ["band-beat", "band-redraw", "band-hop"].entries()) {
-      const item = band.getByRole("listitem").nth(index);
+      const item = phrases(band).nth(index);
       await item.hover();
       expect(await running(), BAND_TEXTS[index]).toEqual([name]);
       // Sin la mano de los enlaces: el del sistema o, al cargar los efectos, el crayón (A-27).
@@ -465,7 +479,13 @@ test.describe("franja de marca (BD-059)", () => {
         const boxes = [...el.querySelectorAll("li")].map((li) => li.getBoundingClientRect());
         // La lista ocupa el contenedor sin sus márgenes: ni las tarjetas ni el texto pasan de ahí.
         const list = el.querySelector("ul")!.getBoundingClientRect();
+        const pause = el
+          .parentElement!.querySelector(".band-pause button")!
+          .getBoundingClientRect();
         return {
+          pauseClear: boxes.every(
+            (box) => box.right <= pause.left || box.bottom <= pause.top || box.top >= pause.bottom,
+          ),
           rows: new Set(boxes.map((box) => Math.round(box.top))).size,
           inside: boxes.every((box) => box.left >= list.left - 1 && box.right <= list.right + 1),
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -473,7 +493,7 @@ test.describe("franja de marca (BD-059)", () => {
             (edge) => edge.getBoundingClientRect().width === el.getBoundingClientRect().width,
           ),
           lines: Math.max(
-            ...[...el.querySelectorAll("li > span:last-child")].map((text) =>
+            ...[...el.querySelectorAll(".band-text")].map((text) =>
               Math.round(
                 text.getBoundingClientRect().height / parseFloat(getComputedStyle(text).lineHeight),
               ),
@@ -484,6 +504,7 @@ test.describe("franja de marca (BD-059)", () => {
       expect(layout, `${width} px`).toMatchObject({
         rows: width < 768 ? 3 : 1,
         inside: true,
+        pauseClear: true,
         overflow: 0,
         edges: [true, true],
       });
@@ -553,7 +574,7 @@ test.describe("franja de marca en movimiento (BD-079)", () => {
         return { left, top };
       });
     for (const index of [0, 2]) {
-      const item = band.getByRole("listitem").nth(index);
+      const item = phrases(band).nth(index);
       await item.hover();
       await expect.poll(() => motion(band)).toMatchObject({ rates: [3, 3], follow: "on" });
       await expect(item).toHaveCSS("cursor", "none");
@@ -653,7 +674,7 @@ test.describe("franja de marca en movimiento (BD-079)", () => {
     await page.goto("/nuestra-historia");
     await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
     const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
-    const item = band.getByRole("listitem").first();
+    const item = phrases(band).first();
     await item.hover();
     // Tiempo de sobra para que una carga indebida de los efectos se note.
     await page.waitForTimeout(500);
@@ -669,10 +690,11 @@ test.describe("franja de marca en movimiento (BD-079)", () => {
   }) => {
     await page.goto("/nuestra-historia");
     const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
-    for (const [width, space] of [
-      [360, 64],
-      [768, 96],
-      [1280, 96],
+    // En móvil, abajo se suman los 44 px del botón de pausa (BD-087).
+    for (const [width, above, below] of [
+      [360, 64, 108],
+      [768, 96, 96],
+      [1280, 96, 96],
     ] as const) {
       await page.setViewportSize({ width, height: 800 });
       const gaps = await band.evaluate((el) => {
@@ -680,8 +702,191 @@ test.describe("franja de marca en movimiento (BD-079)", () => {
         const list = el.querySelector("ul")!.getBoundingClientRect();
         return [list.top - box.top, box.bottom - list.bottom].map(Math.round);
       });
-      expect(gaps, `${width} px`).toEqual([space, space]);
+      expect(gaps, `${width} px`).toEqual([above, below]);
     }
+  });
+});
+
+/** Sin turnos (sin JS, movimiento reducido, papel): las seis a la vista, sin encimarse ni botón. */
+async function expectAllPhrases(band: Locator) {
+  for (const text of [...BAND_TEXTS, ...BAND_TEXTS_2]) {
+    await expect(band.getByText(text)).toBeVisible();
+  }
+  expect(await bandState(band, 0)).toMatchObject({ linesPending: 0, texts: [1, 1, 1] });
+  expect(await bandState(band, 1)).toMatchObject({ linesPending: 0, texts: [1, 1, 1] });
+  const overlaps = await band.evaluate((el) =>
+    [...el.querySelectorAll("li")].some((li) => {
+      const [first, second] = [...li.children].map((child) => child.getBoundingClientRect());
+      return second!.top < first!.bottom;
+    }),
+  );
+  expect(overlaps, "frases encimadas").toBe(false);
+  await expect(band.page().locator(".band-pause")).toBeHidden();
+}
+
+test.describe("las frases de la franja se turnan (BD-087)", () => {
+  /**
+   * Con el reloj de la página detenido: los 4 s solo pasan con fastForward y la prueba no depende de lo
+   * rápida que sea la máquina. Las transiciones no usan ese reloj: corren de verdad.
+   */
+  async function openRotation(page: Page) {
+    await page.clock.install();
+    await page.goto("/nuestra-historia");
+    await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
+    const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
+    await band.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(band.locator(".crayon-edges")).toHaveAttribute("data-revealed", "instant");
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1_500));
+    return { band, frame: page.locator(".stats-band-frame") };
+  }
+  /** Una tanda completa a la vista y la otra borrada. */
+  async function expectSet(band: Locator, set: 0 | 1) {
+    await expect
+      .poll(() => bandState(band, set))
+      .toMatchObject({ linesPending: 0, texts: [1, 1, 1] });
+    const other = await bandState(band, set === 0 ? 1 : 0);
+    expect(other.texts).toEqual([0, 0, 0]);
+    expect(other.linesPending).toBeGreaterThan(8);
+  }
+
+  test("cada 4 s cambian y vuelven, sin encimarse ni mover la página", async ({ page }) => {
+    const { band, frame } = await openRotation(page);
+    await expectSet(band, 0);
+    /** Recorre el cambio a mano, cada 50 ms: qué frases se ven en cada lugar y cuánto mide la franja. */
+    const change = () =>
+      frame.evaluate((el) => {
+        const running = el
+          .getAnimations({ subtree: true })
+          .filter((animation) => animation instanceof CSSTransition);
+        running.forEach((animation) => animation.pause());
+        const opacity = (node: Element) => Number(getComputedStyle(node).opacity);
+        // Una línea se ve desde que su trazo entra: con el desfase en 1 o más, todavía no.
+        const inked = (line: Element) =>
+          Number(/-?[\d.]+/.exec(getComputedStyle(line).strokeDashoffset)![0]) < 0.99;
+        const heights = new Set<number>();
+        let both = 0;
+        for (let ms = 0; ms <= 3_000; ms += 50) {
+          running.forEach((animation) => (animation.currentTime = ms));
+          heights.add(el.getBoundingClientRect().height);
+          for (const li of el.querySelectorAll("li")) {
+            const visible = [...li.querySelectorAll(".band-item")].map(
+              (item) =>
+                opacity(item.querySelector(".band-text")!) > 0.02 ||
+                [...item.querySelectorAll(".band-icon svg > *")].some(inked),
+            );
+            if (visible.every(Boolean)) both++;
+          }
+        }
+        running.forEach((animation) => animation.finish());
+        return { transitions: running.length > 0, both, heights: heights.size };
+      });
+    for (const set of [1, 0, 1] as const) {
+      await page.clock.fastForward(6_000);
+      await expect(frame).toHaveAttribute("data-set", String(set));
+      expect(await change()).toEqual({ transitions: true, both: 0, heights: 1 });
+      await expectSet(band, set);
+    }
+    // axe usa los temporizadores de la página.
+    await page.clock.resume();
+    await expectNoA11yViolations(page);
+  });
+
+  test("el botón las detiene y las reanuda, también con el teclado", async ({ page }) => {
+    const { band, frame } = await openRotation(page);
+    const pause = page.getByRole("button", { name: "Pausar las frases" });
+    const box = (await pause.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    await pause.click();
+    await page.mouse.move(0, 0);
+    await page.clock.fastForward(30_000);
+    await expect(frame).toHaveAttribute("data-set", "0");
+    await expectSet(band, 0);
+    const play = page.getByRole("button", { name: "Reanudar las frases" });
+    await play.focus();
+    await page.keyboard.press("Enter");
+    await expect(pause).toBeFocused();
+    await page.clock.fastForward(4_500);
+    await expect(frame).toHaveAttribute("data-set", "1");
+    await expectSet(band, 1);
+  });
+
+  test("con el mouse sobre una frase espera, y la que se ve es la que reacciona", async ({
+    page,
+  }) => {
+    const { band, frame } = await openRotation(page);
+    test.skip(
+      !(await page.evaluate(() => matchMedia("(hover: hover)").matches)),
+      "la espera es solo con mouse",
+    );
+    await phrases(band, 0).first().hover();
+    await page.clock.fastForward(30_000);
+    await expect(frame).toHaveAttribute("data-set", "0");
+    await page.mouse.move(0, 0);
+    await page.clock.fastForward(4_500);
+    await expect(frame).toHaveAttribute("data-set", "1");
+    await expectSet(band, 1);
+    for (const [index, name] of [
+      [1, "band-write"],
+      [2, "band-turn"],
+    ] as const) {
+      const phrase = phrases(band, 1).nth(index);
+      await phrase.hover();
+      await expect(phrase.locator("svg")).toHaveCSS("animation-name", name);
+      await expect(phrases(band, 0).nth(index).locator("svg")).toHaveCSS("animation-name", "none");
+    }
+  });
+
+  test("al volver con «Atrás» sigue una tanda completa y los turnos continúan", async ({
+    page,
+  }) => {
+    const { band, frame } = await openRotation(page);
+    await page.clock.fastForward(4_500);
+    await expect(frame).toHaveAttribute("data-set", "1");
+    await expectSet(band, 1);
+    await page
+      .locator('footer a[href="/productos"]')
+      .first()
+      .evaluate((link: HTMLElement) => link.click());
+    await expect(page).toHaveURL(/\/productos$/);
+    await expect(band).toBeHidden();
+    await page.clock.fastForward(30_000);
+    await page.goBack();
+    await expect(band).toBeVisible();
+    expect(await bandState(band, 1)).toEqual(BAND_DONE);
+    await band.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect
+      .poll(async () => {
+        await page.clock.fastForward(1_000);
+        return frame.getAttribute("data-set");
+      })
+      .toBe("0");
+    await expectSet(band, 0);
+  });
+
+  test("con movimiento reducido se ven las seis, quietas", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.clock.install();
+    await page.goto("/nuestra-historia");
+    await expect(page.locator("html")).toHaveAttribute("data-reveal-ready", "");
+    const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
+    const frame = page.locator(".stats-band-frame");
+    await band.scrollIntoViewIfNeeded();
+    await expectAllPhrases(band);
+    await page.clock.fastForward(30_000);
+    await expect(frame).toHaveAttribute("data-set", "0");
+    await expectAllPhrases(band);
+    await expectNoA11yViolations(page);
+  });
+
+  test("al imprimir se ven las seis, en el acto", async ({ page }) => {
+    const { band, frame } = await openRotation(page);
+    await page.clock.fastForward(4_500);
+    await expect(frame).toHaveAttribute("data-set", "1");
+    await expectSet(band, 1);
+    await page.emulateMedia({ media: "print" });
+    // Sin esperar: el papel no espera una transición.
+    expect(await bandState(band, 0)).toMatchObject({ linesPending: 0, texts: [1, 1, 1] });
+    await expectAllPhrases(band);
   });
 });
 
@@ -692,9 +897,7 @@ test("franja de marca sobre fondo oscuro: íconos en el color de acento y trazo 
   const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
   const colors = () =>
     band.evaluate((el) => ({
-      icons: [...el.querySelectorAll("li > span:first-child")].map(
-        (i) => getComputedStyle(i).color,
-      ),
+      icons: [...el.querySelectorAll(".band-icon")].map((i) => getComputedStyle(i).color),
       edge: getComputedStyle(el.querySelector(".crayon-edge")!, "::before").backgroundImage,
     }));
   expect(new Set((await colors()).icons).size, "un color por ícono").toBe(3);
@@ -714,9 +917,8 @@ test.describe("franja de marca sin JavaScript (BD-059)", () => {
   test("los textos y los trazos completos se ven sin JS", async ({ page }) => {
     await page.goto("/");
     const band = page.getByRole("region", { name: "Bolik en pocas palabras" });
-    for (const text of BAND_TEXTS) await expect(band.getByText(text)).toBeVisible();
+    await expectAllPhrases(band);
     expect(await edgeClips(band)).toEqual(["none", "none"]);
-    expect(await bandState(band)).toEqual(BAND_DONE);
     await expect(
       page
         .getByRole("region", { name: "Bolik Ultra" })
