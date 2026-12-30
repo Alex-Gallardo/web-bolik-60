@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PlayPauseIcon } from "@/components/icons/play-pause-icon";
 import { POINTER_QUERY, REDUCED_QUERY } from "./hero-pointer";
-import { useBandRotation } from "./use-band-rotation";
 
 /**
  * Marco de la franja de marca (motion.css, .stats-band-frame): qué frases se ven, con su botón de
  * pausa (A-28, BD-087), y los efectos de mouse (A-27, BD-079). El contenido viene del servidor.
  *
  * El botón es obligatorio: las frases cambian solas y son texto para leer (WCAG 2.2.2). Sin JS o con
- * movimiento reducido no aparece, porque nada cambia.
+ * movimiento reducido no aparece, porque nada cambia. El reloj (band-rotation.ts) se carga aparte:
+ * Next junta este archivo con los que llevan todas las páginas, y así no pesa donde no hay franja.
  *
  * Los efectos de mouse, como en el hero: con mouse o trackpad y sin movimiento reducido,
  * los efectos (band-pointer-effects.ts) se cargan con el primer movimiento sobre la franja; en la
@@ -26,7 +26,24 @@ export function BandFrame({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
-  const set = useBandRotation(ref, paused);
+  const [set, setSet] = useState(0);
+  const painted = useRef(0);
+  useEffect(() => {
+    const frame = ref.current;
+    if (!frame || paused) return;
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    import("./band-rotation")
+      .then(({ startBandRotation }) => {
+        if (!cancelled) stop = startBandRotation(frame, painted, () => setSet((n) => 1 - n));
+      })
+      // Sin el archivo, la franja se queda con la primera tanda y sin botón.
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
+  }, [paused]);
   useEffect(() => {
     const frame = ref.current;
     const reduced =

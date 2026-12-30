@@ -498,7 +498,7 @@ html[data-reveal-ready] .stats-band:has(.crayon-edges:not([data-revealed])) .ban
   }
 }
 
-/* ── Las frases se turnan A-28, BD-087 (use-band-rotation.ts) ──
+/* ── Las frases se turnan A-28, BD-087 (band-rotation.ts) ──
    Las dos frases de cada lugar van una sobre otra: el lugar mide lo que la más larga y nada salta.
    data-set del marco dice cuál tanda se ve; --band-shown vale 1 en ella y 0 en la otra. La que sale
    se borra (el ícono línea por línea, el texto se desvanece) y solo entonces se pinta la que entra;

@@ -138,9 +138,12 @@ describe("las frases se turnan (BD-087, A-28)", () => {
   /** Borrar (700), pintar (1000) y el escalonado de las líneas (3 × 60): los tokens de motion.css. */
   const CHANGE = 1880;
   const pass = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+  /** El reloj va en su propio archivo: hay que esperar a que llegue. */
+  const loaded = () => act(() => vi.dynamicImportSettled());
   /** La franja ya escrita y en pantalla. */
   const start = async () => {
     const view = renderFrame();
+    await loaded();
     seen(true);
     view.frame.querySelector<HTMLElement>(".crayon-edges")!.dataset.revealed = "instant";
     await pass(0);
@@ -170,6 +173,7 @@ describe("las frases se turnan (BD-087, A-28)", () => {
 
   it("no empieza mientras la franja se escribe ni fuera de pantalla", async () => {
     const { frame } = renderFrame();
+    await loaded();
     const edges = frame.querySelector<HTMLElement>(".crayon-edges")!;
     seen(true);
     edges.dataset.revealed = "";
@@ -193,6 +197,7 @@ describe("las frases se turnan (BD-087, A-28)", () => {
     await pass(HOLD * 5);
     expect(frame.dataset.set).toBe("0");
     fireEvent.click(screen.getByRole("button", { name: "Reanudar las frases" }));
+    await loaded();
     seen(true);
     await pass(HOLD);
     expect(frame.dataset.set).toBe("1");
@@ -231,6 +236,7 @@ describe("las frases se turnan (BD-087, A-28)", () => {
     await pass(100);
     fireEvent.click(screen.getByRole("button", { name: "Pausar las frases" }));
     fireEvent.click(screen.getByRole("button", { name: "Reanudar las frases" }));
+    await loaded();
     seen(true);
     await pass(CHANGE - 100 + HOLD - 1);
     expect(frame.dataset.set).toBe("1");
@@ -256,9 +262,22 @@ describe("las frases se turnan (BD-087, A-28)", () => {
     vi.stubGlobal("IntersectionObserver", undefined);
     Reflect.deleteProperty(window, "IntersectionObserver");
     const { frame } = renderFrame();
+    await loaded();
     await pass(HOLD * 3);
     expect(frame.dataset.set).toBe("0");
     expect(frame.dataset.turns).toBeUndefined();
+  });
+
+  it("si se pausa o se desmonta antes de que llegue el reloj, no arranca", async () => {
+    const paused = renderFrame();
+    fireEvent.click(screen.getByRole("button", { name: "Pausar las frases" }));
+    await loaded();
+    expect(paused.frame.dataset.turns).toBeUndefined();
+    paused.unmount();
+    const gone = renderFrame();
+    gone.unmount();
+    await loaded();
+    expect(gone.frame.dataset.turns).toBeUndefined();
   });
 
   it("con movimiento reducido (real o simulado) no cambia nunca", async () => {

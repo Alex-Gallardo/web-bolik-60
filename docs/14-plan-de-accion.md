@@ -1605,8 +1605,9 @@ Las frases de la franja se turnan sin fin: se ven 4 segundos, se borran y se pin
 
 **Implementado (BD-087)**
 
-- **Reloj en JS, movimiento en CSS:** `useBandRotation` solo cambia `data-set` en el marco; las transiciones salen de `--band-shown`. Así la pausa detiene el reloj y no la animación: ninguna frase queda a medio borrar. El tiempo de cambio se lee de los tokens de `motion.css`. Si el mouse o la pausa llegan durante el cambio, los 4 s se cuentan desde que la frase termina de pintarse.
+- **Reloj en JS, movimiento en CSS:** `band-rotation.ts` solo cambia `data-set` en el marco; las transiciones salen de `--band-shown`. Así la pausa detiene el reloj y no la animación: ninguna frase queda a medio borrar. El tiempo de cambio se lee de los tokens de `motion.css`. Si el mouse o la pausa llegan durante el cambio, los 4 s se cuentan desde que la frase termina de pintarse.
 - **Firefox:** `stroke-dashoffset` con un `calc()` sin unidad se ignora y los dos íconos quedaban encimados; va en px (lo vigila `motion-css.test.ts`, porque las E2E no corren en Firefox). Revisado a mano en Firefox, Chromium y WebKit.
+- **JS de las demás páginas:** Next junta `BandFrame` y el video de la home en un archivo que llevan todas las páginas. Con el reloj ahí, `/donde-comprar` pasó su tope de 165 KB por 294 bytes en el CI; por eso el reloj se carga aparte, solo donde está la franja.
 - **Sin saltos:** las dos frases de cada lugar van en la misma celda, que mide lo que la más larga. Las seis están siempre en el HTML (buscadores y lector de pantalla).
 - **Botón de pausa:** BD-079 no lo necesitaba porque solo se movían colores; ahora cambia texto que hay que leer. En móvil la franja crece 44 px. `PlayPauseIcon` es el mismo dibujo del video de la home.
 - **Reciclaje:** «Planta de reciclaje propia» y «Productos 100% reciclables» son datos del usuario (29 dic 2026); no estaban en ningún documento.
